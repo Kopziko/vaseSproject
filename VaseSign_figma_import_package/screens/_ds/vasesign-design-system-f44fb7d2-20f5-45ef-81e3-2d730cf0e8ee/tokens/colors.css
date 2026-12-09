@@ -1,0 +1,96 @@
+/* VaseSign — Color tokens
+   Source of truth: app/vasesign-tokens.css, styles/vasesign-premium-theme.css,
+   design/tokens/vasesign-tokens.json (all three agree on navy + star-gold).
+   Legacy "StarSign" blue/violet (styles/starsign.css) and purple/gold "Option B"
+   (app/starsign-theme.css) are superseded — kept out of this system. */
+
+:root {
+  /* ---- Primitives: Ink (dark navy) ---- */
+  --ink-900: #070C18;
+  --ink-800: #0B1220;
+  --ink-700: #111A2E;
+  --ink-600: #172238;
+  --ink-500: #1F2C45;
+  --ink-400: #2A3855;
+  --ink-300: #3B4A6B;
+
+  /* ---- Primitives: Ivory (light canvas) ---- */
+  --ivory-50: #FFFFFF;
+  --ivory-100: #FAFAF7;
+  --ivory-200: #F4F4EE;
+  --ivory-300: #E9E5DA;
+  --ivory-400: #D8D3C4;
+  --ivory-500: #B8B2A1;
+
+  /* ---- Primitives: Slate (secondary text) ---- */
+  --slate-100: #F5F6FA;
+  --slate-300: #C7CCD6;
+  --slate-500: #9AA3B2;
+  --slate-700: #5B6472;
+  --slate-900: #2A2F3A;
+
+  /* ---- Primitives: Star Gold (brand accent) ---- */
+  --gold-50: #F8F1DF;
+  --gold-100: #EFE0B8;
+  --gold-300: #D4B270;
+  --gold-500: #C8A45C;
+  --gold-600: #B8923F;
+  --gold-700: #8E6F2C;
+
+  /* ---- Official brand-asset values (uploads/vasesign-brand-assets) ----
+     Near-identical to the ink/gold primitives above (codebase vs. logo-kit
+     each rounded slightly differently) — exposed as exact aliases so the
+     logo lockup and its immediate surrounds always match the shipped SVGs. */
+  --brand-ink-deep: #0A1230;    /* logo tile background */
+  --brand-ink-light: #16224F;   /* logo tile gradient top */
+  --brand-gold: #C9A24B;        /* signature gold, logo stroke */
+  --brand-gold-highlight: #EED9A0; /* gold gradient top */
+  --brand-wordmark-navy: #101A3F; /* "Vase" text on light backgrounds */
+  --brand-slate: #8B93AD;       /* tagline / secondary text on the lockup */
+
+  /* ---- Semantic status ---- */
+  --success: #3FB68B;
+  --success-soft: #0F2A22;
+  --warning: #E0A458;
+  --warning-soft: #2A1F10;
+  --danger: #D9534F;
+  --danger-soft: #2A1212;
+  --info: #6B8AFB;
+  --info-soft: #10182E;
+
+  /* ---- Semantic theme: Ink (dark, default — app + marketing dark mode) ---- */
+  --bg-canvas: var(--ink-800);
+  --bg-surface: var(--ink-700);
+  --bg-surface-raised: var(--ink-600);
+  --bg-surface-sunken: var(--ink-900);
+  --border-hairline: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --text-primary: var(--slate-100);
+  --text-secondary: var(--slate-500);
+  --text-tertiary: var(--slate-700);
+  --text-on-accent: var(--ink-800);
+  --accent: var(--gold-500);
+  --accent-hover: var(--gold-300);
+  --accent-press: var(--gold-600);
+  --accent-soft: rgba(200, 164, 92, 0.10);
+  --focus-ring: rgba(200, 164, 92, 0.45);
+}
+
+/* ---- Semantic theme: Ivory (light) — opt-in via .theme-ivory ---- */
+.theme-ivory {
+  --bg-canvas: var(--ivory-100);
+  --bg-surface: var(--ivory-50);
+  --bg-surface-raised: var(--ivory-50);
+  --bg-surface-sunken: var(--ivory-200);
+  --border-hairline: #ECE9DF;
+  --border-strong: var(--ivory-400);
+  --text-primary: var(--ink-800);
+  --text-secondary: var(--slate-700);
+  --text-tertiary: var(--slate-500);
+  --text-on-accent: #FFFFFF;
+  --accent: var(--gold-600);
+  --accent-hover: var(--gold-500);
+  --accent-press: var(--gold-700);
+  --accent-soft: rgba(184, 146, 63, 0.08);
+  --focus-ring: rgba(184, 146, 63, 0.35);
+}

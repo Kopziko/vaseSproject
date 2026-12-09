@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: var(--bg-canvas); color: var(--text-primary); font-family: var(--font-body, 'Plus Jakarta Sans', Inter, sans-serif); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); }
+    input, select, textarea, button { font-family: inherit; }
+    @keyframes wffade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  </style>
+</helmet>
+<div data-screen-label="Workflows" style="min-height: 100vh; background: var(--bg-canvas); padding-bottom: 96px;">
+  <header style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 28px 16px; border-bottom: 1px solid var(--border-hairline);">
+    <div>
+      <h1 style="font-family: var(--font-display, Fraunces, serif); font-size: 26px; font-weight: 550; letter-spacing: -0.01em; margin: 0;">Workflows</h1>
+      <p style="font-size: 13px; color: var(--text-secondary); margin: 4px 0 0;">Automation for documents, compliance and property workflows</p>
+    </div>
+    <a href="#" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 9px 15px; border: 1px solid var(--border-strong); border-radius: 10px; white-space: nowrap;">Open Workflow Manager ↗</a>
+  </header>
+  <sc-if value="{{ showFailBanner }}" hint-placeholder-val="{{ true }}">
+    <section role="alert" aria-label="Automation health" style="margin: 18px 28px 0; border: 1px solid rgba(217,83,79,0.4); background: rgba(217,83,79,0.08); border-radius: 14px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start;">
+      <span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 10px; background: rgba(217,83,79,0.16); color: var(--danger, #D9534F); display: inline-flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; flex-shrink: 0;">⚠</span>
+      <div style="flex: 1; min-width: 0;">
+        <div style="font-size: 15px; font-weight: 700; color: #F0A9A7;">Automation is failing</div>
+        <div style="font-size: 13px; color: var(--text-primary); margin-top: 4px;">145 runs failed, 0 succeeded in the last 14 days. 9 active workflows have not run at all.</div>
+        <div style="font-size: 12.5px; color: var(--text-secondary); margin-top: 4px; font-family: var(--font-mono, monospace);">Most affected: WF-CMP-04 (52) · WF-CMP-05 (13) · WF-PPRA-03 (13)</div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap;">
+        <button onClick="{{ goRuns }}" style="padding: 8px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; border: none; background: var(--danger, #D9534F); color: #fff; cursor: pointer;">View failures</button>
+        <button onClick="{{ goCreds }}" style="padding: 8px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 600; border: 1px solid var(--border-strong); background: none; color: var(--text-primary); cursor: pointer;">Diagnose credential</button>
+      </div>
+    </section>
+  </sc-if>
+  <sc-if value="{{ showHealthyLine }}" hint-placeholder-val="{{ false }}">
+    <section role="status" style="margin: 18px 28px 0; border: 1px solid rgba(63,182,139,0.3); background: var(--success-soft, rgba(63,182,139,0.08)); border-radius: 12px; padding: 12px 18px; display: flex; align-items: center; gap: 10px;">
+      <span style="width: 8px; height: 8px; border-radius: 999px; background: var(--success, #3FB68B);"></span>
+      <span style="font-size: 13px; color: var(--text-primary);">28 workflows · 142 of 145 runs succeeded in the last 14 days.</span>
+    </section>
+  </sc-if>
+  <div aria-label="Page totals" style="display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 14px 28px; font-size: 12.5px; color: var(--text-secondary); border-bottom: 1px solid var(--border-hairline); font-family: var(--font-mono, monospace);">
+    <span>Workflows <strong style="color: var(--text-primary);">28</strong></span>
+    <span>Templates <strong style="color: var(--text-primary);">11</strong></span>
+    <span>Executions <strong style="color: var(--text-primary);">145</strong> <span style="color: {{ execNoteColor }};">({{ execNote }})</span></span>
+    <span>Credentials <strong style="color: var(--text-primary);">1</strong></span>
+  </div>
+  <div role="tablist" aria-label="Workflow panes" style="display: flex; gap: 4px; padding: 0 28px; border-bottom: 1px solid var(--border-hairline);">
+    <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+      <button role="tab" aria-selected="{{ t.selected }}" onClick="{{ t.select }}" style="padding: 12px 16px; font-size: 13.5px; font-weight: 600; background: none; border: none; border-bottom: 2px solid {{ t.border }}; color: {{ t.color }}; cursor: pointer; margin-bottom: -1px;">{{ t.label }}</button>
+    </sc-for>
+  </div>
+  <main style="padding: 22px 28px; max-width: 1160px;">
+    <sc-if value="{{ isWorkflows }}" hint-placeholder-val="{{ true }}">
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px;">
+        <sc-for list="{{ workflows }}" as="w" hint-placeholder-count="6">
+          <article aria-label="{{ w.name }}" style="position: relative; background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 14px; padding: 18px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; align-items: flex-start; gap: 10px;">
+              <span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0;">⚡</span>
+              <div style="min-width: 0; flex: 1;">
+                <h2 style="font-size: 14px; font-weight: 700; margin: 0; color: var(--text-primary);">{{ w.name }}</h2>
+                <div style="font-size: 12px; color: var(--text-tertiary); margin-top: 2px;">{{ w.category }} · updated {{ w.updated }}</div>
+              </div>
+              <button onClick="{{ w.toggleMenu }}" aria-haspopup="menu" aria-expanded="{{ w.menuOpen }}" aria-label="Actions for {{ w.name }}" style="width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border-hairline); background: var(--bg-surface-sunken); color: var(--text-secondary); cursor: pointer; font-size: 15px; line-height: 1; flex-shrink: 0;" style-hover="border-color: var(--border-strong); color: var(--text-primary);">⋯</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: {{ w.healthColor }};">
+              <span style="width: 7px; height: 7px; border-radius: 999px; background: {{ w.healthColor }}; flex-shrink: 0;"></span>
+              <span>{{ w.healthLine }}</span>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 2px;">
+              <span style="display: inline-flex; align-items: center; gap: 10px;">
+                <button role="switch" aria-checked="{{ w.active }}" aria-label="Activate {{ w.name }}" onClick="{{ w.toggleActive }}" style="width: 40px; height: 22px; border-radius: 999px; border: 1px solid {{ w.swBorder }}; background: {{ w.swBg }}; position: relative; cursor: pointer; padding: 0; transition: background 0.15s cubic-bezier(0.2,0.8,0.2,1);">
+                  <span style="position: absolute; top: 2px; left: {{ w.swKnob }}; width: 16px; height: 16px; border-radius: 999px; background: #fff; transition: left 0.15s cubic-bezier(0.2,0.8,0.2,1);"></span>
+                </button>
+                <span style="font-size: 12.5px; font-weight: 600; color: {{ w.activeColor }};">{{ w.activeLabel }}</span>
+              </span>
+              <button onClick="{{ goRuns }}" style="font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: none; color: var(--text-secondary); cursor: pointer;" style-hover="color: var(--text-primary); background: var(--accent-soft);">View runs</button>
+            </div>
+            <sc-if value="{{ w.menuOpen }}" hint-placeholder-val="{{ false }}">
+              <div role="menu" aria-label="Actions" style="position: absolute; top: 48px; right: 14px; z-index: 20; width: 258px; background: var(--bg-surface-raised, #17284A); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow-raised); padding: 6px; animation: wffade 0.15s cubic-bezier(0.2,0.8,0.2,1);">
+                <button role="menuitem" style="display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 11px; font-size: 13px; border: none; background: none; color: var(--text-primary); cursor: pointer; border-radius: 8px; text-align: left;" style-hover="background: var(--accent-soft);">Edit in Workflow Manager <span aria-hidden="true">↗</span></button>
+                <button role="menuitem" disabled="{{ w.runDisabled }}" title="{{ w.runReason }}" style="display: block; width: 100%; padding: 9px 11px; font-size: 13px; border: none; background: none; color: {{ w.runColor }}; cursor: {{ w.runCursor }}; border-radius: 8px; text-align: left;">Run now{{ w.runNote }}</button>
+                <button role="menuitem" onClick="{{ goRuns }}" style="display: block; width: 100%; padding: 9px 11px; font-size: 13px; border: none; background: none; color: var(--text-primary); cursor: pointer; border-radius: 8px; text-align: left;" style-hover="background: var(--accent-soft);">View runs {{ w.runsLabel }}</button>
+                <button role="menuitem" onClick="{{ w.copyId }}" style="display: block; width: 100%; padding: 9px 11px; font-size: 13px; border: none; background: none; color: var(--text-primary); cursor: pointer; border-radius: 8px; text-align: left; font-family: var(--font-mono, monospace);" style-hover="background: var(--accent-soft);">Copy workflow ID · {{ w.key }}</button>
+                <div style="height: 1px; background: var(--border-hairline); margin: 6px 4px;"></div>
+                <button role="menuitem" onClick="{{ w.archive }}" style="display: block; width: 100%; padding: 9px 11px; font-size: 13px; border: none; background: none; color: var(--text-primary); cursor: pointer; border-radius: 8px; text-align: left;" style-hover="background: var(--accent-soft);">Archive workflow</button>
+                <button role="menuitem" onClick="{{ w.askDelete }}" style="display: block; width: 100%; padding: 9px 11px; font-size: 13px; font-weight: 600; border: none; background: none; color: var(--danger, #D9534F); cursor: pointer; border-radius: 8px; text-align: left;" style-hover="background: rgba(217,83,79,0.1);">Delete workflow…</button>
+              </div>
+            </sc-if>
+          </article>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isRuns }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px;">
+        <h2 style="font-size: 15px; font-weight: 700; margin: 0; flex: 1;">Runs</h2>
+        <label style="font-size: 12px; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 6px;">Status <select aria-label="Filter by status" style="background: var(--bg-surface); border: 1px solid var(--border-strong); color: var(--text-primary); border-radius: 8px; padding: 6px 8px; font-size: 12.5px;"><option>Failed</option><option>All</option><option>Succeeded</option></select></label>
+        <label style="font-size: 12px; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 6px;">Workflow <select aria-label="Filter by workflow" style="background: var(--bg-surface); border: 1px solid var(--border-strong); color: var(--text-primary); border-radius: 8px; padding: 6px 8px; font-size: 12.5px;"><option>All</option><option>WF-CMP-04</option><option>WF-CMP-05</option><option>WF-PPRA-03</option></select></label>
+        <select aria-label="Time range" style="background: var(--bg-surface); border: 1px solid var(--border-strong); color: var(--text-primary); border-radius: 8px; padding: 6px 8px; font-size: 12.5px;"><option>Last 7 days</option><option>Last 14 days</option><option>Last 30 days</option></select>
+      </div>
+      <div role="status" style="font-size: 12.5px; color: var(--text-secondary); padding: 10px 14px; background: var(--bg-surface-sunken); border: 1px solid var(--border-hairline); border-radius: 10px; margin-bottom: 12px; font-family: var(--font-mono, monospace);">145 runs · 0 succeeded · <strong style="color: var(--danger, #D9534F);">145 failed</strong> · 9 workflows affected</div>
+      <div style="background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 14px; box-shadow: var(--shadow-card); overflow: hidden;">
+        <sc-for list="{{ runs }}" as="r" hint-placeholder-count="5">
+          <div style="border-bottom: 1px solid var(--border-hairline);">
+            <button onClick="{{ r.toggle }}" aria-expanded="{{ r.open }}" style="display: flex; width: 100%; align-items: center; gap: 12px; padding: 12px 16px; background: none; border: none; cursor: pointer; text-align: left;" style-hover="background: var(--accent-soft);">
+              <span aria-hidden="true" style="color: var(--danger, #D9534F); font-weight: 700; font-size: 13px; width: 14px;">✕</span>
+              <span style="flex: 1; min-width: 0; font-size: 13px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ r.name }}</span>
+              <span style="font-size: 12px; color: var(--text-secondary); font-family: var(--font-mono, monospace); white-space: nowrap;">{{ r.when }}</span>
+              <span style="font-size: 12px; color: var(--text-tertiary); font-family: var(--font-mono, monospace); width: 38px; text-align: right;">{{ r.dur }}</span>
+              <span aria-hidden="true" style="color: var(--text-tertiary); font-size: 12px;">{{ r.chev }}</span>
+            </button>
+            <sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 0 16px 14px 42px; animation: wffade 0.15s cubic-bezier(0.2,0.8,0.2,1);">
+                <div style="font-size: 13px; color: var(--text-primary);">Failed at node <strong>"{{ r.node }}"</strong> · <span style="color: var(--danger, #D9534F); font-weight: 600;">{{ r.error }}</span></div>
+                <div style="display: flex; align-items: center; gap: 12px; margin-top: 8px;">
+                  <span style="font-size: 12.5px; color: var(--text-secondary);">Credential: {{ r.credential }}</span>
+                  <a href="#" style="font-size: 12.5px; font-weight: 600;">Open run ↗</a>
+                  <button onClick="{{ r.retry }}" style="font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 8px; border: 1px solid var(--border-strong); background: none; color: var(--text-primary); cursor: pointer;">Retry</button>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+        <button style="display: block; width: 100%; padding: 12px; background: none; border: none; font-size: 12.5px; font-weight: 600; color: var(--text-secondary); cursor: pointer;" style-hover="color: var(--text-primary); background: var(--accent-soft);">Load more (115 remaining)</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isTemplates }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 220px;">
+          <h2 style="font-size: 15px; font-weight: 700; margin: 0;">Document automation studio</h2>
+          <p style="font-size: 12.5px; color: var(--text-secondary); margin: 3px 0 0;">Deploy a validated template to Workflow Manager, or copy its JSON.</p>
+        </div>
+        <input aria-label="Search templates" placeholder="Search templates…" style="min-width: 220px; background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: 10px; color: var(--text-primary); font-size: 13px; padding: 9px 12px;">
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px;">
+        <sc-for list="{{ templates }}" as="tp" hint-placeholder-count="4">
+          <article style="background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 14px; padding: 18px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;">
+              <h3 style="font-size: 13.5px; font-weight: 700; margin: 0;">{{ tp.name }}</h3>
+              <sc-if value="{{ tp.deployed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--success-soft, rgba(63,182,139,0.12)); color: var(--success, #3FB68B); white-space: nowrap;">✓ Deployed</span></sc-if>
+            </div>
+            <p style="font-size: 12.5px; color: var(--text-secondary); margin: 0; flex: 1;">{{ tp.desc }}</p>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <button style="font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: none; color: var(--text-primary); cursor: pointer;">Preview</button>
+              <button style="font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: none; color: var(--text-primary); cursor: pointer;">Copy JSON</button>
+              <sc-if value="{{ tp.valid }}" hint-placeholder-val="{{ true }}"><button style="font-size: 12.5px; font-weight: 700; padding: 7px 14px; border-radius: 8px; border: none; background: linear-gradient(180deg, var(--gold-300, #D4B270), var(--gold-500, #C8A45C)); color: var(--text-on-accent, #1A1206); cursor: pointer; margin-left: auto;">{{ tp.deployLabel }}</button></sc-if>
+              <sc-if value="{{ tp.invalid }}" hint-placeholder-val="{{ false }}"><span title="Fails n8n schema validation — missing connections" style="font-size: 11.5px; font-weight: 600; color: var(--warning, #E0A458); margin-left: auto;">Fails validation ⓘ</span></sc-if>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isCreds }}" hint-placeholder-val="{{ false }}">
+      <div style="background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 14px; box-shadow: var(--shadow-card); padding: 18px; max-width: 720px;">
+        <h2 style="font-size: 15px; font-weight: 700; margin: 0 0 12px;">Credentials</h2>
+        <div style="display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid rgba(217,83,79,0.35); background: rgba(217,83,79,0.06); border-radius: 12px;">
+          <span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 10px; background: var(--bg-surface-sunken); display: inline-flex; align-items: center; justify-content: center; font-size: 15px;">🔑</span>
+          <div style="flex: 1; min-width: 0;">
+            <div style="font-size: 13.5px; font-weight: 700;">Header Auth account</div>
+            <div style="font-size: 12.5px; color: var(--danger, #D9534F); margin-top: 2px; font-weight: 600;">Failing — 145 runs rejected with 401 Unauthorized</div>
+            <div style="font-size: 12px; color: var(--text-tertiary); margin-top: 2px;">Used by 9 workflows</div>
+          </div>
+          <button onClick="{{ testCred }}" style="font-size: 12.5px; font-weight: 700; padding: 8px 14px; border-radius: 10px; border: none; background: linear-gradient(180deg, var(--gold-300, #D4B270), var(--gold-500, #C8A45C)); color: var(--text-on-accent, #1A1206); cursor: pointer;">Test credential</button>
+        </div>
+        <sc-if value="{{ credResult }}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="margin-top: 12px; font-size: 12.5px; color: var(--danger, #D9534F); font-weight: 600;">✕ Test failed — the API token was rejected (401). Rotate the token in Workflow Manager, then re-test.</div>
+        </sc-if>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isEditor }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 72px 24px; background: var(--bg-surface); border: 1px dashed var(--border-strong); border-radius: 14px; text-align: center; max-width: 720px; margin: 24px auto 0;">
+        <span aria-hidden="true" style="width: 46px; height: 46px; border-radius: 14px; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-size: 20px;">⚙</span>
+        <h2 style="font-family: var(--font-display, Fraunces, serif); font-size: 20px; font-weight: 550; margin: 0;">Build and edit in Workflow Manager</h2>
+        <p style="font-size: 13px; color: var(--text-secondary); margin: 0; max-width: 380px;">The drag-and-drop editor opens in a new tab. Changes sync back to this list automatically.</p>
+        <button style="margin-top: 6px; font-size: 13px; font-weight: 700; padding: 10px 18px; border-radius: 10px; border: none; background: linear-gradient(180deg, var(--gold-300, #D4B270), var(--gold-500, #C8A45C)); color: var(--text-on-accent, #1A1206); cursor: pointer;">Open Workflow Manager ↗</button>
+      </div>
+    </sc-if>
+  </main>
+  <sc-if value="{{ deleteTarget }}" hint-placeholder-val="{{ false }}">
+    <div role="presentation" onClick="{{ cancelDelete }}" style="position: fixed; inset: 0; background: rgba(7,12,24,0.72); backdrop-filter: blur(6px); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 24px;">
+      <div role="alertdialog" aria-modal="true" aria-label="Delete workflow" onClick="{{ stop }}" style="width: 460px; max-width: 100%; background: var(--bg-surface-raised, #17284A); border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: var(--shadow-raised); padding: 22px; animation: wffade 0.18s cubic-bezier(0.2,0.8,0.2,1);">
+        <h2 style="font-size: 16px; font-weight: 700; margin: 0;">Delete "{{ deleteName }}"?</h2>
+        <p style="font-size: 13px; color: var(--text-secondary); margin: 10px 0 0;">{{ deleteBody }} Deleting removes it from Workflow Manager permanently. <strong style="color: var(--text-primary);">Archiving keeps its history.</strong></p>
+        <sc-if value="{{ deleteNeedsType }}" hint-placeholder-val="{{ true }}">
+          <label for="wf-del-confirm" style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin: 16px 0 6px;">Type the workflow name to confirm</label>
+          <input id="wf-del-confirm" value="{{ deleteTyped }}" onChange="{{ onDeleteTyped }}" placeholder="{{ deleteName }}" style="width: 100%; box-sizing: border-box; background: var(--bg-surface-sunken); border: 1px solid var(--border-strong); border-radius: 10px; color: var(--text-primary); font-size: 13px; padding: 10px 12px;">
+        </sc-if>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px;">
+          <button onClick="{{ archiveInstead }}" style="font-size: 12.5px; font-weight: 600; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border-strong); background: none; color: var(--text-primary); cursor: pointer;">Archive instead</button>
+          <span style="display: inline-flex; gap: 8px;">
+            <button onClick="{{ cancelDelete }}" style="font-size: 12.5px; font-weight: 600; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border-strong); background: none; color: var(--text-secondary); cursor: pointer;">Cancel</button>
+            <button onClick="{{ confirmDelete }}" disabled="{{ deleteBlocked }}" style="font-size: 12.5px; font-weight: 700; padding: 9px 16px; border-radius: 10px; border: none; background: var(--danger, #D9534F); color: #fff; cursor: {{ deleteCursor }}; opacity: {{ deleteOpacity }};">Delete workflow</button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <div role="status" aria-live="polite" style="position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 70; pointer-events: none;">
+    <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+      <div style="background: var(--bg-surface-raised, #17284A); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow-raised); padding: 11px 18px; font-size: 13px; font-weight: 600; color: var(--text-primary); animation: wffade 0.2s cubic-bezier(0.2,0.8,0.2,1); white-space: nowrap;">{{ toast }}</div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1280}, &quot;healthy&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;State&quot;}}">
+class Component extends DCLogic {
+  state = {
+    tab: 'workflows',
+    menuFor: null,
+    deleteFor: null,
+    deleteTyped: '',
+    toast: null,
+    credResult: false,
+    openRun: 0,
+    workflows: [
+      { key: 'WF-CMP-04', name: 'WF-CMP-04 — Sanctionable Conduct Detection', category: 'Compliance', updated: '18 Apr 2026', active: true, health: 'failing', fails: 52, lastFail: '09 Sep 12:00', hasWebhook: false },
+      { key: 'WF-CMP-05', name: 'WF-CMP-05 — CPD Training Tracking', category: 'Compliance', updated: '02 May 2026', active: true, health: 'failing', fails: 13, lastFail: '09 Sep 07:00', hasWebhook: false },
+      { key: 'WF-PPRA-03', name: 'WF-PPRA-03 — PPRA Certificate Renewal', category: 'Property', updated: '11 Jun 2026', active: true, health: 'failing', fails: 13, lastFail: '08 Sep 22:00', hasWebhook: true },
+      { key: 'WF-DOC-01', name: 'WF-DOC-01 — Document Intake → Review → Sign → Store', category: 'Documents', updated: '30 Aug 2026', active: true, health: 'idle', fails: 0, lastFail: null, hasWebhook: true },
+      { key: 'WF-KYC-02', name: 'WF-KYC-02 — KYC Escalation Notices', category: 'Identity', updated: '21 Aug 2026', active: true, health: 'idle', fails: 0, lastFail: null, hasWebhook: false },
+      { key: 'WF-EST-01', name: 'WF-EST-01 — Estate File Archival', category: 'Estates', updated: '14 Jul 2026', active: false, health: 'inactive', fails: 0, lastFail: null, hasWebhook: true },
+    ],
+    runs: [
+      { name: 'WF-CMP-04 — Sanctionable Conduct Detection', when: '09 Sep 12:00', dur: '0.2s', node: 'Get Compliance Data', error: '401 Unauthorized', credential: 'Header Auth account' },
+      { name: 'WF-CMP-05 — CPD Training Tracking', when: '09 Sep 07:00', dur: '0.1s', node: 'Fetch CPD Records', error: '401 Unauthorized', credential: 'Header Auth account' },
+      { name: 'WF-PPRA-03 — PPRA Certificate Renewal', when: '08 Sep 22:00', dur: '0.3s', node: 'PPRA Registry Lookup', error: '401 Unauthorized', credential: 'Header Auth account' },
+      { name: 'WF-CMP-04 — Sanctionable Conduct Detection', when: '08 Sep 12:00', dur: '0.2s', node: 'Get Compliance Data', error: '401 Unauthorized', credential: 'Header Auth account' },
+      { name: 'WF-CMP-04 — Sanctionable Conduct Detection', when: '07 Sep 12:00', dur: '0.2s', node: 'Get Compliance Data', error: '401 Unauthorized', credential: 'Header Auth account' },
+    ],
+  };
+  showToast(msg) {
+    clearTimeout(this._tt);
+    this.setState({ toast: msg });
+    this._tt = setTimeout(() => this.setState({ toast: null }), 3200);
+  }
+  renderVals() {
+    const s = this.state;
+    const healthy = this.props.healthy ?? false;
+    const tabsDef = [
+      ['workflows', 'Workflows 28'], ['templates', 'Templates 11'], ['runs', 'Runs 145'], ['creds', 'Credentials 1'], ['editor', 'Editor'],
+    ];
+    const tabs = tabsDef.map(([id, label]) => ({
+      label, selected: s.tab === id,
+      border: s.tab === id ? 'var(--accent)' : 'transparent',
+      color: s.tab === id ? 'var(--text-primary)' : 'var(--text-secondary)',
+      select: () => this.setState({ tab: id, menuFor: null }),
+    }));
+    const del = s.deleteFor !== null ? s.workflows[s.deleteFor] : null;
+    const needsType = del ? del.active : false;
+    const typedOk = del ? (!needsType || s.deleteTyped.trim() === del.name) : false;
+    const workflows = s.workflows.map((w, i) => {
+      const failing = w.health === 'failing';
+      const idle = w.health === 'idle';
+      const inactive = !w.active;
+      const healthColor = failing ? 'var(--danger, #D9534F)' : idle ? 'var(--warning, #E0A458)' : inactive ? 'var(--text-tertiary)' : 'var(--success, #3FB68B)';
+      const healthLine = failing ? ('Failing — ' + w.fails + ' failed runs, last ' + w.lastFail)
+        : idle ? 'Idle — no runs in 14 days' : inactive ? 'Inactive' : 'Healthy — last run succeeded';
+      return {
+        ...w,
+        healthColor, healthLine,
+        activeLabel: w.active ? 'Active' : 'Inactive',
+        activeColor: w.active ? 'var(--text-primary)' : 'var(--text-tertiary)',
+        swBg: w.active ? 'var(--accent)' : 'var(--bg-surface-sunken)',
+        swBorder: w.active ? 'var(--accent)' : 'var(--border-strong)',
+        swKnob: w.active ? '20px' : '2px',
+        menuOpen: s.menuFor === i,
+        toggleMenu: () => this.setState({ menuFor: s.menuFor === i ? null : i }),
+        toggleActive: () => {
+          const ws = s.workflows.map((x, j) => j === i ? { ...x, active: !x.active } : x);
+          this.setState({ workflows: ws });
+          this.showToast(w.active ? '✓ ' + w.key + ' deactivated' : '✓ ' + w.key + ' activated');
+        },
+        runDisabled: !w.hasWebhook,
+        runNote: w.hasWebhook ? '' : '  — needs a Webhook Trigger node',
+        runReason: w.hasWebhook ? '' : 'This workflow has no Webhook Trigger node, so it cannot be run on demand.',
+        runColor: w.hasWebhook ? 'var(--text-primary)' : 'var(--text-tertiary)',
+        runCursor: w.hasWebhook ? 'pointer' : 'not-allowed',
+        runsLabel: w.fails ? '(' + w.fails + ' failed)' : '',
+        copyId: () => { this.setState({ menuFor: null }); this.showToast('Copied ' + w.key + ' to clipboard'); },
+        archive: () => { this.setState({ menuFor: null }); this.showToast('✓ ' + w.key + ' archived — restore any time from Workflow Manager'); },
+        askDelete: () => this.setState({ menuFor: null, deleteFor: i, deleteTyped: '' }),
+      };
+    });
+    return {
+      tabs, workflows,
+      isWorkflows: s.tab === 'workflows', isRuns: s.tab === 'runs', isTemplates: s.tab === 'templates', isCreds: s.tab === 'creds', isEditor: s.tab === 'editor',
+      showFailBanner: !healthy, showHealthyLine: healthy,
+      execNote: healthy ? '142 succeeded' : '145 failed',
+      execNoteColor: healthy ? 'var(--success, #3FB68B)' : 'var(--danger, #D9534F)',
+      goRuns: () => this.setState({ tab: 'runs', menuFor: null }),
+      goCreds: () => this.setState({ tab: 'creds', menuFor: null }),
+      runs: s.runs.map((r, i) => ({
+        ...r, open: s.openRun === i, chev: s.openRun === i ? '⌃' : '⌄',
+        toggle: () => this.setState({ openRun: s.openRun === i ? -1 : i }),
+        retry: () => this.showToast('Retry queued for ' + r.when + ' run'),
+      })),
+      templates: [
+        { name: 'Document Intake → Review → Sign → Store', desc: 'End-to-end signing pipeline with vault storage and evidence.', deployed: true, valid: true, invalid: false, deployLabel: 'Deployed' },
+        { name: 'LPC Weekly Status Check', desc: 'Scheduled practitioner status sweep against the LPC register.', deployed: false, valid: true, invalid: false, deployLabel: 'Deploy' },
+        { name: 'PPRA Certificate Renewal Reminder', desc: 'Notifies agents 60/30/7 days before Fidelity Fund certificate expiry.', deployed: false, valid: true, invalid: false, deployLabel: 'Deploy' },
+        { name: 'Affidavit Commissioning Follow-up', desc: 'Chases uncommissioned affidavits after 48 hours.', deployed: false, valid: false, invalid: true, deployLabel: '' },
+      ],
+      testCred: () => this.setState({ credResult: true }),
+      credResult: s.credResult,
+      deleteTarget: del !== null && del !== undefined,
+      deleteName: del ? del.name : '',
+      deleteBody: del ? (del.active ? 'This workflow is Active and has ' + (del.fails || 'no') + ' recorded runs.' : 'This workflow is Inactive.') : '',
+      deleteNeedsType: needsType,
+      deleteTyped: s.deleteTyped,
+      onDeleteTyped: (e) => this.setState({ deleteTyped: e.target.value }),
+      deleteBlocked: !typedOk,
+      deleteCursor: typedOk ? 'pointer' : 'not-allowed',
+      deleteOpacity: typedOk ? '1' : '0.45',
+      cancelDelete: () => this.setState({ deleteFor: null, deleteTyped: '' }),
+      archiveInstead: () => { const k = del ? del.key : ''; this.setState({ deleteFor: null }); this.showToast('✓ ' + k + ' archived instead of deleted'); },
+      confirmDelete: () => {
+        if (!typedOk) return;
+        const k = del.key;
+        this.setState({ workflows: s.workflows.filter((_, j) => j !== s.deleteFor), deleteFor: null, deleteTyped: '' });
+        this.showToast('✓ ' + k + ' deleted — audit event recorded');
+      },
+      stop: (e) => e.stopPropagation(),
+      toast: s.toast,
+    };
+  }
+}
+</script>
+</body>
+</html>

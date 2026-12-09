@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <link rel="stylesheet" href="brand-teal.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: var(--bg-canvas); }
+    a { color: var(--accent); text-decoration: none; } a:hover { color: var(--accent-hover); }
+    .ic { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+    .ic svg { width: 1em; height: 1em; display: block; }
+    .as-grid { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 18px; align-items: start; }
+    .as-tiers { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; }
+    .as-route { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+    @media (max-width: 980px) { .as-grid { grid-template-columns: 1fr; } .as-tiers { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 640px) { .as-route { grid-template-columns: 1fr; } .as-wrap { padding: 14px !important; } }
+  </style>
+</helmet>
+
+<div class="{{ themeClass }}" style="min-height: 100vh; background: var(--bg-canvas); font-family: var(--font-body);">
+  <header style="border-bottom: 1px solid var(--border-hairline); background: var(--bg-surface); position: sticky; top: 0; z-index: 20;">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 24px; height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 14px;">
+      <span style="font-size: 14px; font-weight: 700; color: var(--text-primary); white-space: nowrap;">Prepare &amp; send</span>
+      <div style="display: flex; align-items: center; gap: 5px;">
+        <sc-for list="{{ wizSteps }}" as="w" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; border: 1px solid {{ w.border }}; background: {{ w.bg }}; white-space: nowrap;"><span style="width: 14px; height: 14px; border-radius: 50%; background: {{ w.numBg }}; color: {{ w.numColor }}; font-size: 8px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{ w.num }}</span><span style="font-size: 10px; font-weight: 600; color: {{ w.color }};">{{ w.label }}</span></div></sc-for>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <button onclick="{{ toggleTheme }}" style="width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 14px;">{{ themeEl }}</span></button>
+        <button style="height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;">Save draft &amp; exit</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="as-wrap" style="max-width: 1160px; margin: 0 auto; padding: 22px 24px 100px;">
+    <div class="as-grid">
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+          <div style="font-size: 15px; font-weight: 600; color: var(--text-primary);">1 · Signature assurance</div>
+          <div style="font-size: 12px; color: var(--text-secondary); margin: 3px 0 14px; line-height: 1.55;">Choose how much evidence and trust-service involvement this send requires. Ordinary signing is never labelled AES or QES unless a provider-backed tier is selected and enabled.</div>
+          <div class="as-tiers">
+            <sc-for list="{{ tiers }}" as="t" hint-placeholder-count="5">
+              <div onclick="{{ t.pick }}" style="border: 1.5px solid {{ t.border }}; border-radius: 11px; background: {{ t.bg }}; padding: 12px 11px; cursor: {{ t.cursor }}; opacity: {{ t.opacity }}; position: relative;">
+                <sc-if value="{{ t.na }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 8px; right: 8px; font-size: 8px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: var(--bg-surface-raised); color: var(--text-tertiary);">NOT ENABLED</span></sc-if>
+                <sc-if value="{{ t.on }}" hint-placeholder-val="{{ false }}"><span class="ic" style="position: absolute; top: 8px; right: 8px; font-size: 13px; color: var(--accent);">{{ checkEl }}</span></sc-if>
+                <span class="ic" style="font-size: 17px; color: {{ t.iconColor }};">{{ t.iconEl }}</span>
+                <div style="font-size: 12px; font-weight: 700; color: var(--text-primary); margin-top: 8px;">{{ t.name }}</div>
+                <div style="font-size: 10px; color: var(--text-tertiary); line-height: 1.5; margin-top: 3px;">{{ t.desc }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="margin-top: 12px; border: 1px solid var(--border-hairline); border-radius: 9px; background: var(--bg-canvas); padding: 11px 13px; font-size: 11px; color: var(--text-secondary); line-height: 1.6;"><b style="color: var(--text-primary);">{{ tierName }}:</b> {{ tierLegal }}</div>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+          <div style="font-size: 15px; font-weight: 600; color: var(--text-primary);">2 · Evidence pack</div>
+          <div style="font-size: 12px; color: var(--text-secondary); margin: 3px 0 12px;">Required artefacts for your tier are always included — toggles affect optional supplements only.</div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <sc-for list="{{ evidence }}" as="ev" hint-placeholder-count="4">
+              <div onclick="{{ ev.toggle }}" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--border-hairline); border-radius: 10px; cursor: {{ ev.cursor }};">
+                <div style="flex: 1; min-width: 0;"><div style="display: flex; align-items: center; gap: 7px;"><span style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ ev.name }}</span><sc-if value="{{ ev.required }}" hint-placeholder-val="{{ false }}"><span style="font-size: 8px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: var(--accent-soft); color: var(--accent);">REQUIRED</span></sc-if></div><div style="font-size: 11px; color: var(--text-tertiary); margin-top: 1px;">{{ ev.desc }}</div></div>
+                <div style="width: 38px; height: 22px; border-radius: 999px; background: {{ ev.track }}; position: relative; flex-shrink: 0; transition: background .15s;"><div style="position: absolute; top: 2px; left: {{ ev.knob }}; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.3); transition: left .15s;"></div></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+            <div><div style="font-size: 15px; font-weight: 600; color: var(--text-primary);">3 · Signers</div><div style="font-size: 12px; color: var(--text-secondary); margin-top: 3px;">Only authorised recipients can access this document.</div></div>
+            <button onclick="{{ addSigner }}" style="height: 36px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; cursor: pointer;">＋ Add signer</button>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
+            <sc-for list="{{ signers }}" as="sg" hint-placeholder-count="1">
+              <div style="border: 1px solid var(--border-hairline); border-radius: 11px; padding: 12px 14px;">
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                  <span style="width: 24px; height: 24px; border-radius: 50%; background: {{ sg.color }}; color: #0A1230; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{ sg.num }}</span>
+                  <input value="{{ sg.name }}" oninput="{{ sg.onName }}" placeholder="Full name" style="flex: 1; min-width: 130px; height: 36px; box-sizing: border-box; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); outline: none;" />
+                  <input value="{{ sg.email }}" oninput="{{ sg.onEmail }}" placeholder="Email" style="flex: 1.4; min-width: 170px; height: 36px; box-sizing: border-box; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); outline: none;" />
+                  <select value="{{ sg.role }}" onchange="{{ sg.onRole }}" style="height: 36px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 12px; padding: 0 8px; outline: none;"><option>Signer</option><option>Approver</option><option>Witness</option></select>
+                  <sc-if value="{{ sg.removable }}" hint-placeholder-val="{{ false }}"><button onclick="{{ sg.remove }}" style="width: 30px; height: 30px; border: none; border-radius: 8px; background: transparent; color: var(--danger); cursor: pointer; font-size: 15px;">×</button></sc-if>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
+                  <span style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-tertiary);">Authentication</span>
+                  <sc-for list="{{ sg.auths }}" as="a" hint-placeholder-count="3"><div onclick="{{ a.pick }}" style="padding: 5px 12px; border-radius: 999px; border: 1px solid {{ a.border }}; background: {{ a.bg }}; font-size: 11px; font-weight: 600; color: {{ a.color }}; cursor: pointer;">{{ a.label }}</div></sc-for>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+          <div style="font-size: 15px; font-weight: 600; color: var(--text-primary);">4 · Signing order</div>
+          <div style="font-size: 12px; color: var(--text-secondary); margin: 3px 0 12px;">How the request reaches your signers — approvers and witnesses follow this order when sequential.</div>
+          <div class="as-route">
+            <sc-for list="{{ routes }}" as="r" hint-placeholder-count="3">
+              <div onclick="{{ r.pick }}" style="border: 1.5px solid {{ r.border }}; border-radius: 11px; background: {{ r.bg }}; padding: 13px; cursor: pointer;">
+                <div style="display: flex; align-items: center; gap: 8px;"><span class="ic" style="font-size: 16px; color: {{ r.iconColor }};">{{ r.iconEl }}</span><span style="font-size: 13px; font-weight: 700; color: var(--text-primary);">{{ r.name }}</span></div>
+                <div style="font-size: 11px; color: var(--text-tertiary); line-height: 1.5; margin-top: 5px;">{{ r.desc }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+          <div style="font-size: 15px; font-weight: 600; color: var(--text-primary);">5 · Copy the completed document to</div>
+          <div style="font-size: 12px; color: var(--text-secondary); margin: 3px 0 12px;">These people receive the fully signed document and certificate — they don't sign.</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <input value="{{ ccDraft }}" oninput="{{ onCcDraft }}" placeholder="name@company.com" style="flex: 1; min-width: 200px; height: 38px; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); outline: none;" />
+            <button onclick="{{ addCc }}" style="height: 38px; padding: 0 16px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 700; cursor: pointer;">Add</button>
+          </div>
+          <sc-if value="{{ hasCc }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;">
+              <sc-for list="{{ ccs }}" as="c" hint-placeholder-count="0"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px 5px 12px; border-radius: 999px; border: 1px solid var(--border-hairline); background: var(--bg-canvas); font-size: 12px; color: var(--text-primary);">{{ c.email }}<span onclick="{{ c.remove }}" style="cursor: pointer; color: var(--text-tertiary); font-weight: 700;">×</span></span></sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+
+      <div style="position: sticky; top: 76px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 16px;">
+          <div style="font-size: 13px; font-weight: 700; color: var(--text-primary); margin-bottom: 10px;">Ready to send</div>
+          <div style="display: flex; flex-direction: column; gap: 7px;">
+            <sc-for list="{{ summary }}" as="sm" hint-placeholder-count="6"><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 12px;"><span style="color: var(--text-tertiary); flex-shrink: 0; white-space: nowrap;">{{ sm.k }}</span><span style="color: {{ sm.color }}; font-weight: 600; text-align: right; min-width: 0; overflow-wrap: break-word;">{{ sm.v }}</span></div></sc-for>
+          </div>
+          <div style="border-top: 1px solid var(--border-hairline); margin: 12px 0;"></div>
+          <div style="font-size: 11px; color: var(--text-tertiary); line-height: 1.6; margin-bottom: 12px;">An audit event is recorded on send. Each signer receives a secure link; every signature captures timestamp and IP evidence where enabled.</div>
+          <button onclick="{{ send }}" disabled="{{ sendDisabled }}" style="width: 100%; height: 46px; border: none; border-radius: 10px; cursor: {{ sendCursor }}; font-size: 14px; font-weight: 700; background: {{ sendBg }}; color: {{ sendColor }}; display: flex; align-items: center; justify-content: center; gap: 8px;"><span class="ic" style="font-size: 16px;">{{ sendIconEl }}</span>{{ sendLabel }}</button>
+          <button style="width: 100%; height: 38px; margin-top: 8px; border: 1px solid var(--border-strong); border-radius: 10px; background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer;">← Back to Build fields</button>
+        </div>
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-canvas); padding: 12px 14px; font-size: 10px; color: var(--text-tertiary); line-height: 1.6;">Encryption and access controls protect document workflows. Evidence depth depends on configuration — confirm retention and subprocessors for your matter.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1160, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  state = {
+    theme: 'dark', tier: 'evidence', route: 'sequential', ccDraft: '', ccs: [], sent: false,
+    signers: [{ name: 'Martin Moralo', email: 'martin@moralo.co.za', role: 'Signer', auth: 'email' }],
+    ev: { audit: true, session: true, cert: true, url: false },
+  };
+
+  componentDidMount() { try { const s = localStorage.getItem('vs-theme'); if (s && s !== this.state.theme) this.setState({ theme: s }); } catch (e) {} }
+  toggleTheme() { this.setState(s => { const theme = s.theme === 'dark' ? 'ivory' : 'dark'; try { localStorage.setItem('vs-theme', theme); } catch (e) {} return { theme }; }); }
+
+  icon(name) {
+    const P = {
+      pen: '<path d="M4 20h4L18 10l-4-4L4 16z"/><path d="M14 6l4 4"/>',
+      shield: '<path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/>',
+      cert: '<circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/>',
+      za: '<circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
+      eu: '<path d="M12 2l1.2 3.7H17l-3 2.2 1.1 3.6L12 9.3l-3.1 2.2L10 7.9 7 5.7h3.8z"/><circle cx="12" cy="15" r="6"/>',
+      seq: '<path d="M4 6h10M4 12h13M4 18h16"/><path d="M20 4l-2 2 2 2"/>',
+      par: '<path d="M6 4v16M12 4v16M18 4v16"/>',
+      rr: '<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/>',
+      send: '<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+      check: '<path d="M20 6L9 17l-5-5"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',
+      moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+    };
+    return React.createElement('svg', { width: '1em', height: '1em', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', dangerouslySetInnerHTML: { __html: P[name] } });
+  }
+
+  tierDefs() {
+    return [
+      { id: 'simple', name: 'Simple e-sign', icon: 'pen', desc: 'Baseline signing with intent capture and status events.', legal: 'Core delivery and status events; suited to everyday low-risk documents.', na: false },
+      { id: 'evidence', name: 'Evidence-backed', icon: 'shield', desc: 'Ceremony metadata, audit exports, hashes, verification artefacts.', legal: 'Designed for defensible operational records without implying AES/QES issuance by VaseSign alone. Provider dependency: none.', na: false },
+      { id: 'cert', name: 'Certificate / DSS', icon: 'cert', desc: 'Certificate-backed or DSS-supported validation outputs.', legal: 'Available where your deployment integrates a trust or signing service. Enable the DSS integration in workspace settings.', na: true },
+      { id: 'zaaes', name: 'ZA AES (provider)', icon: 'za', desc: 'SA AES-class workflow via a South African trust-service provider.', legal: 'Relies on an integrated SA trust-service provider — not in-app native cryptography claims.', na: true },
+      { id: 'euqes', name: 'EU QES (QTSP)', icon: 'eu', desc: 'EU qualified-level signing through an integrated QTSP.', legal: 'VaseSign does not issue QES natively; requires an integrated QTSP.', na: true },
+    ];
+  }
+
+  renderVals() {
+    const s = this.state;
+    const defs = this.tierDefs();
+    const cur = defs.find(t => t.id === s.tier);
+
+    const tiers = defs.map(t => ({
+      name: t.name, desc: t.desc, iconEl: this.icon(t.icon), na: t.na, on: s.tier === t.id,
+      iconColor: t.na ? 'var(--text-tertiary)' : 'var(--accent)',
+      pick: () => { if (!t.na) this.setState({ tier: t.id }); },
+      border: s.tier === t.id ? 'var(--accent)' : 'var(--border-hairline)',
+      bg: s.tier === t.id ? 'var(--accent-soft)' : 'transparent',
+      cursor: t.na ? 'not-allowed' : 'pointer', opacity: t.na ? 0.55 : 1,
+    }));
+
+    const evDefs = [
+      ['audit', 'Delivery audit trail', 'Invitation sends, reminders, opens, completion notices.', true],
+      ['session', 'Signer session context', 'IP-derived signals and session metadata at signing time.', false],
+      ['cert', 'Completion certificate', 'Links parties, timestamps, and verification anchors.', true],
+      ['url', 'Verification URL', 'Public verification endpoint for the completed document.', false],
+    ];
+    const evidence = evDefs.map(([k, name, desc, required]) => {
+      const on = required || s.ev[k];
+      return { name, desc, required,
+        toggle: () => { if (!required) this.setState(st => ({ ev: { ...st.ev, [k]: !st.ev[k] } })); },
+        cursor: required ? 'default' : 'pointer',
+        track: on ? 'var(--accent)' : 'var(--border-strong)', knob: on ? '18px' : '2px' };
+    });
+
+    const colors = ['#2A9D8F', '#6B8AFB', '#C8A45C', '#B57EDC'];
+    const signers = s.signers.map((sg, i) => ({
+      ...sg, num: i + 1, color: colors[i % 4], removable: s.signers.length > 1,
+      onName: (e) => this.upd(i, { name: e.target.value }), onEmail: (e) => this.upd(i, { email: e.target.value }), onRole: (e) => this.upd(i, { role: e.target.value }),
+      remove: () => this.setState(st => ({ signers: st.signers.filter((_, j) => j !== i) })),
+      auths: [['email', 'Email link'], ['sms', 'SMS OTP'], ['none', 'No auth']].map(([k, label]) => ({
+        label, pick: () => this.upd(i, { auth: k }),
+        border: sg.auth === k ? 'var(--accent)' : 'var(--border-strong)', bg: sg.auth === k ? 'var(--accent-soft)' : 'transparent',
+        color: sg.auth === k ? 'var(--accent)' : 'var(--text-secondary)' })),
+    }));
+
+    const routeDefs = [
+      ['sequential', 'Sequential', 'Each signer receives it in the order set above.', 'seq'],
+      ['parallel', 'Parallel', 'Everyone can sign at the same time, in any order.', 'par'],
+      ['roundrobin', 'Round robin', 'Rotates through signers one at a time, auto-advancing.', 'rr'],
+    ];
+    const routes = routeDefs.map(([k, name, desc, ic]) => ({ name, desc, iconEl: this.icon(ic),
+      iconColor: s.route === k ? 'var(--accent)' : 'var(--text-tertiary)',
+      pick: () => this.setState({ route: k }),
+      border: s.route === k ? 'var(--accent)' : 'var(--border-hairline)', bg: s.route === k ? 'var(--accent-soft)' : 'transparent' }));
+
+    const valid = s.signers.every(sg => sg.name.trim() && /.+@.+\..+/.test(sg.email));
+    const evCount = evDefs.filter(([k,,,req]) => req || s.ev[k]).length;
+    const routeName = routeDefs.find(([k]) => k === s.route)[1];
+
+    return {
+      themeClass: s.theme === 'ivory' ? 'theme-ivory' : '',
+      themeEl: this.icon(s.theme === 'ivory' ? 'moon' : 'sun'), toggleTheme: () => this.toggleTheme(),
+      checkEl: this.icon('check'), sendIconEl: this.icon(s.sent ? 'check' : 'send'),
+      wizSteps: [['Upload', 'done'], ['Legal review', 'done'], ['Build fields', 'done'], ['Add signers & send', 'active']].map(([label, st], i) => ({
+        label, num: st === 'done' ? '✓' : i + 1,
+        border: st === 'active' ? 'var(--accent)' : 'var(--border-hairline)', bg: st === 'active' ? 'var(--accent-soft)' : 'transparent',
+        color: st === 'active' ? 'var(--accent)' : 'var(--text-secondary)',
+        numBg: 'var(--accent)', numColor: 'var(--text-on-accent)' })),
+      tiers, tierName: cur.name, tierLegal: cur.legal,
+      evidence,
+      signers, addSigner: () => this.setState(st => ({ signers: [...st.signers, { name: '', email: '', role: 'Signer', auth: 'email' }] })),
+      routes,
+      ccDraft: s.ccDraft, onCcDraft: (e) => this.setState({ ccDraft: e.target.value }),
+      addCc: () => { const v = s.ccDraft.trim(); if (/.+@.+\..+/.test(v)) this.setState(st => ({ ccs: [...st.ccs, v], ccDraft: '' })); },
+      ccs: s.ccs.map((email, i) => ({ email, remove: () => this.setState(st => ({ ccs: st.ccs.filter((_, j) => j !== i) })) })),
+      hasCc: s.ccs.length > 0,
+      summary: [
+        { k: 'Document', v: 'MAPP 26-27 Project charter.pdf', color: 'var(--text-primary)' },
+        { k: 'Assurance', v: cur.name, color: 'var(--accent)' },
+        { k: 'Signers', v: s.signers.length, color: 'var(--text-primary)' },
+        { k: 'Fields', v: '4 placed', color: 'var(--text-primary)' },
+        { k: 'Order', v: routeName, color: 'var(--text-primary)' },
+        { k: 'Evidence items', v: evCount, color: 'var(--text-primary)' },
+        { k: 'Copies to', v: s.ccs.length, color: 'var(--text-primary)' },
+      ],
+      send: () => { if (valid && !s.sent) this.setState({ sent: true }); },
+      sendDisabled: !valid || s.sent, sendCursor: valid && !s.sent ? 'pointer' : 'not-allowed',
+      sendBg: s.sent ? 'var(--success)' : valid ? 'linear-gradient(180deg, var(--gold-300), var(--gold-500))' : 'var(--bg-surface-raised)',
+      sendColor: s.sent ? '#06281d' : valid ? 'var(--text-on-accent)' : 'var(--text-tertiary)',
+      sendLabel: s.sent ? 'Sent for signature' : 'Send for signature',
+    };
+  }
+  upd(i, patch) { this.setState(st => ({ signers: st.signers.map((x, j) => j === i ? { ...x, ...patch } : x) })); }
+}
+</script>
+</body>
+</html>

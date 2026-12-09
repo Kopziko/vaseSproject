@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <script src="./doc-page.js"></script>
+  <script src="./image-slot.js"></script>
+  <style>
+    doc-page:not(:defined) { visibility: hidden; }
+    .pg { font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif; background: #0B1220; color: #E7EAF3; position: relative; overflow: hidden; box-sizing: border-box; padding: 0.62in 0.62in 0.55in; display: flex; flex-direction: column; }
+    .pg-light { background: #FAFAF7; color: #16224F; }
+    .kicker { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #C8A45C; margin: 0 0 8px; }
+    .pgtitle { font-family: Fraunces, Georgia, serif; font-weight: 400; letter-spacing: -0.02em; margin: 0 0 8px; }
+    .hairline { height: 1px; background: rgba(255,255,255,0.08); }
+    .hairline-light { height: 1px; background: #ECE9DF; }
+    .foot { position: absolute; left: 0.62in; right: 0.62in; bottom: 0.32in; display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.06em; text-transform: uppercase; color: #6E768F; }
+    .tbl { width: 100%; border-collapse: collapse; }
+    .tbl th { text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: #C8A45C; padding: 0 0 10px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .tbl td { vertical-align: top; padding: 13px 14px 13px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12.5px; line-height: 1.55; }
+    .tbl td.feat { font-weight: 600; color: #F4F1E9; width: 30%; }
+    .tbl td.desc { color: #A8AFC4; }
+    .soon { display: inline-block; margin-left: 8px; font-family: 'JetBrains Mono', monospace; font-size: 7.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #E0A458; border: 1px solid rgba(224,164,88,0.4); background: rgba(224,164,88,0.1); border-radius: 999px; padding: 2px 6px; vertical-align: middle; }
+    .glow { position: absolute; width: 420px; height: 420px; border-radius: 999px; background: radial-gradient(circle, rgba(200,164,92,0.14), transparent 70%); pointer-events: none; }
+  </style>
+</helmet>
+<style>doc-page:not(:defined){visibility:hidden}</style>
+<doc-page size="letter">
+
+<section class="page pg" id="cover" style="justify-content: space-between;">
+  <div class="glow" style="top: -160px; right: -160px;"></div>
+  <div class="glow" style="bottom: -200px; left: -180px; opacity: 0.7;"></div>
+  <div style="display: flex; justify-content: space-between; align-items: center; z-index: 1;">
+    <img src="assets/logo-on-dark.png" alt="VaseSign" style="height: 96px;">
+    <span class="kicker" style="margin: 0;">Consumer edition</span>
+  </div>
+  <div style="z-index: 1;">
+    <div class="kicker">Feature catalogue &middot; September 2026</div>
+    <h1 class="pgtitle" style="font-size: 44px; line-height: 1.08; max-width: 8in;">Features built for work<br>that must be trusted.</h1>
+    <p style="max-width: 5.3in; font-size: 14.5px; line-height: 1.65; color: #A8AFC4; margin: 18px 0 0;">A clear view of the VaseSign modules that help people prepare, approve, sign, deliver and prove important transactions.</p>
+    <div style="display: flex; gap: 28px; margin-top: 40px;">
+      <div><div style="font-family: Fraunces, Georgia, serif; font-size: 32px; color: #F4F1E9;">26</div><div style="font-size: 10.5px; color: #8B93AD; margin-top: 2px;">Product modules</div></div>
+      <div><div style="font-family: Fraunces, Georgia, serif; font-size: 32px; color: #F4F1E9;">1</div><div style="font-size: 10.5px; color: #8B93AD; margin-top: 2px;">Connected workspace</div></div>
+      <div><div style="font-family: Fraunces, Georgia, serif; font-size: 32px; color: #F4F1E9;">5</div><div style="font-size: 10.5px; color: #8B93AD; margin-top: 2px;">Trust stages</div></div>
+    </div>
+  </div>
+  <div style="z-index: 1; display: flex; align-items: center; gap: 10px;">
+    <span style="width: 22px; height: 1px; background: #C8A45C;"></span>
+    <span style="font-size: 12px; color: #C8A45C; letter-spacing: 0.02em;">Trust in every transaction</span>
+  </div>
+  <div class="foot" style="z-index: 1;"><span>&copy; 2026 Vase Digital Trust (Pty) Ltd</span><span>01</span></div>
+</section>
+
+<section class="page pg" id="p2">
+  <div class="kicker">What VaseSign does</div>
+  <h2 class="pgtitle" style="font-size: 27px;">One place for important agreements</h2>
+  <p style="font-size: 13px; line-height: 1.65; color: #A8AFC4; max-width: 6.4in; margin: 0 0 26px;">VaseSign combines document signing, evidence, secure delivery and workflow automation. Modules can be enabled for each organisation and plan, so teams can start with the capabilities they need and expand over time.</p>
+  <div style="display: flex; flex-direction: column; gap: 0;">
+    <div style="display: flex; gap: 18px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">
+      <span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 8px; background: rgba(200,164,92,0.12); border: 1px solid rgba(200,164,92,0.3); color: #C8A45C; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px;">1</span>
+      <div><div style="font-size: 14px; font-weight: 600; color: #F4F1E9;">Prepare</div><div style="font-size: 12.5px; color: #A8AFC4; margin-top: 2px;">Upload a document, create a contract or start from a reusable template.</div></div>
+    </div>
+    <div style="display: flex; gap: 18px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">
+      <span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 8px; background: rgba(200,164,92,0.12); border: 1px solid rgba(200,164,92,0.3); color: #C8A45C; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px;">2</span>
+      <div><div style="font-size: 14px; font-weight: 600; color: #F4F1E9;">Route</div><div style="font-size: 12.5px; color: #A8AFC4; margin-top: 2px;">Choose signers, signing order, fields and identity checks.</div></div>
+    </div>
+    <div style="display: flex; gap: 18px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">
+      <span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 8px; background: rgba(200,164,92,0.12); border: 1px solid rgba(200,164,92,0.3); color: #C8A45C; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px;">3</span>
+      <div><div style="font-size: 14px; font-weight: 600; color: #F4F1E9;">Sign</div><div style="font-size: 12.5px; color: #A8AFC4; margin-top: 2px;">Guide each person through a clear signing experience.</div></div>
+    </div>
+    <div style="display: flex; gap: 18px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">
+      <span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 8px; background: rgba(200,164,92,0.12); border: 1px solid rgba(200,164,92,0.3); color: #C8A45C; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px;">4</span>
+      <div><div style="font-size: 14px; font-weight: 600; color: #F4F1E9;">Prove</div><div style="font-size: 12.5px; color: #A8AFC4; margin-top: 2px;">Capture the evidence surrounding each signing event.</div></div>
+    </div>
+    <div style="display: flex; gap: 18px; align-items: flex-start; padding: 10px 0;">
+      <span style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 8px; background: rgba(200,164,92,0.12); border: 1px solid rgba(200,164,92,0.3); color: #C8A45C; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px;">5</span>
+      <div><div style="font-size: 14px; font-weight: 600; color: #F4F1E9;">Deliver</div><div style="font-size: 12.5px; color: #A8AFC4; margin-top: 2px;">Complete, seal, distribute and retain the final record.</div></div>
+    </div>
+  </div>
+  <div style="margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+    <figure style="margin: 0;">
+      <img src="uploads/pasted-1789377400822-0.png" alt="VaseSign dashboard with document pipeline" style="width: 100%; height: 120px; object-fit: cover; object-position: top; display: block; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);">
+      <figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; color: #6E768F; margin-top: 6px;">Dashboard &mdash; pipeline and queue</figcaption>
+    </figure>
+    <figure style="margin: 0;">
+      <img src="uploads/pasted-1789379031336-0.png" alt="Signed document with sealed evidence trail" style="width: 100%; height: 120px; object-fit: cover; object-position: top; display: block; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);">
+      <figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; color: #6E768F; margin-top: 6px;">Completed record &mdash; evidence sealed</figcaption>
+    </figure>
+  </div>
+  <div style="margin-top: 16px; padding: 18px 20px; border-radius: 12px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);">
+    <div style="font-size: 11px; font-weight: 600; color: #C8A45C; margin-bottom: 10px; letter-spacing: 0.02em;">Designed around outcomes</div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; font-size: 12px; color: #A8AFC4; line-height: 1.5;">
+      <div>&mdash; Move agreements forward without losing visibility.</div>
+      <div>&mdash; Reduce repetitive administration through reusable workflows.</div>
+      <div>&mdash; Give recipients clearer proof of delivery, signing and completion.</div>
+      <div>&mdash; Keep sensitive documents inside controlled access boundaries.</div>
+    </div>
+  </div>
+  <div class="foot"><span>&copy; 2026 Vase Digital Trust (Pty) Ltd</span><span>02</span></div>
+</section>
+
+<section class="page pg" id="p3">
+  <div class="kicker">Module catalogue</div>
+  <h2 class="pgtitle" style="font-size: 27px;">Core workspace</h2>
+  <p style="font-size: 13px; color: #A8AFC4; max-width: 6.4in; margin: 0 0 24px;">The everyday centre of VaseSign: visibility, document control and structured contracting.</p>
+  <table class="tbl"><tr><th>Feature</th><th>What it enables</th></tr>
+    <tr><td class="feat">Dashboard</td><td class="desc">See documents, tasks, signing status and activity in one place.</td></tr>
+    <tr><td class="feat">Documents</td><td class="desc">Prepare, send, sign, track and manage business documents.</td></tr>
+    <tr><td class="feat">Contract Studio</td><td class="desc">Create and manage contracts through a structured workspace.</td></tr>
+  </table>
+  <div style="margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+    <figure style="margin: 0;">
+      <img src="uploads/pasted-1789377734062-0.png" alt="Field placement in the document preparation editor" style="width: 100%; display: block; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);">
+      <figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; color: #6E768F; margin-top: 6px;">Prepare &mdash; place fields per signer</figcaption>
+    </figure>
+    <figure style="margin: 0;">
+      <img src="uploads/pasted-1789377795982-0.png" alt="Evidence pack options and signer routing before sending" style="width: 100%; display: block; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);">
+      <figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; color: #6E768F; margin-top: 6px;">Route &mdash; evidence pack and signers</figcaption>
+    </figure>
+  </div>
+  <div style="margin-top: 16px; padding: 18px 20px; border-radius: 12px; background: rgba(200,164,92,0.06); border: 1px solid rgba(200,164,92,0.18);">
+    <div style="font-size: 11px; font-weight: 600; color: #C8A45C; margin-bottom: 8px;">Typical journey</div>
+    <p style="margin: 0; font-size: 12.5px; line-height: 1.65; color: #D8C3A0;">A team creates a document, places required fields, selects sequential or parallel signing, sends it for action and monitors progress from the dashboard. The completed record can then be sealed, delivered and retained.</p>
+  </div>
+  <div class="foot"><span>&copy; 2026 Vase Digital Trust (Pty) Ltd</span><span>03</span></div>
+</section>
+
+<section class="page pg" id="p4">
+  <div class="kicker">Module catalogue</div>
+  <h2 class="pgtitle" style="font-size: 27px;">Money and administration</h2>
+  <p style="font-size: 13px; color: #A8AFC4; max-width: 6.4in; margin: 0 0 24px;">Commercial and organisational controls that sit alongside the signing experience.</p>
+  <table class="tbl"><tr><th>Feature</th><th>What it enables</th></tr>
+    <tr><td class="feat">Wallet</td><td class="desc">Manage balances, top-ups and transaction history.</td></tr>
+    <tr><td class="feat">Billing</td><td class="desc">Control plans, invoices, usage and payment management.</td></tr>
+    <tr><td class="feat">Invoices</td><td class="desc">Create and manage invoicing alongside the document journey.</td></tr>
+    <tr><td class="feat">Settings</td><td class="desc">Manage personal and organisation preferences.</td></tr>
+  </table>
+  <figure style="margin: 18px 0 0;">
+    <img src="uploads/pasted-1789377448375-0.png" alt="Feature Shop catalogue with monthly and once-off features billed in ZAR" style="width: 100%; display: block; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);">
+    <figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; color: #6E768F; margin-top: 6px;">Feature Shop &mdash; entitlements, usage and billing</figcaption>
+  </figure>
+  <div style="margin-top: 16px; padding: 18px 20px; border-radius: 12px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);">
+    <div style="font-size: 11px; font-weight: 600; color: #C8A45C; margin-bottom: 8px;">Why it matters</div>
+    <p style="margin: 0; font-size: 12.5px; line-height: 1.65; color: #A8AFC4;">Plans, usage, invoices, wallet activity and organisation settings are managed in the same environment as the work they support, reducing fragmented administration.</p>
+  </div>
+  <div class="foot"><span>&copy; 2026 Vase Digital Trust (Pty) Ltd</span><span>04</span></div>
+</section>
+
+<section class="page pg" id="p5">
+  <div class="kicker">Module catalogue</div>
+  <h2 class="pgtitle" style="font-size: 25px;">Smart work and secure exchange</h2>
+  <p style="font-size: 13px; color: #A8AFC4; max-width: 6.4in; margin: 0 0 20px;">Use intelligence, integration and automation to remove manual hand-offs while keeping delivery evidence visible.</p>
+  <table class="tbl"><tr><th>Feature</th><th>What it enables</th></tr>
+    <tr><td class="feat">AI Features</td><td class="desc">AI review of your documents: classification, clause extraction and flagging of potential risk or missing clauses before you sign.</td></tr>
+    <tr><td class="feat">Legal Desk review</td><td class="desc">Where AI review is not enough, request a review by a competent, professional legal practitioner &mdash; available for a fee through Legal Desk.</td></tr>
+    <tr><td class="feat">Bid Submission</td><td class="desc">Send an immediate or scheduled submission with signed attachments and supporting certificates.</td></tr>
+    <tr><td class="feat">Automations</td><td class="desc">Trigger repeatable document workflows and monitor their progress.</td></tr>
+    <tr><td class="feat">Integrations</td><td class="desc">Connect cloud storage and the tools your team already uses.</td></tr>
+    <tr><td class="feat">Secure Document Exchange</td><td class="desc">Send sensitive files with certified delivery and proof of opening.</td></tr>
+  </table>
+  <div style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+    <div style="padding: 16px 18px; border-radius: 12px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);">
+      <div style="font-size: 11px; font-weight: 600; color: #C8A45C; margin-bottom: 7px;">Automation without a black box</div>
+      <p style="margin: 0; font-size: 11.5px; line-height: 1.55; color: #A8AFC4;">Document events can trigger n8n workflows. Each workflow has health and run history, giving administrators a practical view of whether automation is operating as intended.</p>
+    </div>
+    <div style="padding: 16px 18px; border-radius: 12px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);">
+      <div style="font-size: 11px; font-weight: 600; color: #C8A45C; margin-bottom: 7px;">Two levels of review</div>
+      <p style="margin: 0; font-size: 11.5px; line-height: 1.55; color: #A8AFC4;">AI review classifies documents, extracts clauses and highlights risk &mdash; that processing is a declared consent purpose and may be withdrawn, and self-hosted inference is supported. For a professional opinion, Legal Desk connects you to a qualified legal practitioner who reviews the document for a fee.</p>
+    </div>
+  </div>
+  <div class="foot"><span>&copy; 2026 Vase Digital Trust (Pty) Ltd</span><span>05</span></div>
+</section>
+
+<section class="page pg" id="p6">
+  <div class="kicker">Industry solutions</div>
+  <h2 class="pgtitle" style="font-size: 27px;">Purpose-built business workflows</h2>
+  <p style="font-size: 13px; color: #A8AFC4; max-width: 6.4in; margin: 0 0 24px;">Specialised modules apply the same trust, document and automation foundations to repeatable operational journeys.</p>
+  <table class="tbl"><tr><th>Feature</th><th>What it enables</th></tr>
+    <tr><td class="feat">Affidavits</td><td class="desc">Create affidavits and support commissioning workflows.</td></tr>
+    <tr><td class="feat">Legal Desk</td><td class="desc">Coordinate legal services and related documents, including paid review of a document by a competent, professional legal practitioner.</td></tr>
+    <tr><td class="feat">Real Estate</td><td class="desc">Support property transactions and conveyancing journeys.</td></tr>
+    <tr><td class="feat">Rentals</td><td class="desc">Prepare and manage rental agreements.</td></tr>
+    <tr><td class="feat">Onboarding<span class="soon">Coming soon</span></td><td class="desc">Bring people onboard with templates, KYC and automated steps.</td></tr>
+  </table>
+  <div style="margin-top: 26px; padding: 18px 20px; border-radius: 12px; background: rgba(200,164,92,0.06); border: 1px solid rgba(200,164,92,0.18);">
+    <div style="font-size: 11px; font-weight: 600; color: #C8A45C; margin-bottom: 8px;">People and property</div>
+    <p style="margin: 0; font-size: 12.5px; line-height: 1.65; color: #D8C3A0;">Affidavits, legal services, property transactions, rentals and onboarding become structured journeys rather than disconnected emails and attachments.</p>
+  </div>
+  <div class="foot"><span>&copy; 2026 Vase Digital Trust (Pty) Ltd</span><span>06</span></div>
+</section>
+
+<section class="page pg" id="p7">
+  <div class="kicker">Industry solutions</div>
+  <h2 class="pgtitle" style="font-size: 27px;">Operations, governance and estates</h2>
+  <p style="font-size: 13px; color: #A8AFC4; max-width: 6.4in; margin: 0 0 24px;">Coordinate higher-volume work, field activity, corporate decisions and estate administration.</p>
+  <table class="tbl"><tr><th>Feature</th><th>What it enables</th></tr>
+    <tr><td class="feat">Timesheets</td><td class="desc">Capture time and connect it to billing.</td></tr>
+    <tr><td class="feat">Bulk Signing</td><td class="desc">Prepare and send high-volume signing batches.</td></tr>
+    <tr><td class="feat">Job Cards</td><td class="desc">Create field-service job cards and work orders.</td></tr>
+    <tr><td class="feat">Board Governance<span class="soon">Coming soon</span></td><td class="desc">Manage resolutions, minutes and governance approvals.</td></tr>
+    <tr><td class="feat">Estate Intelligence</td><td class="desc">Support estate planning and administration workflows.</td></tr>
+  </table>
+  <figure style="margin: 18px 0 0;">
+    <img src="uploads/pasted-1789378641148-0.png" alt="Bulk signing batches with progress and sign queue" style="width: 100%; height: 200px; object-fit: cover; object-position: top; display: block; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);">
+    <figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; color: #6E768F; margin-top: 6px;">Bulk signing &mdash; tracked batches and sign queue</figcaption>
+  </figure>
+  <div style="margin-top: 16px; padding: 18px 20px; border-radius: 12px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);">
+    <div style="font-size: 11px; font-weight: 600; color: #C8A45C; margin-bottom: 8px;">Built on the same evidence model</div>
+    <p style="margin: 0; font-size: 12.5px; line-height: 1.65; color: #A8AFC4;">Each specialised experience draws on VaseSign's shared identity, signing, security and evidence capabilities. This keeps the user experience familiar while the workflow changes to suit the business context.</p>
+  </div>
+  <div class="foot"><span>&copy; 2026 Vase Digital Trust (Pty) Ltd</span><span>07</span></div>
+</section>
+
+<section class="page pg" id="p8">
+  <div class="kicker">Trust tools</div>
+  <h2 class="pgtitle" style="font-size: 27px;">Evidence people can verify</h2>
+  <p style="font-size: 13px; color: #A8AFC4; max-width: 6.4in; margin: 0 0 24px;">Tools for registered delivery, certificate validation, signature configuration and platform administration.</p>
+  <table class="tbl"><tr><th>Feature</th><th>What it enables</th></tr>
+    <tr><td class="feat">Registered Mail</td><td class="desc">Dispatch electronic registered mail with evidence of sending and receipt.</td></tr>
+    <tr><td class="feat">Certificates</td><td class="desc">Validate certificates and related supporting evidence.</td></tr>
+    <tr><td class="feat">Signature Setup</td><td class="desc">Configure a reusable digital signature experience.</td></tr>
+    <tr><td class="feat">Administration</td><td class="desc">Manage the organisation, users and operational controls.</td></tr>
+  </table>
+  <figure style="margin: 18px 0 0;">
+    <img src="uploads/pasted-1789378713656-0.png" alt="Registered Mail submissions with delivery, opened and acknowledged evidence" style="width: 100%; height: 200px; object-fit: cover; object-position: top; display: block; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);">
+    <figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; color: #6E768F; margin-top: 6px;">Registered Mail &mdash; delivery and receipt evidence</figcaption>
+  </figure>
+  <div style="margin-top: 14px; padding: 14px 18px; border-radius: 12px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);">
+    <div style="font-size: 11px; font-weight: 600; color: #C8A45C; margin-bottom: 8px;">A clearer record</div>
+    <div style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #A8AFC4; line-height: 1.55;">
+      <div>&mdash; Registered Mail captures dispatch and receipt evidence.</div>
+      <div>&mdash; Certificates support validation of a presented record.</div>
+      <div>&mdash; Signature Setup gives users a consistent signing identity.</div>
+      <div>&mdash; Administration governs people, configuration and access within the organisation.</div>
+    </div>
+  </div>
+  <div class="foot"><span>&copy; 2026 Vase Digital Trust (Pty) Ltd</span><span>08</span></div>
+</section>
+
+<section class="page pg" id="p9">
+  <div class="kicker">Trust experience</div>
+  <h2 class="pgtitle" style="font-size: 25px;">Security you can feel without having to manage it</h2>
+  <p style="font-size: 13px; color: #A8AFC4; max-width: 6.4in; margin: 0 0 18px;">VaseSign applies controls behind the experience so that convenience does not erase accountability.</p>
+  <table class="tbl"><tr><th>Feature</th><th>What it enables</th></tr>
+    <tr><td class="feat">Identity checks</td><td class="desc">Email OTP, SMS OTP, authenticated sessions, multi-factor authentication and optional trusted-device controls.</td></tr>
+    <tr><td class="feat">Controlled access</td><td class="desc">Roles, permissions and organisation boundaries restrict who can see and act on information.</td></tr>
+    <tr><td class="feat">Protected documents</td><td class="desc">Encryption, malware scanning and expiring storage links protect content.</td></tr>
+    <tr><td class="feat">Signing evidence</td><td class="desc">Event-level information records the context and sequence of the signing journey.</td></tr>
+    <tr><td class="feat">Tamper evidence</td><td class="desc">Hash-linked audit events and daily sealing make unexplained changes or missing records detectable.</td></tr>
+    <tr><td class="feat">Privacy controls</td><td class="desc">Consent, personal-data inventory, access exports, retention and disposal support accountable handling.</td></tr>
+  </table>
+  <div class="foot"><span>&copy; 2026 Vase Digital Trust (Pty) Ltd</span><span>09</span></div>
+</section>
+
+<section class="page pg" id="p10">
+  <div class="kicker">Connected work</div>
+  <h2 class="pgtitle" style="font-size: 27px;">Meet users where work already happens</h2>
+  <p style="font-size: 13px; color: #A8AFC4; max-width: 6.4in; margin: 0 0 24px;">VaseSign can extend beyond its main application into workplace tools and customer-facing applications.</p>
+  <table class="tbl"><tr><th>Feature</th><th>What it enables</th></tr>
+    <tr><td class="feat">Cloud storage</td><td class="desc">Connect Google Workspace, Microsoft 365, Dropbox and Box; export completed records automatically.</td></tr>
+    <tr><td class="feat">Microsoft Office</td><td class="desc">Initiate signing from an Office add-in.</td></tr>
+    <tr><td class="feat">Browser extension</td><td class="desc">Pair a browser experience for signing in context.</td></tr>
+    <tr><td class="feat">Embedded signing</td><td class="desc">Place the signing surface inside another application.</td></tr>
+    <tr><td class="feat">Partner API</td><td class="desc">Build programmatic journeys using metered API access.</td></tr>
+    <tr><td class="feat">White-label and OEM</td><td class="desc">Offer a rebranded deployment or distribute capabilities through an OEM model.</td></tr>
+  </table>
+  <div class="foot"><span>&copy; 2026 Vase Digital Trust (Pty) Ltd</span><span>10</span></div>
+</section>
+
+<section class="page pg" id="p11">
+  <div class="kicker">Examples</div>
+  <h2 class="pgtitle" style="font-size: 27px;">Four journeys from start to proof</h2>
+  <p style="font-size: 13px; color: #A8AFC4; max-width: 6.4in; margin: 0 0 24px;">VaseSign modules can be combined to support both individual actions and multi-stage organisational processes.</p>
+  <table class="tbl"><tr><th>Feature</th><th>What it enables</th></tr>
+    <tr><td class="feat">A supplier agreement</td><td class="desc">Create in Contract Studio, route for internal review, sign in order, seal, export and retain.</td></tr>
+    <tr><td class="feat">New employee onboarding<span class="soon">Coming soon</span></td><td class="desc">Collect identity information, issue contract documents, orchestrate tasks and track completion.</td></tr>
+    <tr><td class="feat">A board resolution<span class="soon">Coming soon</span></td><td class="desc">Prepare governance records, route approvals, capture signatures and preserve the evidence trail.</td></tr>
+    <tr><td class="feat">High-volume notices</td><td class="desc">Merge recipient data, validate every row, block incomplete batches and chain the batch evidence.</td></tr>
+  </table>
+  <div style="margin-top: 26px; padding: 18px 20px; border-radius: 12px; background: rgba(200,164,92,0.06); border: 1px solid rgba(200,164,92,0.18);">
+    <div style="font-size: 11px; font-weight: 600; color: #C8A45C; margin-bottom: 8px;">Availability</div>
+    <p style="margin: 0; font-size: 12.5px; line-height: 1.65; color: #D8C3A0;">Modules are enabled per organisation and subscription plan. A listed module is available in the VaseSign product registry, but it may not be active for every customer.</p>
+  </div>
+  <div class="foot"><span>&copy; 2026 Vase Digital Trust (Pty) Ltd</span><span>11</span></div>
+</section>
+
+<section class="page pg" id="p12">
+  <div class="kicker">Important clarity</div>
+  <h2 class="pgtitle" style="font-size: 25px;">What is available, and what depends on a provider</h2>
+  <p style="font-size: 13px; color: #A8AFC4; max-width: 6.4in; margin: 0 0 22px;">VaseSign distinguishes implemented features from assurance levels that require accredited third parties.</p>
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+    <div style="padding: 18px 20px; border-radius: 12px; background: rgba(224,164,88,0.07); border: 1px solid rgba(224,164,88,0.22);">
+      <div style="font-size: 12.5px; font-weight: 600; color: #E0A458; margin-bottom: 7px;">Advanced and qualified signatures</div>
+      <p style="margin: 0; font-size: 12px; line-height: 1.65; color: #D8C3A0;">The platform models five signature assurance tiers. The two highest &mdash; South African advanced electronic signatures and EU qualified electronic signatures &mdash; require an accredited provider or qualified trust service provider that is not yet connected. VaseSign does not claim to issue those signatures natively.</p>
+    </div>
+    <div style="padding: 18px 20px; border-radius: 12px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);">
+      <div style="font-size: 12.5px; font-weight: 600; color: #F4F1E9; margin-bottom: 7px;">Legal-effect disclosure</div>
+      <p style="margin: 0; font-size: 12px; line-height: 1.65; color: #A8AFC4;">If a document requires an advanced signature that cannot currently be provided, or falls outside the relevant electronic-transactions framework, the signer is informed before signing and must acknowledge that position.</p>
+    </div>
+    <div style="padding: 18px 20px; border-radius: 12px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);">
+      <div style="font-size: 12.5px; font-weight: 600; color: #F4F1E9; margin-bottom: 7px;">Scope of this catalogue</div>
+      <p style="margin: 0; font-size: 12px; line-height: 1.65; color: #A8AFC4;">This catalogue describes product features. It does not constitute legal advice, an accreditation statement or confirmation that every module is included in every subscription.</p>
+    </div>
+  </div>
+  <div class="foot"><span>&copy; 2026 Vase Digital Trust (Pty) Ltd</span><span>12</span></div>
+</section>
+
+<section class="page pg" id="back" style="justify-content: space-between; align-items: center; text-align: center;">
+  <div class="glow" style="top: -160px; left: 50%; transform: translateX(-50%);"></div>
+  <span style="font-family: Fraunces, Georgia, serif; font-size: 17px; color: #F4F1E9; z-index: 1;">VaseSign</span>
+  <div style="z-index: 1; max-width: 6in;">
+    <h2 class="pgtitle" style="font-size: 32px; line-height: 1.2;">Build the VaseSign workspace your organisation needs.</h2>
+    <p style="font-size: 13px; line-height: 1.65; color: #A8AFC4; margin: 16px 0 0;">Start with the signing and document capabilities that matter now. Add automation, secure exchange, specialised workflows and integrations as the operating model grows.</p>
+  </div>
+  <div style="z-index: 1;">
+    <div style="font-size: 11px; color: #6E768F; margin-bottom: 6px;">Consumer feature catalogue &middot; Product edition &middot; September 2026</div>
+    <div style="font-size: 12px; color: #C8A45C; letter-spacing: 0.02em;">Secure signing. Verifiable evidence. Connected workflows.</div>
+    <div style="font-size: 10px; color: #6E768F; margin-top: 10px;">&copy; 2026 Vase Digital Trust (Pty) Ltd. All rights reserved.</div>
+  </div>
+  <div class="foot" style="z-index: 1;"><span>VaseSign / Consumer feature catalogue</span><span>13</span></div>
+</section>
+
+</doc-page>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}"></script>
+</body>
+</html>

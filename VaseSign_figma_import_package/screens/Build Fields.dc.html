@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <link rel="stylesheet" href="brand-teal.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: var(--bg-canvas); overflow: hidden; }
+    a { color: var(--accent); text-decoration: none; } a:hover { color: var(--accent-hover); }
+    .ic { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+    .ic svg { width: 1em; height: 1em; display: block; }
+    .vs-scroll::-webkit-scrollbar { width: 8px; height: 8px; } .vs-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+  </style>
+</helmet>
+
+<div class="{{ themeClass }}" style="height: 100vh; display: flex; flex-direction: column; background: var(--bg-canvas); font-family: var(--font-body); overflow: hidden;">
+
+  <!-- top chrome: brand + steps + doc toolbar merged into ONE compact bar -->
+  <header style="flex-shrink: 0; border-bottom: 1px solid var(--border-hairline); background: var(--bg-surface); display: flex; align-items: center; gap: 14px; padding: 0 16px; height: 52px;">
+    <span style="font-size: 13px; font-weight: 700; color: var(--text-primary); white-space: nowrap;">Prepare &amp; send</span>
+    <div style="display: flex; align-items: center; gap: 5px;">
+      <sc-for list="{{ wizSteps }}" as="w" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; border: 1px solid {{ w.border }}; background: {{ w.bg }}; white-space: nowrap;"><span style="width: 14px; height: 14px; border-radius: 50%; background: {{ w.numBg }}; color: {{ w.numColor }}; font-size: 8px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{ w.num }}</span><span style="font-size: 10px; font-weight: 600; color: {{ w.color }};">{{ w.label }}</span></div></sc-for>
+    </div>
+    <div style="flex: 1; min-width: 0; text-align: center; font-size: 12px; color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">eADMD916_1-0 MAPP 26-27 Project charter <span style="opacity: 0.6;">· sent by you</span></div>
+    <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+      <button onclick="{{ toggleTheme }}" style="width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 14px;">{{ themeEl }}</span></button>
+      <button style="height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;">Save draft &amp; exit</button>
+      <button style="height: 34px; padding: 0 16px; border-radius: 8px; border: none; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); font-size: 12px; font-weight: 700; cursor: pointer;">Finish →</button>
+    </div>
+  </header>
+
+  <!-- workspace -->
+  <div style="flex: 1; min-height: 0; display: flex;">
+
+    <!-- LEFT: field palette -->
+    <aside style="width: 216px; flex-shrink: 0; border-right: 1px solid var(--border-hairline); background: var(--bg-surface); display: flex; flex-direction: column;">
+      <div style="padding: 12px 12px 8px;">
+        <button onclick="{{ aiDetect }}" style="width: 100%; height: 38px; border-radius: 9px; border: 1px solid var(--accent); background: {{ aiBg }}; color: var(--accent); font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;"><span class="ic" style="font-size: 14px;">{{ sparkEl }}</span>{{ aiLabel }}</button>
+      </div>
+      <div class="vs-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 4px 12px 12px; display: flex; flex-direction: column; gap: 5px;">
+        <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); padding: 4px 2px;">Fields — click to arm, then click the page</div>
+        <sc-for list="{{ palette }}" as="p" hint-placeholder-count="8">
+          <div onclick="{{ p.arm }}" style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 9px; border: 1px solid {{ p.border }}; background: {{ p.bg }}; cursor: pointer;">
+            <span class="ic" style="font-size: 15px; color: var(--accent); flex-shrink: 0;">{{ p.iconEl }}</span>
+            <div style="min-width: 0;"><div style="font-size: 12px; font-weight: 600; color: var(--text-primary);">{{ p.name }}</div><div style="font-size: 10px; color: var(--text-tertiary);">{{ p.hint }}</div></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="flex-shrink: 0; border-top: 1px solid var(--border-hairline); padding: 10px 12px;">
+        <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 5px;"><span style="color: var(--text-secondary); font-weight: 600;">{{ placedNote }}</span><button onclick="{{ resetAll }}" style="border: none; background: none; color: var(--text-tertiary); font-size: 11px; font-weight: 600; cursor: pointer; padding: 0;">Reset all</button></div>
+        <div style="height: 4px; border-radius: 999px; background: var(--bg-surface-raised); overflow: hidden;"><div style="height: 100%; width: {{ placedPct }}%; background: var(--accent); border-radius: 999px; transition: width .2s;"></div></div>
+      </div>
+    </aside>
+
+    <!-- CENTER: document canvas — owns all remaining space -->
+    <main style="flex: 1; min-width: 0; display: flex; flex-direction: column; background: {{ deskBg }};">
+      <!-- slim canvas toolbar -->
+      <div style="flex-shrink: 0; height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 14px; border-bottom: 1px solid var(--border-hairline); background: var(--bg-surface);">
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <button onclick="{{ prevPage }}" style="width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer;">‹</button>
+          <span style="font-size: 12px; color: var(--text-secondary); white-space: nowrap;">Page <b style="color: var(--text-primary);">{{ page }}</b> of 50</span>
+          <button onclick="{{ nextPage }}" style="width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer;">›</button>
+        </div>
+        <div style="font-size: 11px; color: {{ armedColor }}; font-weight: 600;">{{ armedNote }}</div>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <button onclick="{{ zoomOut }}" style="width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer;">−</button>
+          <span style="font-size: 12px; color: var(--text-secondary); width: 40px; text-align: center;">{{ zoomLabel }}</span>
+          <button onclick="{{ zoomIn }}" style="width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer;">＋</button>
+          <button onclick="{{ zoomFit }}" style="height: 28px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 11px; font-weight: 600; cursor: pointer;">Fit</button>
+        </div>
+      </div>
+
+      <!-- page -->
+      <div class="vs-scroll" style="flex: 1; min-height: 0; overflow: auto; display: flex; justify-content: center; padding: 20px;">
+        <div onclick="{{ pageClick }}" style="position: relative; width: {{ pageW }}px; height: {{ pageH }}px; flex-shrink: 0; background: #FFFFFF; border-radius: 4px; box-shadow: 0 4px 24px rgba(0,0,0,0.35); cursor: {{ pageCursor }};">
+          <!-- mock document content -->
+          <div style="position: absolute; inset: 0; padding: 7% 8%; color: #1a2233; pointer-events: none; overflow: hidden;">
+            <div style="font-size: {{ fs18 }}px; font-weight: 700; color: #16224F; text-align: center; margin-bottom: 2%;">MAPP 26/27 Project charter and plan</div>
+            <div style="font-size: {{ fs12 }}px; text-align: center; color: #4a5568; margin-bottom: 6%;">SITA · WebMethods Professional Services · Project 30638</div>
+            <sc-for list="{{ mockLines }}" as="l" hint-placeholder-count="14"><div style="height: {{ fs8 }}px; background: #E6E9F0; border-radius: 3px; margin-bottom: 2.2%; width: {{ l }}%;"></div></sc-for>
+            <div style="position: absolute; bottom: 3%; left: 8%; right: 8%; display: flex; justify-content: space-between; font-size: {{ fs9 }}px; color: #8B93AD;"><span>RESTRICTED</span><span>Page {{ page }} of 50</span></div>
+          </div>
+          <!-- placed fields -->
+          <sc-for list="{{ fields }}" as="f" hint-placeholder-count="0">
+            <div onclick="{{ f.select }}" onmousedown="{{ f.drag }}" style="position: absolute; left: {{ f.x }}%; top: {{ f.y }}%; width: {{ f.w }}%; height: {{ f.h }}%; border: 1.5px {{ f.borderStyle }} {{ f.color }}; background: {{ f.fill }}; border-radius: 4px; cursor: move; display: flex; align-items: center; gap: 5px; padding: 0 6px; box-sizing: border-box; box-shadow: {{ f.glow }};">
+              <span class="ic" style="font-size: 12px; color: {{ f.color }}; flex-shrink: 0;">{{ f.iconEl }}</span>
+              <span style="font-size: 10px; font-weight: 700; color: {{ f.color }}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ f.label }}</span>
+              <sc-if value="{{ f.selected }}" hint-placeholder-val="{{ false }}">
+                <span onmousedown="{{ f.resize }}" style="position: absolute; right: -5px; bottom: -5px; width: 10px; height: 10px; border-radius: 3px; background: {{ f.color }}; cursor: nwse-resize;"></span>
+                <span onclick="{{ f.remove }}" style="position: absolute; top: -9px; right: -9px; width: 18px; height: 18px; border-radius: 50%; background: var(--danger); color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; line-height: 1;">×</span>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT: signers & assignment -->
+    <aside style="width: 250px; flex-shrink: 0; border-left: 1px solid var(--border-hairline); background: var(--bg-surface); display: flex; flex-direction: column;">
+      <div style="padding: 12px; border-bottom: 1px solid var(--border-hairline);">
+        <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); margin-bottom: 8px;">Assign fields to</div>
+        <div style="display: flex; flex-direction: column; gap: 5px;">
+          <sc-for list="{{ signers }}" as="sg" hint-placeholder-count="2">
+            <div onclick="{{ sg.pick }}" style="display: flex; align-items: center; gap: 9px; padding: 8px 9px; border-radius: 9px; border: 1px solid {{ sg.border }}; background: {{ sg.bg }}; cursor: pointer;">
+              <span style="width: 12px; height: 12px; border-radius: 4px; background: {{ sg.color }}; flex-shrink: 0;"></span>
+              <div style="flex: 1; min-width: 0;"><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ sg.name }}</div><div style="font-size: 10px; color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ sg.email }}</div></div>
+              <span style="font-size: 10px; color: var(--text-tertiary); flex-shrink: 0;">{{ sg.count }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <button onclick="{{ addSigner }}" style="width: 100%; height: 34px; margin-top: 8px; border-radius: 9px; border: 1px dashed var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer;">＋ Add signer</button>
+      </div>
+      <div class="vs-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 12px;">
+        <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); margin-bottom: 8px;">Placed on this page</div>
+        <sc-if value="{{ noneOnPage }}" hint-placeholder-val="{{ true }}"><div style="font-size: 11px; color: var(--text-tertiary); line-height: 1.6;">No fields on page {{ page }} yet. Arm a field on the left, then click the document.</div></sc-if>
+        <div style="display: flex; flex-direction: column; gap: 5px;">
+          <sc-for list="{{ pageList }}" as="pl" hint-placeholder-count="0">
+            <div onclick="{{ pl.select }}" style="display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 8px; border: 1px solid {{ pl.border }}; cursor: pointer;">
+              <span class="ic" style="font-size: 13px; color: {{ pl.color }};">{{ pl.iconEl }}</span>
+              <span style="font-size: 11px; font-weight: 600; color: var(--text-primary); flex: 1;">{{ pl.label }}</span>
+              <span style="width: 10px; height: 10px; border-radius: 3px; background: {{ pl.color }};"></span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="flex-shrink: 0; border-top: 1px solid var(--border-hairline); padding: 10px 12px; font-size: 11px; color: var(--text-tertiary);">{{ totalNote }}</div>
+    </aside>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1280, &quot;height&quot;: 800}}">
+class Component extends DCLogic {
+  state = {
+    theme: 'dark', page: 1, zoom: 1, armed: null, selected: null, activeSigner: 0, aiDone: false,
+    signers: [
+      { name: 'Thabo Naidoo', email: 'thabo@company.co.za', color: '#2A9D8F' },
+      { name: 'Lindiwe Khumalo', email: 'lindiwe@webmethods.com', color: '#6B8AFB' },
+    ],
+    fields: [],
+    seq: 0,
+  };
+
+  componentDidMount() {
+    try { const s = localStorage.getItem('vs-theme'); if (s && s !== this.state.theme) this.setState({ theme: s }); } catch (e) {}
+    this._fitZoom();
+    this._onResize = () => this._fitZoom();
+    window.addEventListener('resize', this._onResize);
+    this._onMove = (e) => this._dragMove(e);
+    this._onUp = () => { this._dragging = null; };
+    window.addEventListener('mousemove', this._onMove);
+    window.addEventListener('mouseup', this._onUp);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this._onResize); window.removeEventListener('mousemove', this._onMove); window.removeEventListener('mouseup', this._onUp); }
+  _fitZoom() {
+    const availH = window.innerHeight - 52 - 40 - 40;
+    const availW = window.innerWidth - 216 - 250 - 40;
+    const z = Math.min(availH / 1122, availW / 794);
+    this.setState({ zoom: Math.max(0.4, Math.round(z * 20) / 20) });
+  }
+  toggleTheme() { this.setState(s => { const theme = s.theme === 'dark' ? 'ivory' : 'dark'; try { localStorage.setItem('vs-theme', theme); } catch (e) {} return { theme }; }); }
+
+  icon(name) {
+    const P = {
+      sig: '<path d="M4 20h4L18 10l-4-4L4 16z"/><path d="M14 6l4 4"/>',
+      init: '<path d="M4 7V5h16v2M9 5v14M15 5v14M7 19h4M13 19h4"/>',
+      text: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 12h10"/>',
+      multi: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/>',
+      check: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/>',
+      radio: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/>',
+      date: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/>',
+      stamp: '<path d="M5 21h14M12 3a3 3 0 0 1 3 3c0 2-1 3-1 5h-4c0-2-1-3-1-5a3 3 0 0 1 3-3z"/><path d="M6 16a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1H6z"/>',
+      spark: '<path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><path d="M19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',
+      moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+    };
+    return React.createElement('svg', { width: '1em', height: '1em', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', dangerouslySetInnerHTML: { __html: P[name] } });
+  }
+
+  fieldTypes() {
+    return [
+      { id: 'sig', name: 'Signature', hint: 'Click or tap to place', w: 22, h: 5 },
+      { id: 'init', name: 'Initials', hint: 'Per-page initials', w: 10, h: 4 },
+      { id: 'text', name: 'Text box', hint: 'Free-form input', w: 22, h: 3.5 },
+      { id: 'multi', name: 'Multiline text', hint: 'Longer free-form input', w: 28, h: 8 },
+      { id: 'check', name: 'Checkbox', hint: 'Single tick', w: 4, h: 3 },
+      { id: 'radio', name: 'Radio group', hint: 'Pick one option', w: 4, h: 3 },
+      { id: 'date', name: 'Date picker', hint: 'Date of signing', w: 16, h: 3.5 },
+      { id: 'stamp', name: 'Stamp / seal', hint: 'Company or commissioner stamp', w: 14, h: 9 },
+    ];
+  }
+
+  _dragMove(e) {
+    if (!this._dragging) return;
+    const { id, mode, el } = this._dragging;
+    const rect = el.getBoundingClientRect();
+    this.setState(s => ({ fields: s.fields.map(f => {
+      if (f.id !== id) return f;
+      if (mode === 'move') {
+        const x = ((e.clientX - rect.left) / rect.width) * 100 - f.w / 2;
+        const y = ((e.clientY - rect.top) / rect.height) * 100 - f.h / 2;
+        return { ...f, x: Math.max(0, Math.min(100 - f.w, x)), y: Math.max(0, Math.min(100 - f.h, y)) };
+      }
+      const w = ((e.clientX - rect.left) / rect.width) * 100 - f.x;
+      const h = ((e.clientY - rect.top) / rect.height) * 100 - f.y;
+      return { ...f, w: Math.max(3, Math.min(100 - f.x, w)), h: Math.max(2, Math.min(100 - f.y, h)) };
+    }) }));
+  }
+
+  aiDetect() {
+    if (this.state.aiDone) return;
+    const sg = this.state.activeSigner;
+    const auto = [
+      { type: 'sig', x: 10, y: 78, label: 'Signature' },
+      { type: 'date', x: 40, y: 78, label: 'Date picker' },
+      { type: 'init', x: 84, y: 90, label: 'Initials' },
+      { type: 'text', x: 10, y: 66, label: 'Text box' },
+    ];
+    this.setState(s => {
+      let seq = s.seq;
+      const types = this.fieldTypes();
+      const fields = [...s.fields, ...auto.map(a => { const t = types.find(t => t.id === a.type); seq++; return { id: 'f' + seq, type: a.type, page: s.page, x: a.x, y: a.y, w: t.w, h: t.h, signer: sg, ai: true }; })];
+      return { fields, seq, aiDone: true };
+    });
+  }
+
+  renderVals() {
+    const s = this.state;
+    const types = this.fieldTypes();
+    const baseW = 794, baseH = 1122;
+    const pageW = Math.round(baseW * s.zoom), pageH = Math.round(baseH * s.zoom);
+    const armedType = types.find(t => t.id === s.armed);
+
+    const palette = types.map(t => ({
+      name: t.name, hint: t.hint, iconEl: this.icon(t.id),
+      arm: () => this.setState({ armed: s.armed === t.id ? null : t.id }),
+      border: s.armed === t.id ? 'var(--accent)' : 'var(--border-hairline)',
+      bg: s.armed === t.id ? 'var(--accent-soft)' : 'transparent',
+    }));
+
+    const onPage = s.fields.filter(f => f.page === s.page);
+    const fields = onPage.map(f => {
+      const sg = s.signers[f.signer] || s.signers[0];
+      const t = types.find(t => t.id === f.type);
+      const sel = s.selected === f.id;
+      return {
+        x: f.x.toFixed(2), y: f.y.toFixed(2), w: f.w.toFixed(2), h: f.h.toFixed(2),
+        label: t.name, iconEl: this.icon(f.type), color: sg.color,
+        fill: sg.color + '22', borderStyle: f.ai && !sel ? 'dashed' : 'solid',
+        glow: sel ? '0 0 0 3px ' + sg.color + '44' : 'none', selected: sel,
+        select: (e) => { e.stopPropagation(); this.setState({ selected: f.id, armed: null }); },
+        drag: (e) => { e.stopPropagation(); this._dragging = { id: f.id, mode: 'move', el: e.currentTarget.parentElement }; this.setState({ selected: f.id }); },
+        resize: (e) => { e.stopPropagation(); this._dragging = { id: f.id, mode: 'resize', el: e.currentTarget.parentElement.parentElement }; },
+        remove: (e) => { e.stopPropagation(); this.setState(st => ({ fields: st.fields.filter(x => x.id !== f.id), selected: null })); },
+      };
+    });
+
+    const signers = s.signers.map((sg, i) => ({
+      ...sg, count: s.fields.filter(f => f.signer === i).length + ' fields',
+      pick: () => this.setState(st => st.selected
+        ? { activeSigner: i, fields: st.fields.map(f => f.id === st.selected ? { ...f, signer: i } : f) }
+        : { activeSigner: i }),
+      border: s.activeSigner === i ? sg.color : 'var(--border-hairline)',
+      bg: s.activeSigner === i ? sg.color + '18' : 'transparent',
+    }));
+
+    const pageList = onPage.map(f => {
+      const t = types.find(t => t.id === f.type); const sg = s.signers[f.signer];
+      return { label: t.name, iconEl: this.icon(f.type), color: sg.color,
+        border: s.selected === f.id ? sg.color : 'var(--border-hairline)',
+        select: () => this.setState({ selected: f.id }) };
+    });
+
+    return {
+      themeClass: s.theme === 'ivory' ? 'theme-ivory' : '',
+      themeEl: this.icon(s.theme === 'ivory' ? 'moon' : 'sun'), toggleTheme: () => this.toggleTheme(),
+      sparkEl: this.icon('spark'),
+      deskBg: s.theme === 'ivory' ? '#E9E6DC' : '#070C18',
+      wizSteps: [['Upload', 'done'], ['Legal review', 'done'], ['Build fields', 'active'], ['Signers & send', 'todo']].map(([label, st], i) => ({
+        label, num: st === 'done' ? '✓' : i + 1,
+        border: st === 'active' ? 'var(--accent)' : 'var(--border-hairline)', bg: st === 'active' ? 'var(--accent-soft)' : 'transparent',
+        color: st === 'active' ? 'var(--accent)' : st === 'done' ? 'var(--text-secondary)' : 'var(--text-tertiary)',
+        numBg: st === 'todo' ? 'var(--bg-surface-raised)' : 'var(--accent)', numColor: st === 'todo' ? 'var(--text-tertiary)' : 'var(--text-on-accent)' })),
+      palette,
+      aiDetect: () => this.aiDetect(), aiLabel: s.aiDone ? '4 fields detected ✓' : 'AI detect fields', aiBg: s.aiDone ? 'var(--accent-soft)' : 'transparent',
+      placedNote: s.fields.length + ' field(s) placed', placedPct: Math.min(100, s.fields.length * 12),
+      resetAll: () => this.setState({ fields: [], selected: null, aiDone: false }),
+      page: s.page, prevPage: () => this.setState({ page: Math.max(1, s.page - 1), selected: null }), nextPage: () => this.setState({ page: Math.min(50, s.page + 1), selected: null }),
+      zoomLabel: Math.round(s.zoom * 100) + '%',
+      zoomIn: () => this.setState({ zoom: Math.min(2, s.zoom + 0.1) }), zoomOut: () => this.setState({ zoom: Math.max(0.4, s.zoom - 0.1) }), zoomFit: () => this._fitZoom(),
+      pageW, pageH,
+      fs18: Math.round(18 * s.zoom * 1.4), fs12: Math.round(12 * s.zoom * 1.4), fs9: Math.round(9 * s.zoom * 1.4), fs8: Math.round(8 * s.zoom * 1.4),
+      mockLines: [92, 88, 95, 70, 0, 90, 86, 93, 60, 0, 88, 91, 84, 45],
+      armedNote: armedType ? armedType.name + ' armed — click the page to place (assigned to ' + s.signers[s.activeSigner].name.split(' ')[0] + ')' : '',
+      armedColor: 'var(--accent)',
+      pageCursor: armedType ? 'crosshair' : 'default',
+      pageClick: (e) => {
+        if (!armedType) { this.setState({ selected: null }); return; }
+        const rect = e.currentTarget.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100 - armedType.w / 2;
+        const y = ((e.clientY - rect.top) / rect.height) * 100 - armedType.h / 2;
+        this.setState(st => { const seq = st.seq + 1; return {
+          seq, selected: 'f' + seq, armed: null,
+          fields: [...st.fields, { id: 'f' + seq, type: armedType.id, page: st.page, x: Math.max(0, Math.min(100 - armedType.w, x)), y: Math.max(0, Math.min(100 - armedType.h, y)), w: armedType.w, h: armedType.h, signer: st.activeSigner }] }; });
+      },
+      fields, signers, pageList, noneOnPage: onPage.length === 0,
+      addSigner: () => this.setState(st => ({ signers: [...st.signers, { name: 'New signer', email: 'email@pending.co.za', color: ['#C8A45C', '#B57EDC', '#E0A458'][st.signers.length % 3] }] })),
+      totalNote: s.fields.length + ' field(s) placed across all pages · click a field, then a signer to re-assign',
+    };
+  }
+}
+</script>
+</body>
+</html>

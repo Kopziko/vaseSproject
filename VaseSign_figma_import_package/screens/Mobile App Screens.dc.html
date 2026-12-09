@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="design_doc_mode" content="canvas">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: #070C18; }
+    a { color: #C8A45C; text-decoration: none; } a:hover { color: #D4B270; }
+    .ic svg { width: 1em; height: 1em; display: block; }
+    .ic { display: inline-flex; line-height: 0; }
+  </style>
+</helmet>
+
+<div style="padding: 48px; font-family: 'Plus Jakarta Sans', Inter, sans-serif;">
+  <div style="max-width: 1000px; margin-bottom: 36px;">
+    <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: #8B93AD; text-transform: uppercase;">VaseSign Mobile · iOS · 15 screens</div>
+    <h1 style="font-family: Fraunces, serif; font-weight: 400; font-size: 34px; color: #F2F4F8; margin: 10px 0 8px; letter-spacing: -0.01em;">Mobile app — complete screen set</h1>
+    <p style="font-size: 14px; color: #8B93AD; margin: 0; line-height: 1.6; max-width: 720px; text-wrap: pretty;">Rebuilt from <span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px;">apps/mobile/src/screens/</span> on the VaseSign navy + gold system — replacing the legacy cyan theme. Five primary tabs (Home · Scan · Docs · Sign · Share) plus the eight overflow screens and login.</p>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 44px; align-items: flex-start;">
+
+    <!-- 01 LOGIN -->
+    <div data-screen-label="01 Login">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8B93AD; margin-bottom: 12px;">01 · LOGIN</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="410px,860px">
+        <div style="display: flex; flex-direction: column; height: 100%; background: #0B1220; color: #EEF1F8; font-family: 'Plus Jakarta Sans', Inter, sans-serif;">
+          <div style="flex: 1; overflow: hidden; padding: 40px 24px 20px; display: flex; flex-direction: column; gap: 18px;">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 18px 0 6px;">
+              <x-import component-from-global-scope="vasesign-logo" from="./vasesign-logo.js" surface="dark" height="44" hint-size="140px,44px"></x-import>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #C8A45C; text-transform: uppercase;">Sign with certainty</div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="font-size: 12px; font-weight: 600; color: #A9B1C6;">Email</div>
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 13px 14px; font-size: 14px; color: #EEF1F8;">martin@moralo.co.za</div>
+              <div style="font-size: 12px; font-weight: 600; color: #A9B1C6; margin-top: 4px;">Password</div>
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 13px 14px; font-size: 14px; color: #8B93AD; letter-spacing: 3px;">••••••••••</div>
+            </div>
+            <div style="background: linear-gradient(180deg, #D4B270, #C8A45C); border-radius: 12px; padding: 15px; text-align: center; font-size: 15px; font-weight: 700; color: #101A3F;">Sign in</div>
+            <div style="display: flex; align-items: center; gap: 12px; color: #44506A; font-size: 11px;"><div style="flex: 1; height: 1px; background: rgba(255,255,255,0.08);"></div>or continue with<div style="flex: 1; height: 1px; background: rgba(255,255,255,0.08);"></div></div>
+            <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;">
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 12px 0; text-align: center; font-size: 12px; font-weight: 700; color: #A9B1C6;">G</div>
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 12px 0; text-align: center; font-size: 12px; font-weight: 700; color: #A9B1C6;"></div>
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 12px 0; text-align: center; font-size: 12px; font-weight: 700; color: #A9B1C6;">in</div>
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 12px 0; text-align: center; font-size: 12px; font-weight: 700; color: #A9B1C6;">M</div>
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 12px 0; text-align: center; font-size: 12px; font-weight: 700; color: #A9B1C6;">f</div>
+            </div>
+            <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
+              <div style="font-size: 13px; font-weight: 700; color: #EEF1F8;">Have a signing link?</div>
+              <div style="font-size: 12px; color: #8B93AD; line-height: 1.5;">Paste the signing token from your invitation to sign as a guest — no account needed.</div>
+              <div style="display: flex; gap: 8px; margin-top: 4px;">
+                <div style="flex: 1; background: #0B1220; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #44506A;">sgn_token…</div>
+                <div style="border: 1px solid #C8A45C; color: #C8A45C; border-radius: 10px; padding: 10px 16px; font-size: 13px; font-weight: 700;">Open</div>
+              </div>
+            </div>
+            <div style="margin-top: auto; font-size: 10.5px; color: #44506A; text-align: center; line-height: 1.6; text-wrap: pretty;">Legal effect of electronic signatures depends on applicable law, document type and ceremony. See the Trust Center for guidance.</div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- 02 HOME -->
+    <div data-screen-label="02 Home">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8B93AD; margin-bottom: 12px;">02 · HOME</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="410px,860px">
+        <div style="display: flex; flex-direction: column; height: 100%; background: #0B1220; color: #EEF1F8; font-family: 'Plus Jakarta Sans', Inter, sans-serif;">
+          <div style="flex: 1; overflow: hidden; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px;">
+            <div style="position: relative; overflow: hidden; background: #111A2E; border: 1px solid rgba(200,164,92,0.25); border-radius: 16px; padding: 20px;">
+              <div style="position: absolute; top: -40px; right: -30px; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle, rgba(200,164,92,0.14), transparent 70%);"></div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.2em; color: #C8A45C;">AUTHENTICATED</div>
+              <div style="font-family: Fraunces, serif; font-size: 24px; font-weight: 500; margin-top: 8px;">Martin Moralo</div>
+              <div style="font-size: 12.5px; color: #8B93AD; margin-top: 4px;">Moralo Workspace · <span style="color: #C8A45C; font-weight: 600;">owner</span></div>
+              <div style="display: inline-flex; margin-top: 12px; padding: 4px 12px; border-radius: 999px; background: rgba(200,164,92,0.12); border: 1px solid rgba(200,164,92,0.4); font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.12em; color: #C8A45C;">ENTERPRISE PLAN</div>
+            </div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #8B93AD;">WORKSPACE</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 16px;"><div style="font-family: Fraunces, serif; font-size: 28px; color: #C8A45C;">26</div><div style="font-size: 11.5px; color: #8B93AD; margin-top: 2px;">Documents</div></div>
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 16px;"><div style="font-family: Fraunces, serif; font-size: 28px; color: #EEF1F8;">3</div><div style="font-size: 11.5px; color: #8B93AD; margin-top: 2px;">Registered mail</div></div>
+            </div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #8B93AD;">QUICK ACCESS</div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 14px 10px; text-align: center;"><div class="ic" style="font-size: 20px; color: #C8A45C; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><rect x="8" y="8" width="8" height="8" rx="1"></rect></svg></div><div style="font-size: 12px; font-weight: 700; margin-top: 8px;">Scan</div><div style="font-size: 10px; color: #8B93AD; margin-top: 2px;">Camera scanner</div></div>
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 14px 10px; text-align: center;"><div class="ic" style="font-size: 20px; color: #C8A45C; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path></svg></div><div style="font-size: 12px; font-weight: 700; margin-top: 8px;">Sign</div><div style="font-size: 10px; color: #8B93AD; margin-top: 2px;">Sign a document</div></div>
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 14px 10px; text-align: center;"><div class="ic" style="font-size: 20px; color: #C8A45C; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.5 19a4.5 4.5 0 1 0-1.2-8.8 6 6 0 1 0-11 3.2"></path><path d="M12 13v8M8.5 17.5 12 21l3.5-3.5"></path></svg></div><div style="font-size: 12px; font-weight: 700; margin-top: 8px;">Cloud</div><div style="font-size: 10px; color: #8B93AD; margin-top: 2px;">Drive sync</div></div>
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 14px 10px; text-align: center;"><div class="ic" style="font-size: 20px; color: #C8A45C; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 20l1-5.1a8.4 8.4 0 1 1 17-3.4"></path></svg></div><div style="font-size: 12px; font-weight: 700; margin-top: 8px;">WA Inbox</div><div style="font-size: 10px; color: #8B93AD; margin-top: 2px;">WhatsApp docs</div></div>
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 14px 10px; text-align: center;"><div class="ic" style="font-size: 20px; color: #C8A45C; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.5 9h-12z"></path><path d="M6 6L5 3H2"></path><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle></svg></div><div style="font-size: 12px; font-weight: 700; margin-top: 8px;">Shop</div><div style="font-size: 10px; color: #8B93AD; margin-top: 2px;">AI add-ons</div></div>
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 14px 10px; text-align: center;"><div class="ic" style="font-size: 20px; color: #C8A45C; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></svg></div><div style="font-size: 12px; font-weight: 700; margin-top: 8px;">Share</div><div style="font-size: 10px; color: #8B93AD; margin-top: 2px;">Collaborate</div></div>
+            </div>
+            <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 14px 16px; margin-top: auto;">
+              <div style="display: flex; align-items: center; gap: 8px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #3FB68B;"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9B1C6;">app.vasesign.com</span></div>
+              <div style="font-size: 10.5px; color: #44506A; line-height: 1.55; margin-top: 6px; text-wrap: pretty;">Connected to the VaseSign signing platform. Signature effect depends on applicable law, document type and ceremony.</div>
+            </div>
+          </div>
+          <div style="flex-shrink: 0; display: grid; grid-template-columns: repeat(5, 1fr); background: #0E1526; border-top: 1px solid rgba(255,255,255,0.08); padding: 8px 0 6px;">
+            <div style="text-align: center; position: relative;"><div style="position: absolute; top: -9px; left: 20%; right: 20%; height: 2px; background: #C8A45C; border-radius: 2px; box-shadow: 0 0 8px rgba(200,164,92,0.8);"></div><div class="ic" style="font-size: 18px; color: #C8A45C; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg></div><div style="font-size: 9.5px; font-weight: 800; color: #C8A45C; margin-top: 3px;">Home</div></div>
+            <div style="text-align: center;"><div class="ic" style="font-size: 18px; color: #6E7891; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></div><div style="font-size: 9.5px; font-weight: 600; color: #6E7891; margin-top: 3px;">Scan</div></div>
+            <div style="text-align: center;"><div class="ic" style="font-size: 18px; color: #6E7891; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg></div><div style="font-size: 9.5px; font-weight: 600; color: #6E7891; margin-top: 3px;">Docs</div></div>
+            <div style="text-align: center; position: relative;"><div style="position: absolute; top: 0; right: 24%; min-width: 15px; height: 15px; border-radius: 8px; background: #C8A45C; color: #101A3F; font-size: 9px; font-weight: 800; display: flex; align-items: center; justify-content: center;">2</div><div class="ic" style="font-size: 18px; color: #6E7891; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path></svg></div><div style="font-size: 9.5px; font-weight: 600; color: #6E7891; margin-top: 3px;">Sign</div></div>
+            <div style="text-align: center;"><div class="ic" style="font-size: 18px; color: #6E7891; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></svg></div><div style="font-size: 9.5px; font-weight: 600; color: #6E7891; margin-top: 3px;">Share</div></div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- 03 SCAN -->
+    <div data-screen-label="03 Scanner">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8B93AD; margin-bottom: 12px;">03 · SCANNER</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="410px,860px">
+        <div style="display: flex; flex-direction: column; height: 100%; background: #06080F; color: #EEF1F8; font-family: 'Plus Jakarta Sans', Inter, sans-serif;">
+          <div style="flex: 1; overflow: hidden; padding: 14px 18px; display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.18em; color: #8B93AD;">DOCUMENT SCANNER</div><div style="font-family: Fraunces, serif; font-size: 21px; margin-top: 3px;">Scan</div></div>
+              <div style="display: flex; gap: 8px;">
+                <div style="width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; color: #C8A45C;"><span class="ic" style="font-size: 15px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 2 4 14h6l-1 8 7-12h-6z"></path></svg></span></div>
+                <div style="width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; color: #A9B1C6;"><span class="ic" style="font-size: 15px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7M3 3v5h5"></path></svg></span></div>
+              </div>
+            </div>
+            <div style="position: relative; flex: 1; border-radius: 16px; background: linear-gradient(160deg, #10182B, #0A0F1E 60%); border: 1px solid rgba(200,164,92,0.3); overflow: hidden;">
+              <div style="position: absolute; inset: 24px; ">
+                <div style="position: absolute; top: 0; left: 0; width: 26px; height: 26px; border-top: 3px solid #C8A45C; border-left: 3px solid #C8A45C; border-radius: 4px 0 0 0;"></div>
+                <div style="position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-top: 3px solid #C8A45C; border-right: 3px solid #C8A45C; border-radius: 0 4px 0 0;"></div>
+                <div style="position: absolute; bottom: 0; left: 0; width: 26px; height: 26px; border-bottom: 3px solid #C8A45C; border-left: 3px solid #C8A45C; border-radius: 0 0 0 4px;"></div>
+                <div style="position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; border-bottom: 3px solid #C8A45C; border-right: 3px solid #C8A45C; border-radius: 0 0 4px 0;"></div>
+                <div style="position: absolute; left: 8%; right: 8%; top: 42%; height: 2px; background: linear-gradient(90deg, transparent, rgba(200,164,92,0.9), transparent); box-shadow: 0 0 14px rgba(200,164,92,0.6);"></div>
+                <div style="position: absolute; inset: 18% 12%; background: #EFEDE6; border-radius: 4px; opacity: 0.14; transform: rotate(-1.5deg);"></div>
+              </div>
+              <div style="position: absolute; bottom: 14px; left: 0; right: 0; text-align: center;"><span style="display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 999px; background: rgba(63,182,139,0.14); border: 1px solid rgba(63,182,139,0.45); color: #3FB68B; font-size: 11.5px; font-weight: 700;"><span style="width: 6px; height: 6px; border-radius: 50%; background: currentColor;"></span>Document detected</span></div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+              <div style="padding: 7px 16px; border-radius: 999px; background: rgba(200,164,92,0.12); border: 1px solid rgba(200,164,92,0.45); color: #C8A45C; font-size: 12px; font-weight: 700;">Single</div>
+              <div style="padding: 7px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); color: #8B93AD; font-size: 12px; font-weight: 600;">Multi-page</div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 22px 6px;">
+              <div style="text-align: center; color: #A9B1C6;"><div class="ic" style="font-size: 20px; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M12 18v-6M9 15h6"></path></svg></div><div style="font-size: 10px; margin-top: 4px;">Import</div></div>
+              <div style="width: 72px; height: 72px; border-radius: 50%; border: 3px solid #C8A45C; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 24px rgba(200,164,92,0.35);"><div style="width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(180deg, #D4B270, #C8A45C);"></div></div>
+              <div style="text-align: center; color: #A9B1C6;"><div class="ic" style="font-size: 20px; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 20l1-5.1a8.4 8.4 0 1 1 17-3.4"></path></svg></div><div style="font-size: 10px; margin-top: 4px;">WhatsApp</div></div>
+            </div>
+          </div>
+          <div style="flex-shrink: 0; display: grid; grid-template-columns: repeat(5, 1fr); background: #0E1526; border-top: 1px solid rgba(255,255,255,0.08); padding: 8px 0 6px;">
+            <div style="text-align: center;"><div class="ic" style="font-size: 18px; color: #6E7891; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg></div><div style="font-size: 9.5px; font-weight: 600; color: #6E7891; margin-top: 3px;">Home</div></div>
+            <div style="text-align: center; position: relative;"><div style="position: absolute; top: -9px; left: 20%; right: 20%; height: 2px; background: #C8A45C; border-radius: 2px; box-shadow: 0 0 8px rgba(200,164,92,0.8);"></div><div class="ic" style="font-size: 18px; color: #C8A45C; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></div><div style="font-size: 9.5px; font-weight: 800; color: #C8A45C; margin-top: 3px;">Scan</div></div>
+            <div style="text-align: center;"><div class="ic" style="font-size: 18px; color: #6E7891; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg></div><div style="font-size: 9.5px; font-weight: 600; color: #6E7891; margin-top: 3px;">Docs</div></div>
+            <div style="text-align: center;"><div class="ic" style="font-size: 18px; color: #6E7891; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path></svg></div><div style="font-size: 9.5px; font-weight: 600; color: #6E7891; margin-top: 3px;">Sign</div></div>
+            <div style="text-align: center;"><div class="ic" style="font-size: 18px; color: #6E7891; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></svg></div><div style="font-size: 9.5px; font-weight: 600; color: #6E7891; margin-top: 3px;">Share</div></div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- 04 DOCUMENTS -->
+    <div data-screen-label="04 Documents">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8B93AD; margin-bottom: 12px;">04 · DOCUMENTS</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="410px,860px">
+        <div style="display: flex; flex-direction: column; height: 100%; background: #0B1220; color: #EEF1F8; font-family: 'Plus Jakarta Sans', Inter, sans-serif;">
+          <div style="flex: 1; overflow: hidden; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; align-items: flex-end; justify-content: space-between;">
+              <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.18em; color: #8B93AD;">DOCUMENT VAULT</div><div style="font-family: Fraunces, serif; font-size: 24px; margin-top: 3px;">Documents</div></div>
+              <div style="display: flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); color: #A9B1C6; font-size: 12px; font-weight: 700;"><span class="ic" style="font-size: 13px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7M3 3v5h5"></path></svg></span>Sync</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 11px 14px;">
+              <span class="ic" style="font-size: 15px; color: #44506A;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4-4"></path></svg></span>
+              <span style="font-size: 13.5px; color: #44506A;">Search documents…</span>
+            </div>
+            <div style="display: flex; gap: 7px; overflow: hidden;">
+              <div style="padding: 6px 14px; border-radius: 999px; background: rgba(200,164,92,0.12); border: 1px solid rgba(200,164,92,0.45); color: #C8A45C; font-size: 11.5px; font-weight: 700;">All</div>
+              <div style="padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #8B93AD; font-size: 11.5px; font-weight: 600;">Pending</div>
+              <div style="padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #8B93AD; font-size: 11.5px; font-weight: 600;">Completed</div>
+              <div style="padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #8B93AD; font-size: 11.5px; font-weight: 600;">Draft</div>
+              <div style="padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); color: #8B93AD; font-size: 11.5px; font-weight: 600;">Expired</div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 10px 12px; text-align: center;"><div style="font-family: Fraunces, serif; font-size: 20px; color: #EEF1F8;">26</div><div style="font-size: 10px; color: #8B93AD;">Total</div></div>
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 10px 12px; text-align: center;"><div style="font-family: Fraunces, serif; font-size: 20px; color: #E0A458;">5</div><div style="font-size: 10px; color: #8B93AD;">Pending</div></div>
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 10px 12px; text-align: center;"><div style="font-family: Fraunces, serif; font-size: 20px; color: #3FB68B;">19</div><div style="font-size: 10px; color: #8B93AD;">Signed</div></div>
+            </div>
+            <div style="display: flex; flex-direction: column; background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden;">
+              <div style="display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-bottom: 1px solid rgba(255,255,255,0.06);"><div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Form 990 Account Opening Form.pdf</div><div style="font-size: 11px; color: #8B93AD; margin-top: 2px;">Signed 31 Aug · 1 signer</div></div><span style="flex-shrink: 0; padding: 3px 10px; border-radius: 999px; background: rgba(63,182,139,0.12); border: 1px solid rgba(63,182,139,0.4); color: #3FB68B; font-size: 10.5px; font-weight: 700;">Signed</span></div>
+              <div style="display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-bottom: 1px solid rgba(255,255,255,0.06);"><div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Lease Agreement – Unit 14B.pdf</div><div style="font-size: 11px; color: #8B93AD; margin-top: 2px;">Sent 26 Aug · waiting on 1 of 2</div></div><span style="flex-shrink: 0; padding: 3px 10px; border-radius: 999px; background: rgba(224,164,88,0.12); border: 1px solid rgba(224,164,88,0.4); color: #E0A458; font-size: 10.5px; font-weight: 700;">Pending</span></div>
+              <div style="display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-bottom: 1px solid rgba(255,255,255,0.06);"><div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Supplier NDA – Khanya Logistics.pdf</div><div style="font-size: 11px; color: #8B93AD; margin-top: 2px;">Sent 28 Aug · not yet viewed</div></div><span style="flex-shrink: 0; padding: 3px 10px; border-radius: 999px; background: rgba(224,164,88,0.12); border: 1px solid rgba(224,164,88,0.4); color: #E0A458; font-size: 10.5px; font-weight: 700;">Pending</span></div>
+              <div style="display: flex; align-items: center; gap: 12px; padding: 13px 16px;"><div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Director resolution – Q3 budget.pdf</div><div style="font-size: 11px; color: #8B93AD; margin-top: 2px;">Edited 22 Aug</div></div><span style="flex-shrink: 0; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: #8B93AD; font-size: 10.5px; font-weight: 700;">Draft</span></div>
+            </div>
+          </div>
+          <div style="flex-shrink: 0; display: grid; grid-template-columns: repeat(5, 1fr); background: #0E1526; border-top: 1px solid rgba(255,255,255,0.08); padding: 8px 0 6px;">
+            <div style="text-align: center;"><div class="ic" style="font-size: 18px; color: #6E7891; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg></div><div style="font-size: 9.5px; font-weight: 600; color: #6E7891; margin-top: 3px;">Home</div></div>
+            <div style="text-align: center;"><div class="ic" style="font-size: 18px; color: #6E7891; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></div><div style="font-size: 9.5px; font-weight: 600; color: #6E7891; margin-top: 3px;">Scan</div></div>
+            <div style="text-align: center; position: relative;"><div style="position: absolute; top: -9px; left: 20%; right: 20%; height: 2px; background: #C8A45C; border-radius: 2px; box-shadow: 0 0 8px rgba(200,164,92,0.8);"></div><div class="ic" style="font-size: 18px; color: #C8A45C; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg></div><div style="font-size: 9.5px; font-weight: 800; color: #C8A45C; margin-top: 3px;">Docs</div></div>
+            <div style="text-align: center;"><div class="ic" style="font-size: 18px; color: #6E7891; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path></svg></div><div style="font-size: 9.5px; font-weight: 600; color: #6E7891; margin-top: 3px;">Sign</div></div>
+            <div style="text-align: center;"><div class="ic" style="font-size: 18px; color: #6E7891; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></svg></div><div style="font-size: 9.5px; font-weight: 600; color: #6E7891; margin-top: 3px;">Share</div></div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- 05 SIGN -->
+    <div data-screen-label="05 Sign">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8B93AD; margin-bottom: 12px;">05 · SIGN</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="410px,860px">
+        <div style="display: flex; flex-direction: column; height: 100%; background: #0B1220; color: #EEF1F8; font-family: 'Plus Jakarta Sans', Inter, sans-serif;">
+          <div style="flex: 1; overflow: hidden; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;">
+            <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.18em; color: #8B93AD;">SIGNING CEREMONY</div><div style="font-family: Fraunces, serif; font-size: 24px; margin-top: 3px;">Sign</div></div>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #D9534F;">URGENT · 5+ DAYS</div>
+              <div style="font-size: 11.5px; color: #C8A45C; font-weight: 700;">Bulk sign (2)</div>
+            </div>
+            <div style="background: #111A2E; border: 1px solid rgba(217,83,79,0.3); border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px;">
+              <div style="width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid #C8A45C; background: rgba(200,164,92,0.15); display: flex; align-items: center; justify-content: center; color: #C8A45C; font-size: 12px; font-weight: 800;">✓</div>
+              <div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 600;">Lease Agreement – Unit 14B.pdf</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #8B93AD; margin-top: 2px;">PENDING · 6 days</div></div>
+              <div style="padding: 6px 13px; border-radius: 999px; border: 1px solid rgba(200,164,92,0.5); color: #C8A45C; font-size: 11.5px; font-weight: 700;">Remind</div>
+            </div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #E0A458;">DUE SOON · 2–5 DAYS</div>
+            <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px;">
+              <div style="width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center;"></div>
+              <div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 600;">Supplier NDA – Khanya Logistics.pdf</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #8B93AD; margin-top: 2px;">PENDING · 3 days</div></div>
+              <div style="padding: 6px 13px; border-radius: 999px; border: 1px solid rgba(200,164,92,0.5); color: #C8A45C; font-size: 11.5px; font-weight: 700;">Remind</div>
+            </div>
+            <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+              <div style="display: flex; align-items: center; justify-content: space-between;"><div style="font-size: 13px; font-weight: 700;">Your signature</div><div style="font-size: 11.5px; color: #8B93AD;">Clear</div></div>
+              <div style="height: 110px; background: #F7F6F0; border-radius: 10px; position: relative; overflow: hidden;">
+                <svg viewBox="0 0 300 100" style="position: absolute; inset: 0; width: 100%; height: 100%;"><path d="M40 68 C60 30 78 26 84 44 C90 62 74 74 96 62 C118 50 128 34 148 40 C168 46 158 66 186 56 C214 46 224 38 254 52" fill="none" stroke="#101A3F" stroke-width="2.4" stroke-linecap="round"></path></svg>
+                <div style="position: absolute; left: 12%; right: 12%; bottom: 18px; border-top: 1px solid #C8A45C;"></div>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <div style="flex: 1; background: #0B1220; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 11px 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #EEF1F8; letter-spacing: 4px; text-align: center;">4 8 2 · · ·</div>
+                <div style="flex-shrink: 0; display: flex; align-items: center; padding: 0 18px; background: linear-gradient(180deg, #D4B270, #C8A45C); border-radius: 10px; font-size: 13.5px; font-weight: 700; color: #101A3F;">Sign now</div>
+              </div>
+              <div style="font-size: 10.5px; color: #44506A; line-height: 1.5;">OTP sent to +27 •• ••• 4402. Signing offline? Your signature is queued and submitted when you reconnect.</div>
+            </div>
+          </div>
+          <div style="flex-shrink: 0; display: grid; grid-template-columns: repeat(5, 1fr); background: #0E1526; border-top: 1px solid rgba(255,255,255,0.08); padding: 8px 0 6px;">
+            <div style="text-align: center;"><div class="ic" style="font-size: 18px; color: #6E7891; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg></div><div style="font-size: 9.5px; font-weight: 600; color: #6E7891; margin-top: 3px;">Home</div></div>
+            <div style="text-align: center;"><div class="ic" style="font-size: 18px; color: #6E7891; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></div><div style="font-size: 9.5px; font-weight: 600; color: #6E7891; margin-top: 3px;">Scan</div></div>
+            <div style="text-align: center;"><div class="ic" style="font-size: 18px; color: #6E7891; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg></div><div style="font-size: 9.5px; font-weight: 600; color: #6E7891; margin-top: 3px;">Docs</div></div>
+            <div style="text-align: center; position: relative;"><div style="position: absolute; top: -9px; left: 20%; right: 20%; height: 2px; background: #C8A45C; border-radius: 2px; box-shadow: 0 0 8px rgba(200,164,92,0.8);"></div><div style="position: absolute; top: 0; right: 24%; min-width: 15px; height: 15px; border-radius: 8px; background: #C8A45C; color: #101A3F; font-size: 9px; font-weight: 800; display: flex; align-items: center; justify-content: center;">2</div><div class="ic" style="font-size: 18px; color: #C8A45C; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path></svg></div><div style="font-size: 9.5px; font-weight: 800; color: #C8A45C; margin-top: 3px;">Sign</div></div>
+            <div style="text-align: center;"><div class="ic" style="font-size: 18px; color: #6E7891; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></svg></div><div style="font-size: 9.5px; font-weight: 600; color: #6E7891; margin-top: 3px;">Share</div></div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- 06 SHARE / COLLABORATE -->
+    <div data-screen-label="06 Share">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8B93AD; margin-bottom: 12px;">06 · SHARE &amp; COLLABORATE</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="410px,860px">
+        <div style="display: flex; flex-direction: column; height: 100%; background: #0B1220; color: #EEF1F8; font-family: 'Plus Jakarta Sans', Inter, sans-serif;">
+          <div style="flex: 1; overflow: hidden; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;">
+            <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.18em; color: #8B93AD;">COLLABORATION HUB</div><div style="font-family: Fraunces, serif; font-size: 24px; margin-top: 3px;">Share &amp; Collaborate</div></div>
+            <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+              <div style="font-size: 13px; font-weight: 700;">Share a document</div>
+              <div style="background: #0B1220; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 11px 13px; font-size: 13px; color: #A9B1C6;">Lease Agreement – Unit 14B.pdf ▾</div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 7px; background: linear-gradient(180deg, #D4B270, #C8A45C); border-radius: 10px; padding: 11px; font-size: 12.5px; font-weight: 700; color: #101A3F;"><span class="ic" style="font-size: 14px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"></path><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path></svg></span>Copy link</div>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 11px; font-size: 12.5px; font-weight: 700; color: #A9B1C6;"><span class="ic" style="font-size: 14px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 20l1-5.1a8.4 8.4 0 1 1 17-3.4"></path></svg></span>WhatsApp</div>
+              </div>
+              <div style="font-size: 10.5px; color: #44506A;">Links expire after 14 days. Recipients see a read-only preview unless invited to sign.</div>
+            </div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #8B93AD;">SHARED WITH YOU</div>
+            <div style="display: flex; flex-direction: column; background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden;">
+              <div style="display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-bottom: 1px solid rgba(255,255,255,0.06);"><div style="width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; background: rgba(200,164,92,0.12); border: 1px solid rgba(200,164,92,0.4); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #C8A45C;">JM</div><div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 600;">Board pack – September</div><div style="font-size: 11px; color: #8B93AD; margin-top: 2px;">Judith Moralo · 2 comments</div></div><span style="font-size: 11px; color: #C8A45C; font-weight: 700;">Open</span></div>
+              <div style="display: flex; align-items: center; gap: 12px; padding: 13px 16px;"><div style="width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; background: rgba(107,138,251,0.12); border: 1px solid rgba(107,138,251,0.4); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #6B8AFB;">TK</div><div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 600;">Vendor onboarding checklist</div><div style="font-size: 11px; color: #8B93AD; margin-top: 2px;">Thabo Khumalo · updated 1h ago</div></div><span style="font-size: 11px; color: #C8A45C; font-weight: 700;">Open</span></div>
+            </div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #8B93AD;">ACTIVITY</div>
+            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 12px; color: #A9B1C6;">
+              <div style="display: flex; gap: 10px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #3FB68B; margin-top: 5px; flex-shrink: 0;"></span><span><b style="color: #EEF1F8;">Judith</b> signed Form 990 Account Opening · 31 Aug 16:42</span></div>
+              <div style="display: flex; gap: 10px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #C8A45C; margin-top: 5px; flex-shrink: 0;"></span><span><b style="color: #EEF1F8;">You</b> shared Lease Agreement with 2 people · 30 Aug</span></div>
+            </div>
+          </div>
+          <div style="flex-shrink: 0; display: grid; grid-template-columns: repeat(5, 1fr); background: #0E1526; border-top: 1px solid rgba(255,255,255,0.08); padding: 8px 0 6px;">
+            <div style="text-align: center;"><div class="ic" style="font-size: 18px; color: #6E7891; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg></div><div style="font-size: 9.5px; font-weight: 600; color: #6E7891; margin-top: 3px;">Home</div></div>
+            <div style="text-align: center;"><div class="ic" style="font-size: 18px; color: #6E7891; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></div><div style="font-size: 9.5px; font-weight: 600; color: #6E7891; margin-top: 3px;">Scan</div></div>
+            <div style="text-align: center;"><div class="ic" style="font-size: 18px; color: #6E7891; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg></div><div style="font-size: 9.5px; font-weight: 600; color: #6E7891; margin-top: 3px;">Docs</div></div>
+            <div style="text-align: center;"><div class="ic" style="font-size: 18px; color: #6E7891; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path></svg></div><div style="font-size: 9.5px; font-weight: 600; color: #6E7891; margin-top: 3px;">Sign</div></div>
+            <div style="text-align: center; position: relative;"><div style="position: absolute; top: -9px; left: 20%; right: 20%; height: 2px; background: #C8A45C; border-radius: 2px; box-shadow: 0 0 8px rgba(200,164,92,0.8);"></div><div class="ic" style="font-size: 18px; color: #C8A45C; justify-content: center; width: 100%;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></svg></div><div style="font-size: 9.5px; font-weight: 800; color: #C8A45C; margin-top: 3px;">Share</div></div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- 07 CLOUD DRIVES -->
+    <div data-screen-label="07 Cloud Drives">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8B93AD; margin-bottom: 12px;">07 · CLOUD DRIVES</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="410px,860px">
+        <div style="display: flex; flex-direction: column; height: 100%; background: #0B1220; color: #EEF1F8; font-family: 'Plus Jakarta Sans', Inter, sans-serif;">
+          <div style="flex: 1; overflow: hidden; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;">
+            <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.18em; color: #8B93AD;">CLOUD STORAGE</div><div style="font-family: Fraunces, serif; font-size: 24px; margin-top: 3px;">Connected Drives</div></div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 16px; display: flex; align-items: center; gap: 14px;"><div style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: rgba(63,182,139,0.1); border: 1px solid rgba(63,182,139,0.3); display: flex; align-items: center; justify-content: center; color: #3FB68B; font-weight: 800; font-size: 13px;">GD</div><div style="min-width: 0; flex: 1;"><div style="font-size: 13.5px; font-weight: 700;">Google Drive</div><div style="font-size: 11px; color: #3FB68B; margin-top: 2px;">Connected · martin@moralo.co.za</div></div><div style="padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(200,164,92,0.5); color: #C8A45C; font-size: 11.5px; font-weight: 700;">Import</div></div>
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 16px; display: flex; align-items: center; gap: 14px;"><div style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: rgba(107,138,251,0.1); border: 1px solid rgba(107,138,251,0.3); display: flex; align-items: center; justify-content: center; color: #6B8AFB; font-weight: 800; font-size: 13px;">OD</div><div style="min-width: 0; flex: 1;"><div style="font-size: 13.5px; font-weight: 700;">OneDrive</div><div style="font-size: 11px; color: #8B93AD; margin-top: 2px;">Not connected</div></div><div style="padding: 7px 14px; border-radius: 999px; background: rgba(200,164,92,0.12); border: 1px solid rgba(200,164,92,0.45); color: #C8A45C; font-size: 11.5px; font-weight: 700;">Connect</div></div>
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 16px; display: flex; align-items: center; gap: 14px;"><div style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: rgba(107,138,251,0.1); border: 1px solid rgba(107,138,251,0.3); display: flex; align-items: center; justify-content: center; color: #6B8AFB; font-weight: 800; font-size: 13px;">Db</div><div style="min-width: 0; flex: 1;"><div style="font-size: 13.5px; font-weight: 700;">Dropbox</div><div style="font-size: 11px; color: #8B93AD; margin-top: 2px;">Not connected</div></div><div style="padding: 7px 14px; border-radius: 999px; background: rgba(200,164,92,0.12); border: 1px solid rgba(200,164,92,0.45); color: #C8A45C; font-size: 11.5px; font-weight: 700;">Connect</div></div>
+            </div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #8B93AD; margin-top: 4px;">RECENT IMPORTS</div>
+            <div style="display: flex; flex-direction: column; background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden;">
+              <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span class="ic" style="font-size: 15px; color: #8B93AD;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg></span><div style="min-width: 0; flex: 1; font-size: 12.5px;">Q3 management accounts.pdf</div><span style="font-size: 10.5px; color: #44506A;">Drive · 29 Aug</span></div>
+              <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px;"><span class="ic" style="font-size: 15px; color: #8B93AD;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg></span><div style="min-width: 0; flex: 1; font-size: 12.5px;">Signed offer letter – N Dlamini.pdf</div><span style="font-size: 10.5px; color: #44506A;">Drive · 27 Aug</span></div>
+            </div>
+            <div style="margin-top: auto; font-size: 10.5px; color: #44506A; line-height: 1.55; text-wrap: pretty;">Imports copy the file into your VaseSign vault. Originals in your drive are never modified.</div>
+          </div>
+          <div style="flex-shrink: 0; background: #0E1526; border-top: 1px solid rgba(255,255,255,0.08); padding: 10px 16px; display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #6E7891;"><span style="color: #C8A45C;">Cloud</span><span>KYC</span><span>Queue</span><span>Verify</span><span>Affidavits</span><span>Settings</span></div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- 08 KYC -->
+    <div data-screen-label="08 KYC">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8B93AD; margin-bottom: 12px;">08 · KYC</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="410px,860px">
+        <div style="display: flex; flex-direction: column; height: 100%; background: #0B1220; color: #EEF1F8; font-family: 'Plus Jakarta Sans', Inter, sans-serif;">
+          <div style="flex: 1; overflow: hidden; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;">
+            <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.18em; color: #8B93AD;">IDENTITY VERIFICATION</div><div style="font-family: Fraunces, serif; font-size: 24px; margin-top: 3px;">Know Your Customer</div></div>
+            <div style="background: rgba(200,164,92,0.08); border: 1px solid rgba(200,164,92,0.3); border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start;">
+              <span class="ic" style="font-size: 16px; color: #C8A45C; margin-top: 1px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path></svg></span>
+              <div style="font-size: 12px; color: #A9B1C6; line-height: 1.55; text-wrap: pretty;">Verified identity unlocks higher-assurance signing tiers. Your documents are encrypted and processed under POPIA-aligned controls.</div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 15px 16px; display: flex; align-items: center; gap: 13px;"><div style="width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; background: rgba(63,182,139,0.12); border: 1.5px solid #3FB68B; color: #3FB68B; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800;">✓</div><div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 700;">Identity document</div><div style="font-size: 11px; color: #3FB68B; margin-top: 2px;">Verified · SA ID · 30 Aug</div></div></div>
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 15px 16px; display: flex; align-items: center; gap: 13px;"><div style="width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; background: rgba(224,164,88,0.12); border: 1.5px solid #E0A458; color: #E0A458; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800;">2</div><div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 700;">Selfie liveness check</div><div style="font-size: 11px; color: #E0A458; margin-top: 2px;">In review · submitted 1 Sep</div></div></div>
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 15px 16px; display: flex; align-items: center; gap: 13px;"><div style="width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.2); color: #8B93AD; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800;">3</div><div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 700;">Proof of address</div><div style="font-size: 11px; color: #8B93AD; margin-top: 2px;">Not started · utility bill or bank statement, &lt; 3 months</div></div><div style="padding: 6px 13px; border-radius: 999px; background: rgba(200,164,92,0.12); border: 1px solid rgba(200,164,92,0.45); color: #C8A45C; font-size: 11.5px; font-weight: 700;">Upload</div></div>
+            </div>
+            <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 16px; margin-top: 4px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;"><div style="font-size: 12.5px; font-weight: 700;">Verification level</div><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 3px 10px; border-radius: 999px; background: rgba(224,164,88,0.12); border: 1px solid rgba(224,164,88,0.4); color: #E0A458;">LEVEL 1 OF 2</span></div>
+              <div style="height: 6px; background: rgba(255,255,255,0.06); border-radius: 3px; margin-top: 12px; overflow: hidden;"><div style="width: 55%; height: 100%; background: linear-gradient(90deg, #C8A45C, #D4B270); border-radius: 3px;"></div></div>
+              <div style="font-size: 10.5px; color: #44506A; margin-top: 10px; line-height: 1.5;">Level 2 enables advanced-signature workflows where supported by your organisation's trust configuration.</div>
+            </div>
+          </div>
+          <div style="flex-shrink: 0; background: #0E1526; border-top: 1px solid rgba(255,255,255,0.08); padding: 10px 16px; display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #6E7891;"><span>Cloud</span><span style="color: #C8A45C;">KYC</span><span>Queue</span><span>Verify</span><span>Affidavits</span><span>Settings</span></div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- 09 OFFLINE QUEUE -->
+    <div data-screen-label="09 Offline Queue">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8B93AD; margin-bottom: 12px;">09 · OFFLINE QUEUE</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="410px,860px">
+        <div style="display: flex; flex-direction: column; height: 100%; background: #0B1220; color: #EEF1F8; font-family: 'Plus Jakarta Sans', Inter, sans-serif;">
+          <div style="flex: 1; overflow: hidden; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; align-items: flex-end; justify-content: space-between;">
+              <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.18em; color: #8B93AD;">PENDING SUBMISSIONS</div><div style="font-family: Fraunces, serif; font-size: 24px; margin-top: 3px;">Offline queue</div></div>
+              <div style="display: flex; align-items: center; gap: 6px; padding: 8px 15px; border-radius: 10px; background: linear-gradient(180deg, #D4B270, #C8A45C); color: #101A3F; font-size: 12.5px; font-weight: 700;"><span class="ic" style="font-size: 13px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7M3 3v5h5"></path></svg></span>Replay all</div>
+            </div>
+            <div style="background: rgba(224,164,88,0.08); border: 1px solid rgba(224,164,88,0.35); border-radius: 12px; padding: 12px 14px; font-size: 11.5px; color: #E0A458; font-weight: 600; line-height: 1.5;">Offline queue is running in session-only mode (local storage unavailable). Items are kept until you close the app.</div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 15px 16px;">
+                <div style="display: flex; align-items: center; justify-content: space-between;"><div style="font-size: 13px; font-weight: 700;">Signature · Lease Agreement – Unit 14B</div><span style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; padding: 3px 9px; border-radius: 999px; background: rgba(224,164,88,0.12); border: 1px solid rgba(224,164,88,0.4); color: #E0A458;">QUEUED</span></div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #8B93AD; margin-top: 6px;">Captured 1 Sep 07:12 · retries: 0</div>
+              </div>
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 15px 16px;">
+                <div style="display: flex; align-items: center; justify-content: space-between;"><div style="font-size: 13px; font-weight: 700;">Scan upload · 3 pages</div><span style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; padding: 3px 9px; border-radius: 999px; background: rgba(217,83,79,0.12); border: 1px solid rgba(217,83,79,0.4); color: #D9534F;">RETRY</span></div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #8B93AD; margin-top: 6px;">Captured 31 Aug 18:40 · retries: 2 · network timeout</div>
+              </div>
+            </div>
+            <div style="margin-top: auto; display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 12px 14px;">
+              <span style="width: 7px; height: 7px; border-radius: 50%; background: #3FB68B;"></span>
+              <span style="font-size: 11.5px; color: #A9B1C6;">Back online — queued items replay automatically when connectivity returns.</span>
+            </div>
+          </div>
+          <div style="flex-shrink: 0; background: #0E1526; border-top: 1px solid rgba(255,255,255,0.08); padding: 10px 16px; display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #6E7891;"><span>Cloud</span><span>KYC</span><span style="color: #C8A45C;">Queue (2)</span><span>Verify</span><span>Affidavits</span><span>Settings</span></div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- 10 VERIFY CERTIFICATE -->
+    <div data-screen-label="10 Verify Certificate">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8B93AD; margin-bottom: 12px;">10 · VERIFY CERTIFICATE</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="410px,860px">
+        <div style="display: flex; flex-direction: column; height: 100%; background: #0B1220; color: #EEF1F8; font-family: 'Plus Jakarta Sans', Inter, sans-serif;">
+          <div style="flex: 1; overflow: hidden; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;">
+            <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.18em; color: #8B93AD;">DIGITAL TRUST</div><div style="font-family: Fraunces, serif; font-size: 24px; margin-top: 3px;">Verify Certificate</div></div>
+            <div style="display: flex; gap: 8px;">
+              <div style="flex: 1; background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 12px 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9B1C6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">DOC-3c23f8c6-29a7-441f…</div>
+              <div style="flex-shrink: 0; display: flex; align-items: center; gap: 6px; padding: 0 16px; background: linear-gradient(180deg, #D4B270, #C8A45C); border-radius: 12px; color: #101A3F; font-size: 12.5px; font-weight: 700;">Verify</div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px; border: 1px dashed rgba(200,164,92,0.4); border-radius: 12px; color: #C8A45C; font-size: 12.5px; font-weight: 700;"><span class="ic" style="font-size: 15px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14h1M14 20h1M20 20h1"></path></svg></span>Scan certificate QR instead</div>
+            <div style="background: #111A2E; border: 1px solid rgba(200,164,92,0.35); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <div style="display: flex; align-items: center; gap: 10px;"><div style="width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid #C8A45C; display: flex; align-items: center; justify-content: center; color: #C8A45C; font-size: 16px;">✦</div><div><div style="font-size: 13.5px; font-weight: 700;">Certificate found</div><div style="font-size: 11px; color: #8B93AD;">Sealed 31 Aug 2026, 16:42 UTC</div></div></div>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; padding: 4px 10px; border-radius: 999px; background: rgba(224,164,88,0.12); border: 1px solid rgba(224,164,88,0.4); color: #E0A458;">VALID_WITH_WARNINGS</span>
+              </div>
+              <div style="border-top: 1px solid rgba(255,255,255,0.06); padding-top: 12px; display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; font-size: 11.5px;">
+                <span style="color: #8B93AD;">Document</span><span style="font-weight: 600;">Form 990 Account Opening Form.pdf</span>
+                <span style="color: #8B93AD;">Integrity</span><span style="color: #3FB68B; font-weight: 700;">VALID — hashes match</span>
+                <span style="color: #8B93AD;">Structure</span><span style="color: #3FB68B; font-weight: 700;">VALID</span>
+                <span style="color: #8B93AD;">Timestamp</span><span style="color: #E0A458; font-weight: 700;">INDETERMINATE — no TSA evidence</span>
+              </div>
+              <div style="background: #0B1220; border-radius: 10px; padding: 10px 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.16em; color: #44506A;">SHA-256</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #A9B1C6; word-break: break-all; margin-top: 4px;">192a7c6fd8625d354acb6b3035e6b556638bffb2b7ad06ded27daac80fb34107</div></div>
+              <div style="text-align: center; padding: 10px; border: 1px solid rgba(200,164,92,0.5); border-radius: 10px; color: #C8A45C; font-size: 12.5px; font-weight: 700;">Open full validation report</div>
+            </div>
+            <div style="margin-top: auto; font-size: 10px; color: #44506A; line-height: 1.55; text-align: center; text-wrap: pretty;">Validation reflects the platform trust profile. It does not by itself confirm AES (ZA) or QES (EU) status.</div>
+          </div>
+          <div style="flex-shrink: 0; background: #0E1526; border-top: 1px solid rgba(255,255,255,0.08); padding: 10px 16px; display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #6E7891;"><span>Cloud</span><span>KYC</span><span>Queue</span><span style="color: #C8A45C;">Verify</span><span>Affidavits</span><span>Settings</span></div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- 11 AFFIDAVITS -->
+    <div data-screen-label="11 Affidavits">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8B93AD; margin-bottom: 12px;">11 · AFFIDAVITS</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="410px,860px">
+        <div style="display: flex; flex-direction: column; height: 100%; background: #0B1220; color: #EEF1F8; font-family: 'Plus Jakarta Sans', Inter, sans-serif;">
+          <div style="flex: 1; overflow: hidden; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;">
+            <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.18em; color: #8B93AD;">COMMISSIONING</div><div style="font-family: Fraunces, serif; font-size: 24px; margin-top: 3px;">Affidavit commissioning</div></div>
+            <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+              <div style="font-size: 13px; font-weight: 700;">Start a new affidavit</div>
+              <div style="font-size: 11.5px; color: #8B93AD; line-height: 1.55;">Draft from a template, then book a live video session with a commissioner of oaths.</div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px;">
+                <div style="text-align: center; padding: 11px; background: linear-gradient(180deg, #D4B270, #C8A45C); border-radius: 10px; font-size: 12.5px; font-weight: 700; color: #101A3F;">New affidavit</div>
+                <div style="text-align: center; padding: 11px; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; font-size: 12.5px; font-weight: 700; color: #A9B1C6;">Upload draft</div>
+              </div>
+            </div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #8B93AD;">IN PROGRESS</div>
+            <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 15px 16px;">
+              <div style="display: flex; align-items: center; justify-content: space-between;"><div style="font-size: 13px; font-weight: 700;">Loss of documents affidavit</div><span style="padding: 3px 10px; border-radius: 999px; background: rgba(224,164,88,0.12); border: 1px solid rgba(224,164,88,0.4); color: #E0A458; font-size: 10.5px; font-weight: 700;">Session booked</span></div>
+              <div style="font-size: 11px; color: #8B93AD; margin-top: 6px;">Commissioner video session · Wed 3 Sep, 10:30</div>
+              <div style="display: flex; gap: 8px; margin-top: 12px;">
+                <div style="flex: 1; text-align: center; padding: 9px; border: 1px solid rgba(200,164,92,0.5); border-radius: 10px; color: #C8A45C; font-size: 11.5px; font-weight: 700;">Join session</div>
+                <div style="flex: 1; text-align: center; padding: 9px; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; color: #A9B1C6; font-size: 11.5px; font-weight: 700;">Reschedule</div>
+              </div>
+            </div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #8B93AD;">COMMISSIONED</div>
+            <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 15px 16px; display: flex; align-items: center; gap: 12px;">
+              <div style="width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; border: 1.5px solid #C8A45C; display: flex; align-items: center; justify-content: center; color: #C8A45C; font-size: 14px;">✦</div>
+              <div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 600;">Proof of residence affidavit</div><div style="font-size: 11px; color: #8B93AD; margin-top: 2px;">Commissioned 18 Aug · evidence sealed</div></div>
+              <span style="font-size: 11px; color: #C8A45C; font-weight: 700;">Download</span>
+            </div>
+            <div style="margin-top: auto; font-size: 10px; color: #44506A; line-height: 1.55; text-align: center; text-wrap: pretty;">Remote commissioning availability depends on jurisdiction and commissioner discretion.</div>
+          </div>
+          <div style="flex-shrink: 0; background: #0E1526; border-top: 1px solid rgba(255,255,255,0.08); padding: 10px 16px; display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #6E7891;"><span>Cloud</span><span>KYC</span><span>Queue</span><span>Verify</span><span style="color: #C8A45C;">Affidavits</span><span>Settings</span></div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- 12 WHATSAPP INBOX -->
+    <div data-screen-label="12 WhatsApp Inbox">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8B93AD; margin-bottom: 12px;">12 · WHATSAPP INBOX</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="410px,860px">
+        <div style="display: flex; flex-direction: column; height: 100%; background: #0B1220; color: #EEF1F8; font-family: 'Plus Jakarta Sans', Inter, sans-serif;">
+          <div style="flex: 1; overflow: hidden; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;">
+            <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.18em; color: #8B93AD;">WHATSAPP INBOX</div><div style="font-family: Fraunces, serif; font-size: 24px; margin-top: 3px;">Document Inbox</div></div>
+            <div style="background: rgba(63,182,139,0.06); border: 1px solid rgba(63,182,139,0.3); border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; gap: 10px;">
+              <span style="width: 7px; height: 7px; border-radius: 50%; background: #3FB68B;"></span>
+              <span style="font-size: 11.5px; color: #A9B1C6;">Linked to <b style="color: #EEF1F8;">+27 •• ••• 4402</b> — documents sent to your VaseSign WhatsApp number land here.</span>
+            </div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #8B93AD;">NEW · 2</div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="background: #111A2E; border: 1px solid rgba(200,164,92,0.3); border-radius: 14px; padding: 15px 16px;">
+                <div style="display: flex; align-items: center; gap: 12px;"><div style="width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; background: rgba(63,182,139,0.12); border: 1px solid rgba(63,182,139,0.35); display: flex; align-items: center; justify-content: center; color: #3FB68B;"><span class="ic" style="font-size: 15px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 20l1-5.1a8.4 8.4 0 1 1 17-3.4"></path></svg></span></div><div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 700;">Rental application – S Nkosi.pdf</div><div style="font-size: 11px; color: #8B93AD; margin-top: 2px;">From +27 82 ••• 1177 · 08:41 today</div></div></div>
+                <div style="display: flex; gap: 8px; margin-top: 12px;">
+                  <div style="flex: 1; text-align: center; padding: 9px; background: linear-gradient(180deg, #D4B270, #C8A45C); border-radius: 10px; font-size: 11.5px; font-weight: 700; color: #101A3F;">Prepare &amp; sign</div>
+                  <div style="flex: 1; text-align: center; padding: 9px; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; color: #A9B1C6; font-size: 11.5px; font-weight: 700;">Save to vault</div>
+                </div>
+              </div>
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 15px 16px; display: flex; align-items: center; gap: 12px;">
+                <div style="width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; background: rgba(63,182,139,0.12); border: 1px solid rgba(63,182,139,0.35); display: flex; align-items: center; justify-content: center; color: #3FB68B;"><span class="ic" style="font-size: 15px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 20l1-5.1a8.4 8.4 0 1 1 17-3.4"></path></svg></span></div>
+                <div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 600;">Quote 2214 – fencing works.pdf</div><div style="font-size: 11px; color: #8B93AD; margin-top: 2px;">From +27 71 ••• 0503 · yesterday</div></div>
+              </div>
+            </div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #8B93AD;">PROCESSED</div>
+            <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 13px 16px; display: flex; align-items: center; gap: 12px;">
+              <div style="min-width: 0; flex: 1;"><div style="font-size: 12.5px; font-weight: 600; color: #A9B1C6;">Delivery note – 28 Aug.pdf</div><div style="font-size: 10.5px; color: #44506A; margin-top: 2px;">Signed &amp; returned via WhatsApp · 28 Aug</div></div>
+              <span style="padding: 3px 10px; border-radius: 999px; background: rgba(63,182,139,0.12); border: 1px solid rgba(63,182,139,0.4); color: #3FB68B; font-size: 10.5px; font-weight: 700;">Done</span>
+            </div>
+          </div>
+          <div style="flex-shrink: 0; background: #0E1526; border-top: 1px solid rgba(255,255,255,0.08); padding: 10px 16px; display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #6E7891;"><span>Cloud</span><span>KYC</span><span>Queue</span><span>Verify</span><span style="color: #C8A45C;">WA Inbox</span><span>Settings</span></div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- 13 FEATURE SHOP -->
+    <div data-screen-label="13 Feature Shop">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8B93AD; margin-bottom: 12px;">13 · FEATURE SHOP</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="410px,860px">
+        <div style="display: flex; flex-direction: column; height: 100%; background: #0B1220; color: #EEF1F8; font-family: 'Plus Jakarta Sans', Inter, sans-serif;">
+          <div style="flex: 1; overflow: hidden; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;">
+            <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.18em; color: #8B93AD;">FEATURE SHOP</div><div style="font-family: Fraunces, serif; font-size: 24px; margin-top: 3px;">Add-ons</div></div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #8B93AD;">YOUR ACTIVE FEATURES</div>
+            <div style="display: flex; flex-direction: column; background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden;">
+              <div style="display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-bottom: 1px solid rgba(255,255,255,0.06);"><div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 700;">AI Review</div><div style="font-size: 11px; color: #8B93AD; margin-top: 2px;">Clause &amp; risk analysis before signing</div></div><span style="padding: 3px 10px; border-radius: 999px; background: rgba(63,182,139,0.12); border: 1px solid rgba(63,182,139,0.4); color: #3FB68B; font-size: 10.5px; font-weight: 700;">Active</span></div>
+              <div style="display: flex; align-items: center; gap: 12px; padding: 13px 16px;"><div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 700;">Registered Mail</div><div style="font-size: 11px; color: #8B93AD; margin-top: 2px;">Evidenced delivery with read receipts</div></div><span style="padding: 3px 10px; border-radius: 999px; background: rgba(63,182,139,0.12); border: 1px solid rgba(63,182,139,0.4); color: #3FB68B; font-size: 10.5px; font-weight: 700;">Active</span></div>
+            </div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #8B93AD;">AVAILABLE ADD-ONS</div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 15px 16px;">
+                <div style="display: flex; align-items: center; justify-content: space-between;"><div style="font-size: 13px; font-weight: 700;">Rafiki AI assistant</div><span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #C8A45C;">R149/mo</span></div>
+                <div style="font-size: 11.5px; color: #8B93AD; margin-top: 4px; line-height: 1.5;">Ask questions about any document in your vault. Findings never block signing.</div>
+                <div style="display: inline-flex; margin-top: 10px; padding: 7px 16px; border-radius: 999px; background: rgba(200,164,92,0.12); border: 1px solid rgba(200,164,92,0.45); color: #C8A45C; font-size: 11.5px; font-weight: 700;">Add to workspace</div>
+              </div>
+              <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 15px 16px;">
+                <div style="display: flex; align-items: center; justify-content: space-between;"><div style="font-size: 13px; font-weight: 700;">Bulk signing</div><span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #C8A45C;">R99/mo</span></div>
+                <div style="font-size: 11.5px; color: #8B93AD; margin-top: 4px; line-height: 1.5;">Queue and sign batches of envelopes in one ceremony.</div>
+                <div style="display: inline-flex; margin-top: 10px; padding: 7px 16px; border-radius: 999px; background: rgba(200,164,92,0.12); border: 1px solid rgba(200,164,92,0.45); color: #C8A45C; font-size: 11.5px; font-weight: 700;">Add to workspace</div>
+              </div>
+            </div>
+            <div style="margin-top: auto; font-size: 10px; color: #44506A; text-align: center;">Billed to your workspace. Prices include VAT.</div>
+          </div>
+          <div style="flex-shrink: 0; background: #0E1526; border-top: 1px solid rgba(255,255,255,0.08); padding: 10px 16px; display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #6E7891;"><span>Cloud</span><span>KYC</span><span>Queue</span><span>Verify</span><span style="color: #C8A45C;">Shop</span><span>Settings</span></div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- 14 SETTINGS -->
+    <div data-screen-label="14 Settings">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8B93AD; margin-bottom: 12px;">14 · SETTINGS</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="410px,860px">
+        <div style="display: flex; flex-direction: column; height: 100%; background: #0B1220; color: #EEF1F8; font-family: 'Plus Jakarta Sans', Inter, sans-serif;">
+          <div style="flex: 1; overflow: hidden; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;">
+            <div style="font-family: Fraunces, serif; font-size: 24px;">Settings</div>
+            <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 16px; display: flex; align-items: center; gap: 13px;">
+              <div style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; background: rgba(200,164,92,0.12); border: 1px solid rgba(200,164,92,0.4); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: #C8A45C;">MM</div>
+              <div style="min-width: 0; flex: 1;"><div style="font-size: 14px; font-weight: 700;">Martin Moralo</div><div style="font-size: 11.5px; color: #8B93AD; margin-top: 2px;">martin@moralo.co.za · owner</div></div>
+              <span style="font-size: 11.5px; color: #C8A45C; font-weight: 700;">Edit</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #8B93AD;">WORKSPACE</span><span style="flex: 1; height: 1px; background: rgba(255,255,255,0.06);"></span></div>
+            <div style="display: flex; flex-direction: column; background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden; font-size: 13px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span>Organisation</span><span style="color: #8B93AD; font-size: 12px;">Moralo Workspace ›</span></div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span>Plan</span><span style="color: #C8A45C; font-size: 12px; font-weight: 700;">Enterprise ›</span></div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 13px 16px;"><span>Notifications</span><span style="color: #8B93AD; font-size: 12px;">Weekly digest on ›</span></div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #8B93AD;">LEGAL &amp; SUPPORT</span><span style="flex: 1; height: 1px; background: rgba(255,255,255,0.06);"></span></div>
+            <div style="display: flex; flex-direction: column; background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden; font-size: 13px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span>Trust Center</span><span style="color: #8B93AD;">›</span></div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span>Privacy policy (POPIA)</span><span style="color: #8B93AD;">›</span></div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 13px 16px;"><span>Support desk</span><span style="color: #8B93AD;">›</span></div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #8B93AD;">ACCOUNT</span><span style="flex: 1; height: 1px; background: rgba(255,255,255,0.06);"></span></div>
+            <div style="display: flex; flex-direction: column; background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden; font-size: 13px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span>Device trust &amp; MFA</span><span style="color: #3FB68B; font-size: 12px; font-weight: 700;">Enabled ›</span></div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; color: #D9534F; font-weight: 600;"><span>Sign out</span><span>›</span></div>
+            </div>
+            <div style="margin-top: auto; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #44506A;">VaseSign iOS 2.4.1 · app.vasesign.com</div>
+          </div>
+          <div style="flex-shrink: 0; background: #0E1526; border-top: 1px solid rgba(255,255,255,0.08); padding: 10px 16px; display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #6E7891;"><span>Cloud</span><span>KYC</span><span>Queue</span><span>Verify</span><span>Affidavits</span><span style="color: #C8A45C;">Settings</span></div>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- 15 PROFILE -->
+    <div data-screen-label="15 Profile">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8B93AD; margin-bottom: 12px;">15 · PROFILE</div>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="410px,860px">
+        <div style="display: flex; flex-direction: column; height: 100%; background: #0B1220; color: #EEF1F8; font-family: 'Plus Jakarta Sans', Inter, sans-serif;">
+          <div style="flex: 1; overflow: hidden; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; align-items: center; gap: 10px;"><span style="color: #C8A45C; font-size: 18px;">‹</span><div style="font-family: Fraunces, serif; font-size: 24px;">Edit profile</div></div>
+            <div style="display: flex; justify-content: center; padding: 8px 0;">
+              <div style="position: relative;"><div style="width: 76px; height: 76px; border-radius: 50%; background: rgba(200,164,92,0.12); border: 1.5px solid #C8A45C; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; color: #C8A45C;">MM</div><div style="position: absolute; bottom: -2px; right: -2px; width: 26px; height: 26px; border-radius: 50%; background: #C8A45C; border: 3px solid #0B1220; display: flex; align-items: center; justify-content: center; color: #101A3F;"><span class="ic" style="font-size: 12px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></span></div></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div><div style="font-size: 11.5px; font-weight: 600; color: #A9B1C6; margin-bottom: 6px;">Full name</div><div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 13px 14px; font-size: 14px;">Martin Moralo</div></div>
+              <div><div style="font-size: 11.5px; font-weight: 600; color: #A9B1C6; margin-bottom: 6px;">Email</div><div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 13px 14px; font-size: 14px; color: #8B93AD;">martin@moralo.co.za</div><div style="font-size: 10px; color: #44506A; margin-top: 5px;">Email changes require re-verification.</div></div>
+              <div><div style="font-size: 11.5px; font-weight: 600; color: #A9B1C6; margin-bottom: 6px;">Mobile number</div><div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 13px 14px; font-size: 14px;">+27 82 555 4402</div></div>
+              <div><div style="font-size: 11.5px; font-weight: 600; color: #A9B1C6; margin-bottom: 6px;">Role in signing certificates</div><div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 13px 14px; font-size: 14px; color: #A9B1C6;">Director, Moralo Workspace ▾</div></div>
+            </div>
+            <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;">
+              <div><div style="font-size: 13px; font-weight: 700;">Saved signature</div><div style="font-size: 11px; color: #8B93AD; margin-top: 2px;">Used to pre-fill signing ceremonies</div></div>
+              <svg viewBox="0 0 120 40" style="width: 90px; height: 30px;"><path d="M12 28 C22 10 30 8 33 17 C36 26 28 30 38 25 C48 20 52 13 61 16 C70 19 66 27 78 23 C90 19 95 16 108 21" fill="none" stroke="#C8A45C" stroke-width="2" stroke-linecap="round"></path></svg>
+            </div>
+            <div style="margin-top: auto; display: flex; gap: 10px;">
+              <div style="flex: 1; text-align: center; padding: 14px; border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; font-size: 14px; font-weight: 700; color: #A9B1C6;">Cancel</div>
+              <div style="flex: 1; text-align: center; padding: 14px; background: linear-gradient(180deg, #D4B270, #C8A45C); border-radius: 12px; font-size: 14px; font-weight: 700; color: #101A3F;">Save changes</div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

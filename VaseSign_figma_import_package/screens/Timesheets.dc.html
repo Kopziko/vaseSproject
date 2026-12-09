@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+<link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+<link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+<link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+<link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+<script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+<style>body{margin:0;background:#0B1220;font-family:'Plus Jakarta Sans',Inter,sans-serif;color:#F5F6FA}a{color:#C8A45C}a:hover{color:#D4B270}input::placeholder{color:#3B4A6B}</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+  <header style="min-height:64px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 32px;border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(11,18,32,0.85);position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)">
+    <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+      <div style="font-family:Outfit,sans-serif;font-weight:700;font-size:18px;white-space:nowrap">Vase<span style="color:#C8A45C">Sign</span> <span style="color:#9AA3B2;font-weight:400;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px">· Timesheets</span></div>
+      <nav style="display:flex;gap:4px">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+          <button onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }}</button>
+        </sc-for>
+      </nav>
+    </div>
+    <div style="font-size:13px;color:#9AA3B2">Martin Moralo · 8118 · Technical_Support</div>
+  </header>
+
+  <sc-if value="{{ isCapture }}" hint-placeholder-val="{{ true }}">
+  <main style="padding:32px;display:flex;flex-direction:column;gap:20px;max-width:1440px;width:100%;box-sizing:border-box;margin:0 auto">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9AA3B2">Week of</div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <button onClick="{{ prevWeek }}" style="width:32px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);background:transparent;color:#F5F6FA;cursor:pointer">‹</button>
+          <h1 style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:30px;letter-spacing:-0.02em">{{ weekLabel }}</h1>
+          <button onClick="{{ nextWeek }}" style="width:32px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);background:transparent;color:#F5F6FA;cursor:pointer">›</button>
+          <span style="{{ statusStyle }}">● {{ statusLabel }}</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <sc-if value="{{ editable }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ copyLast }}" style="height:40px;padding:0 16px;white-space:nowrap;border-radius:10px;border:1px solid rgba(255,255,255,0.12);background:transparent;color:#F5F6FA;font:inherit;font-size:14px;cursor:pointer" style-hover="background:rgba(200,164,92,0.08)">Copy last week's rows</button>
+          <button onClick="{{ submit }}" disabled="{{ cannotSubmit }}" style="{{ submitStyle }}">Submit for approval</button>
+        </sc-if>
+        <sc-if value="{{ isSubmitted }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ recall }}" style="height:40px;padding:0 16px;white-space:nowrap;border-radius:10px;border:1px solid rgba(255,255,255,0.12);background:transparent;color:#F5F6FA;font:inherit;font-size:14px;cursor:pointer">Recall submission</button>
+        </sc-if>
+      </div>
+    </div>
+
+    <sc-if value="{{ rejected }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:#2A1212;border:1px solid rgba(217,83,79,0.35);font-size:14px">
+        <strong style="color:#D9534F">Returned by supervisor</strong><span style="color:#F5F6FA">{{ rejectReason }} Edit the week and resubmit.</span>
+      </div>
+    </sc-if>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+      <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+        <div style="padding:16px 20px;border-radius:14px;background:#111A2E;border:1px solid rgba(255,255,255,0.06);display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:12px;color:#9AA3B2">{{ k.label }}</div>
+          <div style="font-family:Fraunces,serif;font-size:28px;color:{{ k.color }}">{{ k.value }}</div>
+          <div style="font-size:12px;color:#9AA3B2">{{ k.sub }}</div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="border-radius:14px;background:#111A2E;border:1px solid rgba(255,255,255,0.06);overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:1080px">
+        <thead>
+          <tr style="background:#172238">
+            <th style="text-align:left;padding:12px 16px;font-weight:600;color:#9AA3B2;width:38%">Work item</th>
+            <th style="text-align:left;padding:12px 8px;font-weight:600;color:#9AA3B2;width:130px">Type</th>
+            <sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+              <th style="padding:10px 4px;font-weight:600;color:{{ d.color }};text-align:center;width:68px;background:{{ d.bg }}"><div>{{ d.dow }}</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:400">{{ d.date }}</div></th>
+            </sc-for>
+            <th style="padding:12px 16px;text-align:right;color:#9AA3B2;width:72px">Total</th>
+            <th style="width:40px"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="7">
+            <tr style="border-top:1px solid rgba(255,255,255,0.06)">
+              <td style="padding:8px 16px"><div style="display:flex;gap:10px;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;color:#C8A45C;font-size:12px">{{ r.code }}</span><span style="text-wrap:pretty">{{ r.title }}</span></div></td>
+              <td style="padding:8px"><span style="display:inline-flex;padding:3px 10px;border-radius:999px;font-size:12px;background:rgba(255,255,255,0.05);color:#C7CCD6">{{ r.type }}</span></td>
+              <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7">
+                <td style="padding:4px;text-align:center;background:{{ c.bg }}">
+                  <input value="{{ c.value }}" onChange="{{ c.onChange }}" onBlur="{{ c.onBlur }}" disabled="{{ c.locked }}" placeholder="–" style="width:56px;height:32px;box-sizing:border-box;text-align:center;border-radius:6px;border:1px solid {{ c.border }};background:#0B1220;color:#F5F6FA;font-family:'JetBrains Mono',monospace;font-size:13px;outline:none" style-focus="border-color:#C8A45C;box-shadow:0 0 0 3px rgba(200,164,92,0.25)">
+                </td>
+              </sc-for>
+              <td style="padding:8px 16px;text-align:right;font-family:'JetBrains Mono',monospace;font-weight:600">{{ r.total }}</td>
+              <td style="text-align:center"><sc-if value="{{ editable }}" hint-placeholder-val="{{ true }}"><button onClick="{{ r.remove }}" title="Remove row" style="border:0;background:transparent;color:#5B6472;cursor:pointer;font-size:16px" style-hover="color:#D9534F">×</button></sc-if></td>
+            </tr>
+          </sc-for>
+          <sc-if value="{{ editable }}" hint-placeholder-val="{{ true }}">
+            <tr style="border-top:1px solid rgba(255,255,255,0.06)">
+              <td colspan="11" style="padding:10px 16px">
+                <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+                  <select value="{{ pickItem }}" onChange="{{ setPickItem }}" style="height:36px;min-width:320px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);background:#0B1220;color:#F5F6FA;font:inherit;font-size:13px;padding:0 10px">
+                    <option value="">Add work item…</option>
+                    <sc-for list="{{ catalogue }}" as="w"><option value="{{ w.code }}">{{ w.code }} · {{ w.title }}</option></sc-for>
+                  </select>
+                  <select value="{{ pickType }}" onChange="{{ setPickType }}" style="height:36px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);background:#0B1220;color:#F5F6FA;font:inherit;font-size:13px;padding:0 10px">
+                    <sc-for list="{{ types }}" as="ty"><option value="{{ ty }}">{{ ty }}</option></sc-for>
+                  </select>
+                  <button onClick="{{ addRow }}" style="height:36px;padding:0 14px;border-radius:10px;border:1px solid rgba(200,164,92,0.4);background:rgba(200,164,92,0.08);color:#C8A45C;font:inherit;font-size:13px;cursor:pointer">+ Add row</button>
+                  <span style="font-size:12px;color:#5B6472">Enter 1:30, 1.5 or 90m · Tab to move across</span>
+                </div>
+              </td>
+            </tr>
+          </sc-if>
+        </tbody>
+        <tfoot>
+          <tr style="border-top:1px solid rgba(255,255,255,0.12);background:#172238">
+            <td colspan="2" style="padding:12px 16px;font-weight:600">Daily total</td>
+            <sc-for list="{{ dayTotals }}" as="t" hint-placeholder-count="7">
+              <td style="padding:10px 4px;text-align:center;font-family:'JetBrains Mono',monospace;font-weight:600;color:{{ t.color }}">{{ t.value }}</td>
+            </sc-for>
+            <td style="padding:12px 16px;text-align:right;font-family:'JetBrains Mono',monospace;font-weight:700;color:#C8A45C">{{ grandTotal }}</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td colspan="2" style="padding:6px 16px 12px;font-size:12px;color:#9AA3B2">Against 8:00 standard day</td>
+            <sc-for list="{{ dayTotals }}" as="t" hint-placeholder-count="7">
+              <td style="padding:6px 4px 12px;text-align:center;font-size:11px;color:{{ t.color }}">{{ t.note }}</td>
+            </sc-for>
+            <td colspan="2"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+      <div style="padding:20px;border-radius:14px;background:#111A2E;border:1px solid rgba(255,255,255,0.06);display:flex;flex-direction:column;gap:12px">
+        <div style="font-weight:600">Hours by type</div>
+        <sc-for list="{{ byType }}" as="b" hint-placeholder-count="3">
+          <div style="display:grid;grid-template-columns:110px 1fr 52px;gap:10px;align-items:center;font-size:13px">
+            <span style="color:#C7CCD6">{{ b.type }}</span>
+            <div style="height:8px;border-radius:999px;background:#0B1220;overflow:hidden"><div style="height:100%;width:{{ b.pct }};background:linear-gradient(180deg,#D4B270,#B8923F);border-radius:999px"></div></div>
+            <span style="text-align:right;font-family:'JetBrains Mono',monospace">{{ b.value }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="padding:20px;border-radius:14px;background:#111A2E;border:1px solid rgba(255,255,255,0.06);display:flex;flex-direction:column;gap:10px">
+        <div style="font-weight:600">Pre-submit checks</div>
+        <sc-for list="{{ checks }}" as="c" hint-placeholder-count="3">
+          <div style="display:flex;gap:10px;font-size:13px;align-items:baseline"><span style="color:{{ c.color }}">{{ c.icon }}</span><span style="color:#C7CCD6;text-wrap:pretty">{{ c.text }}</span></div>
+        </sc-for>
+      </div>
+      <div style="padding:20px;border-radius:14px;background:#111A2E;border:1px solid rgba(255,255,255,0.06);display:flex;flex-direction:column;gap:10px">
+        <div style="font-weight:600">Audit trail</div>
+        <sc-for list="{{ audit }}" as="a" hint-placeholder-count="2">
+          <div style="display:flex;justify-content:space-between;gap:12px;font-size:13px"><span style="color:#C7CCD6">{{ a.text }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5B6472;white-space:nowrap">{{ a.at }}</span></div>
+        </sc-for>
+      </div>
+    </div>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ isReport }}" hint-placeholder-val="{{ false }}">
+  <main style="padding:32px;display:flex;flex-direction:column;gap:20px;max-width:1440px;width:100%;box-sizing:border-box;margin:0 auto">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9AA3B2">Summary report</div>
+        <h1 style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:30px;letter-spacing:-0.02em">{{ periodTitle }}</h1>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <div style="display:flex;gap:4px;padding:4px;border-radius:999px;border:1px solid rgba(255,255,255,0.12)">
+          <sc-for list="{{ periods }}" as="p" hint-placeholder-count="2"><button onClick="{{ p.go }}" style="{{ p.style }}">{{ p.label }}</button></sc-for>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;white-space:nowrap;font-size:13px;color:#C7CCD6;cursor:pointer"><input type="checkbox" checked="{{ optApprover }}" onChange="{{ toggleOpt }}" disabled="{{ chainLocked }}" style="accent-color:#C8A45C">Include optional approver</label>
+        <button onClick="{{ printPdf }}" style="height:40px;padding:0 16px;white-space:nowrap;border-radius:10px;border:1px solid rgba(255,255,255,0.12);background:transparent;color:#F5F6FA;font:inherit;font-size:14px;cursor:pointer" style-hover="background:rgba(200,164,92,0.08)">Download PDF</button>
+      </div>
+    </div>
+
+    <div style="padding:20px;border-radius:14px;background:#111A2E;border:1px solid rgba(255,255,255,0.06);display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center">
+        <div style="font-weight:600">Approval chain</div>
+        <sc-if value="{{ hasNextAction }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ nextAction }}" style="height:36px;padding:0 16px;border-radius:10px;border:0;white-space:nowrap;background:linear-gradient(180deg,#D4B270,#B8923F);color:#0B1220;font:inherit;font-size:13px;font-weight:600;cursor:pointer">{{ nextActionLabel }}</button>
+        </sc-if>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
+        <sc-for list="{{ chain }}" as="c" hint-placeholder-count="5">
+          <div style="padding:14px;border-radius:10px;background:#0B1220;border:1px solid {{ c.border }};display:flex;flex-direction:column;gap:6px;opacity:{{ c.opacity }}">
+            <div style="display:flex;gap:8px;align-items:center"><span style="flex:none;width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:{{ c.dotBg }};color:{{ c.dotFg }}">{{ c.mark }}</span><span style="font-size:12px;color:#9AA3B2;line-height:1.3">{{ c.step }}</span></div>
+            <div style="font-weight:600;font-size:14px">{{ c.who }}</div>
+            <div style="font-size:12px;color:{{ c.stateColor }}">{{ c.state }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ isFinal }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:10px;background:#0F2A22;border:1px solid rgba(63,182,139,0.3);font-size:13px">
+          <span>Final PDF <span style="font-family:'JetBrains Mono',monospace;color:#C8A45C">{{ pdfName }}</span> generated and uploaded to VaseSign. Envelope <span style="font-family:'JetBrains Mono',monospace">{{ envelopeId }}</span> sent to {{ signerCount }} signers in approval order.</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9AA3B2">SHA-256 {{ hash }}</span>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="display:flex;justify-content:center;padding:24px;border-radius:14px;background:#070C18;border:1px solid rgba(255,255,255,0.06);overflow-x:auto">
+      <div id="ts-pdf" style="width:100%;max-width:880px;min-width:720px;background:#FAFAF7;color:#2A2F3A;border-radius:6px;padding:40px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px;box-shadow:0 16px 48px rgba(0,0,0,0.4)">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:2px solid #C9A24B;padding-bottom:16px">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <div style="font-family:Outfit,sans-serif;font-weight:700;font-size:20px;color:#101A3F">Vase<span style="color:#C9A24B">Sign</span></div>
+            <div style="font-family:Fraunces,serif;font-size:22px;color:#101A3F">Timesheet — {{ periodTitle }}</div>
+          </div>
+          <div style="text-align:right;font-size:12px;line-height:1.6"><div><strong>Martin Moralo</strong> · 8118</div><div>Technical_Support</div><div style="font-family:'JetBrains Mono',monospace">{{ pdfName }}</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+          <sc-for list="{{ reportKpis }}" as="k" hint-placeholder-count="4">
+            <div style="padding:10px 12px;border:1px solid #ECE9DF;border-radius:6px"><div style="font-size:11px;color:#5B6472">{{ k.label }}</div><div style="font-family:Fraunces,serif;font-size:22px;color:#101A3F">{{ k.value }}</div></div>
+          </sc-for>
+        </div>
+        <table style="width:100%;border-collapse:collapse;font-size:12px">
+          <thead><tr style="background:#F4F4EE">
+            <th style="text-align:left;padding:8px">Work item</th><th style="text-align:left;padding:8px">Type</th>
+            <sc-for list="{{ reportCols }}" as="h" hint-placeholder-count="7"><th style="padding:8px 4px;text-align:center;font-weight:600">{{ h }}</th></sc-for>
+            <th style="padding:8px;text-align:right">Total</th>
+          </tr></thead>
+          <tbody>
+            <sc-for list="{{ reportRows }}" as="r" hint-placeholder-count="7">
+              <tr style="border-top:1px solid #ECE9DF">
+                <td style="padding:7px 8px"><span style="font-family:'JetBrains Mono',monospace;color:#8E6F2C">{{ r.code }}</span> {{ r.title }}</td>
+                <td style="padding:7px 8px">{{ r.type }}</td>
+                <sc-for list="{{ r.vals }}" as="v" hint-placeholder-count="7"><td style="padding:7px 4px;text-align:center;font-family:'JetBrains Mono',monospace">{{ v }}</td></sc-for>
+                <td style="padding:7px 8px;text-align:right;font-family:'JetBrains Mono',monospace;font-weight:700">{{ r.total }}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+          <tfoot><tr style="border-top:2px solid #101A3F">
+            <td colspan="2" style="padding:8px;font-weight:700">Totals</td>
+            <sc-for list="{{ reportColTotals }}" as="v" hint-placeholder-count="7"><td style="padding:8px 4px;text-align:center;font-family:'JetBrains Mono',monospace;font-weight:700">{{ v }}</td></sc-for>
+            <td style="padding:8px;text-align:right;font-family:'JetBrains Mono',monospace;font-weight:700;color:#8E6F2C">{{ reportTotal }}</td>
+          </tr></tfoot>
+        </table>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;padding-top:8px">
+          <sc-for list="{{ signBlocks }}" as="b" hint-placeholder-count="3">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="height:40px;border-bottom:1px solid #2A2F3A;display:flex;align-items:flex-end;font-family:Fraunces,serif;font-style:italic;font-size:18px;color:#101A3F">{{ b.sig }}</div>
+              <div style="font-size:12px;font-weight:600">{{ b.who }}</div>
+              <div style="font-size:11px;color:#5B6472">{{ b.role }} · {{ b.date }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="font-size:10px;color:#5B6472;text-wrap:pretty">Electronic signatures applied via VaseSign. Legal effect depends on applicable law, configuration and facts.</div>
+      </div>
+    </div>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ isApprovals }}" hint-placeholder-val="{{ false }}">
+  <main style="padding:32px;display:flex;flex-direction:column;gap:20px;max-width:1440px;width:100%;box-sizing:border-box;margin:0 auto">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9AA3B2">Supervisor</div>
+      <h1 style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:30px;letter-spacing:-0.02em">Team approvals · week of 28 Sep 2026</h1>
+    </div>
+    <div style="border-radius:14px;background:#111A2E;border:1px solid rgba(255,255,255,0.06);overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:900px">
+        <thead><tr style="background:#172238;color:#9AA3B2;text-align:left">
+          <th style="padding:12px 16px">Team member</th><th style="padding:12px 8px">Status</th><th style="padding:12px 8px;text-align:right">Hours</th><th style="padding:12px 8px;text-align:right">Overtime</th><th style="padding:12px 8px">Flags</th><th style="padding:12px 16px;text-align:right">Action</th>
+        </tr></thead>
+        <tbody>
+          <sc-for list="{{ team }}" as="m" hint-placeholder-count="5">
+            <tr style="border-top:1px solid rgba(255,255,255,0.06)">
+              <td style="padding:12px 16px"><div style="font-weight:600">{{ m.name }}</div><div style="font-size:12px;color:#9AA3B2">{{ m.project }}</div></td>
+              <td style="padding:12px 8px"><span style="{{ m.statusStyle }}">● {{ m.statusLabel }}</span></td>
+              <td style="padding:12px 8px;text-align:right;font-family:'JetBrains Mono',monospace;font-weight:600">{{ m.hours }}</td>
+              <td style="padding:12px 8px;text-align:right;font-family:'JetBrains Mono',monospace;color:{{ m.otColor }}">{{ m.ot }}</td>
+              <td style="padding:12px 8px;color:#E0A458;font-size:12px">{{ m.flags }}</td>
+              <td style="padding:12px 16px">
+                <sc-if value="{{ m.actionable }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;justify-content:flex-end;gap:8px">
+                    <button onClick="{{ m.reject }}" style="height:32px;padding:0 12px;border-radius:10px;border:1px solid rgba(217,83,79,0.4);background:transparent;color:#D9534F;font:inherit;font-size:13px;cursor:pointer">Return</button>
+                    <button onClick="{{ m.approve }}" style="height:32px;padding:0 14px;border-radius:10px;border:0;background:linear-gradient(180deg,#D4B270,#B8923F);color:#0B1220;font:inherit;font-size:13px;font-weight:600;cursor:pointer">Approve</button>
+                  </div>
+                </sc-if>
+              </td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+    <div style="font-size:12px;color:#5B6472">Martin's row reflects the live My timesheet tab — submit there, approve or return here.</div>
+  </main>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const DAYS=[['Mon','28 Sep'],['Tue','29 Sep'],['Wed','30 Sep'],['Thu','01 Oct'],['Fri','02 Oct'],['Sat','03 Oct'],['Sun','04 Oct']];
+const CAT=[['26722','Regular Systems & Platform Support'],['26891','Daily Standup Sessions (Operations Check-in)'],['27863','Daily System Health Checks'],['28119','Application Stability and Availability Support (Weekend)'],['28965','CSD Platform Availability & Stability Support (After Hours)'],['33629','Provision user UatDataReadUser to CentralSupplierMaster_Archive + _Restore'],['33703','AGSA Audit Contributions'],['34012','Incident post-mortem write-ups']];
+const T=c=>CAT.find(x=>x[0]===c)[1];
+const parse=s=>{s=(s||'').trim().toLowerCase();if(!s)return 0;let m;if(m=s.match(/^(\d+):(\d{1,2})$/))return +m[1]*60+ +m[2];if(m=s.match(/^(\d+)m$/))return +m[1];const n=parseFloat(s.replace(',','.'));return isNaN(n)?NaN:Math.round(n*60)};
+const fmt=m=>!m?'':Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+const seed=[['26722','Support',['5:00','6:00','4:15','1:00','2:00','','']],['26891','Meetings',['0:30','0:30','0:30','0:30','0:30','','']],['27863','Support',['1:30','1:30','1:30','1:30','1:30','','']],['28119','Support',['','','','','','5:00','5:00']],['28965','Support',['1:00','','2:00','1:00','1:00','','']],['33629','Support',['','','0:45','','','','']],['33703','Documentation',['','','','4:00','4:00','','']],['33703','Meetings',['','','','1:00','','','']]];
+const pill=s=>{const c={draft:['#9AA3B2','rgba(255,255,255,0.06)'],submitted:['#6B8AFB','#10182E'],approved:['#3FB68B','#0F2A22'],returned:['#D9534F','#2A1212'],manager:['#E0A458','#2A1F10']}[s];return `display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;color:${c[0]};background:${c[1]}`};
+const LBL={draft:'Draft',submitted:'Submitted',approved:'Approved',returned:'Returned',manager:'Manager approved'};
+class Component extends DCLogic{
+state={tab:'capture',rows:seed.map((r,i)=>({id:i,code:r[0],type:r[1],h:[...r[2]]})),status:'draft',pickItem:'',pickType:'Support',audit:[{text:'Week opened',at:'28 Sep 07:58'}],team:{t1:'submitted',t2:'submitted',t3:'approved',t4:'draft'}};
+log(t){const d=new Date();this.setState(s=>({audit:[{text:t,at:'06 Oct '+d.toTimeString().slice(0,5)},...s.audit]}))}
+setCell(id,i,v){this.setState(s=>({rows:s.rows.map(r=>r.id===id?{...r,h:r.h.map((x,j)=>j===i?v:x)}:r)}))}
+renderVals(){
+const s=this.state,editable=s.status==='draft'||s.status==='returned',btn=on=>`white-space:nowrap;height:36px;padding:0 14px;border-radius:999px;border:0;font:inherit;font-size:14px;cursor:pointer;background:${on?'rgba(200,164,92,0.12)':'transparent'};color:${on?'#C8A45C':'#9AA3B2'}`;
+const dayT=Array(7).fill(0);let invalid=0;const typeT={};
+const rows=s.rows.map(r=>{let tot=0;const cells=r.h.map((v,i)=>{const m=parse(v);const bad=isNaN(m)||m>24*60;if(bad)invalid++;else{tot+=m;dayT[i]+=m}return{value:v,locked:!editable,bg:i>4?'rgba(255,255,255,0.015)':'transparent',border:bad?'#D9534F':'rgba(255,255,255,0.08)',onChange:e=>this.setCell(r.id,i,e.target.value),onBlur:()=>{const m2=parse(v);if(!isNaN(m2))this.setCell(r.id,i,fmt(m2))}}});typeT[r.type]=(typeT[r.type]||0)+tot;return{code:r.code,title:T(r.code),type:r.type,cells,total:fmt(tot)||'0:00',remove:()=>this.setState(st=>({rows:st.rows.filter(x=>x.id!==r.id)}))}});
+const total=dayT.reduce((a,b)=>a+b,0),wk=dayT.slice(0,5),short=wk.filter(m=>m<480).length,ot=Math.max(0,total-2400),weekend=dayT[5]+dayT[6];
+const maxT=Math.max(1,...Object.values(typeT));
+const checks=[invalid?{icon:'✕',color:'#D9534F',text:`${invalid} cell(s) have invalid time or exceed 24h`}:{icon:'✓',color:'#3FB68B',text:'All entries valid'},short?{icon:'!',color:'#E0A458',text:`${short} weekday(s) under 8:00`}:{icon:'✓',color:'#3FB68B',text:'Every weekday meets 8:00'},weekend?{icon:'!',color:'#E0A458',text:`${fmt(weekend)} weekend hours — flagged for overtime approval`}:{icon:'✓',color:'#3FB68B',text:'No weekend hours'}];
+const tm=[['t1','Thandi Nkosi','Technical_Support','40:30','0:30','—'],['t2','Pieter van Wyk','Platform_Eng','46:00','6:00','Weekend work'],['t3','Ayesha Patel','Technical_Support','40:00','—','—'],['t4','Sipho Dlamini','Service_Desk','24:00','—','Not submitted']];
+const team=[{key:'me',name:'Martin Moralo · 8118',project:'Technical_Support',st:s.status,hours:fmt(total),ot:ot?fmt(ot):'—',flags:weekend?'Weekend work':'—'},...tm.map(t=>({key:t[0],name:t[1],project:t[2],st:s.team[t[0]],hours:t[3],ot:t[4],flags:t[5]}))].map(m=>{const set=v=>m.key==='me'?(this.setState({status:v==='approved'&&opt?'manager':v}),this.log(v==='approved'?'Approved by supervisor':'Returned by supervisor')):this.setState(st=>({team:{...st.team,[m.key]:v}}));return{...m,statusLabel:LBL[m.st],statusStyle:pill(m.st),otColor:m.ot==='—'?'#5B6472':'#E0A458',actionable:m.st==='submitted',approve:()=>set('approved'),reject:()=>set('returned')}});
+const ord=['draft','submitted','manager','approved'],si=Math.max(0,ord.indexOf(s.status)),opt=s.optApprover!==false,month=s.period==='month';
+const steps=[['Employee','Martin Moralo','Signed & submitted'],['Line manager','Thandi Nkosi','Approved'],...(opt?[['Optional approver','Lerato Mokoena','Approved']]:[])];
+const done=i=>i===0?si>=1:i===1?si>=2:si>=3,cur=steps.findIndex((_,i)=>!done(i)),isFinal=cur===-1;
+const chain=[...steps.map((st,i)=>({step:st[0],who:st[1],state:done(i)?st[2]:i===cur?(s.status==='returned'?'Returned — awaiting resubmit':'Awaiting action'):'Pending',done:done(i),active:i===cur})),{step:'Generate PDF',who:'System',state:isFinal?'Generated':'After final approval',done:isFinal},{step:'Upload for signature',who:'VaseSign envelope',state:isFinal?'Sent to signers':'Automatic',done:isFinal}].map((c,i)=>({...c,mark:c.done?'✓':String(i+1),dotBg:c.done?'#3FB68B':c.active?'#C8A45C':'#1F2C45',dotFg:c.done||c.active?'#0B1220':'#9AA3B2',border:c.active?'rgba(200,164,92,0.5)':'rgba(255,255,255,0.06)',stateColor:c.done?'#3FB68B':c.active?'#C8A45C':'#5B6472',opacity:1}));
+const advance=()=>{if(cur===0){this.setState({status:'submitted'});this.log('Employee signed & submitted')}else if(cur===1){this.setState({status:opt?'manager':'approved'});this.log('Line manager approved')}else{this.setState({status:'approved'});this.log('Optional approver approved')}if(cur===steps.length-1)this.log('PDF generated & uploaded for signature')};
+const WK=[['07 Sep',0.9],['14 Sep',1],['21 Sep',1.1],['28 Sep',1]];
+const rr=s.rows.map(r=>{const d=r.h.map(v=>{const m=parse(v);return isNaN(m)?0:m});const wt=d.reduce((a,b)=>a+b,0);const vals=month?WK.map(w=>Math.round(wt*w[1]/15)*15):d;return{code:r.code,title:T(r.code),type:r.type,raw:vals}});
+const cols=month?WK.map(w=>'Wk '+w[0]):DAYS.map(d=>d[0]+' '+d[1].slice(0,2));
+const colT=cols.map((_,i)=>rr.reduce((a,r)=>a+r.raw[i],0)),rTot=colT.reduce((a,b)=>a+b,0),std=month?160*60:2400;
+const sigDate=['28 Sep','05 Oct','06 Oct'];
+const extra={isReport:s.tab==='report',periodTitle:month?'September 2026 (4 weeks)':'Week 28 Sep – 04 Oct 2026',
+periods:[['week','Week'],['month','Month']].map(([k,l])=>({label:l,style:`height:30px;padding:0 14px;border-radius:999px;border:0;font:inherit;font-size:13px;cursor:pointer;background:${(s.period||'week')===k?'rgba(200,164,92,0.15)':'transparent'};color:${(s.period||'week')===k?'#C8A45C':'#9AA3B2'}`,go:()=>this.setState({period:k})})),
+optApprover:opt,toggleOpt:()=>this.setState({optApprover:!opt}),chainLocked:si>=2,printPdf:()=>window.print(),
+chain,hasNextAction:!isFinal,nextAction:advance,nextActionLabel:cur===0?'Sign & submit as employee':cur===1?'Approve as line manager':'Approve as optional approver',
+isFinal,pdfName:`TS-8118-${month?'2026-09':'2026-W40'}.pdf`,envelopeId:'ENV-7F3A-2291',signerCount:steps.length,hash:'9c41…e07b',
+reportKpis:[{label:'Total hours',value:fmt(rTot)||'0:00'},{label:'Standard',value:fmt(std)},{label:'Variance',value:(rTot>=std?'+':'−')+(fmt(Math.abs(rTot-std))||'0:00')},{label:'Status',value:LBL[s.status]}],
+reportCols:cols,reportRows:rr.map(r=>({...r,vals:r.raw.map(v=>fmt(v)),total:fmt(r.raw.reduce((a,b)=>a+b,0))||'0:00'})),reportColTotals:colT.map(v=>fmt(v)||'0:00'),reportTotal:fmt(rTot),
+signBlocks:steps.map((st,i)=>({who:st[1],role:st[0],sig:done(i)?st[1]:'',date:done(i)?sigDate[i]+' 2026':'Pending'}))};
+return{...extra,tabs:[['capture','My timesheet'],['approvals','Approvals'],['report','Summary report']].map(([k,l])=>({label:l,style:btn(s.tab===k),go:()=>this.setState({tab:k})})),
+isCapture:s.tab==='capture',isApprovals:s.tab==='approvals',editable,isSubmitted:s.status==='submitted',rejected:s.status==='returned',rejectReason:'Please split 26722 hours by incident ticket for Wednesday.',
+weekLabel:'28 Sep – 04 Oct 2026',prevWeek:()=>{},nextWeek:()=>{},statusLabel:LBL[s.status],statusStyle:pill(s.status),
+cannotSubmit:invalid>0,submitStyle:`white-space:nowrap;height:40px;padding:0 18px;border-radius:10px;border:0;font:inherit;font-size:14px;font-weight:600;cursor:${invalid?'not-allowed':'pointer'};opacity:${invalid?0.4:1};background:linear-gradient(180deg,#D4B270,#B8923F);color:#0B1220`,
+submit:()=>{this.setState({status:'submitted'});this.log(`Submitted ${fmt(total)}`)},recall:()=>{this.setState({status:'draft'});this.log('Submission recalled')},
+copyLast:()=>this.setState(st=>({rows:[...st.rows,...['26891','27863'].filter(c=>!st.rows.some(r=>r.code===c)).map((c,i)=>({id:Date.now()+i,code:c,type:'Support',h:Array(7).fill('')}))]})),
+kpis:[{label:'Total captured',value:fmt(total)||'0:00',sub:'of 40:00 contracted',color:'#F5F6FA'},{label:'Overtime',value:fmt(ot)||'0:00',sub:'above 40:00',color:ot?'#E0A458':'#F5F6FA'},{label:'Weekend',value:fmt(weekend)||'0:00',sub:'Sat + Sun',color:'#F5F6FA'},{label:'Work items',value:String(new Set(s.rows.map(r=>r.code)).size),sub:`${s.rows.length} rows`,color:'#F5F6FA'}],
+days:DAYS.map((d,i)=>({dow:d[0],date:d[1],color:i>4?'#5B6472':'#9AA3B2',bg:i>4?'rgba(255,255,255,0.02)':'transparent'})),
+rows,dayTotals:dayT.map((m,i)=>({value:fmt(m)||'0:00',color:i>4?(m?'#E0A458':'#5B6472'):m<480?'#E0A458':m>480?'#6B8AFB':'#3FB68B',note:i>4?(m?'OT':''):m<480?'−'+fmt(480-m):m>480?'+'+fmt(m-480):'✓'})),grandTotal:fmt(total)||'0:00',
+catalogue:CAT.map(c=>({code:c[0],title:c[1]})),types:['Support','Meetings','Documentation','Development','Leave'],pickItem:s.pickItem,pickType:s.pickType,
+setPickItem:e=>this.setState({pickItem:e.target.value}),setPickType:e=>this.setState({pickType:e.target.value}),
+addRow:()=>s.pickItem&&this.setState(st=>({rows:[...st.rows,{id:Date.now(),code:st.pickItem,type:st.pickType,h:Array(7).fill('')}],pickItem:''})),
+byType:Object.entries(typeT).map(([t,m])=>({type:t,value:fmt(m)||'0:00',pct:(m/maxT*100)+'%'})),checks,audit:s.audit,team}}}
+</script>
+</body>
+</html>

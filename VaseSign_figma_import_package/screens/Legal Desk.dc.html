@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: var(--bg-canvas); }
+    a { color: var(--accent); text-decoration: none; } a:hover { color: var(--accent-hover); }
+    .ic { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+    .ic svg { width: 1em; height: 1em; display: block; }
+    .vs-scroll::-webkit-scrollbar { width: 8px; } .vs-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+    .ld-stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+    .ld-master { display: grid; grid-template-columns: 340px minmax(0,1fr); gap: 16px; align-items: start; }
+    @media (max-width: 900px) { .ld-stats { grid-template-columns: repeat(2, minmax(0,1fr)); } .ld-master { grid-template-columns: 1fr; } .ld-wrap { padding: 16px !important; } }
+  </style>
+</helmet>
+
+<div class="{{ themeClass }}" style="min-height: 100vh; background: var(--bg-canvas); font-family: var(--font-body);">
+  <header style="height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid var(--border-hairline); background: var(--bg-surface); position: sticky; top: 0; z-index: 20;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <x-import component-from-global-scope="vasesign-logo" from="./vasesign-logo.js" surface="dark" height="30" hint-size="96px,30px"></x-import>
+      <span style="font-size: 14px; color: var(--text-tertiary); border-left: 1px solid var(--border-hairline); padding-left: 12px; margin-left: 4px;">Legal Desk</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <div style="display: flex; gap: 3px; padding: 3px; background: var(--bg-canvas); border: 1px solid var(--border-hairline); border-radius: 9px;">
+        <sc-for list="{{ rbacTabs }}" as="r" hint-placeholder-count="2"><div onclick="{{ r.go }}" style="padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; color: {{ r.color }}; background: {{ r.bg }};">{{ r.label }}</div></sc-for>
+      </div>
+      <button onclick="{{ toggleTheme }}" style="width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 16px;">{{ themeEl }}</span></button>
+    </div>
+  </header>
+
+  <div class="ld-wrap" style="max-width: 1160px; margin: 0 auto; padding: 24px;">
+    <div style="margin-bottom: 18px;"><h1 style="font-family: var(--font-display); font-size: 24px; font-weight: 600; color: var(--text-primary); margin: 0;">{{ roleTitle }}</h1><p style="font-size: 14px; color: var(--text-secondary); margin: 4px 0 0;">{{ roleSub }}</p></div>
+
+    <div class="ld-stats" style="margin-bottom: 20px;">
+      <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4"><div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 16px;"><div style="display: flex; align-items: center; gap: 8px;"><span class="ic" style="font-size: 15px; color: {{ s.color }};">{{ s.iconEl }}</span><span style="font-size: 12px; color: var(--text-tertiary);">{{ s.label }}</span></div><div style="font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--text-primary); margin-top: 8px;">{{ s.value }}</div></div></sc-for>
+    </div>
+
+    <div style="display: flex; gap: 4px; padding: 4px; background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 10px; margin-bottom: 16px; width: fit-content; max-width: 100%; overflow-x: auto;">
+      <sc-for list="{{ queueTabs }}" as="t" hint-placeholder-count="3"><div onclick="{{ t.go }}" style="display: flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; color: {{ t.color }}; background: {{ t.bg }};">{{ t.label }}<span style="font-size: 11px; opacity: 0.8;">{{ t.count }}</span></div></sc-for>
+    </div>
+
+    <div class="ld-master">
+      <!-- queue list -->
+      <div class="vs-scroll" style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); overflow: hidden; max-height: 640px; overflow-y: auto;">
+        <sc-for list="{{ items }}" as="it" hint-placeholder-count="5">
+          <div onclick="{{ it.go }}" style="padding: 14px 16px; border-bottom: 1px solid var(--border-hairline); cursor: pointer; background: {{ it.rowBg }}; border-left: 3px solid {{ it.accent }};">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;"><span style="font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary);">{{ it.ref }}</span><span style="font-size: 13px; font-weight: 700; color: var(--accent);">{{ it.fee }}</span></div>
+            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-top: 4px;">{{ it.title }}</div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px;"><span style="font-size: 11px; color: var(--text-tertiary);">{{ it.requester }} · {{ it.time }}</span><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: {{ it.statusColor }};"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{ it.statusColor }};"></span>{{ it.status }}</span></div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- detail -->
+      <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); overflow: hidden;">
+        <div style="padding: 16px 18px; border-bottom: 1px solid var(--border-hairline);">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;"><span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary);">{{ sel.ref }}</span><span style="font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: {{ sel.statusBg }}; color: {{ sel.statusColor }};">{{ sel.status }}</span></div>
+          <div style="font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--text-primary); margin-top: 8px;">{{ sel.title }}</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; font-size: 12px; color: var(--text-tertiary);"><span>Requester: <span style="color: var(--text-secondary);">{{ sel.requester }}</span></span><span>{{ sel.metaLabel }}: <span style="color: var(--text-secondary);">{{ sel.meta }}</span></span></div>
+        </div>
+
+        <!-- LEGAL: escrow + steps -->
+        <sc-if value="{{ isLegal }}" hint-placeholder-val="{{ true }}">
+          <div style="padding: 16px 18px;">
+            <div style="border: 1px solid var(--accent); border-radius: 10px; background: var(--accent-soft); padding: 14px 16px; margin-bottom: 16px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;"><div style="display: flex; align-items: center; gap: 8px;"><span class="ic" style="font-size: 16px; color: var(--accent);">{{ walletEl }}</span><span style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Escrow reserved</span></div><span style="font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--accent);">{{ sel.fee }}</span></div>
+              <div style="display: flex; flex-direction: column; gap: 5px; margin-top: 10px;">
+                <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary);"><span>Reserved from requester wallet</span><span>{{ sel.fee }}</span></div>
+                <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary);"><span>VaseSign commission (10%)</span><span>− {{ sel.commission }}</span></div>
+                <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--text-primary); border-top: 1px dashed var(--border-hairline); padding-top: 6px; margin-top: 2px;"><span>You receive on acceptance</span><span>{{ sel.payout }}</span></div>
+              </div>
+            </div>
+            <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); margin-bottom: 10px;">Engagement</div>
+            <sc-for list="{{ legalSteps }}" as="ls" hint-placeholder-count="5">
+              <div style="display: flex; gap: 12px;">
+                <div style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0;"><div style="width: 26px; height: 26px; border-radius: 50%; background: {{ ls.dotBg }}; border: 2px solid {{ ls.dotBorder }}; color: {{ ls.dotColor }}; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 13px;">{{ ls.iconEl }}</span></div><sc-if value="{{ ls.showLine }}" hint-placeholder-val="{{ true }}"><div style="width: 2px; flex: 1; min-height: 16px; background: {{ ls.lineColor }};"></div></sc-if></div>
+                <div style="padding-bottom: 14px; min-width: 0;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ ls.label }}</div><div style="font-size: 11px; color: var(--text-tertiary);">{{ ls.detail }}</div></div>
+              </div>
+            </sc-for>
+            <div style="border: 1px solid var(--border-hairline); border-radius: 10px; background: var(--bg-canvas); padding: 12px; margin: 6px 0 14px;">
+              <div style="font-size: 11px; color: var(--text-tertiary); display: flex; align-items: center; gap: 6px;"><span class="ic" style="font-size: 13px; color: var(--accent);">{{ lockEl }}</span>Secure message to requester</div>
+              <div style="display: flex; gap: 8px; margin-top: 8px;"><input placeholder="Type a secure message…" style="flex: 1; height: 36px; box-sizing: border-box; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); font-size: 12px; font-family: var(--font-body); outline: none;" /><button style="height: 36px; width: 36px; border: none; border-radius: 8px; background: var(--accent); color: var(--text-on-accent); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 15px;">{{ sendEl }}</span></button></div>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <sc-for list="{{ legalActions }}" as="a" hint-placeholder-count="2"><button style="height: 40px; padding: 0 16px; border-radius: 9px; cursor: pointer; font-size: 13px; font-weight: 600; border: 1px solid {{ a.border }}; background: {{ a.bg }}; color: {{ a.color }}; display: inline-flex; align-items: center; gap: 6px;"><span class="ic" style="font-size: 15px;">{{ a.iconEl }}</span>{{ a.label }}</button></sc-for>
+            </div>
+            <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 12px; line-height: 1.5;"><span class="ic" style="font-size: 13px; color: var(--warning); margin-right: 4px;">{{ clockEl }}</span>After delivery, the requester confirms satisfaction within 48 hours or the fee auto-releases from escrow.</div>
+          </div>
+        </sc-if>
+
+        <!-- COMMISSIONER: 4-step commissioning + fees -->
+        <sc-if value="{{ isCommissioner }}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 16px 18px;">
+            <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); margin-bottom: 12px;">Commissioning process</div>
+            <sc-for list="{{ commSteps }}" as="cs" hint-placeholder-count="4">
+              <div style="display: flex; gap: 12px;">
+                <div style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0;"><div style="width: 30px; height: 30px; border-radius: 50%; background: {{ cs.dotBg }}; border: 2px solid {{ cs.dotBorder }}; color: {{ cs.dotColor }}; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 14px;">{{ cs.iconEl }}</span></div><sc-if value="{{ cs.showLine }}" hint-placeholder-val="{{ true }}"><div style="width: 2px; flex: 1; min-height: 20px; background: {{ cs.lineColor }};"></div></sc-if></div>
+                <div style="padding-bottom: 16px; min-width: 0; flex: 1;"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;"><span style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ cs.label }}</span><span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: {{ cs.badgeBg }}; color: {{ cs.badgeColor }};">{{ cs.statusLabel }}</span></div><div style="font-size: 12px; color: var(--text-tertiary); margin-top: 2px;">{{ cs.detail }}</div><sc-if value="{{ cs.hasCta }}" hint-placeholder-val="{{ false }}"><button style="height: 32px; padding: 0 12px; margin-top: 8px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;"><span class="ic" style="font-size: 14px;">{{ cs.ctaIconEl }}</span>{{ cs.cta }}</button></sc-if></div>
+              </div>
+            </sc-for>
+            <div style="border: 1px solid var(--border-hairline); border-radius: 10px; background: var(--bg-canvas); padding: 14px; margin-top: 4px;">
+              <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); margin-bottom: 10px;">Fee breakdown</div>
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary);"><span>Commissioning fee</span><span>{{ commFee }}</span></div>
+                <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary);"><span>KYC verification fee</span><span>{{ kycFee }}</span></div>
+                <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary);"><span>Platform fee (≤ 20%)</span><span>− {{ platformFee }}</span></div>
+                <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--text-primary); border-top: 1px dashed var(--border-hairline); padding-top: 6px; margin-top: 2px;"><span>You receive</span><span>{{ commPayout }}</span></div>
+              </div>
+            </div>
+            <button style="width: 100%; height: 44px; margin-top: 14px; border: none; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); display: flex; align-items: center; justify-content: center; gap: 8px;"><span class="ic" style="font-size: 16px;">{{ stampEl }}</span>Commission affidavit</button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1160, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  state = { theme: 'dark', role: 'legal', tab: 'available', selLegal: 'LR-3021', selComm: 'AF-8801' };
+
+  componentDidMount() { try { const s = localStorage.getItem('vs-theme'); if (s && s !== this.state.theme) this.setState({ theme: s }); } catch (e) {} }
+  toggleTheme() { this.setState(s => { const theme = s.theme === 'dark' ? 'ivory' : 'dark'; try { localStorage.setItem('vs-theme', theme); } catch (e) {} return { theme }; }); }
+
+  icon(name) {
+    const P = {
+      star: '<polygon points="12 2 15 9 22 9.3 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9.3 9 9"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',
+      moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+      gavel: '<path d="M13 4l7 7M11 6l7 7M14 10l-8 8M4 20h8"/>',
+      inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5 5h14l3 7v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-6z"/>',
+      check: '<path d="M20 6L9 17l-5-5"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      circle: '<circle cx="12" cy="12" r="9"/>', wallet: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><circle cx="17" cy="14" r="1.2"/>',
+      dollar: '<path d="M12 2v20M17 6a4 4 0 0 0-4-3H10a3 3 0 0 0 0 7h4a3 3 0 0 1 0 7h-3a4 4 0 0 1-4-3"/>',
+      lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+      send: '<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>', file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+      video: '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/>',
+      finger: '<path d="M12 11v3a5 5 0 0 1-5 5M7 11a5 5 0 0 1 10 0v2a8 8 0 0 1-1 4M12 11v4"/>',
+      stamp: '<path d="M6 20h12M9 14h6v-2a3 3 0 0 0-3-3 3 3 0 0 0-3 3z" /><path d="M12 9V6a2 2 0 0 1 4 0M12 9V6a2 2 0 0 0-4 0"/>',
+      x: '<path d="M18 6L6 18M6 6l12 12"/>', chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+      star2: '<polygon points="12 2 15 9 22 9.3 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9.3 9 9"/>',
+    };
+    return React.createElement('svg', { width: '1em', height: '1em', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', dangerouslySetInnerHTML: { __html: P[name] || P.file } });
+  }
+
+  legalData() {
+    return [
+      { ref: 'LR-3021', title: 'Contract review — Supplier MSA', requester: 'Procurement · Acme', time: '20m ago', fee: 'R1,500', status: 'Available', stage: 1 },
+      { ref: 'LR-3020', title: 'Legal opinion — POPIA processing', requester: 'N. Dube', time: '2h ago', fee: 'R3,200', status: 'In progress', stage: 3 },
+      { ref: 'LR-3019', title: 'Lease dispute letter', requester: 'J. Adams', time: '1d ago', fee: 'R950', status: 'Delivered', stage: 4 },
+      { ref: 'LR-3018', title: 'Employment termination review', requester: 'HR · BlueChip', time: '3h ago', fee: 'R2,100', status: 'Available', stage: 1 },
+      { ref: 'LR-3017', title: 'Shareholder agreement markup', requester: 'S. Molefe', time: '2d ago', fee: 'R4,500', status: 'Confirmed & paid', stage: 5 },
+    ];
+  }
+  commData() {
+    return [
+      { ref: 'AF-8801', title: 'B-BBEE EME Affidavit — Kgosi Logistics', requester: 'M. Kgosi', time: '15m ago', fee: 'R150', status: 'Awaiting review', stage: 0 },
+      { ref: 'AF-8800', title: 'Proof of residence — N. Dube', requester: 'N. Dube', time: '40m ago', fee: 'R120', status: 'Live session due', stage: 1 },
+      { ref: 'AF-8799', title: 'Lost ID affidavit — P. Botha', requester: 'P. Botha', time: '1h ago', fee: 'R120', status: 'KYC in progress', stage: 2 },
+      { ref: 'AF-8798', title: 'General declaration — S. Adams', requester: 'S. Adams', time: '3h ago', fee: 'R120', status: 'Commissioned', stage: 3 },
+    ];
+  }
+
+  money(n) { return 'R' + Math.round(n).toLocaleString('en-ZA'); }
+
+  renderVals() {
+    const s = this.state;
+    const stat = (icon, color, label, value) => ({ iconEl: this.icon(icon), color, label, value });
+    const isLegal = s.role === 'legal';
+
+    const rbacTabs = [['legal', 'Legal Practitioner'], ['commissioner', 'Commissioner']].map(([k, label]) => ({ label, go: () => this.setState({ role: k, tab: k === 'legal' ? 'available' : 'awaiting' }), color: s.role === k ? 'var(--accent)' : 'var(--text-secondary)', bg: s.role === k ? 'var(--accent-soft)' : 'transparent' }));
+
+    // stats
+    const stats = isLegal
+      ? [stat('inbox', 'var(--accent)', 'Available requests', '2'), stat('clock', 'var(--info)', 'In progress', '1'), stat('dollar', 'var(--success)', 'Earned (MTD)', 'R18.4k'), stat('star', 'var(--warning)', 'Rating', '4.9')]
+      : [stat('file', 'var(--accent)', 'Affidavit queue', '3'), stat('video', 'var(--info)', 'Live sessions due', '1'), stat('check', 'var(--success)', 'Commissioned (MTD)', '46'), stat('dollar', 'var(--warning)', 'Earned (MTD)', 'R4.1k')];
+
+    // queue tabs
+    const legalTabDefs = [['available', 'Available', 2], ['mine', 'My requests', 2], ['delivered', 'Delivered', 1]];
+    const commTabDefs = [['awaiting', 'Awaiting review', 1], ['inflight', 'In progress', 2], ['done', 'Commissioned', 1]];
+    const tabDefs = isLegal ? legalTabDefs : commTabDefs;
+    const queueTabs = tabDefs.map(([k, label, count]) => ({ label, count, go: () => this.setState({ tab: k }), color: s.tab === k ? 'var(--accent)' : 'var(--text-secondary)', bg: s.tab === k ? 'var(--accent-soft)' : 'transparent' }));
+
+    const stColor = (st) => ({ 'Available': 'var(--accent)', 'In progress': 'var(--info)', 'Delivered': 'var(--warning)', 'Confirmed & paid': 'var(--success)', 'Awaiting review': 'var(--accent)', 'Live session due': 'var(--info)', 'KYC in progress': 'var(--warning)', 'Commissioned': 'var(--success)' }[st] || 'var(--text-tertiary)');
+    const stBg = (st) => ({ 'Available': 'var(--accent-soft)', 'In progress': 'var(--info-soft)', 'Delivered': 'var(--warning-soft)', 'Confirmed & paid': 'var(--success-soft)', 'Awaiting review': 'var(--accent-soft)', 'Live session due': 'var(--info-soft)', 'KYC in progress': 'var(--warning-soft)', 'Commissioned': 'var(--success-soft)' }[st] || 'var(--bg-surface-raised)');
+
+    const raw = isLegal ? this.legalData() : this.commData();
+    const selRef = isLegal ? s.selLegal : s.selComm;
+    const items = raw.map(it => ({ ref: it.ref, title: it.title, requester: it.requester, time: it.time, fee: it.fee, status: it.status, statusColor: stColor(it.status), rowBg: selRef === it.ref ? 'var(--accent-soft)' : 'transparent', accent: selRef === it.ref ? 'var(--accent)' : 'transparent', go: () => this.setState(isLegal ? { selLegal: it.ref } : { selComm: it.ref }) }));
+
+    const selRaw = raw.find(x => x.ref === selRef) || raw[0];
+    const feeNum = parseInt(selRaw.fee.replace(/[^0-9]/g, ''), 10);
+
+    // legal steps
+    const legalStepDefs = [ ['Requested', 'inbox', 'Requester reserved the fee in escrow'], ['Accepted', 'check', 'You accepted and started work'], ['In review', 'gavel', 'Reviewing and drafting your opinion'], ['Delivered', 'send', 'Deliverable sent to requester'], ['Confirmed & paid', 'wallet', 'Requester confirmed · escrow released'] ];
+    const legalIdx = { 'Available': 0, 'In progress': 2, 'Delivered': 3, 'Confirmed & paid': 4 }[selRaw.status] || 0;
+    const legalSteps = legalStepDefs.map((d, i) => { const done = i < legalIdx, cur = i === legalIdx; return { label: d[0], detail: d[2], iconEl: this.icon(done ? 'check' : d[1]), dotBg: done ? 'var(--success)' : cur ? 'var(--accent-soft)' : 'var(--bg-surface-raised)', dotBorder: done ? 'var(--success)' : cur ? 'var(--accent)' : 'var(--border-strong)', dotColor: done ? '#06281d' : cur ? 'var(--accent)' : 'var(--text-tertiary)', showLine: i < legalStepDefs.length - 1, lineColor: done ? 'var(--success)' : 'var(--border-hairline)' }; });
+    const legalActions = [ { label: 'Accept request', iconEl: this.icon('check'), border: 'var(--accent)', bg: 'var(--accent-soft)', color: 'var(--accent)' }, { label: 'Decline', iconEl: this.icon('x'), border: 'var(--border-strong)', bg: 'transparent', color: 'var(--text-secondary)' } ];
+
+    // commissioner steps
+    const commStepDefs = [ ['Review affidavit', 'file', 'Read the affidavit and confirm it is complete', null], ['Proof-of-life session', 'video', 'Live video session with the deponent (≤ 2 minutes)', 'Start live session', 'video'], ['KYC verification', 'finger', 'Verify the deponent\u2019s identity documents', 'Run KYC check', 'finger'], ['Commission', 'stamp', 'Administer the oath and apply your commission', null] ];
+    const commIdx = selRaw.stage;
+    const commSteps = commStepDefs.map((d, i) => { const done = i < commIdx, cur = i === commIdx; return { label: d[0], detail: d[1], iconEl: this.icon(done ? 'check' : (i === 0 ? 'file' : i === 1 ? 'video' : i === 2 ? 'finger' : 'stamp')), statusLabel: done ? 'Done' : cur ? 'Current' : 'Pending', badgeBg: done ? 'var(--success-soft)' : cur ? 'var(--accent-soft)' : 'var(--bg-surface-raised)', badgeColor: done ? 'var(--success)' : cur ? 'var(--accent)' : 'var(--text-tertiary)', dotBg: done ? 'var(--success)' : cur ? 'var(--accent-soft)' : 'var(--bg-surface-raised)', dotBorder: done ? 'var(--success)' : cur ? 'var(--accent)' : 'var(--border-strong)', dotColor: done ? '#06281d' : cur ? 'var(--accent)' : 'var(--text-tertiary)', showLine: i < commStepDefs.length - 1, lineColor: done ? 'var(--success)' : 'var(--border-hairline)', hasCta: cur && !!d[3], cta: d[3], ctaIconEl: this.icon(d[4] || 'file') }; });
+
+    // fees
+    const commFeeNum = feeNum, kycFeeNum = 45, platformNum = Math.round((commFeeNum + kycFeeNum) * 0.2);
+
+    return {
+      themeClass: s.theme === 'ivory' ? 'theme-ivory' : '',
+      themeEl: this.icon(s.theme === 'ivory' ? 'moon' : 'sun'), toggleTheme: () => this.toggleTheme(),
+      starEl: this.icon('star'), walletEl: this.icon('wallet'), lockEl: this.icon('lock'), sendEl: this.icon('send'), clockEl: this.icon('clock'), stampEl: this.icon('stamp'),
+      rbacTabs, isLegal, isCommissioner: !isLegal,
+      roleTitle: isLegal ? 'Legal practitioner desk' : 'Commissioner of Oaths desk',
+      roleSub: isLegal ? 'Accept legal-review requests, deliver securely, and get paid from escrow (less 10% commission).' : 'Work the affidavit pipeline: review, proof-of-life, KYC, then commission.',
+      stats, queueTabs, items,
+      sel: { ref: selRaw.ref, title: selRaw.title, requester: selRaw.requester, status: selRaw.status, statusColor: stColor(selRaw.status), statusBg: stBg(selRaw.status), fee: selRaw.fee, commission: this.money(feeNum * 0.1), payout: this.money(feeNum * 0.9), metaLabel: isLegal ? 'Fee' : 'Affidavit fee', meta: selRaw.fee },
+      legalSteps, legalActions,
+      commSteps, commFee: this.money(commFeeNum), kycFee: this.money(kycFeeNum), platformFee: this.money(platformNum), commPayout: this.money(commFeeNum + kycFeeNum - platformNum),
+    };
+  }
+}
+</script>
+</body>
+</html>

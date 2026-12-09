@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: #070C18; }
+    a { color: #C8A45C; text-decoration: none; }
+    a:hover { color: #D4B270; }
+  </style>
+</helmet>
+<div data-screen-label="Billing Admin" style="min-height: 100vh; display: flex; background: #070C18; color: #F5F6FA; font-family: 'Plus Jakarta Sans', Inter, sans-serif;">
+
+  <aside style="width: 248px; flex: none; border-right: 1px solid rgba(255,255,255,0.06); padding: 24px 16px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box;">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 8px;">
+      <img src="assets/logo-on-dark.png" alt="VaseSign" style="height: 28px; width: auto;">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #C8A45C; border: 1px solid rgba(200,164,92,0.4); border-radius: 999px; padding: 2px 8px;">Admin</span>
+    </div>
+    <nav style="display: flex; flex-direction: column; gap: 2px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #5B6472; padding: 0 12px 8px;">Billing control</div>
+      <button onClick="{{ navPricing }}" style="display: flex; align-items: center; gap: 10px; border: none; cursor: pointer; text-align: left; font-family: inherit; font-size: 14px; font-weight: 600; padding: 10px 12px; border-radius: 10px; background: {{ bgPricing }}; color: {{ fgPricing }};">Pricing catalogue</button>
+      <button onClick="{{ navCampaigns }}" style="display: flex; align-items: center; gap: 10px; border: none; cursor: pointer; text-align: left; font-family: inherit; font-size: 14px; font-weight: 600; padding: 10px 12px; border-radius: 10px; background: {{ bgCampaigns }}; color: {{ fgCampaigns }};">Campaigns</button>
+      <button onClick="{{ navDiscounts }}" style="display: flex; align-items: center; gap: 10px; border: none; cursor: pointer; text-align: left; font-family: inherit; font-size: 14px; font-weight: 600; padding: 10px 12px; border-radius: 10px; background: {{ bgDiscounts }}; color: {{ fgDiscounts }};">Discount codes</button>
+      <button onClick="{{ navRuns }}" style="display: flex; align-items: center; gap: 10px; border: none; cursor: pointer; text-align: left; font-family: inherit; font-size: 14px; font-weight: 600; padding: 10px 12px; border-radius: 10px; background: {{ bgRuns }}; color: {{ fgRuns }};">Billing runs &amp; assurance</button>
+      <button onClick="{{ navEnterprise }}" style="display: flex; align-items: center; gap: 10px; border: none; cursor: pointer; text-align: left; font-family: inherit; font-size: 14px; font-weight: 600; padding: 10px 12px; border-radius: 10px; background: {{ bgEnterprise }}; color: {{ fgEnterprise }};">Enterprise agreements</button>
+      <button onClick="{{ navTax }}" style="display: flex; align-items: center; gap: 10px; border: none; cursor: pointer; text-align: left; font-family: inherit; font-size: 14px; font-weight: 600; padding: 10px 12px; border-radius: 10px; background: {{ bgTax }}; color: {{ fgTax }};">Tax &amp; invoicing</button>
+      <button onClick="{{ navIntegrations }}" style="display: flex; align-items: center; gap: 10px; border: none; cursor: pointer; text-align: left; font-family: inherit; font-size: 14px; font-weight: 600; padding: 10px 12px; border-radius: 10px; background: {{ bgIntegrations }}; color: {{ fgIntegrations }};">Integrations</button>
+      <button onClick="{{ navAudit }}" style="display: flex; align-items: center; gap: 10px; border: none; cursor: pointer; text-align: left; font-family: inherit; font-size: 14px; font-weight: 600; padding: 10px 12px; border-radius: 10px; background: {{ bgAudit }}; color: {{ fgAudit }};">Audit log</button>
+    </nav>
+    <div style="margin-top: auto; padding: 14px; border-radius: 12px; background: #0B1220; border: 1px solid rgba(255,255,255,0.06); display: flex; flex-direction: column; gap: 4px;">
+      <span style="font-size: 12px; font-weight: 700; color: #F5F6FA;">Sipho Dlamini</span>
+      <span style="font-size: 11px; color: #9AA3B2;">Super-admin · billing scope</span>
+      <span style="font-size: 11px; font-family: 'JetBrains Mono', monospace; color: #5B6472;">2FA verified · 09:41</span>
+    </div>
+  </aside>
+
+  <main style="flex: 1; min-width: 0; padding: 32px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px;">
+    <sc-if value="{{ isSandbox }}" hint-placeholder-val="{{ false }}">
+      <div style="padding: 10px 16px; border-radius: 10px; background: #10182E; border: 1px solid rgba(107,138,251,0.35); font-size: 13px; color: #9AA3B2;"><strong style="color: #6B8AFB;">Sandbox environment.</strong> Changes here never touch live workspaces or invoices.</div>
+    </sc-if>
+
+    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <h1 style="margin: 0; font-family: Fraunces, serif; font-weight: 500; font-size: 30px; letter-spacing: -0.02em;">{{ sectionTitle }}</h1>
+        <p style="margin: 0; font-size: 14px; color: #9AA3B2;">{{ sectionSub }}</p>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <x-import component-from-global-scope="VaseSignDesignSystem_f44fb7.Button" variant="secondary" size="md" hint-size="auto,40px">Export CSV</x-import>
+        <x-import component-from-global-scope="VaseSignDesignSystem_f44fb7.Button" variant="primary" size="md" onClick="{{ primaryClick }}" hint-size="auto,40px">{{ primaryAction }}</x-import>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;">
+      <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 16px 20px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6472;">MRR</div>
+        <div style="font-family: Fraunces, serif; font-size: 24px; font-weight: 500; margin-top: 4px;">R 128,440</div>
+        <div style="font-size: 12px; color: #3FB68B; margin-top: 2px;">▲ 4.2% vs Aug</div>
+      </div>
+      <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 16px 20px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6472;">Paying workspaces</div>
+        <div style="font-family: Fraunces, serif; font-size: 24px; font-weight: 500; margin-top: 4px;">412</div>
+        <div style="font-size: 12px; color: #3FB68B; margin-top: 2px;">▲ 18 new in Sep</div>
+      </div>
+      <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 16px 20px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6472;">Module attach rate</div>
+        <div style="font-family: Fraunces, serif; font-size: 24px; font-weight: 500; margin-top: 4px;">63%</div>
+        <div style="font-size: 12px; color: #9AA3B2; margin-top: 2px;">of Pro workspaces</div>
+      </div>
+      <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 16px 20px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6472;">Discounts granted · Sep</div>
+        <div style="font-family: Fraunces, serif; font-size: 24px; font-weight: 500; margin-top: 4px;">R 6,120</div>
+        <div style="font-size: 12px; color: #E0A458; margin-top: 2px;">4.8% of MRR — within 6% cap</div>
+      </div>
+    </div>
+
+    <sc-if value="{{ isPricing }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; gap: 6px; align-items: center;">
+        <span style="font-size: 12px; color: #5B6472; margin-right: 6px;">Segment:</span>
+        <sc-for list="{{ segChips }}" as="ch" hint-placeholder-count="4">
+          <button onClick="{{ ch.pick }}" style="border: 1px solid rgba(255,255,255,0.1); cursor: pointer; padding: 6px 14px; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 600; background: {{ ch.bg }}; color: {{ ch.fg }};">{{ ch.label }}</button>
+        </sc-for>
+      </div>
+      <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; overflow-x: auto;">
+      <div style="min-width: 860px;">
+        <div style="display: grid; grid-template-columns: 1.6fr 90px 100px 100px 120px 100px 120px; gap: 12px; padding: 12px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6472;">
+          <span>Product</span><span>Type</span><span style="text-align: right;">Monthly</span><span style="text-align: right;">Annual</span><span>Effective</span><span style="text-align: center;">Status</span><span style="text-align: right;">Actions</span>
+        </div>
+        <sc-for list="{{ products }}" as="p" hint-placeholder-count="6">
+          <div>
+            <sc-if value="{{ p.notEditing }}" hint-placeholder-val="{{ true }}">
+              <div style="display: grid; grid-template-columns: 1.6fr 90px 100px 100px 120px 100px 120px; gap: 12px; padding: 14px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); align-items: center;">
+                <div style="display: flex; flex-direction: column; gap: 2px;">
+                  <span style="font-size: 14px; font-weight: 600;">{{ p.name }}</span>
+                  <span style="font-size: 12px; font-family: 'JetBrains Mono', monospace; color: #5B6472;">{{ p.sku }}</span>
+                  <sc-if value="{{ p.pending }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size: 12px; color: #E0A458;">{{ p.pendingNote }}</span>
+                  </sc-if>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 2px;">
+                  <span style="font-size: 12px; color: #9AA3B2;">{{ p.type }}</span>
+                  <span style="font-size: 11px; color: #5B6472;">{{ p.segment }}</span>
+                </div>
+                <span style="text-align: right; font-size: 14px; font-weight: 600;">{{ p.monthly }}</span>
+                <span style="text-align: right; font-size: 13px; color: #9AA3B2;">{{ p.annual }}</span>
+                <span style="font-size: 12px; color: #9AA3B2;">{{ p.effective }}</span>
+                <div style="text-align: center;"><x-import component-from-global-scope="VaseSignDesignSystem_f44fb7.StatusBadge" status="{{ p.status }}" hint-size="auto,24px">{{ p.statusLabel }}</x-import></div>
+                <div style="display: flex; justify-content: flex-end; gap: 12px;">
+                  <button onClick="{{ p.edit }}" style="border: none; background: none; cursor: pointer; padding: 0; font-family: inherit; font-size: 13px; font-weight: 600; color: #C8A45C;">Edit</button>
+                  <button onClick="{{ p.remove }}" style="border: none; background: none; cursor: pointer; padding: 0; font-family: inherit; font-size: 13px; font-weight: 600; color: #9AA3B2;">{{ p.removeLabel }}</button>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ p.isEditing }}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 18px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); background: #0B1220; display: flex; flex-direction: column; gap: 14px;">
+                <div style="display: grid; grid-template-columns: 2fr 1.4fr 1fr 1fr 1fr 1.2fr; gap: 12px;">
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472; grid-column: 1; grid-row: 2;">Segment
+                    <select value="{{ fSegment }}" onChange="{{ onFSegment }}" style="background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: inherit; font-size: 13px; font-weight: 500; letter-spacing: normal; text-transform: none;">
+                      <option value="Individual">Individual</option>
+                      <option value="Business">Business</option>
+                      <option value="Enterprise">Enterprise</option>
+                      <option value="All segments">All segments</option>
+                    </select>
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Product name
+                    <input value="{{ fName }}" onChange="{{ onFName }}" style="background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: inherit; font-size: 13px; font-weight: 500; letter-spacing: normal; text-transform: none;">
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">SKU
+                    <input value="{{ fSku }}" onChange="{{ onFSku }}" style="background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: normal; text-transform: none;">
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Monthly (R, excl. VAT)
+                    <input value="{{ fMonthly }}" onChange="{{ onFMonthly }}" style="background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: inherit; font-size: 13px; letter-spacing: normal; text-transform: none;">
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Annual (R, excl. VAT)
+                    <input value="{{ fAnnual }}" onChange="{{ onFAnnual }}" style="background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: inherit; font-size: 13px; letter-spacing: normal; text-transform: none;">
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Effective from
+                    <input value="{{ fEffective }}" onChange="{{ onFEffective }}" placeholder="e.g. 1 Oct 2026" style="background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: inherit; font-size: 13px; letter-spacing: normal; text-transform: none;">
+                  </label>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <button onClick="{{ saveEdit }}" style="border: none; cursor: pointer; padding: 9px 18px; border-radius: 10px; background: linear-gradient(180deg, #D4B270, #C8A45C); color: #0B1220; font-family: inherit; font-size: 13px; font-weight: 700;">{{ saveLabel }}</button>
+                  <button onClick="{{ cancelEdit }}" style="border: 1px solid rgba(255,255,255,0.12); cursor: pointer; padding: 8px 18px; border-radius: 10px; background: transparent; color: #F5F6FA; font-family: inherit; font-size: 13px; font-weight: 600;">Cancel</button>
+                  <span style="font-size: 12px; color: #5B6472;">{{ saveHint }}</span>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+        </div>
+        <div style="padding: 14px 24px; background: #0B1220; font-size: 12px; color: #5B6472;">Prices are versioned by effective date — the new version takes over automatically on its date with no redeploy, and every issued invoice stays explained by the version that was in force when it was billed.</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isCampaigns }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <sc-for list="{{ campaigns }}" as="c" hint-placeholder-count="3">
+          <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">
+            <sc-if value="{{ c.notEditing }}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; flex-direction: column; gap: 4px; flex: 2 1 240px; min-width: 220px;">
+                <span style="font-size: 15px; font-weight: 700;">{{ c.name }}</span>
+                <span style="font-size: 13px; color: #9AA3B2;">{{ c.offer }}</span>
+                <span style="font-size: 12px; color: #5B6472;">Audience: {{ c.audience }}</span>
+                <span style="font-size: 12px; font-family: 'JetBrains Mono', monospace; color: #5B6472;">{{ c.caps }}</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 6px; flex: 1.5 1 190px; min-width: 180px;">
+                <span style="font-size: 12px; font-family: 'JetBrains Mono', monospace; color: #9AA3B2;">{{ c.window }}</span>
+                <div style="height: 5px; border-radius: 999px; background: #0B1220; overflow: hidden;">
+                  <div style="height: 100%; border-radius: 999px; background: {{ c.barColor }}; width: {{ c.progress }};"></div>
+                </div>
+                <span style="font-size: 11px; color: #5B6472;">{{ c.progressNote }}</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 150px;">
+                <span style="font-size: 18px; font-weight: 700;">{{ c.redemptions }}</span>
+                <span style="font-size: 12px; color: #5B6472;">redemptions · {{ c.value }} discounted</span>
+              </div>
+              <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: 0 0 auto; margin-left: auto;">
+                <x-import component-from-global-scope="VaseSignDesignSystem_f44fb7.StatusBadge" status="{{ c.status }}" hint-size="auto,24px">{{ c.statusLabel }}</x-import>
+                <div style="display: flex; gap: 12px;">
+                  <sc-if value="{{ c.canEdit }}" hint-placeholder-val="{{ true }}">
+                    <button onClick="{{ c.edit }}" style="border: none; background: none; cursor: pointer; padding: 0; font-family: inherit; font-size: 13px; font-weight: 600; color: #C8A45C;">Edit</button>
+                  </sc-if>
+                  <button onClick="{{ c.act }}" style="border: none; background: none; cursor: pointer; padding: 0; font-family: inherit; font-size: 13px; font-weight: 600; color: #9AA3B2;">{{ c.actLabel }}</button>
+                  <sc-if value="{{ c.hasAct2 }}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{ c.act2 }}" style="border: none; background: none; cursor: pointer; padding: 0; font-family: inherit; font-size: 13px; font-weight: 600; color: #D9534F;">{{ c.act2Label }}</button>
+                  </sc-if>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ c.isEditing }}" hint-placeholder-val="{{ false }}">
+              <div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 14px;">
+                <div style="display: grid; grid-template-columns: 1.4fr 1.6fr 1fr; gap: 12px;">
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Campaign name
+                    <input value="{{ cName }}" onChange="{{ onCName }}" style="background: #0B1220; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: inherit; font-size: 13px; font-weight: 500; letter-spacing: normal; text-transform: none;">
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Offer (incl. duration_cycles)
+                    <input value="{{ cOffer }}" onChange="{{ onCOffer }}" style="background: #0B1220; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: inherit; font-size: 13px; letter-spacing: normal; text-transform: none;">
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Window
+                    <input value="{{ cWindow }}" onChange="{{ onCWindow }}" placeholder="1 Oct – 31 Oct 2026" style="background: #0B1220; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: inherit; font-size: 13px; letter-spacing: normal; text-transform: none;">
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Audience
+                    <input value="{{ cAudience }}" onChange="{{ onCAudience }}" style="background: #0B1220; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: inherit; font-size: 13px; letter-spacing: normal; text-transform: none;">
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Caps (campaign / code / workspace)
+                    <input value="{{ cCaps }}" onChange="{{ onCCaps }}" style="background: #0B1220; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: normal; text-transform: none;">
+                  </label>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <button onClick="{{ saveCampaign }}" style="border: none; cursor: pointer; padding: 9px 18px; border-radius: 10px; background: linear-gradient(180deg, #D4B270, #C8A45C); color: #0B1220; font-family: inherit; font-size: 13px; font-weight: 700;">Save campaign</button>
+                  <button onClick="{{ cancelCampaign }}" style="border: 1px solid rgba(255,255,255,0.12); cursor: pointer; padding: 8px 18px; border-radius: 10px; background: transparent; color: #F5F6FA; font-family: inherit; font-size: 13px; font-weight: 600;">Cancel</button>
+                  <span style="font-size: 12px; color: #5B6472;">The campaign, its discount and its promo code save and roll back together.</span>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+        <div style="padding: 14px 20px; border: 1px dashed rgba(255,255,255,0.12); border-radius: 14px; font-size: 13px; color: #9AA3B2;">A campaign, its discount and its promo code are created together and rolled back together. Caps are enforced at every level — per code, per discount, per campaign. Time-based discounts run for their set number of cycles from <em>each workspace's own redemption date</em>, then stop automatically. Ended campaigns can be archived (history and redemptions retained) and reactivated later; discounts already applied are never clawed back.</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isDiscounts }}" hint-placeholder-val="{{ false }}">
+      <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; overflow-x: auto;">
+      <div style="min-width: 920px;">
+        <div style="display: grid; grid-template-columns: 140px 1.3fr 130px 120px 110px 100px 150px; gap: 12px; padding: 12px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6472;">
+          <span>Code</span><span>Benefit</span><span>Applies to</span><span style="text-align: right;">Redemptions</span><span>Expires</span><span style="text-align: center;">Status</span><span style="text-align: right;">Actions</span>
+        </div>
+        <sc-for list="{{ codes }}" as="d" hint-placeholder-count="4">
+          <div>
+            <sc-if value="{{ d.notEditing }}" hint-placeholder-val="{{ true }}">
+              <div style="display: grid; grid-template-columns: 140px 1.3fr 130px 120px 110px 100px 150px; gap: 12px; padding: 14px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); align-items: center;">
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #C8A45C;">{{ d.code }}</span>
+                <div style="display: flex; flex-direction: column; gap: 2px;">
+                  <span style="font-size: 13px; font-weight: 600;">{{ d.benefit }}</span>
+                  <span style="font-size: 12px; color: #5B6472;">{{ d.note }}</span>
+                </div>
+                <span style="font-size: 12px; color: #9AA3B2;">{{ d.applies }}</span>
+                <span style="text-align: right; font-size: 13px; font-family: 'JetBrains Mono', monospace; color: #9AA3B2;">{{ d.usage }}</span>
+                <span style="font-size: 12px; color: #9AA3B2;">{{ d.expires }}</span>
+                <div style="text-align: center;"><x-import component-from-global-scope="VaseSignDesignSystem_f44fb7.StatusBadge" status="{{ d.status }}" hint-size="auto,24px">{{ d.statusLabel }}</x-import></div>
+                <div style="display: flex; justify-content: flex-end; gap: 12px;">
+                  <button onClick="{{ d.edit }}" style="border: none; background: none; cursor: pointer; padding: 0; font-family: inherit; font-size: 13px; font-weight: 600; color: #C8A45C;">Edit</button>
+                  <sc-if value="{{ d.hasAct }}" hint-placeholder-val="{{ true }}">
+                    <button onClick="{{ d.act }}" style="border: none; background: none; cursor: pointer; padding: 0; font-family: inherit; font-size: 13px; font-weight: 600; color: #9AA3B2;">{{ d.actLabel }}</button>
+                  </sc-if>
+                  <button onClick="{{ d.del }}" style="border: none; background: none; cursor: pointer; padding: 0; font-family: inherit; font-size: 13px; font-weight: 600; color: #D9534F;">Delete</button>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ d.isEditing }}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 18px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); background: #0B1220; display: flex; flex-direction: column; gap: 14px;">
+                <div style="display: grid; grid-template-columns: 1fr 1.6fr 1.4fr 1fr 1fr 1fr; gap: 12px;">
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Code
+                    <input value="{{ dCode }}" onChange="{{ onDCode }}" style="background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #C8A45C; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: normal; text-transform: uppercase;">
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Benefit
+                    <input value="{{ dBenefit }}" onChange="{{ onDBenefit }}" style="background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: inherit; font-size: 13px; letter-spacing: normal; text-transform: none;">
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Note (incl. duration_cycles)
+                    <input value="{{ dNote }}" onChange="{{ onDNote }}" style="background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: inherit; font-size: 13px; letter-spacing: normal; text-transform: none;">
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Applies to
+                    <input value="{{ dApplies }}" onChange="{{ onDApplies }}" style="background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: inherit; font-size: 13px; letter-spacing: normal; text-transform: none;">
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Usage (used / cap)
+                    <input value="{{ dUsage }}" onChange="{{ onDUsage }}" style="background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: normal; text-transform: none;">
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Expires
+                    <input value="{{ dExpires }}" onChange="{{ onDExpires }}" placeholder="e.g. 31 Dec 2026" style="background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: inherit; font-size: 13px; letter-spacing: normal; text-transform: none;">
+                  </label>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <button onClick="{{ saveCode }}" style="border: none; cursor: pointer; padding: 9px 18px; border-radius: 10px; background: linear-gradient(180deg, #D4B270, #C8A45C); color: #0B1220; font-family: inherit; font-size: 13px; font-weight: 700;">Save code</button>
+                  <button onClick="{{ cancelCode }}" style="border: 1px solid rgba(255,255,255,0.12); cursor: pointer; padding: 8px 18px; border-radius: 10px; background: transparent; color: #F5F6FA; font-family: inherit; font-size: 13px; font-weight: 600;">Cancel</button>
+                  <span style="font-size: 12px; color: #5B6472;">Codes save uppercase and are logged against the granting admin. Deleting a code never claws back discounts already applied.</span>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+        </div>
+        <div style="padding: 14px 24px; background: #0B1220; font-size: 12px; color: #5B6472;">Codes are case-insensitive and logged against the granting admin. <span style="font-family: 'JetBrains Mono', monospace;">duration_cycles</span> limits how many billing cycles a discount applies, counted from each workspace's own redemption date.</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isEnterprise }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <sc-for list="{{ agreements }}" as="g" hint-placeholder-count="3">
+          <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">
+            <sc-if value="{{ g.notEditing }}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; flex-direction: column; gap: 4px; flex: 2 1 260px; min-width: 240px;">
+                <span style="font-size: 15px; font-weight: 700;">{{ g.customer }}</span>
+                <span style="font-size: 13px; color: #9AA3B2;">{{ g.package }}</span>
+                <span style="font-size: 12px; color: #5B6472;">{{ g.pricing }}</span>
+                <span style="font-size: 12px; font-family: 'JetBrains Mono', monospace; color: #5B6472;">{{ g.ref }}</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 4px; flex: 1.4 1 200px;">
+                <span style="font-size: 12px; font-family: 'JetBrains Mono', monospace; color: #9AA3B2;">{{ g.term }}</span>
+                <span style="font-size: 12px; color: #5B6472;">{{ g.billing }}</span>
+                <span style="font-size: 12px; color: #5B6472;">{{ g.seats }}</span>
+                <sc-if value="{{ g.isSuspended }}" hint-placeholder-val="{{ false }}">
+                  <span style="font-size: 12px; color: #D9534F;">Suspended — signing disabled for its workspaces; data and evidence retained, no invoices issued while suspended.</span>
+                </sc-if>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 140px;">
+                <span style="font-size: 18px; font-weight: 700;">{{ g.value }}</span>
+                <span style="font-size: 12px; color: #5B6472;">annual contract value</span>
+              </div>
+              <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: 0 0 auto; margin-left: auto;">
+                <x-import component-from-global-scope="VaseSignDesignSystem_f44fb7.StatusBadge" status="{{ g.status }}" hint-size="auto,24px">{{ g.statusLabel }}</x-import>
+                <div style="display: flex; gap: 12px;">
+                  <button onClick="{{ g.edit }}" style="border: none; background: none; cursor: pointer; padding: 0; font-family: inherit; font-size: 13px; font-weight: 600; color: #C8A45C;">Edit</button>
+                  <button onClick="{{ g.act }}" style="border: none; background: none; cursor: pointer; padding: 0; font-family: inherit; font-size: 13px; font-weight: 600; color: #9AA3B2;">{{ g.actLabel }}</button>
+                  <button onClick="{{ g.del }}" style="border: none; background: none; cursor: pointer; padding: 0; font-family: inherit; font-size: 13px; font-weight: 600; color: #D9534F;">Remove</button>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ g.isEditing }}" hint-placeholder-val="{{ false }}">
+              <div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 14px;">
+                <div style="display: grid; grid-template-columns: 1.2fr 1.8fr 1fr; gap: 12px;">
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Customer
+                    <input value="{{ gCustomer }}" onChange="{{ onGCustomer }}" style="background: #0B1220; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: inherit; font-size: 13px; font-weight: 500; letter-spacing: normal; text-transform: none;">
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Package (plan + modules + entitlements)
+                    <input value="{{ gPackage }}" onChange="{{ onGPackage }}" style="background: #0B1220; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: inherit; font-size: 13px; letter-spacing: normal; text-transform: none;">
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Annual contract value
+                    <input value="{{ gValue }}" onChange="{{ onGValue }}" placeholder="e.g. R 174,000" style="background: #0B1220; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: inherit; font-size: 13px; letter-spacing: normal; text-transform: none;">
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Custom pricing
+                    <input value="{{ gPricing }}" onChange="{{ onGPricing }}" placeholder="e.g. R 14,500 / month, volume-tiered seats" style="background: #0B1220; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: inherit; font-size: 13px; letter-spacing: normal; text-transform: none;">
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Term
+                    <input value="{{ gTerm }}" onChange="{{ onGTerm }}" placeholder="1 Oct 2026 – 30 Sep 2027" style="background: #0B1220; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: normal; text-transform: none;">
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Billing terms
+                    <input value="{{ gBilling }}" onChange="{{ onGBilling }}" placeholder="Invoiced annually in advance · 30-day terms" style="background: #0B1220; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: inherit; font-size: 13px; letter-spacing: normal; text-transform: none;">
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Seats &amp; workspaces
+                    <input value="{{ gSeats }}" onChange="{{ onGSeats }}" placeholder="240 seats · 3 workspaces" style="background: #0B1220; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: inherit; font-size: 13px; letter-spacing: normal; text-transform: none;">
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Agreement ref · PO
+                    <input value="{{ gRef }}" onChange="{{ onGRef }}" placeholder="ENT-2026-00X · PO number" style="background: #0B1220; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: normal; text-transform: none;">
+                  </label>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <button onClick="{{ saveAgreement }}" style="border: none; cursor: pointer; padding: 9px 18px; border-radius: 10px; background: linear-gradient(180deg, #D4B270, #C8A45C); color: #0B1220; font-family: inherit; font-size: 13px; font-weight: 700;">Save agreement</button>
+                  <button onClick="{{ cancelAgreement }}" style="border: 1px solid rgba(255,255,255,0.12); cursor: pointer; padding: 8px 18px; border-radius: 10px; background: transparent; color: #F5F6FA; font-family: inherit; font-size: 13px; font-weight: 600;">Cancel</button>
+                  <span style="font-size: 12px; color: #5B6472;">Changes to a live agreement are versioned and require dual approval before they bill.</span>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+        <div style="padding: 14px 20px; border: 1px dashed rgba(255,255,255,0.12); border-radius: 14px; font-size: 13px; color: #9AA3B2;">Enterprise agreements override catalogue pricing for their workspaces — custom packages, seat tiers and negotiated rates are versioned like any price, invoiced per contract terms (annual or quarterly, against PO), and require dual approval to change.</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isRuns }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+
+        <div style="background: #111A2E; border: 1px solid rgba(200,164,92,0.25); border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 0 0 4px rgba(200,164,92,0.06);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+            <div style="display: flex; flex-direction: column; gap: 3px;">
+              <span style="font-size: 15px; font-weight: 700;">{{ runTitle }}</span>
+              <span style="font-size: 13px; color: #9AA3B2;">{{ runSub }}</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <x-import component-from-global-scope="VaseSignDesignSystem_f44fb7.StatusBadge" status="{{ runStatus }}" hint-size="auto,24px">{{ runStatusLabel }}</x-import>
+              <button onClick="{{ runNow }}" style="border: none; cursor: pointer; padding: 9px 18px; border-radius: 10px; background: linear-gradient(180deg, #D4B270, #C8A45C); color: #0B1220; font-family: inherit; font-size: 13px; font-weight: 700; opacity: {{ runBtnOpacity }};">{{ runBtnLabel }}</button>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="height: 8px; border-radius: 999px; background: #0B1220; overflow: hidden;">
+              <div style="height: 100%; border-radius: 999px; background: linear-gradient(90deg, #D4B270, #C8A45C); width: {{ runPct }}; transition: width 300ms cubic-bezier(0.2, 0.8, 0.2, 1);"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: #9AA3B2;">
+              <span>{{ runPhase }}</span>
+              <span style="font-family: 'JetBrains Mono', monospace;">{{ runCount }}</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <sc-for list="{{ runStages }}" as="st" hint-placeholder-count="5">
+              <span style="font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.08); background: {{ st.bg }}; color: {{ st.fg }};">{{ st.label }}</span>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; overflow-x: auto;">
+          <div style="min-width: 800px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; border-bottom: 1px solid rgba(255,255,255,0.06);">
+            <span style="font-size: 15px; font-weight: 700;">Bill run schedules</span>
+            <span style="font-size: 12px; color: #5B6472;">{{ scheduleCount }}</span>
+          </div>
+          <sc-for list="{{ schedules }}" as="sc" hint-placeholder-count="4">
+            <div>
+              <sc-if value="{{ sc.notEditing }}" hint-placeholder-val="{{ true }}">
+                <div style="display: grid; grid-template-columns: 1.2fr 1.2fr 1.2fr 150px 100px 160px; gap: 12px; padding: 14px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); align-items: center;">
+                  <div style="display: flex; flex-direction: column; gap: 2px;">
+                    <span style="font-size: 14px; font-weight: 600;">{{ sc.name }}</span>
+                    <span style="font-size: 12px; font-family: 'JetBrains Mono', monospace; color: #5B6472;">{{ sc.cadence }}</span>
+                  </div>
+                  <span style="font-size: 12px; color: #9AA3B2;">{{ sc.scope }}</span>
+                  <span style="font-size: 12px; font-family: 'JetBrains Mono', monospace; color: #9AA3B2;">Next: {{ sc.next }}</span>
+                  <span style="font-size: 12px; color: #5B6472;">{{ sc.lastResult }}</span>
+                  <div style="text-align: center;"><x-import component-from-global-scope="VaseSignDesignSystem_f44fb7.StatusBadge" status="{{ sc.status }}" hint-size="auto,24px">{{ sc.statusLabel }}</x-import></div>
+                  <div style="display: flex; justify-content: flex-end; gap: 12px;">
+                    <button onClick="{{ sc.edit }}" style="border: none; background: none; cursor: pointer; padding: 0; font-family: inherit; font-size: 13px; font-weight: 600; color: #C8A45C;">Edit</button>
+                    <button onClick="{{ sc.act }}" style="border: none; background: none; cursor: pointer; padding: 0; font-family: inherit; font-size: 13px; font-weight: 600; color: #9AA3B2;">{{ sc.actLabel }}</button>
+                    <button onClick="{{ sc.del }}" style="border: none; background: none; cursor: pointer; padding: 0; font-family: inherit; font-size: 13px; font-weight: 600; color: #D9534F;">Delete</button>
+                  </div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ sc.isEditing }}" hint-placeholder-val="{{ false }}">
+                <div style="padding: 18px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); background: #0B1220; display: flex; flex-direction: column; gap: 14px;">
+                  <div style="display: grid; grid-template-columns: 1.2fr 1.2fr 1.2fr 1fr; gap: 12px;">
+                    <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Schedule name
+                      <input value="{{ schName }}" onChange="{{ onSchName }}" style="background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: inherit; font-size: 13px; font-weight: 500; letter-spacing: normal; text-transform: none;">
+                    </label>
+                    <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Cadence
+                      <input value="{{ schCadence }}" onChange="{{ onSchCadence }}" placeholder="e.g. Monthly on the 13th, 06:00 SAST" style="background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: normal; text-transform: none;">
+                    </label>
+                    <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Scope
+                      <input value="{{ schScope }}" onChange="{{ onSchScope }}" style="background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: inherit; font-size: 13px; letter-spacing: normal; text-transform: none;">
+                    </label>
+                    <label style="display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6472;">Next run
+                      <input value="{{ schNext }}" onChange="{{ onSchNext }}" placeholder="13 Sep 2026 06:00" style="background: #111A2E; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 12px; color: #F5F6FA; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: normal; text-transform: none;">
+                    </label>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <button onClick="{{ saveSchedule }}" style="border: none; cursor: pointer; padding: 9px 18px; border-radius: 10px; background: linear-gradient(180deg, #D4B270, #C8A45C); color: #0B1220; font-family: inherit; font-size: 13px; font-weight: 700;">Save schedule</button>
+                    <button onClick="{{ cancelSchedule }}" style="border: 1px solid rgba(255,255,255,0.12); cursor: pointer; padding: 8px 18px; border-radius: 10px; background: transparent; color: #F5F6FA; font-family: inherit; font-size: 13px; font-weight: 600;">Cancel</button>
+                    <span style="font-size: 12px; color: #5B6472;">Runs are leased and keyed on cycle id — overlapping schedules can never double-bill the same cycle.</span>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+          <div style="padding: 14px 24px; background: #0B1220; font-size: 12px; color: #5B6472;">Paused schedules skip their runs but keep their place — resuming picks up from the next occurrence, and missed cycles are swept into the next run.</div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+              <span style="font-size: 15px; font-weight: 700;">Recurring billing engine</span>
+              <x-import component-from-global-scope="VaseSignDesignSystem_f44fb7.StatusBadge" status="signed" hint-size="auto,24px">Healthy</x-import>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span style="color: #9AA3B2;">Schedule</span><span style="font-weight: 600;">Hourly cron · leased runs</span></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span style="color: #9AA3B2;">Last run</span><span style="font-family: 'JetBrains Mono', monospace;">04 Sep 2026 09:00 · 41s</span></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span style="color: #9AA3B2;">Lease</span><span style="font-weight: 600;">Single holder — concurrent runs can't double-bill</span></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px;"><span style="color: #9AA3B2;">Idempotency</span><span style="font-weight: 600;">Wallet debits keyed on cycle id — retries can't charge twice</span></div>
+            </div>
+          </div>
+          <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+              <span style="font-size: 15px; font-weight: 700;">Revenue assurance · Sep</span>
+              <x-import component-from-global-scope="VaseSignDesignSystem_f44fb7.StatusBadge" status="signed" hint-size="auto,24px">No leakage</x-import>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span style="color: #9AA3B2;">Expected charges</span><span style="font-family: 'JetBrains Mono', monospace;">R 131,208.00</span></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span style="color: #9AA3B2;">Intentional discounts</span><span style="font-family: 'JetBrains Mono', monospace;">− R 6,120.00</span></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span style="color: #9AA3B2;">Charged</span><span style="font-family: 'JetBrains Mono', monospace;">R 125,088.00</span></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px;"><span style="color: #9AA3B2; font-weight: 700;">Leakage</span><span style="font-family: 'JetBrains Mono', monospace; color: #3FB68B; font-weight: 700;">R 0.00</span></div>
+            </div>
+            <div style="font-size: 12px; color: #5B6472;">Every chargeable event records what <em>should</em> have been charged beside what was. Leakage = expected − discount − charged, so an intentional discount is correctly not leakage.</div>
+          </div>
+        </div>
+        <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden;">
+          <div style="display: grid; grid-template-columns: 170px 1fr 130px 130px 110px; gap: 12px; padding: 12px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6472;">
+            <span>Run</span><span>Cycle id</span><span style="text-align: right;">Wallets debited</span><span style="text-align: right;">Charged</span><span style="text-align: center;">Result</span>
+          </div>
+          <sc-for list="{{ runs }}" as="r" hint-placeholder-count="4">
+            <div style="display: grid; grid-template-columns: 170px 1fr 130px 130px 110px; gap: 12px; padding: 13px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); align-items: center;">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA3B2;">{{ r.at }}</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6472;">{{ r.cycle }}</span>
+              <span style="text-align: right; font-size: 13px;">{{ r.wallets }}</span>
+              <span style="text-align: right; font-size: 13px; font-weight: 600;">{{ r.charged }}</span>
+              <div style="text-align: center;"><x-import component-from-global-scope="VaseSignDesignSystem_f44fb7.StatusBadge" status="{{ r.status }}" hint-size="auto,24px">{{ r.statusLabel }}</x-import></div>
+            </div>
+          </sc-for>
+          <div style="padding: 14px 24px; background: #0B1220; font-size: 12px; color: #5B6472;">A timed-out run releases its lease and the retry re-processes the same cycle id — already-debited wallets are skipped, never double-billed.</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isTax }}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="font-size: 15px; font-weight: 700;">Tax configuration</div>
+          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span style="color: #9AA3B2;">VAT rate (ZA)</span><span style="font-weight: 600;">15% <span style="color: #5B6472; font-weight: 400;">· since 1 Apr 2018</span></span></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span style="color: #9AA3B2;">Tax number</span><span style="font-family: 'JetBrains Mono', monospace;">9126847301</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span style="color: #9AA3B2;">Prices entered as</span><span style="font-weight: 600;">VAT-exclusive</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px;"><span style="color: #9AA3B2;">Zero-rated exports</span><span style="font-weight: 600;">Enabled for non-ZA workspaces</span></div>
+          </div>
+        </div>
+        <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="font-size: 15px; font-weight: 700;">Invoice defaults</div>
+          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span style="color: #9AA3B2;">Numbering</span><span style="font-family: 'JetBrains Mono', monospace;">INV-{YYYY}-{MMDD}</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span style="color: #9AA3B2;">Payment terms</span><span style="font-weight: 600;">30 days</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span style="color: #9AA3B2;">Dunning</span><span style="font-weight: 600;">Reminders at due, +7, +14 · suspend at +30</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px;"><span style="color: #9AA3B2;">Statement cycle</span><span style="font-weight: 600;">Monthly, on the 13th</span></div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isIntegrations }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">
+          <div style="width: 48px; height: 48px; border-radius: 12px; background: #2CA01C; display: flex; align-items: center; justify-content: center; font-family: Fraunces, serif; font-size: 24px; font-weight: 700; color: #FFFFFF; flex: none;">qb</div>
+          <div style="display: flex; flex-direction: column; gap: 4px; flex: 2 1 260px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="font-size: 16px; font-weight: 700;">QuickBooks Online</span>
+              <x-import component-from-global-scope="VaseSignDesignSystem_f44fb7.StatusBadge" status="{{ qbStatus }}" hint-size="auto,24px">{{ qbStatusLabel }}</x-import>
+            </div>
+            <span style="font-size: 13px; color: #9AA3B2;">{{ qbNote }}</span>
+            <span style="font-size: 12px; font-family: 'JetBrains Mono', monospace; color: #5B6472;">{{ qbMeta }}</span>
+          </div>
+          <div style="display: flex; gap: 10px; margin-left: auto;">
+            <sc-if value="{{ qbConnected }}" hint-placeholder-val="{{ true }}">
+              <x-import component-from-global-scope="VaseSignDesignSystem_f44fb7.Button" variant="secondary" size="md" onClick="{{ qbSync }}" hint-size="auto,40px">{{ qbSyncLabel }}</x-import>
+              <x-import component-from-global-scope="VaseSignDesignSystem_f44fb7.Button" variant="ghost" size="md" onClick="{{ qbDisconnect }}" hint-size="auto,40px">Disconnect</x-import>
+            </sc-if>
+            <sc-if value="{{ qbDisconnected }}" hint-placeholder-val="{{ false }}">
+              <x-import component-from-global-scope="VaseSignDesignSystem_f44fb7.Button" variant="primary" size="md" onClick="{{ qbConnect }}" hint-size="auto,40px">Connect to QuickBooks</x-import>
+            </sc-if>
+          </div>
+        </div>
+        <sc-if value="{{ qbConnected }}" hint-placeholder-val="{{ true }}">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px;">
+              <div style="font-size: 15px; font-weight: 700;">What syncs</div>
+              <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+                <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span style="color: #9AA3B2;">Invoices</span><span style="font-weight: 600;">Pushed on issue — number, lines, VAT, PDF link</span></div>
+                <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span style="color: #9AA3B2;">Payments</span><span style="font-weight: 600;">Pushed on reconciliation, matched to invoice</span></div>
+                <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span style="color: #9AA3B2;">Customers</span><span style="font-weight: 600;">Workspaces map to QuickBooks customers</span></div>
+                <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span style="color: #9AA3B2;">Credit notes</span><span style="font-weight: 600;">Pushed when credits are applied</span></div>
+                <div style="display: flex; justify-content: space-between; gap: 12px;"><span style="color: #9AA3B2;">Direction</span><span style="font-weight: 600;">One-way, VaseSign → QuickBooks. VaseSign stays the source of truth.</span></div>
+              </div>
+            </div>
+            <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px;">
+              <div style="font-size: 15px; font-weight: 700;">Account &amp; tax mapping</div>
+              <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+                <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span style="color: #9AA3B2;">Plans (PLAN-*)</span><span style="font-family: 'JetBrains Mono', monospace;">4000 · Subscription revenue</span></div>
+                <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span style="color: #9AA3B2;">Modules (MOD-*)</span><span style="font-family: 'JetBrains Mono', monospace;">4010 · Feature Shop revenue</span></div>
+                <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span style="color: #9AA3B2;">Once-off (usage:*)</span><span style="font-family: 'JetBrains Mono', monospace;">4020 · Usage revenue</span></div>
+                <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06);"><span style="color: #9AA3B2;">Discounts</span><span style="font-family: 'JetBrains Mono', monospace;">4900 · Discounts given (contra)</span></div>
+                <div style="display: flex; justify-content: space-between; gap: 12px;"><span style="color: #9AA3B2;">VAT 15% (ZA)</span><span style="font-family: 'JetBrains Mono', monospace;">QB tax code: VAT-STD-ZA</span></div>
+              </div>
+              <a href="#" style="font-size: 13px; font-weight: 600;">Edit mappings</a>
+            </div>
+          </div>
+          <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden;">
+            <div style="display: grid; grid-template-columns: 170px 1fr 150px 110px; gap: 12px; padding: 12px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6472;">
+              <span>Sync</span><span>Pushed</span><span style="text-align: right;">Amount</span><span style="text-align: center;">Result</span>
+            </div>
+            <sc-for list="{{ qbLog }}" as="q" hint-placeholder-count="4">
+              <div style="display: grid; grid-template-columns: 170px 1fr 150px 110px; gap: 12px; padding: 13px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); align-items: center;">
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA3B2;">{{ q.at }}</span>
+                <span style="font-size: 13px;">{{ q.what }}</span>
+                <span style="text-align: right; font-size: 13px; font-family: 'JetBrains Mono', monospace; color: #9AA3B2;">{{ q.amount }}</span>
+                <div style="text-align: center;"><x-import component-from-global-scope="VaseSignDesignSystem_f44fb7.StatusBadge" status="{{ q.status }}" hint-size="auto,24px">{{ q.statusLabel }}</x-import></div>
+              </div>
+            </sc-for>
+            <div style="padding: 14px 24px; background: #0B1220; font-size: 12px; color: #5B6472;">Pushes are idempotent — keyed on invoice number and cycle id, so a retried sync never duplicates entries in QuickBooks. Failures queue and retry automatically for 72 hours.</div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isAudit }}" hint-placeholder-val="{{ false }}">
+      <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden;">
+        <sc-for list="{{ audit }}" as="e" hint-placeholder-count="6">
+          <div style="display: grid; grid-template-columns: 170px 1fr 180px; gap: 16px; padding: 14px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); align-items: center;">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6472;">{{ e.at }}</span>
+            <div style="display: flex; flex-direction: column; gap: 2px;">
+              <span style="font-size: 13px; font-weight: 600;">{{ e.what }}</span>
+              <span style="font-size: 12px; color: #9AA3B2;">{{ e.detail }}</span>
+            </div>
+            <span style="font-size: 12px; color: #9AA3B2; text-align: right;">{{ e.who }}</span>
+          </div>
+        </sc-for>
+        <div style="padding: 14px 24px; background: #0B1220; font-size: 12px; color: #5B6472;">Every pricing, campaign and discount change is recorded immutably with actor, timestamp and before/after values.</div>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;environment&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;production&quot;,&quot;options&quot;:[&quot;production&quot;,&quot;sandbox&quot;],&quot;tsType&quot;:&quot;'production' | 'sandbox'&quot;,&quot;section&quot;:&quot;Scenario&quot;}}">
+class Component extends DCLogic {
+  state = {
+    section: 'pricing', editId: null, form: {}, cEditId: null, cForm: {}, dEditId: null, dForm: {}, qb: 'connected', qbSynced: false,
+    codes: [
+      { id: 'd1', code: 'SIGNFREE90', benefit: '90-day Pro trial extension', note: 'Sales-assisted onboarding', applies: 'VaseSign Pro', usage: '210 / 500', expires: '31 Dec 2026', statusLabel: 'Active' },
+      { id: 'd2', code: 'LPC2026', benefit: 'R 100 off once-off packs', note: 'Legal Practice Council members', applies: 'Once-off packs', usage: '34 / ∞', expires: '30 Sep 2026', statusLabel: 'Active' },
+      { id: 'd3', code: 'MOKOENA15', benefit: '15% recurring discount', note: 'Retention offer · duration_cycles: 6', applies: 'Mokoena & Associates', usage: '1 / 1', expires: 'No expiry', statusLabel: 'Active' },
+      { id: 'd4', code: 'WINTER25', benefit: '25% off first invoice', note: 'Winter acquisition push', applies: 'All plans', usage: '188 / 200', expires: '31 Jul 2026', statusLabel: 'Expired' },
+    ],
+    campaigns: [
+      { id: 'c1', name: 'Spring launch — Feature Shop', offer: "20% off all modules · duration_cycles: 3, from each workspace's redemption date", audience: 'All paying workspaces', caps: 'Caps: 500/campaign · 200/code · 1/workspace', window: '1 Sep – 30 Sep 2026', progress: '13%', progressNote: 'Day 4 of 30', redemptions: '86', value: 'R 4,290', statusLabel: 'Active' },
+      { id: 'c2', name: 'Black Friday 2026', offer: '40% off Pro · duration_cycles: 3', audience: 'New workspaces only', caps: 'Caps: 1,000/campaign · 1/workspace', window: '23 Nov – 30 Nov 2026', progress: '0%', progressNote: 'Starts in 80 days', redemptions: '—', value: 'R 0', statusLabel: 'Scheduled' },
+      { id: 'c3', name: 'Law-firm onboarding', offer: '100% off Bid Submission Module · duration_cycles: 3', audience: 'LPC-registered firms', caps: 'Caps: 250/campaign · 1/workspace', window: '1 Jun – 31 Aug 2026', progress: '100%', progressNote: 'Ended 4 days ago', redemptions: '141', value: 'R 37,670', statusLabel: 'Ended' },
+      { id: 'c4', name: 'Autumn KYC bundle promo', offer: 'R 50 off KYC bundle · duration_cycles: 1', audience: 'Business plan workspaces', caps: 'Caps: 300/campaign · 1/workspace', window: '1 Apr – 31 May 2026', progress: '100%', progressNote: 'Archived — history and redemptions retained', redemptions: '92', value: 'R 4,600', statusLabel: 'Archived' },
+    ],
+    segFilter: 'All',
+    products: [
+      { id: 'p1', name: 'VaseSign Free', sku: 'PLAN-FREE', type: 'Plan', segment: 'Individual', monthly: 'R 0', annual: '—', effective: '1 Jan 2025', status: 'signed', statusLabel: 'Live', pending: false },
+      { id: 'p0', name: 'VaseSign Individual', sku: 'PLAN-IND', type: 'Plan', segment: 'Individual', monthly: 'R 99', annual: 'R 990', effective: '1 Feb 2026', status: 'signed', statusLabel: 'Live', pending: false },
+      { id: 'p2', name: 'VaseSign Pro', sku: 'PLAN-PRO', type: 'Plan', segment: 'Business', monthly: 'R 299', annual: 'R 2,990', effective: '1 Feb 2026', status: 'signed', statusLabel: 'Live', pending: false },
+      { id: 'p3', name: 'VaseSign Business', sku: 'PLAN-BUS', type: 'Plan', segment: 'Business', monthly: 'R 799', annual: 'R 7,990', effective: '1 Feb 2026', status: 'signed', statusLabel: 'Live', pending: false },
+      { id: 'p9', name: 'VaseSign Enterprise', sku: 'PLAN-ENT', type: 'Plan', segment: 'Enterprise', monthly: 'Custom', annual: 'Custom', effective: '1 Feb 2026', status: 'signed', statusLabel: 'Live', pending: true, pendingNote: '✦ Priced per agreement — manage under Enterprise agreements' },
+      { id: 'p4', name: 'Bid Submission Module', sku: 'MOD-BID', type: 'Module', segment: 'Business', monthly: 'R 89', annual: 'R 890', effective: '15 Mar 2026', status: 'signed', statusLabel: 'Live', pending: false },
+      { id: 'p5', name: 'Rafiki AI', sku: 'MOD-RAFIKI', type: 'Module', segment: 'Business', monthly: 'R 149', annual: 'R 1,490', effective: '15 Jul 2026', status: 'signed', statusLabel: 'Live', pending: true, pendingNote: '⏱ Scheduled — v2: R 169 effective 1 Oct 2026 — takes over automatically, Sep invoices stay on v1 · approved by N. Botha' },
+      { id: 'p6', name: 'KYC verification bundle', sku: 'MOD-KYC', type: 'Module', segment: 'Enterprise', monthly: 'R 199', annual: 'R 1,990', effective: '—', status: 'draft', statusLabel: 'Draft', pending: false },
+      { id: 'p7', name: 'Advanced OTP pack', sku: 'usage:otp · once_off', type: 'Once-off', segment: 'All segments', monthly: 'R 29', annual: '—', effective: '1 Jun 2026', status: 'signed', statusLabel: 'Live', pending: false },
+      { id: 'p8', name: 'Bulk send credits', sku: 'usage:envelopes · once_off', type: 'Once-off', segment: 'All segments', monthly: 'R 29', annual: '—', effective: '1 Jun 2026', status: 'signed', statusLabel: 'Live', pending: false },
+    ],
+    gEditId: null, gForm: {}, schEditId: null, schForm: {}, runProg: null,
+    schedules: [
+      { id: 's1', name: 'Monthly subscriptions', cadence: 'Monthly on the 13th, 06:00 SAST', scope: 'Individual & Business workspaces', next: '13 Sep 2026 06:00', lastResult: 'Last: 412 invoices, 0 errors', statusLabel: 'Active' },
+      { id: 's2', name: 'Hourly usage sweep', cadence: 'Hourly, on the hour', scope: 'Usage & once-off wallets', next: '04 Sep 2026 10:00', lastResult: 'Last: 17 debits, 0 errors', statusLabel: 'Active' },
+      { id: 's3', name: 'Enterprise anniversaries', cadence: 'Per agreement anniversary date', scope: 'Enterprise agreements', next: '1 Oct 2026 (Gauteng Property Holdings)', lastResult: 'Last: 1 annual invoice', statusLabel: 'Active' },
+      { id: 's4', name: 'Dunning reminders', cadence: 'Daily, 08:00 SAST', scope: 'Overdue invoices', next: '— (paused)', lastResult: 'Last: 6 reminders sent', statusLabel: 'Paused' },
+    ],
+    agreements: [
+      { id: 'g1', customer: 'Rand Merchant Legal Group', package: 'Enterprise plan + Bid Submission, Rafiki AI, KYC bundle · unlimited envelopes', pricing: 'Negotiated: R 14,500 / month equivalent, volume-tiered seats', ref: 'ENT-2026-004 · PO 4500128733', term: '1 Mar 2026 – 28 Feb 2027', billing: 'Invoiced annually in advance · 30-day terms', seats: '240 seats · 3 workspaces', value: 'R 174,000', status: 'signed', statusLabel: 'Active' },
+      { id: 'g2', customer: 'Gauteng Property Holdings', package: 'Enterprise plan + KYC bundle + estate workflows', pricing: 'Negotiated: R 8,200 / month, capped SMS OTP at cost', ref: 'ENT-2026-007 · PO pending', term: '1 Oct 2026 – 30 Sep 2027', billing: 'Quarterly in advance · 30-day terms', seats: '95 seats · 2 workspaces', value: 'R 98,400', status: 'info', statusLabel: 'In negotiation' },
+      { id: 'g3', customer: 'Ubuntu Health Network', package: 'Enterprise plan + Rafiki AI · POPIA data-residency addendum', pricing: 'Negotiated: R 11,900 / month, 3-year price lock', ref: 'ENT-2025-011 · PO 7700045112', term: '1 Nov 2025 – 31 Oct 2026', billing: 'Invoiced annually in advance · 45-day terms', seats: '160 seats · 4 workspaces', value: 'R 142,800', status: 'pending', statusLabel: 'Renewal due' },
+    ],
+  };
+  startEdit(p) {
+    this.setState({ editId: p.id, form: { name: p.name, sku: p.sku, segment: p.segment, monthly: p.monthly.replace(/^R\s*/, ''), annual: p.annual === '—' ? '' : p.annual.replace(/^R\s*/, ''), effective: '' } });
+  }
+  removeProduct(p) {
+    if (p.statusLabel === 'Live') {
+      this.setState(s => ({ products: s.products.map(x => x.id === p.id ? { ...x, status: 'rejected', statusLabel: 'Retired', pending: false } : x) }));
+    } else {
+      this.setState(s => ({ products: s.products.filter(x => x.id !== p.id), editId: s.editId === p.id ? null : s.editId }));
+    }
+  }
+  setForm(k) { return (e) => { const v = e.target.value; this.setState(s => ({ form: { ...s.form, [k]: v } })); }; }
+  saveEdit() {
+    this.setState(s => {
+      const f = s.form;
+      const money = (v) => v && v.trim() !== '' ? 'R ' + v.trim() : '—';
+      return {
+        editId: null,
+        products: s.products.map(x => {
+          if (x.id !== s.editId) return x;
+          const priceChanged = money(f.monthly) !== x.monthly;
+          if (x.statusLabel === 'Live' && priceChanged) {
+            return { ...x, name: f.name, sku: f.sku, segment: f.segment || x.segment, annual: money(f.annual), pending: true, pendingNote: '⏱ Scheduled — new version: ' + money(f.monthly) + ' effective ' + (f.effective || 'next cycle') + ' — takes over automatically, current invoices stay on this price · scheduled by S. Dlamini' };
+          }
+          return { ...x, name: f.name, sku: f.sku, segment: f.segment || x.segment, monthly: money(f.monthly), annual: money(f.annual), effective: f.effective || x.effective };
+        }),
+      };
+    });
+  }
+  runNow() {
+    if (this._runTimer || this.state.runProg !== null && this.state.runProg < 100) return;
+    this.setState({ runProg: 0 });
+    this._runTimer = setInterval(() => {
+      this.setState(s => {
+        const p = Math.min(100, (s.runProg ?? 0) + 3 + Math.ceil(Math.random() * 8));
+        if (p >= 100) { clearInterval(this._runTimer); this._runTimer = null; }
+        return { runProg: p };
+      });
+    }, 320);
+  }
+  componentWillUnmount() { if (this._runTimer) clearInterval(this._runTimer); }
+  startScheduleEdit(x) {
+    this.setState({ schEditId: x.id, schForm: { name: x.name, cadence: x.cadence, scope: x.scope, next: x.next } });
+  }
+  setSchForm(k) { return (e) => { const v = e.target.value; this.setState(s => ({ schForm: { ...s.schForm, [k]: v } })); }; }
+  saveSchedule() {
+    this.setState(s => ({
+      schEditId: null,
+      schedules: s.schedules.map(x => x.id === s.schEditId ? { ...x, ...s.schForm } : x),
+    }));
+  }
+  scheduleAction(x) {
+    this.setState(s => ({
+      schedules: s.schedules.map(y => y.id === x.id ? { ...y, statusLabel: y.statusLabel === 'Active' ? 'Paused' : 'Active', next: y.statusLabel === 'Active' ? '— (paused)' : 'Next occurrence' } : y),
+    }));
+  }
+  deleteSchedule(x) {
+    this.setState(s => ({ schedules: s.schedules.filter(y => y.id !== x.id), schEditId: s.schEditId === x.id ? null : s.schEditId }));
+  }
+  addSchedule() {
+    const id = 's' + Date.now();
+    const fresh = { id, name: 'New schedule', cadence: 'Monthly on the 1st, 06:00 SAST', scope: 'All workspaces', next: '1 Oct 2026 06:00', lastResult: 'Never run', statusLabel: 'Paused' };
+    this.setState(s => ({
+      schedules: [fresh, ...s.schedules],
+      schEditId: id, schForm: { name: fresh.name, cadence: fresh.cadence, scope: fresh.scope, next: fresh.next },
+    }));
+  }
+  startAgreementEdit(g) {
+    this.setState({ gEditId: g.id, gForm: { customer: g.customer, package: g.package, pricing: g.pricing, ref: g.ref, term: g.term, billing: g.billing, seats: g.seats, value: g.value } });
+  }
+  setGForm(k) { return (e) => { const v = e.target.value; this.setState(s => ({ gForm: { ...s.gForm, [k]: v } })); }; }
+  saveAgreement() {
+    this.setState(s => ({
+      gEditId: null,
+      agreements: s.agreements.map(x => x.id === s.gEditId ? { ...x, ...s.gForm } : x),
+    }));
+  }
+  agreementAction(g) {
+    this.setState(s => ({
+      agreements: s.agreements.map(x => {
+        if (x.id !== g.id) return x;
+        if (x.statusLabel === 'Active') return { ...x, statusLabel: 'Suspended' };
+        if (x.statusLabel === 'Suspended') return { ...x, statusLabel: 'Active' };
+        return { ...x, statusLabel: 'Active' };
+      }),
+    }));
+  }
+  deleteAgreement(g) {
+    this.setState(s => ({ agreements: s.agreements.filter(x => x.id !== g.id), gEditId: s.gEditId === g.id ? null : s.gEditId }));
+  }
+  addAgreement() {
+    const id = 'g' + Date.now();
+    const fresh = { id, customer: 'New enterprise customer', package: 'Enterprise plan + modules', pricing: 'Negotiated: R — / month', ref: 'ENT-2026-0XX · PO pending', term: 'Start – end dates', billing: 'Invoiced annually in advance · 30-day terms', seats: '— seats · — workspaces', value: 'R —', statusLabel: 'In negotiation' };
+    this.setState(s => ({
+      agreements: [fresh, ...s.agreements],
+      gEditId: id, gForm: { customer: fresh.customer, package: fresh.package, pricing: fresh.pricing, ref: fresh.ref, term: fresh.term, billing: fresh.billing, seats: fresh.seats, value: fresh.value },
+    }));
+  }
+  startCodeEdit(d) {
+    this.setState({ dEditId: d.id, dForm: { code: d.code, benefit: d.benefit, note: d.note, applies: d.applies, usage: d.usage, expires: d.expires } });
+  }
+  setDForm(k) { return (e) => { const v = e.target.value; this.setState(s => ({ dForm: { ...s.dForm, [k]: v } })); }; }
+  saveCode() {
+    this.setState(s => ({
+      dEditId: null,
+      codes: s.codes.map(x => x.id === s.dEditId ? { ...x, ...s.dForm, code: (s.dForm.code || '').toUpperCase() } : x),
+    }));
+  }
+  codeAction(d) {
+    this.setState(s => ({
+      codes: s.codes.map(x => {
+        if (x.id !== d.id) return x;
+        if (x.statusLabel === 'Active') return { ...x, statusLabel: 'Paused' };
+        if (x.statusLabel === 'Paused') return { ...x, statusLabel: 'Active' };
+        return x;
+      }),
+    }));
+  }
+  deleteCode(d) {
+    this.setState(s => ({ codes: s.codes.filter(x => x.id !== d.id), dEditId: s.dEditId === d.id ? null : s.dEditId }));
+  }
+  addCode() {
+    const id = 'd' + Date.now();
+    const fresh = { id, code: 'NEWCODE', benefit: 'Describe the benefit', note: 'duration_cycles: 1', applies: 'All plans', usage: '0 / 100', expires: 'No expiry', statusLabel: 'Active' };
+    this.setState(s => ({
+      codes: [fresh, ...s.codes],
+      dEditId: id, dForm: { code: fresh.code, benefit: fresh.benefit, note: fresh.note, applies: fresh.applies, usage: fresh.usage, expires: fresh.expires },
+    }));
+  }
+  startCampaignEdit(c) {
+    this.setState({ cEditId: c.id, cForm: { name: c.name, offer: c.offer, audience: c.audience, window: c.window, caps: c.caps } });
+  }
+  setCForm(k) { return (e) => { const v = e.target.value; this.setState(s => ({ cForm: { ...s.cForm, [k]: v } })); }; }
+  saveCampaign() {
+    this.setState(s => ({
+      cEditId: null,
+      campaigns: s.campaigns.map(x => x.id === s.cEditId ? { ...x, ...s.cForm } : x),
+    }));
+  }
+  campaignAction(c) {
+    this.setState(s => ({
+      campaigns: s.campaigns.flatMap(x => {
+        if (x.id !== c.id) return [x];
+        if (x.statusLabel === 'Active') return [{ ...x, statusLabel: 'Ended', progressNote: 'Ended early by S. Dlamini' }];
+        if (x.statusLabel === 'Scheduled') return [];
+        if (x.statusLabel === 'Ended') return [{ ...x, statusLabel: 'Archived', progressNote: 'Archived — history and redemptions retained' }];
+        return [{ ...x, statusLabel: 'Active', progressNote: 'Reactivated — running again' }];
+      }),
+    }));
+  }
+  deleteCampaign(c) {
+    this.setState(s => ({ campaigns: s.campaigns.filter(x => x.id !== c.id), cEditId: s.cEditId === c.id ? null : s.cEditId }));
+  }
+  addCampaign() {
+    const id = 'c' + Date.now();
+    const fresh = { id, name: 'New campaign', offer: 'Describe the offer · duration_cycles: 3', audience: 'All paying workspaces', caps: 'Caps: —/campaign · —/code · 1/workspace', window: 'Start – end dates', progress: '0%', progressNote: 'Not yet started', redemptions: '—', value: 'R 0', statusLabel: 'Scheduled' };
+    this.setState(s => ({
+      campaigns: [fresh, ...s.campaigns],
+      cEditId: id, cForm: { name: fresh.name, offer: fresh.offer, audience: fresh.audience, window: fresh.window, caps: fresh.caps },
+    }));
+  }
+  addProduct() {
+    const id = 'p' + Date.now();
+    this.setState(s => ({
+      products: [{ id, name: 'New product', sku: 'SKU-NEW', type: 'Module', segment: 'Business', monthly: 'R 0', annual: '—', effective: '—', status: 'draft', statusLabel: 'Draft', pending: false }, ...s.products],
+      editId: id, form: { name: 'New product', sku: 'SKU-NEW', segment: 'Business', monthly: '0', annual: '', effective: '' },
+    }));
+  }
+  runVals() {
+    const p = this.state.runProg;
+    const running = p !== null && p < 100;
+    const done = p === 100;
+    const stages = [
+      { label: '1 · Gather due cycles', at: 0 },
+      { label: '2 · Rate & apply discounts', at: 20 },
+      { label: '3 · Debit wallets', at: 45 },
+      { label: '4 · Issue invoices', at: 70 },
+      { label: '5 · Push to QuickBooks', at: 90 },
+    ];
+    const phase = p === null ? 'Idle — next scheduled run: 04 Sep 2026 10:00' : done ? 'Completed — all cycles reconciled, 0 leakage' : stages.filter(st => p >= st.at).slice(-1)[0].label.slice(4);
+    return {
+      runTitle: running ? 'Bill run in progress' : done ? 'Bill run complete' : 'On-demand bill run',
+      runSub: running ? 'Leased run · cycle id cyc_2026-09-04T09-adhoc · already-debited wallets are skipped' : done ? '412 workspaces processed · 38 invoices issued · pushed to QuickBooks' : 'Sweeps all due cycles now — safe alongside schedules; cycle-id keying prevents double-billing.',
+      runStatus: running ? 'info' : done ? 'signed' : 'draft',
+      runStatusLabel: running ? 'Running' : done ? 'Completed' : 'Idle',
+      runBtnLabel: running ? 'Running…' : done ? 'Run again' : 'Run now',
+      runBtnOpacity: running ? '0.5' : '1',
+      runNow: () => this.runNow(),
+      runPct: (p ?? 0) + '%',
+      runPhase: phase,
+      runCount: p === null ? '412 workspaces in scope' : Math.round(412 * p / 100) + ' / 412 workspaces',
+      runStages: stages.map(st => ({
+        label: st.label,
+        bg: p !== null && p >= st.at ? 'rgba(200,164,92,0.12)' : 'transparent',
+        fg: p !== null && p >= st.at ? '#C8A45C' : '#5B6472',
+      })),
+    };
+  }
+  renderVals() {
+    const s = this.state.section;
+    const env = this.props.environment ?? 'production';
+    const on = 'rgba(200,164,92,0.12)', onFg = '#C8A45C', off = 'transparent', offFg = '#9AA3B2';
+    const nav = (k) => () => this.setState({ section: k });
+    const titles = {
+      pricing: ['Pricing catalogue', 'Plans, modules and once-off packs across the Feature Shop. All prices excl. VAT.', 'New product'],
+      campaigns: ['Campaigns', 'Time-boxed promotions with windows, audiences and redemption tracking.', 'New campaign'],
+      discounts: ['Discount codes', 'Percentage, fixed and trial-extension codes with usage limits.', 'New code'],
+      runs: ['Billing runs & assurance', 'Schedules, live run progress, engine health and expected-vs-charged reconciliation.', 'New schedule'],
+      enterprise: ['Enterprise agreements', 'Custom pricing and packages negotiated per enterprise customer — these override the catalogue.', 'New agreement'],
+      integrations: ['Integrations', 'Connect billing to your accounting stack. VaseSign remains the source of truth.', 'Add integration'],
+      tax: ['Tax & invoicing', 'VAT treatment, invoice numbering, terms and dunning rules.', 'Edit settings'],
+      audit: ['Audit log', 'Immutable record of every billing configuration change.', 'Export log'],
+    };
+    return {
+      isSandbox: env === 'sandbox',
+      isPricing: s === 'pricing', isCampaigns: s === 'campaigns', isDiscounts: s === 'discounts', isTax: s === 'tax', isAudit: s === 'audit', isRuns: s === 'runs', isIntegrations: s === 'integrations', isEnterprise: s === 'enterprise',
+      navIntegrations: nav('integrations'), navEnterprise: nav('enterprise'),
+      bgEnterprise: s === 'enterprise' ? on : off, fgEnterprise: s === 'enterprise' ? onFg : offFg,
+      segChips: ['All', 'Individual', 'Business', 'Enterprise'].map(label => ({
+        label,
+        pick: () => this.setState({ segFilter: label }),
+        bg: this.state.segFilter === label ? 'rgba(200,164,92,0.12)' : 'transparent',
+        fg: this.state.segFilter === label ? '#C8A45C' : '#9AA3B2',
+      })),
+      agreements: this.state.agreements.map(g => ({
+        ...g,
+        isEditing: this.state.gEditId === g.id,
+        notEditing: this.state.gEditId !== g.id,
+        isSuspended: g.statusLabel === 'Suspended',
+        edit: () => this.startAgreementEdit(g),
+        act: () => this.agreementAction(g),
+        actLabel: g.statusLabel === 'Active' ? 'Suspend' : g.statusLabel === 'Suspended' ? 'Resume' : g.statusLabel === 'In negotiation' ? 'Activate' : 'Renew',
+        del: () => this.deleteAgreement(g),
+        status: g.statusLabel === 'Active' ? 'signed' : g.statusLabel === 'In negotiation' ? 'info' : g.statusLabel === 'Renewal due' ? 'pending' : 'rejected',
+      })),
+      gCustomer: this.state.gForm.customer ?? '', gPackage: this.state.gForm.package ?? '', gPricing: this.state.gForm.pricing ?? '', gRef: this.state.gForm.ref ?? '', gTerm: this.state.gForm.term ?? '', gBilling: this.state.gForm.billing ?? '', gSeats: this.state.gForm.seats ?? '', gValue: this.state.gForm.value ?? '',
+      onGCustomer: this.setGForm('customer'), onGPackage: this.setGForm('package'), onGPricing: this.setGForm('pricing'), onGRef: this.setGForm('ref'), onGTerm: this.setGForm('term'), onGBilling: this.setGForm('billing'), onGSeats: this.setGForm('seats'), onGValue: this.setGForm('value'),
+      saveAgreement: () => this.saveAgreement(), cancelAgreement: () => this.setState({ gEditId: null }),
+      bgIntegrations: s === 'integrations' ? on : off, fgIntegrations: s === 'integrations' ? onFg : offFg,
+      navPricing: nav('pricing'), navCampaigns: nav('campaigns'), navDiscounts: nav('discounts'), navTax: nav('tax'), navAudit: nav('audit'), navRuns: nav('runs'),
+      bgRuns: s === 'runs' ? on : off, fgRuns: s === 'runs' ? onFg : offFg,
+      bgPricing: s === 'pricing' ? on : off, fgPricing: s === 'pricing' ? onFg : offFg,
+      bgCampaigns: s === 'campaigns' ? on : off, fgCampaigns: s === 'campaigns' ? onFg : offFg,
+      bgDiscounts: s === 'discounts' ? on : off, fgDiscounts: s === 'discounts' ? onFg : offFg,
+      bgTax: s === 'tax' ? on : off, fgTax: s === 'tax' ? onFg : offFg,
+      bgAudit: s === 'audit' ? on : off, fgAudit: s === 'audit' ? onFg : offFg,
+      sectionTitle: titles[s][0], sectionSub: titles[s][1], primaryAction: titles[s][2],
+      products: this.state.products.filter(p => this.state.segFilter === 'All' || p.segment === this.state.segFilter || p.segment === 'All segments').map(p => ({
+        ...p,
+        isEditing: this.state.editId === p.id,
+        notEditing: this.state.editId !== p.id,
+        edit: () => this.startEdit(p),
+        remove: () => this.removeProduct(p),
+        removeLabel: p.statusLabel === 'Live' ? 'Retire' : 'Delete',
+      })),
+      fName: this.state.form.name ?? '', fSku: this.state.form.sku ?? '', fMonthly: this.state.form.monthly ?? '', fAnnual: this.state.form.annual ?? '', fEffective: this.state.form.effective ?? '', fSegment: this.state.form.segment ?? 'Business',
+      onFName: this.setForm('name'), onFSku: this.setForm('sku'), onFMonthly: this.setForm('monthly'), onFAnnual: this.setForm('annual'), onFEffective: this.setForm('effective'), onFSegment: this.setForm('segment'),
+      saveEdit: () => this.saveEdit(), cancelEdit: () => this.setState({ editId: null }),
+      saveLabel: (this.state.products.find(x => x.id === this.state.editId) || {}).statusLabel === 'Live' ? 'Schedule change' : 'Save',
+      saveHint: (this.state.products.find(x => x.id === this.state.editId) || {}).statusLabel === 'Live' ? 'This product is live — a price change is versioned and takes effect from the date you set; issued invoices are never modified.' : 'Draft products apply changes immediately.',
+      primaryClick: () => { if (s === 'pricing') this.addProduct(); if (s === 'campaigns') this.addCampaign(); if (s === 'discounts') this.addCode(); if (s === 'enterprise') this.addAgreement(); if (s === 'runs') this.addSchedule(); },
+      ...this.runVals(),
+      schedules: this.state.schedules.map(x => ({
+        ...x,
+        isEditing: this.state.schEditId === x.id,
+        notEditing: this.state.schEditId !== x.id,
+        edit: () => this.startScheduleEdit(x),
+        act: () => this.scheduleAction(x),
+        actLabel: x.statusLabel === 'Active' ? 'Pause' : 'Resume',
+        del: () => this.deleteSchedule(x),
+        status: x.statusLabel === 'Active' ? 'signed' : 'pending',
+      })),
+      scheduleCount: this.state.schedules.length + ' schedules · leased, cycle-id keyed',
+      schName: this.state.schForm.name ?? '', schCadence: this.state.schForm.cadence ?? '', schScope: this.state.schForm.scope ?? '', schNext: this.state.schForm.next ?? '',
+      onSchName: this.setSchForm('name'), onSchCadence: this.setSchForm('cadence'), onSchScope: this.setSchForm('scope'), onSchNext: this.setSchForm('next'),
+      saveSchedule: () => this.saveSchedule(), cancelSchedule: () => this.setState({ schEditId: null }),
+      qbConnected: this.state.qb === 'connected', qbDisconnected: this.state.qb !== 'connected',
+      qbStatus: this.state.qb === 'connected' ? 'signed' : 'draft',
+      qbStatusLabel: this.state.qb === 'connected' ? 'Connected' : 'Not connected',
+      qbNote: this.state.qb === 'connected' ? 'Invoices, payments, customers and credit notes push automatically to your QuickBooks company.' : 'Authorise VaseSign to push invoices, payments and customers into your QuickBooks company.',
+      qbMeta: this.state.qb === 'connected' ? 'Company: Vase Digital Trust (PTY) Ltd · realm 9130357849 · Last sync 04 Sep 2026 09:02' : 'OAuth 2.0 · read/write to invoices, payments, customers only',
+      qbConnect: () => this.setState({ qb: 'connected' }),
+      qbDisconnect: () => this.setState({ qb: 'disconnected' }),
+      qbSync: () => this.setState({ qbSynced: true }),
+      qbSyncLabel: this.state.qbSynced ? 'Synced ✓' : 'Sync now',
+      qbLog: [
+        { at: '04 Sep 26 09:02', what: '17 payments matched to invoices', amount: 'R 4,832.05', status: 'signed', statusLabel: 'Pushed' },
+        { at: '20 Aug 26 09:15', what: 'Invoice run — 412 invoices incl. INV-2026-0820', amount: 'R 131,208.00', status: 'signed', statusLabel: 'Pushed' },
+        { at: '18 Aug 26 14:40', what: 'Credit note — referral credit, Mokoena & Associates', amount: '− R 120.00', status: 'signed', statusLabel: 'Pushed' },
+        { at: '13 Aug 26 09:01', what: 'Invoice INV-2026-0813 — VAT code missing on line 3', amount: 'R 617.55', status: 'pending', statusLabel: 'Retried' },
+      ],
+      runs: [
+        { at: '04 Sep 26 09:00', cycle: 'cyc_2026-09-04T09', wallets: '17', charged: 'R 4,832.05', status: 'signed', statusLabel: 'Complete' },
+        { at: '04 Sep 26 08:00', cycle: 'cyc_2026-09-04T08', wallets: '9', charged: 'R 2,417.90', status: 'signed', statusLabel: 'Complete' },
+        { at: '04 Sep 26 07:00', cycle: 'cyc_2026-09-04T07', wallets: '12', charged: 'R 3,105.60', status: 'signed', statusLabel: 'Complete' },
+        { at: '04 Sep 26 06:00', cycle: 'cyc_2026-09-04T06', wallets: '14 (3 retried, 0 double-billed)', charged: 'R 3,988.45', status: 'info', statusLabel: 'Retried' },
+      ],
+      campaigns: this.state.campaigns.map(c => {
+        const st = c.statusLabel;
+        return {
+          ...c,
+          isEditing: this.state.cEditId === c.id,
+          notEditing: this.state.cEditId !== c.id,
+          edit: () => this.startCampaignEdit(c),
+          canEdit: st !== 'Archived',
+          act: () => this.campaignAction(c),
+          actLabel: st === 'Active' ? 'End early' : st === 'Scheduled' ? 'Delete' : st === 'Ended' ? 'Archive' : 'Reactivate',
+          hasAct2: st === 'Archived',
+          act2: () => this.deleteCampaign(c),
+          act2Label: 'Delete',
+          barColor: st === 'Active' ? 'linear-gradient(90deg, #D4B270, #C8A45C)' : st === 'Scheduled' ? '#3B4A6B' : '#5B6472',
+          status: st === 'Active' ? 'signed' : st === 'Scheduled' ? 'info' : st === 'Ended' ? 'pending' : 'draft',
+        };
+      }),
+      cName: this.state.cForm.name ?? '', cOffer: this.state.cForm.offer ?? '', cAudience: this.state.cForm.audience ?? '', cWindow: this.state.cForm.window ?? '', cCaps: this.state.cForm.caps ?? '',
+      onCName: this.setCForm('name'), onCOffer: this.setCForm('offer'), onCAudience: this.setCForm('audience'), onCWindow: this.setCForm('window'), onCCaps: this.setCForm('caps'),
+      saveCampaign: () => this.saveCampaign(), cancelCampaign: () => this.setState({ cEditId: null }),
+      codes: this.state.codes.map(d => ({
+        ...d,
+        isEditing: this.state.dEditId === d.id,
+        notEditing: this.state.dEditId !== d.id,
+        edit: () => this.startCodeEdit(d),
+        act: () => this.codeAction(d),
+        actLabel: d.statusLabel === 'Active' ? 'Pause' : d.statusLabel === 'Paused' ? 'Resume' : '',
+        hasAct: d.statusLabel !== 'Expired',
+        del: () => this.deleteCode(d),
+        status: d.statusLabel === 'Active' ? 'signed' : d.statusLabel === 'Paused' ? 'pending' : 'draft',
+      })),
+      dCode: this.state.dForm.code ?? '', dBenefit: this.state.dForm.benefit ?? '', dNote: this.state.dForm.note ?? '', dApplies: this.state.dForm.applies ?? '', dUsage: this.state.dForm.usage ?? '', dExpires: this.state.dForm.expires ?? '',
+      onDCode: this.setDForm('code'), onDBenefit: this.setDForm('benefit'), onDNote: this.setDForm('note'), onDApplies: this.setDForm('applies'), onDUsage: this.setDForm('usage'), onDExpires: this.setDForm('expires'),
+      saveCode: () => this.saveCode(), cancelCode: () => this.setState({ dEditId: null }),
+      audit: [
+        { at: '04 Sep 2026 08:12', what: 'Price change scheduled — Rafiki AI', detail: 'R 149 → R 169, effective 1 Oct 2026', who: 'N. Botha (approved by S. Dlamini)' },
+        { at: '01 Sep 2026 06:00', what: 'Campaign started — Spring launch', detail: '20% off modules · auto-started on schedule', who: 'System' },
+        { at: '28 Aug 2026 14:37', what: 'Discount code created — MOKOENA15', detail: '15% recurring · limited to 1 workspace', who: 'S. Dlamini' },
+        { at: '20 Aug 2026 09:02', what: 'Invoice run completed', detail: '412 invoices issued · R 131,208 incl. VAT', who: 'System' },
+        { at: '12 Aug 2026 11:45', what: 'Dunning rule changed', detail: 'Suspension moved from +21 to +30 days', who: 'S. Dlamini' },
+        { at: '01 Aug 2026 10:18', what: 'Product drafted — KYC verification bundle', detail: 'R 199 / month · pending legal review', who: 'N. Botha' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <link rel="stylesheet" href="brand-teal.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: var(--bg-canvas); }
+    a { color: var(--accent); text-decoration: none; } a:hover { color: var(--accent-hover); }
+    .ic { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+    .ic svg { width: 1em; height: 1em; display: block; }
+    .vs-scroll::-webkit-scrollbar { width: 8px; } .vs-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+    /* The panel is a DOCKED COLUMN in the page grid — it reflows content, never covers it. */
+    .rk-shell { display: grid; grid-template-columns: minmax(0,1fr) var(--rk-w, 400px); height: calc(100vh - 64px); transition: grid-template-columns .22s ease; }
+    .rk-shell.closed { grid-template-columns: minmax(0,1fr) 0px; }
+    @media (max-width: 900px) {
+      .rk-shell { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+      .rk-shell.closed { grid-template-rows: 1fr 0; }
+      .rk-panel { border-left: none !important; border-top: 1px solid var(--border-hairline); max-height: 58vh; }
+    }
+  </style>
+</helmet>
+
+<template id="__bundler_thumbnail" data-bg-color="#081228">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#081228"/>
+    <rect x="360" y="240" width="480" height="320" rx="40" fill="none" stroke="#17BFAC" stroke-width="22"/>
+    <circle cx="500" cy="400" r="26" fill="#17BFAC"/>
+    <circle cx="700" cy="400" r="26" fill="#17BFAC"/>
+    <path d="M540 200v-60h120" fill="none" stroke="#17BFAC" stroke-width="22" stroke-linecap="round"/>
+    <path d="M540 240v-40" fill="none" stroke="#17BFAC" stroke-width="22" stroke-linecap="round"/>
+    <path d="M470 640l60 60 140-150" fill="none" stroke="#D9A62E" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</template>
+
+<div class="{{ themeClass }}" style="height: 100vh; overflow: hidden; background: var(--bg-canvas); font-family: var(--font-body); display: flex; flex-direction: column;">
+  <!-- top chrome -->
+  <header style="height: 64px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; border-bottom: 1px solid var(--border-hairline); background: var(--bg-surface); gap: 12px;">
+    <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
+      <x-import component-from-global-scope="vasesign-logo" from="./vasesign-logo.js" height="32" hint-size="102px,32px"></x-import>
+      <span style="font-size: 13px; color: var(--text-tertiary); border-left: 1px solid var(--border-hairline); padding-left: 12px; white-space: nowrap;">Documents</span>
+    </div>
+    <button onclick="{{ togglePanel }}" style="height: 38px; padding: 0 14px; border-radius: 9px; cursor: pointer; font-size: 13px; font-weight: 600; border: 1px solid var(--accent); background: {{ toggleBg }}; color: var(--accent); display: flex; align-items: center; gap: 8px; white-space: nowrap; flex-shrink: 0;">
+      <span class="ic" style="font-size: 16px;">{{ botEl }}</span>{{ toggleLabel }}
+    </button>
+  </header>
+
+  <div class="rk-shell {{ shellClass }}">
+    <!-- host content (proof the panel docks rather than overlays) -->
+    <main class="vs-scroll" style="overflow-y: auto; padding: 24px; min-width: 0;">
+      <div style="max-width: 720px;">
+        <h1 style="font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--text-primary); margin: 0 0 4px;">Supplier MSA — Kgosi Logistics.pdf</h1>
+        <p style="font-size: 13px; color: var(--text-tertiary); margin: 0 0 14px;">Out for signature · 2 of 4 signed · Rafiki has read this document</p>
+
+        <!-- Advisory, non-blocking -->
+        <div style="border: 1px solid var(--border-hairline); border-left: 3px solid var(--warning); border-radius: var(--r-lg); background: var(--bg-surface); padding: 14px 16px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+            <span class="ic" style="font-size: 17px; color: var(--warning); flex-shrink: 0;">{{ alertEl }}</span>
+            <div style="min-width: 0;">
+              <div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ openCount }} review highlights — advisory only</div>
+              <div style="font-size: 12px; color: var(--text-secondary); margin-top: 1px;">These do not block signing. You may sign now, or send them to Legal Desk first.</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; flex-shrink: 0;">
+            <button onclick="{{ openLegal }}" style="height: 36px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;">Send to Legal Desk</button>
+            <button style="height: 36px; padding: 0 16px; border-radius: 9px; border: none; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;">Sign anyway</button>
+          </div>
+        </div>
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: #fff; padding: 40px 44px; min-height: 620px;">
+          <div style="font-family: var(--font-display); font-size: 17px; font-weight: 700; color: #1c1c18; margin-bottom: 18px;">MASTER SERVICES AGREEMENT</div>
+          <sc-for list="{{ docLines }}" as="l" hint-placeholder-count="14">
+            <div style="height: 9px; border-radius: 4px; background: {{ l.bg }}; width: {{ l.w }}; margin-bottom: 11px;"></div>
+          </sc-for>
+        </div>
+      </div>
+    </main>
+
+    <!-- DOCKED Rafiki panel -->
+    <aside class="rk-panel" style="border-left: 1px solid var(--border-hairline); background: var(--bg-surface); display: flex; flex-direction: column; min-width: 0; overflow: hidden;">
+      <div style="height: 58px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 14px; border-bottom: 1px solid var(--border-hairline);">
+        <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+          <div style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 9px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 17px;">{{ botEl }}</span></div>
+          <div style="min-width: 0;">
+            <div style="font-size: 14px; font-weight: 600; color: var(--text-primary);">Rafiki</div>
+            <div style="display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-tertiary);"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--success);"></span>Reading this document</div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 4px; flex-shrink: 0;">
+          <button onclick="{{ cycleWidth }}" title="Panel width" style="width: 30px; height: 30px; border: none; background: transparent; color: var(--text-tertiary); cursor: pointer; border-radius: 7px;"><span class="ic" style="font-size: 15px;">{{ widthEl }}</span></button>
+          <button onclick="{{ togglePanel }}" title="Dock away" style="width: 30px; height: 30px; border: none; background: transparent; color: var(--text-tertiary); cursor: pointer; border-radius: 7px;"><span class="ic" style="font-size: 15px;">{{ collapseEl }}</span></button>
+        </div>
+      </div>
+
+      <!-- scope chip -->
+      <div style="flex-shrink: 0; padding: 10px 14px; border-bottom: 1px solid var(--border-hairline); display: flex; align-items: center; gap: 8px;">
+        <span class="ic" style="font-size: 14px; color: var(--accent); flex-shrink: 0;">{{ fileEl }}</span>
+        <span style="font-size: 11px; color: var(--text-secondary); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Scoped to Supplier MSA — Kgosi Logistics.pdf</span>
+        <span style="font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--bg-surface-raised); color: var(--text-tertiary); flex-shrink: 0;">{{ credits }} credits</span>
+      </div>
+
+      <!-- panel tabs -->
+      <div style="flex-shrink: 0; display: flex; gap: 3px; padding: 8px 14px 0;">
+        <sc-for list="{{ panelTabs }}" as="t" hint-placeholder-count="2"><div onclick="{{ t.go }}" style="padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; color: {{ t.color }}; background: {{ t.bg }}; white-space: nowrap;">{{ t.label }}<sc-if value="{{ t.hasCount }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; margin-left: 5px; opacity: 0.8;">{{ t.count }}</span></sc-if></div></sc-for>
+      </div>
+
+      <!-- HIGHLIGHTS -->
+      <sc-if value="{{ isHighlights }}" hint-placeholder-val="{{ false }}">
+        <div class="vs-scroll" style="flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px;">
+          <sc-for list="{{ highlights }}" as="h" hint-placeholder-count="3">
+            <div style="border: 1px solid var(--border-hairline); border-left: 3px solid {{ h.color }}; border-radius: 10px; background: var(--bg-canvas); padding: 12px;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                <span style="font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: {{ h.tagBg }}; color: {{ h.color }};">{{ h.risk }}</span>
+                <span style="font-size: 11px; font-weight: 600; color: var(--text-primary); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis;">{{ h.clause }}</span>
+                <sc-if value="{{ h.published }}" hint-placeholder-val="{{ false }}"><span style="font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap;">SENT</span></sc-if>
+              </div>
+              <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.55;">{{ h.note }}</div>
+
+              <!-- user comment -->
+              <sc-if value="{{ h.editing }}" hint-placeholder-val="{{ false }}">
+                <textarea value="{{ h.draft }}" oninput="{{ h.onDraft }}" placeholder="Add your comment for Legal Desk…" style="width: 100%; box-sizing: border-box; min-height: 62px; margin-top: 10px; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--accent); background: var(--bg-surface); color: var(--text-primary); font-size: 12px; font-family: var(--font-body); line-height: 1.6; resize: vertical; outline: none;"></textarea>
+                <div style="display: flex; gap: 6px; margin-top: 8px;">
+                  <button onclick="{{ h.save }}" style="height: 30px; padding: 0 12px; border-radius: 7px; border: none; background: var(--accent); color: var(--text-on-accent); font-size: 11px; font-weight: 600; cursor: pointer;">Save</button>
+                  <button onclick="{{ h.cancel }}" style="height: 30px; padding: 0 12px; border-radius: 7px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 11px; font-weight: 600; cursor: pointer;">Cancel</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{ h.hasComment }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top: 10px; border-radius: 8px; background: var(--bg-surface-raised); padding: 9px 10px;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                    <span style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-tertiary);">Your comment</span>
+                    <div style="display: flex; gap: 2px; flex-shrink: 0;">
+                      <button onclick="{{ h.edit }}" title="Edit" style="width: 24px; height: 24px; border: none; background: transparent; color: var(--text-tertiary); cursor: pointer; border-radius: 6px;"><span class="ic" style="font-size: 13px;">{{ penEl }}</span></button>
+                      <button onclick="{{ h.del }}" title="Delete" style="width: 24px; height: 24px; border: none; background: transparent; color: var(--danger); cursor: pointer; border-radius: 6px;"><span class="ic" style="font-size: 13px;">{{ trashEl }}</span></button>
+                    </div>
+                  </div>
+                  <div style="font-size: 12px; color: var(--text-primary); line-height: 1.55; margin-top: 4px;">{{ h.comment }}</div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ h.canAdd }}" hint-placeholder-val="{{ true }}">
+                <button onclick="{{ h.edit }}" style="margin-top: 10px; height: 30px; padding: 0 12px; border-radius: 7px; border: 1px dashed var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 11px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px;"><span class="ic" style="font-size: 13px;">{{ plusEl }}</span>Add comment</button>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <div style="flex-shrink: 0; padding: 12px 14px; border-top: 1px solid var(--border-hairline);">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;">
+            <span style="font-size: 11px; color: var(--text-tertiary);">{{ selectedNote }}</span>
+          </div>
+          <button onclick="{{ publish }}" style="width: 100%; height: 40px; border: none; border-radius: 9px; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;"><span class="ic" style="font-size: 15px;">{{ scaleEl }}</span>{{ publishLabel }}</button>
+          <div style="font-size: 10px; color: var(--text-tertiary); line-height: 1.5; margin-top: 8px;">Highlights and your comments are attached to the Legal Desk request. Signing is never blocked.</div>
+        </div>
+      </sc-if>
+
+      <!-- thread -->
+      <sc-if value="{{ isChat }}" hint-placeholder-val="{{ true }}">
+      <div class="vs-scroll" style="flex: 1; overflow-y: auto; padding: 16px 14px; display: flex; flex-direction: column; gap: 14px;">
+        <sc-for list="{{ thread }}" as="m" hint-placeholder-count="4">
+          <div style="display: flex; gap: 10px; {{ m.align }}">
+            <sc-if value="{{ m.isBot }}" hint-placeholder-val="{{ true }}">
+              <div style="width: 26px; height: 26px; flex-shrink: 0; border-radius: 8px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 14px;">{{ botEl }}</span></div>
+            </sc-if>
+            <div style="max-width: 84%; min-width: 0;">
+              <div style="background: {{ m.bubbleBg }}; border: 1px solid {{ m.bubbleBorder }}; border-radius: 12px; padding: 11px 13px; font-size: 13px; color: var(--text-primary); line-height: 1.65;">{{ m.text }}</div>
+              <!-- clause citations -->
+              <sc-if value="{{ m.hasCites }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 7px;">
+                  <sc-for list="{{ m.cites }}" as="c" hint-placeholder-count="2">
+                    <div style="display: flex; align-items: flex-start; gap: 8px; border: 1px solid var(--border-hairline); border-left: 2px solid {{ c.color }}; border-radius: 8px; background: var(--bg-canvas); padding: 8px 10px; cursor: pointer;">
+                      <span style="font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: {{ c.tagBg }}; color: {{ c.color }}; flex-shrink: 0; white-space: nowrap;">{{ c.risk }}</span>
+                      <div style="min-width: 0;"><div style="font-size: 11px; font-weight: 600; color: var(--text-primary);">{{ c.clause }}</div><div style="font-size: 11px; color: var(--text-tertiary); line-height: 1.5;">{{ c.note }}</div></div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <div style="font-size: 10px; color: var(--text-tertiary); margin-top: 4px; {{ m.metaAlign }}">{{ m.meta }}</div>
+            </div>
+          </div>
+        </sc-for>
+        <sc-if value="{{ thinking }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; gap: 10px;">
+            <div style="width: 26px; height: 26px; flex-shrink: 0; border-radius: 8px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 14px;">{{ botEl }}</span></div>
+            <div style="background: var(--bg-surface-raised); border: 1px solid var(--border-hairline); border-radius: 12px; padding: 11px 13px; font-size: 13px; color: var(--text-tertiary);">Reading the agreement…</div>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- suggested actions -->
+      <div style="flex-shrink: 0; padding: 10px 14px 0; display: flex; gap: 6px; flex-wrap: wrap;">
+        <sc-for list="{{ prompts }}" as="p" hint-placeholder-count="3"><div onclick="{{ p.go }}" style="padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-secondary); font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;">{{ p.label }}</div></sc-for>
+      </div>
+
+      <!-- composer -->
+      <div style="flex-shrink: 0; padding: 12px 14px 14px; display: flex; gap: 8px; align-items: flex-end;">
+        <textarea value="{{ draft }}" oninput="{{ onDraft }}" placeholder="Ask Rafiki about this document…" style="flex: 1; min-height: 42px; max-height: 120px; box-sizing: border-box; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); resize: vertical; outline: none;"></textarea>
+        <button onclick="{{ send }}" style="width: 42px; height: 42px; flex-shrink: 0; border: none; border-radius: 10px; background: var(--accent); color: var(--text-on-accent); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 17px;">{{ sendEl }}</span></button>
+      </div>
+      <div style="flex-shrink: 0; padding: 0 14px 12px; font-size: 10px; color: var(--text-tertiary); line-height: 1.5;">Rafiki assists with review — it does not give legal advice. Verify before signing.</div>
+      </sc-if>
+    </aside>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1200, &quot;height&quot;: 860}}">
+class Component extends DCLogic {
+  state = {
+    theme: 'dark', open: true, width: 400, draft: '', extra: [], thinking: false, credits: 148,
+    tab: 'chat', editingId: null, editDraft: '',
+    hl: [
+      { id: 'h1', clause: 'Clause 6.3 — Suspension for non-payment', note: 'Supplier may suspend after 45 days with no cure period.', risk: 'HIGH', comment: '', published: false },
+      { id: 'h2', clause: 'Clause 11.2 — Limitation of liability', note: 'Cap is limited to 12 months of fees — below contract value.', risk: 'MEDIUM', comment: 'Ask them to raise the cap to the full contract value.', published: false },
+      { id: 'h3', clause: 'Clause 14.1 — Termination', note: '90-day notice for convenience; our standard is 30 days.', risk: 'LOW', comment: '', published: false },
+    ],
+  };
+
+  componentDidMount() { try { const s = localStorage.getItem('vs-theme'); if (s && s !== this.state.theme) this.setState({ theme: s }); } catch (e) {} }
+  componentWillUnmount() { if (this._t) clearTimeout(this._t); }
+  toggleTheme() { this.setState(s => { const theme = s.theme === 'dark' ? 'ivory' : 'dark'; try { localStorage.setItem('vs-theme', theme); } catch (e) {} return { theme }; }); }
+
+  icon(name) {
+    const P = {
+      bot: '<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M9 4h6"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/>',
+      send: '<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+      file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+      chevronRight: '<path d="M9 18l6-6-6-6"/>', width: '<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>',
+      alert: '<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
+      pen: '<path d="M4 20h4L18 10l-4-4L4 16z"/><path d="M14 6l4 4"/>',
+      trash: '<path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/>',
+      plus: '<path d="M12 5v14M5 12h14"/>',
+      scale: '<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0z"/><path d="M19 7l3 6a3 3 0 0 1-6 0z"/>',
+    };
+    return React.createElement('svg', { width: '1em', height: '1em', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', dangerouslySetInnerHTML: { __html: P[name] || P.bot } });
+  }
+
+  ask(text) {
+    if (!text.trim()) return;
+    this.setState(s => ({ extra: [...s.extra, { who: 'you', text: text.trim() }], draft: '', thinking: true }));
+    if (this._t) clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState(s => ({
+      thinking: false, credits: Math.max(0, s.credits - 1),
+      extra: [...s.extra, { who: 'bot', text: 'Based on the agreement, the liability cap is limited to fees paid in the preceding 12 months, and termination for convenience requires 90 days\u2019 notice. I\u2019ve flagged the clauses worth a second look.', cites: [
+        { clause: 'Clause 11.2 — Limitation of liability', note: 'Cap is below the contract value; consider negotiating.', risk: 'MEDIUM', color: 'var(--warning)', tagBg: 'var(--warning-soft)' },
+        { clause: 'Clause 14.1 — Termination', note: '90-day notice is longer than your standard 30 days.', risk: 'LOW', color: 'var(--info)', tagBg: 'var(--info-soft)' },
+      ] }],
+    })), 1200);
+  }
+
+  renderVals() {
+    const s = this.state;
+    const base = [
+      { who: 'bot', text: 'I\u2019ve read the Supplier MSA. It\u2019s a 14-page agreement with 3 clauses I\u2019d review before signing. Ask me anything, or use a prompt below.' },
+      { who: 'you', text: 'What are the payment terms?' },
+      { who: 'bot', text: 'Payment is 30 days from invoice date, with 2% monthly interest on late amounts. There\u2019s no early-settlement discount, and the supplier may suspend services after 45 days of non-payment.', cites: [
+        { clause: 'Clause 6.3 — Suspension for non-payment', note: 'Suspension right triggers at 45 days; no cure period.', risk: 'HIGH', color: 'var(--danger)', tagBg: 'var(--danger-soft)' },
+      ] },
+    ];
+    const thread = [...base, ...s.extra].map(m => {
+      const isBot = m.who === 'bot';
+      return { text: m.text, isBot, align: isBot ? '' : 'flex-direction: row-reverse;', metaAlign: isBot ? '' : 'text-align: right;',
+        bubbleBg: isBot ? 'var(--bg-surface-raised)' : 'var(--accent-soft)', bubbleBorder: isBot ? 'var(--border-hairline)' : 'var(--accent)',
+        meta: isBot ? 'Rafiki · cites 14-page source' : 'You',
+        hasCites: !!m.cites, cites: m.cites || [] };
+    });
+
+    const widths = [360, 400, 520];
+    return {
+      themeClass: s.theme === 'ivory' ? 'theme-ivory' : '',
+      botEl: this.icon('bot'), sendEl: this.icon('send'), fileEl: this.icon('file'),
+      collapseEl: this.icon('chevronRight'), widthEl: this.icon('width'),
+      shellClass: s.open ? '' : 'closed',
+      togglePanel: () => this.setState({ open: !s.open }),
+      toggleLabel: s.open ? 'Hide Rafiki' : 'Ask Rafiki',
+      toggleBg: s.open ? 'var(--accent-soft)' : 'transparent',
+      cycleWidth: () => { const i = widths.indexOf(s.width); const w = widths[(i + 1) % widths.length]; this.setState({ width: w }); try { document.documentElement.style.setProperty('--rk-w', w + 'px'); } catch (e) {} },
+      credits: s.credits, thinking: s.thinking,
+      thread,
+      isChat: s.tab === 'chat', isHighlights: s.tab === 'highlights',
+      alertEl: this.icon('alert'), penEl: this.icon('pen'), trashEl: this.icon('trash'), plusEl: this.icon('plus'), scaleEl: this.icon('scale'),
+      openCount: s.hl.length,
+      openLegal: () => this.setState({ tab: 'highlights' }),
+      panelTabs: [['chat', 'Chat', 0], ['highlights', 'Review highlights', s.hl.length]].map(([k, label, count]) => ({
+        label, count, hasCount: count > 0, go: () => this.setState({ tab: k }),
+        color: s.tab === k ? 'var(--accent)' : 'var(--text-secondary)', bg: s.tab === k ? 'var(--accent-soft)' : 'transparent' })),
+      highlights: s.hl.map(h => {
+        const rc = { HIGH: ['var(--danger)', 'var(--danger-soft)'], MEDIUM: ['var(--warning)', 'var(--warning-soft)'], LOW: ['var(--info)', 'var(--info-soft)'] }[h.risk];
+        const editing = s.editingId === h.id;
+        return {
+          clause: h.clause, note: h.note, risk: h.risk, color: rc[0], tagBg: rc[1], published: h.published,
+          editing, draft: editing ? s.editDraft : '',
+          hasComment: !!h.comment && !editing, comment: h.comment,
+          canAdd: !h.comment && !editing,
+          onDraft: (e) => this.setState({ editDraft: e.target.value }),
+          edit: () => this.setState({ editingId: h.id, editDraft: h.comment }),
+          cancel: () => this.setState({ editingId: null, editDraft: '' }),
+          save: () => this.setState(st => ({ editingId: null, editDraft: '', hl: st.hl.map(x => x.id === h.id ? { ...x, comment: st.editDraft.trim() } : x) })),
+          del: () => this.setState(st => ({ hl: st.hl.map(x => x.id === h.id ? { ...x, comment: '' } : x) })),
+        };
+      }),
+      selectedNote: s.hl.filter(h => h.comment).length + ' of ' + s.hl.length + ' highlights have your comments',
+      publish: () => this.setState(st => ({ hl: st.hl.map(x => ({ ...x, published: true })) })),
+      publishLabel: s.hl.every(h => h.published) ? 'Sent to Legal Desk ✓' : 'Publish to Legal Desk request',
+      prompts: [
+        { label: 'Summarise this document', go: () => this.ask('Summarise this document') },
+        { label: 'Flag risky clauses', go: () => this.ask('Flag risky clauses') },
+        { label: 'Who must sign?', go: () => this.ask('Who must sign?') },
+        { label: 'Compare to our template', go: () => this.ask('Compare to our standard template') },
+      ],
+      draft: s.draft, onDraft: (e) => this.setState({ draft: e.target.value }),
+      send: () => this.ask(s.draft),
+      docLines: Array.from({ length: 16 }).map((_, i) => ({ w: [ '100%', '96%', '88%', '100%', '72%' ][i % 5], bg: i === 5 || i === 11 ? 'rgba(23,191,172,0.22)' : '#e8e8e4' })),
+    };
+  }
+}
+</script>
+</body>
+</html>

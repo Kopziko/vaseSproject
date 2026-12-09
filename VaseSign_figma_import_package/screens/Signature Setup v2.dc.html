@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <link rel="stylesheet" href="brand-teal.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: var(--bg-canvas); }
+    a { color: var(--accent); text-decoration: none; } a:hover { color: var(--accent-hover); }
+    .ic { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+    .ic svg { width: 1em; height: 1em; display: block; }
+    .sg-checker { background: repeating-conic-gradient(#E7E4DA 0 25%, #F8F6EF 0 50%); background-size: 16px 16px; }
+    .sg-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .sg-cap { display: grid; grid-template-columns: minmax(0,1fr) 320px; gap: 16px; align-items: start; }
+    .sg-vgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 10px; }
+    input:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @keyframes sgspin { to { transform: rotate(360deg); } }
+    @media (max-width: 1020px) { .sg-grid3 { grid-template-columns: repeat(2, minmax(0,1fr)); } .sg-cap { grid-template-columns: 1fr; } }
+    @media (max-width: 700px) { .sg-grid3 { grid-template-columns: 1fr; } .sg-wrap { padding: 14px !important; } }
+  </style>
+</helmet>
+
+<div class="{{ themeClass }}" style="min-height: 100vh; background: var(--bg-canvas); font-family: var(--font-body); color: var(--text-primary);">
+
+  <header style="height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; border-bottom: 1px solid var(--border-hairline); background: var(--bg-surface); position: sticky; top: 0; z-index: 40;">
+    <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
+      <x-import component-from-global-scope="vasesign-logo" from="./vasesign-logo.js" surface="dark" height="28" hint-size="92px,28px"></x-import>
+      <nav aria-label="Breadcrumb" style="font-size: 13px; color: var(--text-tertiary); border-left: 1px solid var(--border-hairline); padding-left: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ crumb }}</nav>
+    </div>
+    <button type="button" aria-label="Toggle theme" onclick="{{ toggleTheme }}" style="width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 15px;">{{ themeEl }}</span></button>
+  </header>
+
+  <main class="sg-wrap" style="max-width: 1100px; margin: 0 auto; padding: 24px 24px 90px;">
+
+  <!-- ============ OVERVIEW ============ -->
+  <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 8px;">
+      <div>
+        <h1 style="font-family: var(--font-display); font-size: 27px; font-weight: 600; margin: 0;">Signature setup</h1>
+        <p style="font-size: 14px; color: var(--text-secondary); margin: 5px 0 0; max-width: 620px;">Your signature files are encrypted at rest. Each one is fingerprinted, the fingerprint is signed and timestamped by the VaseSign DSS service, then recorded in a setup certificate.</p>
+      </div>
+    </div>
+
+    <sc-if value="{{ hasAssets }}" hint-placeholder-val="{{ true }}">
+      <div class="sg-grid3" style="margin-top: 18px;">
+        <sc-for list="{{ assetCards }}" as="a" hint-placeholder-count="3">
+          <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 13px; font-weight: 700;">{{ a.title }}</span>
+              <span style="font-size: 10px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--bg-surface-raised); color: var(--text-tertiary);">{{ a.bgLabel }}</span>
+            </div>
+            <div class="{{ a.previewClass }}" style="height: 84px; border-radius: 9px; border: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: center; background-color: {{ a.previewBg }}; overflow: hidden;">
+              <sc-if value="{{ a.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ a.img }}" alt="{{ a.alt }}" style="max-height: 66px; max-width: 88%;"></sc-if>
+              <sc-if value="{{ a.hasText }}" hint-placeholder-val="{{ true }}"><span style="font-family: {{ a.font }}; font-style: {{ a.fontStyle }}; font-size: {{ a.fontSize }}; font-weight: {{ a.fontWeight }}; color: #0f172a; letter-spacing: {{ a.ls }};">{{ a.text }}</span></sc-if>
+              <sc-if value="{{ a.isEmpty }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: var(--text-tertiary);">No stamp on file</span></sc-if>
+            </div>
+            <dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 11.5px;">
+              <dt style="color: var(--text-tertiary);">Type</dt><dd style="margin: 0; font-weight: 500;">{{ a.type }}</dd>
+              <dt style="color: var(--text-tertiary);">Created</dt><dd style="margin: 0; font-weight: 500;">{{ a.created }}</dd>
+              <dt style="color: var(--text-tertiary);">Fingerprint</dt>
+              <dd style="margin: 0; display: flex; align-items: center; gap: 5px;">
+                <span style="font-family: var(--font-mono, monospace); font-size: 11px;" title="{{ a.fpFull }}">{{ a.fp }}</span>
+                <sc-if value="{{ a.hasFp }}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Copy {{ a.title }} fingerprint" onclick="{{ a.copyFp }}" style="width: 20px; height: 20px; border: none; background: none; color: var(--text-tertiary); cursor: pointer; padding: 0;"><span class="ic" style="font-size: 12px;">{{ copyEl }}</span></button></sc-if>
+              </dd>
+              <dt style="color: var(--text-tertiary);">DSS evidence</dt>
+              <dd style="margin: 0;"><span title="{{ a.evTip }}" style="display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: {{ a.evBg }}; color: {{ a.evColor }};"><span class="ic" style="font-size: 11px; {{ a.evSpin }}">{{ a.evIconEl }}</span>{{ a.evLabel }}</span></dd>
+            </dl>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto;">
+              <sc-if value="{{ a.hasActions }}" hint-placeholder-val="{{ true }}">
+                <button type="button" onclick="{{ a.validate }}" style="height: 30px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">Validate</button>
+                <button type="button" onclick="{{ a.download }}" style="height: 30px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">Download</button>
+                <button type="button" onclick="{{ a.replace }}" style="height: 30px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">Replace</button>
+              </sc-if>
+              <sc-if value="{{ a.isEmpty }}" hint-placeholder-val="{{ false }}">
+                <button type="button" onclick="{{ noop }}" style="height: 30px; padding: 0 11px; border-radius: 8px; border: 1px dashed var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">Add a stamp</button>
+              </sc-if>
+              <sc-if value="{{ a.canReissue }}" hint-placeholder-val="{{ false }}">
+                <button type="button" onclick="{{ a.reissue }}" style="height: 30px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--danger); background: transparent; color: var(--danger); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">Re-issue evidence</button>
+              </sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- Proof of submission -->
+      <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 18px 20px; margin-top: 16px;">
+        <div style="display: flex; align-items: center; gap: 9px; margin-bottom: 4px;"><span class="ic" style="font-size: 17px; color: var(--seal-gold, #D9A62E);">{{ shieldEl }}</span><h2 style="font-size: 15px; font-weight: 600; margin: 0;">Proof of submission</h2></div>
+        <p style="font-size: 12px; color: var(--text-tertiary); margin: 0 0 14px;">SHA-256 of each stored file, bound by DSS evidence: CAdES-B-LTA over the digest, timestamp by ZATrust TSA.</p>
+        <sc-if value="{{ proofPending }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; align-items: center; gap: 8px; border: 1px solid var(--warning); background: var(--warning-soft); border-radius: 10px; padding: 10px 13px; margin-bottom: 13px; font-size: 12.5px;"><span class="ic" style="font-size: 14px; color: var(--warning); animation: sgspin 1.2s linear infinite;">{{ refreshEl }}</span>TSA evidence for the new signature is still being issued — retrying automatically. You’ll be notified when it’s Verified.</div>
+        </sc-if>
+        <div class="sg-vgrid">
+          <sc-for list="{{ proofRows }}" as="p" hint-placeholder-count="6">
+            <div style="border: 1px solid var(--border-hairline); border-radius: 10px; background: var(--bg-surface-raised); padding: 10px 12px;">
+              <div style="font-size: 10.5px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">{{ p.k }}</div>
+              <div style="display: flex; align-items: center; gap: 6px; margin-top: 4px;">
+                <span style="font-family: {{ p.mono }}; font-size: 12px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="{{ p.full }}">{{ p.v }}</span>
+                <sc-if value="{{ p.canCopy }}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Copy {{ p.k }}" onclick="{{ p.copy }}" style="width: 20px; height: 20px; border: none; background: none; color: var(--text-tertiary); cursor: pointer; padding: 0; flex-shrink: 0;"><span class="ic" style="font-size: 12px;">{{ copyEl }}</span></button></sc-if>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px;">
+          <button type="button" onclick="{{ toastCert }}" style="height: 34px; padding: 0 14px; border-radius: 9px; border: none; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 7px;"><span class="ic" style="font-size: 14px;">{{ downloadEl }}</span>Download certificate</button>
+          <button type="button" onclick="{{ toastP7s }}" style="height: 34px; padding: 0 13px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit;">Download DSS evidence (.p7s)</button>
+          <button type="button" onclick="{{ goValidate }}" style="height: 34px; padding: 0 13px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit;">Validate</button>
+          <button type="button" onclick="{{ toastEmail }}" style="height: 34px; padding: 0 13px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit;">Email again</button>
+        </div>
+      </div>
+
+      <!-- Security card -->
+      <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 16px 20px; margin-top: 16px; display: flex; gap: 24px; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 240px; display: flex; align-items: center; gap: 12px;">
+          <span style="width: 38px; height: 38px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 17px;">{{ shieldEl }}</span></span>
+          <div style="flex: 1;">
+            <div style="font-size: 13px; font-weight: 600;">Multi-factor authentication</div>
+            <div style="font-size: 12px; color: var(--text-tertiary);">Email OTP enrolled · authenticator not set up</div>
+          </div>
+          <button type="button" onclick="{{ noop }}" style="height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">Manage</button>
+        </div>
+        <div style="flex: 1; min-width: 240px; display: flex; align-items: center; gap: 12px;">
+          <span style="width: 38px; height: 38px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 17px;">{{ deviceEl }}</span></span>
+          <div style="flex: 1;">
+            <div style="font-size: 13px; font-weight: 600;">Device trust</div>
+            <div style="font-size: 12px; color: var(--text-tertiary);">{{ deviceTrustLabel }}</div>
+          </div>
+          <button type="button" onclick="{{ noop }}" style="height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">Manage devices</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ noAssets }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width: 520px; margin: 40px auto 0; border: 1px solid var(--border-hairline); border-radius: 16px; background: var(--bg-surface); padding: 30px; text-align: center;">
+        <div style="width: 54px; height: 54px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 25px;">{{ penEl }}</span></div>
+        <h2 style="font-family: var(--font-display); font-size: 21px; font-weight: 600; margin: 14px 0 6px;">Create your signature</h2>
+        <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0 0 18px;">Three quick steps: draw, type or upload your signature and initials, confirm your security settings, and we issue a fingerprinted setup certificate.</p>
+        <button type="button" onclick="{{ startWizard }}" style="height: 42px; padding: 0 20px; border-radius: 10px; border: none; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit;">Set up signature</button>
+      </div>
+    </sc-if>
+  </sc-if>
+
+  <!-- ============ WIZARD ============ -->
+  <sc-if value="{{ isWiz }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+      <button type="button" onclick="{{ goOverview }}" aria-label="Back to overview" style="width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 15px;">{{ arrowLEl }}</span></button>
+      <h1 style="font-family: var(--font-display); font-size: 24px; font-weight: 600; margin: 0;">{{ wizTitle }}</h1>
+    </div>
+    <ol style="list-style: none; display: flex; gap: 6px; padding: 0; margin: 0 0 22px; flex-wrap: wrap;">
+      <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+        <li aria-current="{{ st.current }}">
+          <button type="button" onclick="{{ st.go }}" disabled="{{ st.locked }}" aria-disabled="{{ st.locked }}" style="display: flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px; border: 1px solid {{ st.border }}; background: {{ st.bg }}; cursor: {{ st.cursor }}; font-size: 12.5px; font-weight: 600; color: {{ st.color }}; font-family: inherit;">
+            <span style="width: 19px; height: 19px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 10.5px; background: {{ st.numBg }}; color: {{ st.numColor }};">{{ st.num }}</span>{{ st.label }}
+          </button>
+        </li>
+      </sc-for>
+    </ol>
+
+    <!-- STEP 1 / 2 : CAPTURE -->
+    <sc-if value="{{ isCapture }}" hint-placeholder-val="{{ true }}">
+      <sc-if value="{{ showReplaceBanner }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border: 1px solid var(--warning); background: var(--warning-soft); border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;">
+          <div style="display: flex; align-items: center; gap: 9px; font-size: 13px;"><span class="ic" style="font-size: 15px; color: var(--warning);">{{ alertEl }}</span><span>You are replacing the {{ capNoun }} on file (created 28 Aug 2026). The old one stays in the audit trail — documents you’ve already signed don’t change.</span></div>
+          <button type="button" onclick="{{ keepCurrent }}" style="height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--warning); background: transparent; color: var(--warning); font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;">Keep current {{ capNoun }}</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ keptCurrent }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--success); background: rgba(63,182,139,0.10); border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; font-size: 13px;">
+          <span style="display: flex; align-items: center; gap: 9px;"><span class="ic" style="font-size: 15px; color: var(--success);">{{ checkEl }}</span>Keeping the {{ capNoun }} on file — nothing will be replaced in this step.</span>
+          <button type="button" onclick="{{ unkeepCurrent }}" style="height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">Replace instead</button>
+        </div>
+      </sc-if>
+
+      <div class="sg-cap" style="opacity: {{ capOpacity }}; pointer-events: {{ capPointer }};">
+        <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 16px;">
+          <div role="tablist" aria-label="Capture method" style="display: flex; gap: 3px; padding: 3px; background: var(--bg-surface-raised); border-radius: 9px; margin-bottom: 14px; width: fit-content;">
+            <sc-for list="{{ modeTabs }}" as="t" hint-placeholder-count="3">
+              <button type="button" role="tab" aria-selected="{{ t.sel }}" onclick="{{ t.go }}" style="height: 30px; padding: 0 16px; border-radius: 7px; border: none; background: {{ t.bg }}; color: {{ t.color }}; font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit;">{{ t.label }}</button>
+            </sc-for>
+          </div>
+
+          <sc-if value="{{ modeDraw }}" hint-placeholder-val="{{ true }}">
+            {{ padEl }}
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
+              <span style="font-size: 11.5px; color: var(--text-tertiary);">Draw above the line · prefer keyboard? Use <a href="#" onclick="{{ toType }}">Type</a>.</span>
+              <div style="display: flex; gap: 6px;">
+                <button type="button" onclick="{{ undoStroke }}" style="height: 27px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 11.5px; font-weight: 600; cursor: pointer; font-family: inherit;">Undo stroke</button>
+                <button type="button" onclick="{{ clearPad }}" style="height: 27px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 11.5px; font-weight: 600; cursor: pointer; font-family: inherit;">Clear</button>
+              </div>
+            </div>
+            <div aria-live="polite" style="font-size: 11.5px; color: {{ drawRuleColor }}; margin-top: 6px; font-weight: 600;">{{ drawRuleLabel }}</div>
+          </sc-if>
+
+          <sc-if value="{{ modeType }}" hint-placeholder-val="{{ false }}">
+            <label for="sg-typed" style="display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px;">{{ typeInputLabel }}</label>
+            <input id="sg-typed" autocomplete="name" maxlength="{{ typeMax }}" placeholder="{{ typePlaceholder }}" value="{{ typedVal }}" onchange="{{ setTyped }}" style="width: 100%; box-sizing: border-box; height: 40px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-surface-raised); color: var(--text-primary); padding: 0 12px; font-size: 14px; font-family: inherit;">
+            <sc-if value="{{ showDerive }}" hint-placeholder-val="{{ false }}"><button type="button" onclick="{{ deriveInitials }}" style="margin-top: 8px; height: 28px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: inherit;">Derive from signature name</button></sc-if>
+            <div role="radiogroup" aria-label="Signature style" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 8px; margin-top: 12px;">
+              <sc-for list="{{ styleCards }}" as="sc" hint-placeholder-count="3">
+                <button type="button" role="radio" aria-checked="{{ sc.sel }}" onclick="{{ sc.go }}" style="border: 1.5px solid {{ sc.border }}; background: {{ sc.bg }}; border-radius: 11px; padding: 12px 10px 9px; cursor: pointer; font-family: inherit; text-align: center;">
+                  <div style="font-family: {{ sc.font }}; font-style: {{ sc.fontStyle }}; font-weight: {{ sc.fontWeight }}; letter-spacing: {{ sc.ls }}; font-size: 21px; color: var(--text-primary); min-height: 30px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">{{ sc.sample }}</div>
+                  <div style="font-size: 11px; font-weight: 700; color: {{ sc.labelColor }}; margin-top: 6px;">{{ sc.label }}</div>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ modeUpload }}" hint-placeholder-val="{{ false }}">
+            <sc-if value="{{ notUploaded }}" hint-placeholder-val="{{ true }}">
+              <button type="button" onclick="{{ doUpload }}" style="width: 100%; border: 2px dashed var(--border-strong); border-radius: 12px; background: var(--bg-surface-raised); padding: 26px; text-align: center; cursor: pointer; font-family: inherit; color: var(--text-secondary);">
+                <span class="ic" style="font-size: 22px; color: var(--accent);">{{ uploadEl }}</span>
+                <div style="font-size: 13px; font-weight: 600; margin-top: 8px; color: var(--text-primary);">Choose a file or drop it here</div>
+                <div style="font-size: 11.5px; margin-top: 4px;">PNG, JPEG or SVG · max 2 MB · at least 300 px wide</div>
+              </button>
+            </sc-if>
+            <sc-if value="{{ uploadedNow }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; align-items: center; gap: 9px; font-size: 12.5px; margin-bottom: 10px;"><span class="ic" style="font-size: 14px; color: var(--success);">{{ checkEl }}</span><strong>signature-scan.png</strong> · 412 KB · 980 × 260 px<button type="button" onclick="{{ removeUpload }}" style="margin-left: auto; height: 26px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 11px; font-weight: 600; cursor: pointer; font-family: inherit;">Remove</button></div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div><div style="font-size: 10.5px; color: var(--text-tertiary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px;">Before</div><div style="height: 72px; border-radius: 9px; background: #FFFFFF; border: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: center;"><span style="font-family: var(--font-display); font-style: italic; font-size: 24px; color: #1B2540;">M. Moralo</span></div></div>
+                <div><div style="font-size: 10.5px; color: var(--text-tertiary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px;">After</div><div class="{{ afterClass }}" style="height: 72px; border-radius: 9px; border: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: center; background-color: {{ afterBg }};"><span style="font-family: var(--font-display); font-style: italic; font-size: 24px; color: #1B2540;">M. Moralo</span></div></div>
+              </div>
+              <label style="display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12.5px; cursor: pointer;">
+                <input type="checkbox" checked="{{ bgRemove }}" onchange="{{ toggleBgRemove }}" style="accent-color: var(--accent);">Remove white background (luminance keying)
+              </label>
+              <sc-if value="{{ bgRemove }}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; align-items: center; gap: 10px; margin-top: 8px;">
+                  <label for="sg-thresh" style="font-size: 11.5px; color: var(--text-tertiary);">Threshold</label>
+                  <input id="sg-thresh" type="range" min="0" max="100" value="{{ thresh }}" onchange="{{ setThresh }}" style="flex: 1; accent-color: var(--accent);">
+                  <span style="font-size: 11.5px; font-family: var(--font-mono, monospace); color: var(--text-secondary); width: 32px;">{{ thresh }}%</span>
+                </div>
+              </sc-if>
+            </sc-if>
+          </sc-if>
+
+          <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-hairline);">
+            <div>
+              <div style="font-size: 11px; font-weight: 700; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;">Background</div>
+              <div role="radiogroup" aria-label="Background" style="display: flex; gap: 4px; padding: 3px; background: var(--bg-surface-raised); border-radius: 9px; width: fit-content;">
+                <sc-for list="{{ bgOpts }}" as="o" hint-placeholder-count="2">
+                  <button type="button" role="radio" aria-checked="{{ o.sel }}" onclick="{{ o.go }}" style="height: 28px; padding: 0 12px; border-radius: 7px; border: none; background: {{ o.bg }}; color: {{ o.color }}; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">{{ o.label }}</button>
+                </sc-for>
+              </div>
+            </div>
+            <div>
+              <div style="font-size: 11px; font-weight: 700; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;">Ink colour</div>
+              <div style="display: flex; gap: 6px;">
+                <sc-for list="{{ inkOpts }}" as="k" hint-placeholder-count="2">
+                  <button type="button" aria-label="{{ k.name }}" onclick="{{ k.go }}" style="width: 30px; height: 30px; border-radius: 999px; border: 2px solid {{ k.ring }}; background: {{ k.val }}; cursor: pointer;"></button>
+                </sc-for>
+              </div>
+            </div>
+            <span style="font-size: 11.5px; color: var(--text-tertiary); max-width: 300px;">Transparent lets the {{ capNoun }} sit on top of document text. White adds a solid box behind it.</span>
+          </div>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 15px; position: sticky; top: 76px;">
+          <div style="font-size: 13px; font-weight: 600; margin-bottom: 3px;">Preview — exactly what will be saved</div>
+          <div style="font-size: 11.5px; color: var(--text-tertiary); margin-bottom: 12px;">Rendered from the PNG bytes at document scale (60 × 15 mm).</div>
+          <div style="font-size: 10.5px; color: var(--text-tertiary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px;">On {{ bgWord }}</div>
+          <div class="{{ prevClass }}" style="height: 74px; border-radius: 9px; border: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: center; overflow: hidden; background-color: {{ prevBg }};">{{ previewEl }}</div>
+          <div style="font-size: 10.5px; color: var(--text-tertiary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin: 12px 0 5px;">On a document</div>
+          <div style="border-radius: 9px; border: 1px solid var(--border-hairline); background: #FDFCF9; padding: 14px 16px 10px;">
+            <div style="height: 5px; background: #EEEBE2; border-radius: 3px; margin-bottom: 6px;"></div>
+            <div style="height: 5px; background: #EEEBE2; border-radius: 3px; width: 70%; margin-bottom: 12px;"></div>
+            <div style="display: flex; align-items: flex-end; justify-content: center; height: 46px;">{{ previewDocEl }}</div>
+            <div style="border-top: 1.5px solid #B9B2A0; margin-top: 2px; padding-top: 4px; font-size: 9px; color: #A9A390; text-align: center;">Authorised signatory</div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- STEP 3 : SECURITY -->
+    <sc-if value="{{ isStep3 }}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 14px; max-width: 860px;">
+        <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 18px;">
+          <div style="display: flex; align-items: center; gap: 9px; margin-bottom: 8px;"><span class="ic" style="font-size: 17px; color: var(--accent);">{{ shieldEl }}</span><h2 style="font-size: 14px; font-weight: 600; margin: 0;">Step-up for signature changes</h2><span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);">Always on</span></div>
+          <p style="font-size: 12.5px; color: var(--text-secondary); margin: 0 0 12px; line-height: 1.55;">Replacing your signature requires a one-time code by email or your authenticator. The server rejects any change without it — this cannot be switched off.</p>
+          <dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; font-size: 12px;">
+            <dt style="color: var(--text-tertiary);">Email OTP</dt><dd style="margin: 0; font-weight: 500;">Enrolled · m…@moralo.co.za</dd>
+            <dt style="color: var(--text-tertiary);">Authenticator</dt><dd style="margin: 0; font-weight: 500;">Not set up · <a href="#" onclick="{{ noop }}">Set up authenticator</a></dd>
+          </dl>
+        </div>
+        <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 18px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px;">
+            <div style="display: flex; align-items: center; gap: 9px;"><span class="ic" style="font-size: 17px; color: var(--accent);">{{ deviceEl }}</span><h2 id="sg-dt-label" style="font-size: 14px; font-weight: 600; margin: 0;">Device trust</h2></div>
+            <button type="button" role="switch" aria-checked="{{ deviceTrust }}" aria-labelledby="sg-dt-label" onclick="{{ toggleDeviceTrust }}" style="width: 42px; height: 24px; border-radius: 999px; border: 1px solid {{ dtBorder }}; background: {{ dtBg }}; cursor: pointer; position: relative; padding: 0;">
+              <span style="position: absolute; top: 2px; left: {{ dtKnob }}; width: 18px; height: 18px; border-radius: 999px; background: #FFFFFF; transition: left 0.15s;"></span>
+            </button>
+          </div>
+          <p style="font-size: 12.5px; color: var(--text-secondary); margin: 0 0 12px; line-height: 1.55;">Skip the code on devices you trust. Signing activity is logged with timestamps, IP address and the identifiers of the device you used.</p>
+          <sc-if value="{{ deviceTrust }}" hint-placeholder-val="{{ true }}">
+            <div style="border: 1px solid var(--border-hairline); border-radius: 10px; background: var(--bg-surface-raised); padding: 10px 13px; display: flex; align-items: center; gap: 10px; font-size: 12px;">
+              <span class="ic" style="font-size: 15px; color: var(--text-tertiary);">{{ deviceEl }}</span>
+              <div style="flex: 1;"><div style="font-weight: 600;">Chrome on Windows (this device)</div><div style="color: var(--text-tertiary); font-size: 11px;">First seen 14 Aug 2026 · trusted</div></div>
+              <a href="#" onclick="{{ noop }}" style="font-size: 11.5px;">Manage trusted devices</a>
+            </div>
+          </sc-if>
+          <div aria-live="polite" style="font-size: 11px; color: var(--text-tertiary); margin-top: 9px;">{{ dtSaveState }}</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- STEP 4 : REVIEW & SAVE -->
+    <sc-if value="{{ isStep4 }}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 14px; max-width: 980px; margin-bottom: 16px;">
+        <sc-for list="{{ reviewCards }}" as="rc" hint-placeholder-count="3">
+          <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 15px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+              <span style="font-size: 13px; font-weight: 700;">{{ rc.title }}</span>
+              <span style="font-size: 10px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: {{ rc.pillBg }}; color: {{ rc.pillColor }};">{{ rc.pill }}</span>
+            </div>
+            <div class="{{ rc.prevClass }}" style="height: 64px; border-radius: 9px; border: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: center; overflow: hidden; background-color: {{ rc.prevBg }}; margin-bottom: 10px;">{{ rc.previewEl }}</div>
+            <div style="font-size: 11.5px; color: var(--text-tertiary);">{{ rc.meta }}</div>
+            <div style="font-family: var(--font-mono, monospace); font-size: 10.5px; color: var(--text-tertiary); margin-top: 5px;">{{ rc.fp }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 16px 20px; max-width: 640px;">
+        <h2 style="font-size: 13px; font-weight: 600; margin: 0 0 10px;">What happens when you save</h2>
+        <ol style="margin: 0; padding-left: 20px; font-size: 12.5px; color: var(--text-secondary); line-height: 1.9;">
+          <li>Your files are encrypted and stored</li>
+          <li>A SHA-256 fingerprint is computed from the stored bytes</li>
+          <li>The DSS service signs and timestamps the fingerprint (CAdES-B-LTA, ZATrust TSA)</li>
+          <li>Your setup certificate PDF is issued and emailed to you</li>
+        </ol>
+      </div>
+    </sc-if>
+
+    <!-- SAVED : PROGRESS + PROOF -->
+    <sc-if value="{{ isSaved }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width: 620px; margin: 0 auto;">
+        <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 20px 24px; margin-bottom: 16px;">
+          <h2 style="font-size: 15px; font-weight: 600; margin: 0 0 14px;">{{ saveTitle }}</h2>
+          <ol aria-live="polite" style="list-style: none; margin: 0; padding: 0;">
+            <sc-for list="{{ saveStages }}" as="sv" hint-placeholder-count="4">
+              <li style="display: flex; align-items: center; gap: 11px; padding: 8px 0; font-size: 13px;">
+                <span class="ic" style="font-size: 16px; color: {{ sv.color }}; {{ sv.spin }}">{{ sv.iconEl }}</span>
+                <span style="flex: 1; color: {{ sv.textColor }};">{{ sv.label }}</span>
+                <span style="font-size: 11px; color: var(--text-tertiary); font-family: var(--font-mono, monospace);">{{ sv.time }}</span>
+              </li>
+            </sc-for>
+          </ol>
+        </div>
+        <sc-if value="{{ saveDone }}" hint-placeholder-val="{{ false }}">
+          <div style="border: 1px solid var(--success); border-radius: 14px; background: rgba(63,182,139,0.08); padding: 18px 22px; text-align: center;">
+            <div style="display: inline-flex; width: 46px; height: 46px; border-radius: 999px; background: rgba(63,182,139,0.16); color: var(--success); align-items: center; justify-content: center;"><span class="ic" style="font-size: 22px;">{{ check2El }}</span></div>
+            <h2 style="font-family: var(--font-display); font-size: 20px; font-weight: 600; margin: 12px 0 4px;">Signature setup saved</h2>
+            <p style="font-size: 13px; color: var(--text-secondary); margin: 0 0 6px;">Reference <span style="font-family: var(--font-mono, monospace);">SIGSETUP-2609-0008</span> · issued 07 Sep 2026, 22:14 SAST (20:14 UTC)</p>
+            <p style="font-size: 12px; color: var(--text-tertiary); margin: 0 0 16px;">The certificate has been emailed to you. Evidence details are on your overview.</p>
+            <button type="button" onclick="{{ finishSave }}" style="height: 40px; padding: 0 18px; border-radius: 10px; border: none; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); font-size: 13.5px; font-weight: 600; cursor: pointer; font-family: inherit;">Go to overview</button>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- Sticky action bar -->
+    <sc-if value="{{ showActionBar }}" hint-placeholder-val="{{ true }}">
+      <div style="position: fixed; left: 0; right: 0; bottom: 0; background: var(--bg-surface); border-top: 1px solid var(--border-hairline); z-index: 50;">
+        <div style="max-width: 1100px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+          <button type="button" onclick="{{ wizBack }}" disabled="{{ backDisabled }}" style="height: 38px; padding: 0 16px; border-radius: 9px; border: 1px solid var(--border-strong); background: {{ backBg }}; color: {{ backColor }}; font-size: 13px; font-weight: 600; cursor: {{ backCursor }}; font-family: inherit;">Back</button>
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <span style="font-size: 12.5px; color: {{ contHintColor }};" title="{{ contHint }}">{{ contHint }}</span>
+            <button type="button" onclick="{{ wizNext }}" disabled="{{ contDisabled }}" style="height: 40px; padding: 0 20px; border-radius: 10px; border: none; font-size: 14px; font-weight: 600; font-family: inherit; background: {{ contBg }}; color: {{ contColor }}; cursor: {{ contCursor }};">{{ contLabel }}</button>
+          </div>
+        </div>
+      </div>
+      <button type="button" aria-label="Rafiki assistant" style="position: fixed; right: 18px; bottom: 76px; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg-surface-raised); color: var(--accent); cursor: pointer; z-index: 51; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.35);"><span class="ic" style="font-size: 19px;">{{ sparkEl }}</span></button>
+    </sc-if>
+  </sc-if>
+
+  <!-- ============ VALIDATION PAGE ============ -->
+  <sc-if value="{{ isValidate }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width: 680px; margin: 0 auto;">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 18px;">
+        <button type="button" onclick="{{ goOverview }}" aria-label="Back to signature setup" style="width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 15px;">{{ arrowLEl }}</span></button>
+        <div>
+          <h1 style="font-family: var(--font-display); font-size: 22px; font-weight: 600; margin: 0;">Certificate validation</h1>
+          <div style="font-size: 12px; color: var(--text-tertiary); font-family: var(--font-mono, monospace);">SIGSETUP-2609-0007</div>
+        </div>
+      </div>
+      <div style="border: 1px solid var(--success); border-radius: 14px; background: rgba(63,182,139,0.08); padding: 18px 22px; display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
+        <span style="width: 46px; height: 46px; border-radius: 999px; background: rgba(63,182,139,0.16); color: var(--success); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;"><span class="ic" style="font-size: 22px;">{{ check2El }}</span></span>
+        <div>
+          <div style="font-family: var(--font-display); font-size: 20px; font-weight: 600;">Valid</div>
+          <div style="font-size: 12.5px; color: var(--text-secondary); margin-top: 2px;">API result: <span style="font-family: var(--font-mono, monospace);">TOTAL_PASSED</span> — this headline maps 1:1 to the verification object.</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: 9px; border: 1px solid var(--border-hairline); border-radius: 12px; background: var(--bg-surface-raised); padding: 12px 15px; margin-bottom: 16px; font-size: 12.5px; color: var(--text-secondary);">
+        <span class="ic" style="font-size: 15px; color: var(--text-tertiary); margin-top: 1px;">{{ infoEl }}</span>
+        This is evidence that a signature profile was stored; it is not a signed document.
+      </div>
+      <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 8px 18px; margin-bottom: 16px;">
+        <sc-for list="{{ valChecks }}" as="v" hint-placeholder-count="7">
+          <div style="display: flex; align-items: center; gap: 11px; padding: 10px 0; border-bottom: 1px solid var(--border-hairline); font-size: 13px;">
+            <span class="ic" style="font-size: 15px; color: {{ v.color }};">{{ v.iconEl }}</span>
+            <span style="flex: 1; font-weight: 500;">{{ v.label }}</span>
+            <span style="font-size: 11px; color: var(--text-tertiary);">{{ v.detail }}</span>
+            <span style="font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: {{ v.pillBg }}; color: {{ v.color }};">{{ v.verdict }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="button" onclick="{{ toastCert }}" style="height: 36px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit;">Download certificate</button>
+        <button type="button" onclick="{{ toastJson }}" style="height: 36px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit;">Machine-readable (JSON)</button>
+      </div>
+    </div>
+  </sc-if>
+
+  </main>
+
+  <!-- STEP-UP DIALOG -->
+  <sc-if value="{{ dlgStepUp }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; background: rgba(5,9,20,0.72); backdrop-filter: blur(6px); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px;">
+      <div role="dialog" aria-modal="true" aria-label="Confirm signature change" style="width: 100%; max-width: 440px; background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: 0 16px 48px rgba(0,0,0,0.5); padding: 22px 24px;">
+        <h2 style="font-size: 16px; font-weight: 600; margin: 0 0 8px;">Confirm signature change</h2>
+        <ul style="margin: 0 0 12px; padding: 0; list-style: none; font-size: 12.5px; color: var(--text-secondary);">
+          <sc-for list="{{ changeList }}" as="c" hint-placeholder-count="2">
+            <li style="display: flex; align-items: center; gap: 8px; padding: 5px 0;"><span class="ic" style="font-size: 13px; color: var(--warning);">{{ alertEl }}</span>{{ c.label }}</li>
+          </sc-for>
+        </ul>
+        <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; cursor: pointer; margin-bottom: 14px;">
+          <input type="checkbox" checked="{{ suAck }}" onchange="{{ toggleSuAck }}" style="accent-color: var(--accent); margin-top: 2px;">
+          I understand my new signature will be used for all future signing.
+        </label>
+        <div style="border-top: 1px solid var(--border-hairline); padding-top: 14px;">
+          <div style="font-size: 12.5px; color: var(--text-secondary); margin-bottom: 9px;">Enter the 6-digit code we sent to <strong>m…@moralo.co.za</strong>.</div>
+          <input inputmode="numeric" maxlength="6" placeholder="••••••" value="{{ otpVal }}" onchange="{{ setOtp }}" aria-label="One-time code" style="width: 150px; height: 44px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg-surface-raised); color: var(--text-primary); text-align: center; font-size: 20px; letter-spacing: 6px; font-family: var(--font-mono, monospace);">
+          <div style="display: flex; align-items: center; gap: 12px; margin-top: 9px; font-size: 11.5px; color: var(--text-tertiary);">
+            <button type="button" onclick="{{ resend }}" disabled="{{ resendDisabled }}" style="border: none; background: none; padding: 0; font-size: 11.5px; font-weight: 600; color: {{ resendColor }}; cursor: {{ resendCursor }}; font-family: inherit;">{{ resendLabel }}</button>
+            <span>· or use your authenticator</span>
+          </div>
+          <div aria-live="polite" style="font-size: 11.5px; color: var(--danger); margin-top: 6px; min-height: 14px;">{{ otpError }}</div>
+        </div>
+        <div style="display: flex; gap: 9px; justify-content: flex-end; margin-top: 14px;">
+          <button type="button" onclick="{{ dlgClose }}" style="height: 38px; padding: 0 15px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;">Cancel</button>
+          <button type="button" onclick="{{ suVerify }}" disabled="{{ suDisabled }}" style="height: 38px; padding: 0 17px; border-radius: 9px; border: none; font-size: 13px; font-weight: 600; font-family: inherit; background: {{ suBg }}; color: {{ suColor }}; cursor: {{ suCursor }};">Verify &amp; save</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toastShow }}" hint-placeholder-val="{{ false }}">
+    <div aria-live="polite" style="position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); background: var(--bg-surface-raised); border: 1px solid var(--border-strong); color: var(--text-primary); font-size: 13px; font-weight: 500; padding: 10px 18px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); z-index: 200;">{{ toast }}</div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;theme&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;dark&quot;, &quot;ivory&quot;], &quot;default&quot;: &quot;dark&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;View&quot; },
+  &quot;startView&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;overview&quot;, &quot;setup-wizard&quot;, &quot;validation&quot;], &quot;default&quot;: &quot;overview&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;View&quot; },
+  &quot;hasAssets&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Scenario&quot; }
+}">
+class Component extends DCLogic {
+  state = {
+    theme: null, screen: null,
+    // capture state per asset
+    sig: { mode: 'draw', bg: 'transparent', ink: '#0f172a', typed: '', style: 'elegant', uploaded: false, bgRemove: true, thresh: 62, keep: false, dataUrl: null, strokes: 0, pathLen: 0 },
+    ini: { mode: 'type', bg: 'transparent', ink: '#0f172a', typed: '', style: 'elegant', uploaded: false, bgRemove: true, thresh: 62, keep: false, dataUrl: null, strokes: 0, pathLen: 0 },
+    maxStep: 1, deviceTrust: true, dtSaveState: '',
+    dialog: null, suAck: false, otp: '', otpError: '', resendIn: 0,
+    saveStage: -1, evidencePending: false, replaced: false,
+    toast: null,
+  };
+  _strokes = [];
+
+  icon(name) {
+    const S = {
+      x: [{d:'M18 6 6 18'},{d:'m6 6 12 12'}], check: [{d:'M20 6 9 17l-5-5'}],
+      check2: [{c:[12,12,10]},{d:'m9 12 2 2 4-4'}],
+      alert: [{c:[12,12,10]},{d:'M12 8v4'},{d:'M12 16h.01'}],
+      info: [{c:[12,12,10]},{d:'M12 16v-4'},{d:'M12 8h.01'}],
+      clock: [{c:[12,12,10]},{d:'M12 6v6l4 2'}],
+      refresh: [{d:'M21 12a9 9 0 1 1-2.64-6.36L21 8'},{d:'M21 3v5h-5'}],
+      shield: [{d:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'}],
+      download: [{d:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'},{d:'m7 10 5 5 5-5'},{d:'M12 15V3'}],
+      copy: [{d:'M20 9h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2z'},{d:'M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'}],
+      sun: [{c:[12,12,4]},{d:'M12 2v2'},{d:'M12 20v2'},{d:'m4.93 4.93 1.41 1.41'},{d:'m17.66 17.66 1.41 1.41'},{d:'M2 12h2'},{d:'M20 12h2'},{d:'m6.34 17.66-1.41 1.41'},{d:'m19.07 4.93-1.41 1.41'}],
+      moon: [{d:'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'}],
+      arrowL: [{d:'M19 12H5'},{d:'m12 19-7-7 7-7'}],
+      upload: [{d:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'},{d:'m17 8-5-5-5 5'},{d:'M12 3v12'}],
+      pen: [{d:'M12 20h9'},{d:'M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4z'}],
+      device: [{d:'M14 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6'},{d:'M4 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z'}],
+      spark: [{d:'M12 3v3'},{d:'M12 18v3'},{d:'M3 12h3'},{d:'M18 12h3'},{d:'m5.6 5.6 2.1 2.1'},{d:'m16.3 16.3 2.1 2.1'},{d:'m5.6 18.4 2.1-2.1'},{d:'m16.3 7.7 2.1-2.1'}],
+    };
+    const shapes = S[name] || S.check;
+    return React.createElement('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' },
+      shapes.map((s, i) => s.c ? React.createElement('circle', { key: i, cx: s.c[0], cy: s.c[1], r: s.c[2] }) : React.createElement('path', { key: i, d: s.d })));
+  }
+
+  getTheme() { return this.state.theme ?? this.props.theme ?? 'dark'; }
+  getScreen() {
+    if (this.state.screen) return this.state.screen;
+    const m = { 'overview': 'overview', 'setup-wizard': 'wiz1', 'validation': 'validate' };
+    return m[this.props.startView] ?? 'overview';
+  }
+  hasAssets() { return this.state.replaced || (this.props.hasAssets ?? true); }
+  go(screen, extra) { this.setState({ screen, dialog: null, ...(extra || {}) }); window.scrollTo(0, 0); }
+  toastMsg(msg) { this.setState({ toast: msg }); clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: null }), 2400); }
+
+  // which capture asset for a wiz step
+  capKey() { return this.getScreen() === 'wiz2' ? 'ini' : 'sig'; }
+  cap() { return this.state[this.capKey()]; }
+  setCap(patch) { const k = this.capKey(); this.setState({ [k]: { ...this.state[k], ...patch } }); }
+
+  capValid(c, isIni) {
+    if (c.keep) return true;
+    if (c.mode === 'draw') return c.strokes >= (isIni ? 1 : 2) || c.pathLen >= 40;
+    if (c.mode === 'type') return c.typed.trim().length >= (isIni ? 1 : 2);
+    return c.uploaded;
+  }
+
+  // ---- signature pad ----
+  padRef = (el) => {
+    if (!el) { this._pad = null; return; }
+    if (this._pad === el) return;
+    this._pad = el; el.width = 640; el.height = 180;
+    this.redraw();
+  };
+  redraw() {
+    if (!this._pad) return;
+    const ctx = this._pad.getContext('2d');
+    ctx.clearRect(0, 0, this._pad.width, this._pad.height);
+    const c = this.cap();
+    ctx.strokeStyle = c.ink; ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    this._strokes.forEach(st => {
+      ctx.beginPath();
+      st.forEach((p, i) => i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
+      ctx.stroke();
+    });
+  }
+  padPos(e) {
+    const r = this._pad.getBoundingClientRect();
+    return [(e.clientX - r.left) * (this._pad.width / r.width), (e.clientY - r.top) * (this._pad.height / r.height)];
+  }
+  padDown = (e) => { e.preventDefault(); e.target.setPointerCapture(e.pointerId); this._drawing = true; this._cur = [this.padPos(e)]; };
+  padMove = (e) => {
+    if (!this._drawing) return;
+    const p = this.padPos(e); this._cur.push(p);
+    const ctx = this._pad.getContext('2d');
+    const c = this.cap();
+    ctx.strokeStyle = c.ink; ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const n = this._cur.length;
+    ctx.beginPath(); ctx.moveTo(this._cur[n-2][0], this._cur[n-2][1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
+  };
+  padUp = () => {
+    if (!this._drawing) return;
+    this._drawing = false;
+    if (this._cur && this._cur.length > 1) {
+      this._strokes.push(this._cur);
+      let len = 0;
+      this._cur.forEach((p, i) => { if (i) len += Math.hypot(p[0]-this._cur[i-1][0], p[1]-this._cur[i-1][1]); });
+      const c = this.cap();
+      this.setCap({ strokes: c.strokes + 1, pathLen: c.pathLen + len, dataUrl: this._pad.toDataURL() });
+    }
+    this._cur = null;
+  };
+
+  styleFont(style, bold) {
+    const map = {
+      elegant: { font: 'var(--font-display)', fontStyle: 'italic', fontWeight: bold ? '600' : '500', ls: '0' },
+      script: { font: "'Segoe Script','Snell Roundhand',cursive", fontStyle: 'normal', fontWeight: bold ? '700' : '400', ls: '0' },
+      modern: { font: 'var(--font-body)', fontStyle: 'normal', fontWeight: '700', ls: '0.06em' },
+    };
+    return map[style] || map.elegant;
+  }
+
+  previewFor(c, fallbackText) {
+    // exact-capture preview element
+    if (c.keep) return React.createElement('span', { style: { fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: '26px', color: '#0f172a' } }, fallbackText);
+    if (c.mode === 'draw') {
+      return c.dataUrl && c.strokes > 0
+        ? React.createElement('img', { src: c.dataUrl, alt: 'Your drawn capture', style: { maxHeight: '58px', maxWidth: '90%' } })
+        : React.createElement('span', { style: { fontSize: '12px', color: 'var(--text-tertiary)' } }, 'Nothing captured yet');
+    }
+    if (c.mode === 'type') {
+      const f = this.styleFont(c.style);
+      return c.typed.trim()
+        ? React.createElement('span', { style: { fontFamily: f.font, fontStyle: f.fontStyle, fontWeight: f.fontWeight, letterSpacing: f.ls, fontSize: '25px', color: c.ink, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '92%' } }, c.typed)
+        : React.createElement('span', { style: { fontSize: '12px', color: 'var(--text-tertiary)' } }, 'Nothing captured yet');
+    }
+    return c.uploaded
+      ? React.createElement('span', { style: { fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: '24px', color: '#1B2540' } }, 'M. Moralo')
+      : React.createElement('span', { style: { fontSize: '12px', color: 'var(--text-tertiary)' } }, 'Nothing captured yet');
+  }
+
+  runSave() {
+    const step = () => {
+      const st = this.state.saveStage;
+      if (st >= 3) return;
+      this._st = setTimeout(() => { this.setState({ saveStage: this.state.saveStage + 1 }); step(); }, 850);
+    };
+    step();
+  }
+  tickResend() {
+    clearTimeout(this._rt);
+    const t = () => {
+      if (this.state.resendIn <= 0 || this.state.dialog !== 'stepup') return;
+      this._rt = setTimeout(() => { this.setState({ resendIn: this.state.resendIn - 1 }); t(); }, 1000);
+    };
+    t();
+  }
+  componentWillUnmount() { clearTimeout(this._tt); clearTimeout(this._st); clearTimeout(this._rt); clearTimeout(this._et); }
+
+  renderVals() {
+    const s = this.state;
+    const theme = this.getTheme();
+    const screen = this.getScreen();
+    const I = (n) => this.icon(n);
+    const hasAssets = this.hasAssets();
+    const isWizScreen = ['wiz1','wiz2','wiz3','wiz4','saved'].includes(screen);
+    const isCapture = screen === 'wiz1' || screen === 'wiz2';
+    const capKey = this.capKey();
+    const c = this.cap();
+    const isIni = capKey === 'ini';
+    const capValidNow = this.capValid(c, isIni);
+    const disabledBg = 'var(--bg-surface-raised)', disabledColor = 'var(--text-tertiary)';
+    const accentGrad = 'linear-gradient(180deg, var(--gold-300), var(--gold-500))';
+    const checkerLight = 'sg-checker';
+
+    // fingerprints (fake, stable)
+    const fpSig = s.replaced ? 'f30a…9dd2' : '7c1e…b4a9';
+    const fpSigFull = s.replaced ? 'f30a52c9…full SHA-256…41f89dd2' : '7c1e88d1…full SHA-256…3620b4a9';
+
+    // ---- overview asset cards ----
+    const evVerified = { evLabel: 'Verified', evBg: 'rgba(63,182,139,0.14)', evColor: 'var(--success)', evIcon: 'check', evTip: 'CAdES-B-LTA over SHA-256 · ZATrust TSA · issued 28 Aug 2026, 10:22 SAST' };
+    const evPending = { evLabel: 'Pending', evBg: 'var(--warning-soft)', evColor: 'var(--warning)', evIcon: 'refresh', evSpin: 'animation: sgspin 1.2s linear infinite;', evTip: 'Evidence being issued — TSA retry in progress' };
+    const sigEv = s.evidencePending ? evPending : evVerified;
+    const sigTypeLabel = !s.replaced ? 'Drawn' : (s.sig.keep ? 'Drawn' : s.sig.mode === 'draw' ? 'Drawn' : s.sig.mode === 'type' ? `Typed – ${s.sig.style[0].toUpperCase()}${s.sig.style.slice(1)}` : 'Uploaded');
+    const sigCreated = s.replaced ? '07 Sep 2026' : '28 Aug 2026';
+    const sigF = this.styleFont(s.sig.style);
+    const assetCards = [
+      {
+        title: 'Signature', bgLabel: s.sig.bg === 'white' && s.replaced ? 'White background' : 'Transparent',
+        previewClass: (s.replaced && s.sig.bg === 'white') ? '' : checkerLight, previewBg: (s.replaced && s.sig.bg === 'white') ? '#FFFFFF' : 'transparent',
+        hasImg: s.replaced && !s.sig.keep && s.sig.mode === 'draw' && !!s.sig.dataUrl, img: s.sig.dataUrl || '', alt: 'Stored signature',
+        hasText: !(s.replaced && !s.sig.keep && s.sig.mode === 'draw' && s.sig.dataUrl), isEmpty: false,
+        font: s.replaced && s.sig.mode === 'type' ? sigF.font : 'var(--font-display)',
+        fontStyle: s.replaced && s.sig.mode === 'type' ? sigF.fontStyle : 'italic',
+        fontWeight: s.replaced && s.sig.mode === 'type' ? sigF.fontWeight : '500',
+        ls: s.replaced && s.sig.mode === 'type' ? sigF.ls : '0',
+        fontSize: '26px',
+        text: s.replaced && !s.sig.keep && s.sig.mode === 'type' ? s.sig.typed : 'Martin Moralo',
+        type: sigTypeLabel, created: sigCreated, fp: fpSig, fpFull: fpSigFull, hasFp: true,
+        ...sigEv, evIconEl: I(sigEv.evIcon), evSpin: sigEv.evSpin || '',
+        hasActions: true, canReissue: false,
+        copyFp: () => this.toastMsg('Signature fingerprint copied'),
+        validate: () => this.go('validate'), download: () => this.toastMsg('Certificate download started (signed URL, 15 min)'),
+        replace: () => this.go('wiz1', { maxStep: 4 }),
+      },
+      {
+        title: 'Initials', bgLabel: 'Transparent', previewClass: checkerLight, previewBg: 'transparent',
+        hasImg: false, hasText: true, isEmpty: false,
+        font: 'var(--font-display)', fontStyle: 'italic', fontWeight: '700', ls: '0.02em', fontSize: '28px',
+        text: s.replaced && !s.ini.keep && s.ini.typed ? s.ini.typed : 'MM',
+        type: 'Typed – Elegant', created: sigCreated, fp: '2b9c…e771', fpFull: '2b9c04…full SHA-256…88e771', hasFp: true,
+        ...evVerified, evIconEl: I('check'), evSpin: '',
+        hasActions: true, canReissue: false,
+        copyFp: () => this.toastMsg('Initials fingerprint copied'),
+        validate: () => this.go('validate'), download: () => this.toastMsg('Certificate download started (signed URL, 15 min)'),
+        replace: () => this.go('wiz2', { maxStep: 4 }),
+      },
+      {
+        title: 'Stamp', bgLabel: '—', previewClass: '', previewBg: 'var(--bg-surface-raised)',
+        hasImg: false, hasText: false, isEmpty: true,
+        type: '—', created: '—', fp: '—', fpFull: '', hasFp: false,
+        evLabel: 'Missing', evBg: 'var(--bg-surface-raised)', evColor: 'var(--text-tertiary)', evIconEl: I('x'), evSpin: '', evTip: 'No stamp stored',
+        hasActions: false, canReissue: false,
+        copyFp: () => {}, validate: () => {}, download: () => {}, replace: () => {},
+      },
+    ];
+
+    const proofRows = [
+      { k: 'Reference', v: s.replaced ? 'SIGSETUP-2609-0008' : 'SIGSETUP-2609-0007', full: '', mono: 'var(--font-mono, monospace)', canCopy: true, copy: () => this.toastMsg('Reference copied') },
+      { k: 'Issued', v: s.replaced ? '07 Sep 2026, 22:14 SAST (20:14 UTC)' : '28 Aug 2026, 10:22 SAST (08:22 UTC)', full: '', mono: 'inherit', canCopy: false },
+      { k: 'Signer certificate', v: 'Vase Digital Trust Issuing CA 1 · expires 14 Mar 2028', full: '', mono: 'inherit', canCopy: false },
+      { k: 'TSA', v: s.evidencePending ? 'ZATrust TSA · pending' : 'ZATrust TSA · timestamped', full: '', mono: 'inherit', canCopy: false },
+      { k: 'Signature fingerprint', v: fpSig, full: fpSigFull, mono: 'var(--font-mono, monospace)', canCopy: true, copy: () => this.toastMsg('Signature fingerprint copied') },
+      { k: 'Initials fingerprint', v: '2b9c…e771', full: '2b9c04…88e771', mono: 'var(--font-mono, monospace)', canCopy: true, copy: () => this.toastMsg('Initials fingerprint copied') },
+      { k: 'Certificate fingerprint', v: '91d4…07af', full: '91d4cc…af07af', mono: 'var(--font-mono, monospace)', canCopy: true, copy: () => this.toastMsg('Certificate fingerprint copied') },
+    ];
+
+    // ---- wizard chrome ----
+    const stepDefs = [['wiz1','Signature'],['wiz2','Initials'],['wiz3','Security'],['wiz4','Review & save']];
+    const stepN = screen === 'saved' ? 5 : (isWizScreen ? Number(screen.slice(3)) : 0);
+    const steps = stepDefs.map(([k, label], i) => {
+      const n = i + 1;
+      const active = screen === k, done = s.maxStep > n || stepN > n, locked = n > s.maxStep && !done;
+      return {
+        num: done && !active ? '✓' : String(n), label, current: active ? 'step' : 'false',
+        locked: locked,
+        border: active ? 'var(--accent)' : 'var(--border-hairline)',
+        bg: active ? 'var(--accent-soft)' : 'var(--bg-surface)',
+        color: active ? 'var(--accent)' : done ? 'var(--text-secondary)' : 'var(--text-tertiary)',
+        numBg: active ? 'var(--accent)' : done ? 'rgba(63,182,139,0.2)' : 'var(--bg-surface-raised)',
+        numColor: active ? 'var(--text-on-accent)' : done ? 'var(--success)' : 'var(--text-tertiary)',
+        cursor: locked ? 'not-allowed' : 'pointer',
+        go: () => { if (!locked) this.go(k); },
+      };
+    });
+
+    // capture-step values
+    const capNoun = isIni ? 'initials' : 'signature';
+    const drawOk = c.strokes >= (isIni ? 1 : 2) || c.pathLen >= 40;
+    const padEl = React.createElement('div', { style: { position: 'relative' } },
+      React.createElement('canvas', {
+        ref: this.padRef, onPointerDown: this.padDown, onPointerMove: this.padMove, onPointerUp: this.padUp,
+        'aria-label': (isIni ? 'Initials' : 'Signature') + ' drawing area', role: 'img',
+        style: { width: '100%', height: '170px', borderRadius: '10px', border: '1px dashed var(--border-strong)', background: c.bg === 'white' ? '#FFFFFF' : 'var(--bg-surface-raised)', backgroundImage: c.bg === 'transparent' ? 'repeating-conic-gradient(rgba(127,127,127,0.10) 0 25%, transparent 0 50%)' : 'none', backgroundSize: '16px 16px', touchAction: 'none', display: 'block', cursor: 'crosshair' },
+      }),
+      React.createElement('div', { style: { position: 'absolute', left: '8%', right: '8%', bottom: '30px', borderTop: '1.5px solid rgba(127,127,127,0.4)', pointerEvents: 'none' } })
+    );
+
+    const previewEl = this.previewFor(c, isIni ? 'MM' : 'Martin Moralo');
+    const previewDocEl = this.previewFor(c, isIni ? 'MM' : 'Martin Moralo');
+
+    // per-step continue gating
+    let contLabel = 'Continue', contDisabled = false, contHint = '';
+    if (screen === 'wiz1' || screen === 'wiz2') {
+      contDisabled = !capValidNow;
+      if (contDisabled) contHint = c.mode === 'draw' ? `Draw your ${capNoun} (at least ${isIni ? '1 stroke' : '2 strokes or 40 px'}) or choose “Keep current”` : c.mode === 'type' ? `Type your ${capNoun} to continue` : 'Upload an image to continue';
+      else contHint = c.keep ? `Keeping the stored ${capNoun}` : 'Capture looks good';
+    }
+    if (screen === 'wiz4') {
+      const nothing = s.sig.keep && s.ini.keep;
+      contLabel = nothing ? 'Nothing to save' : 'Save signature setup';
+      contDisabled = nothing;
+      contHint = nothing ? 'Both assets are unchanged — go to overview instead' : 'Requires a one-time code to confirm';
+    }
+
+    const suReady = s.suAck && s.otp.trim().length === 6;
+
+    // save stages
+    const stageDefs = ['Storing encrypted assets', 'Computing SHA-256 fingerprints', 'Obtaining DSS evidence (CAdES-B-LTA · ZATrust TSA)', 'Issuing setup certificate PDF'];
+    const saveStages = stageDefs.map((label, i) => {
+      const done = s.saveStage > i, running = s.saveStage === i;
+      return {
+        label, iconEl: I(done ? 'check' : running ? 'refresh' : 'clock'),
+        spin: running ? 'animation: sgspin 1s linear infinite;' : '',
+        color: done ? 'var(--success)' : running ? 'var(--accent)' : 'var(--text-tertiary)',
+        textColor: done || running ? 'var(--text-primary)' : 'var(--text-tertiary)',
+        time: done ? `0.${7 + i}s` : '',
+      };
+    });
+    const saveDone = s.saveStage > 3;
+
+    // validation checks
+    const valChecks = [
+      { label: 'Integrity', detail: 'digest matches stored bytes', ok: true },
+      { label: 'Signature structure', detail: 'CAdES-B-LTA well-formed', ok: true },
+      { label: 'Certificate', detail: 'Vase Digital Trust Issuing CA 1', ok: true },
+      { label: 'Revocation', detail: 'OCSP good · 07 Sep 20:12 UTC', ok: true },
+      { label: 'Timestamp', detail: 'ZATrust TSA · RFC 3161', ok: true },
+      { label: 'Trust source', detail: 'CA-issued platform certificate', ok: true },
+      { label: 'Assurance claim', detail: 'Signature profile evidence only', ok: true },
+    ].map(v => ({
+      ...v, iconEl: I('check2'), color: 'var(--success)', pillBg: 'rgba(63,182,139,0.14)', verdict: 'Passed',
+    }));
+
+    const styleSamples = { elegant: 'Elegant', script: 'Script', modern: 'Modern' };
+
+    return {
+      themeClass: theme === 'ivory' ? 'theme-ivory' : '',
+      themeEl: I(theme === 'dark' ? 'sun' : 'moon'),
+      toggleTheme: () => this.setState({ theme: theme === 'dark' ? 'ivory' : 'dark' }),
+      crumb: screen === 'validate' ? 'Home › Certificates › Validate' : isWizScreen ? 'Home › Signature › Setup' : 'Home › Signature',
+      copyEl: I('copy'), shieldEl: I('shield'), downloadEl: I('download'), arrowLEl: I('arrowL'),
+      alertEl: I('alert'), checkEl: I('check'), check2El: I('check2'), refreshEl: I('refresh'),
+      uploadEl: I('upload'), penEl: I('pen'), deviceEl: I('device'), infoEl: I('info'), sparkEl: I('spark'),
+      noop: (e) => { if (e && e.preventDefault) e.preventDefault(); },
+
+      isOverview: screen === 'overview', isWiz: isWizScreen, isValidate: screen === 'validate',
+      isCapture, isStep3: screen === 'wiz3', isStep4: screen === 'wiz4', isSaved: screen === 'saved',
+      hasAssets, noAssets: !hasAssets,
+      goOverview: () => this.go('overview'),
+      goValidate: () => this.go('validate'),
+      startWizard: () => this.go('wiz1', { maxStep: 1 }),
+
+      assetCards, proofRows,
+      proofPending: s.evidencePending,
+      deviceTrustLabel: s.deviceTrust ? 'On · 1 trusted device' : 'Off',
+      toastCert: () => this.toastMsg('Certificate download started (signed URL, 15 min)'),
+      toastP7s: () => this.toastMsg('DSS evidence (.p7s) download started'),
+      toastEmail: () => this.toastMsg('Certificate emailed to m…@moralo.co.za'),
+      toastJson: () => this.toastMsg('Opens /api/public/verification?ref=SIGSETUP-2609-0007'),
+
+      wizTitle: hasAssets && !s.replaced ? 'Replace signature setup' : 'Set up your signature',
+      steps,
+      capNoun,
+      showReplaceBanner: hasAssets && !c.keep && isCapture,
+      keptCurrent: c.keep,
+      keepCurrent: () => this.setCap({ keep: true }),
+      unkeepCurrent: () => this.setCap({ keep: false }),
+      capOpacity: c.keep ? '0.45' : '1',
+      capPointer: c.keep ? 'none' : 'auto',
+
+      modeTabs: [['draw','Draw'],['type','Type'],['upload','Upload']].map(([k, label]) => ({
+        label, sel: c.mode === k,
+        bg: c.mode === k ? 'var(--bg-surface)' : 'transparent',
+        color: c.mode === k ? 'var(--text-primary)' : 'var(--text-tertiary)',
+        go: () => { this._strokes = []; this.setCap({ mode: k }); },
+      })),
+      modeDraw: c.mode === 'draw', modeType: c.mode === 'type', modeUpload: c.mode === 'upload',
+      toType: (e) => { e.preventDefault(); this.setCap({ mode: 'type' }); },
+
+      padEl,
+      undoStroke: () => {
+        if (!this._strokes.length) return;
+        const last = this._strokes.pop();
+        let len = 0; last.forEach((p, i) => { if (i) len += Math.hypot(p[0]-last[i-1][0], p[1]-last[i-1][1]); });
+        this.redraw();
+        this.setCap({ strokes: Math.max(0, c.strokes - 1), pathLen: Math.max(0, c.pathLen - len), dataUrl: this._pad ? this._pad.toDataURL() : null });
+      },
+      clearPad: () => { this._strokes = []; if (this._pad) this._pad.getContext('2d').clearRect(0, 0, this._pad.width, this._pad.height); this.setCap({ strokes: 0, pathLen: 0, dataUrl: null }); },
+      drawRuleLabel: drawOk ? '✓ Minimum stroke rule met' : (isIni ? 'At least 1 stroke required' : 'At least 2 strokes or a 40 px path required'),
+      drawRuleColor: drawOk ? 'var(--success)' : 'var(--text-tertiary)',
+
+      typeInputLabel: isIni ? 'Your initials' : 'Your full name',
+      typeMax: isIni ? '6' : '60',
+      typePlaceholder: isIni ? 'e.g. MM' : 'e.g. Martin Moralo',
+      typedVal: c.typed,
+      setTyped: (e) => this.setCap({ typed: e.target.value }),
+      showDerive: isIni && !!s.sig.typed.trim(),
+      deriveInitials: () => {
+        const ini = s.sig.typed.trim().split(/\s+/).map(w => w[0] || '').join('').toUpperCase().slice(0, 6);
+        this.setCap({ typed: ini });
+      },
+      styleCards: ['elegant','script','modern'].map(k => {
+        const f = this.styleFont(k, isIni);
+        return {
+          label: styleSamples[k], sample: c.typed.trim() || (isIni ? 'MM' : 'Martin Moralo'),
+          font: f.font, fontStyle: f.fontStyle, fontWeight: f.fontWeight, ls: f.ls,
+          sel: c.style === k,
+          border: c.style === k ? 'var(--accent)' : 'var(--border-hairline)',
+          bg: c.style === k ? 'var(--accent-soft)' : 'var(--bg-surface-raised)',
+          labelColor: c.style === k ? 'var(--accent)' : 'var(--text-tertiary)',
+          go: () => this.setCap({ style: k }),
+        };
+      }),
+
+      notUploaded: !c.uploaded, uploadedNow: c.uploaded,
+      doUpload: () => this.setCap({ uploaded: true }),
+      removeUpload: () => this.setCap({ uploaded: false }),
+      bgRemove: c.bgRemove, toggleBgRemove: (e) => this.setCap({ bgRemove: e.target.checked }),
+      thresh: String(c.thresh), setThresh: (e) => this.setCap({ thresh: Number(e.target.value) }),
+      afterClass: c.bgRemove ? 'sg-checker' : '', afterBg: c.bgRemove ? 'transparent' : '#FFFFFF',
+
+      bgOpts: [['transparent','Transparent (recommended)'],['white','White']].map(([k, label]) => ({
+        label, sel: c.bg === k,
+        bg: c.bg === k ? 'var(--accent)' : 'transparent',
+        color: c.bg === k ? 'var(--text-on-accent)' : 'var(--text-tertiary)',
+        go: () => this.setCap({ bg: k }),
+      })),
+      inkOpts: [['Black','#0f172a'],['Dark blue','#1e3a8a']].map(([name, val]) => ({
+        name, val, ring: c.ink === val ? 'var(--accent)' : 'var(--border-strong)',
+        go: () => { this.setCap({ ink: val }); this.redraw(); },
+      })),
+      bgWord: c.bg === 'white' ? 'white' : 'transparency (checkerboard)',
+      prevClass: c.bg === 'transparent' ? 'sg-checker' : '',
+      prevBg: c.bg === 'white' ? '#FFFFFF' : 'transparent',
+      previewEl, previewDocEl,
+
+      deviceTrust: s.deviceTrust,
+      toggleDeviceTrust: () => {
+        const on = !s.deviceTrust;
+        this.setState({ deviceTrust: on, dtSaveState: 'Saving…' });
+        setTimeout(() => this.setState({ dtSaveState: `Saved · PUT /api/profile/device-trust { enabled: ${on} }` }), 600);
+      },
+      dtBg: s.deviceTrust ? 'var(--accent)' : 'var(--bg-surface-raised)',
+      dtBorder: s.deviceTrust ? 'var(--accent)' : 'var(--border-strong)',
+      dtKnob: s.deviceTrust ? '20px' : '2px',
+      dtSaveState: s.dtSaveState,
+
+      reviewCards: [
+        {
+          title: 'Signature',
+          pill: s.sig.keep ? 'Unchanged' : (s.sig.bg === 'white' ? 'White background' : 'Transparent'),
+          pillBg: s.sig.keep ? 'var(--bg-surface-raised)' : 'var(--accent-soft)',
+          pillColor: s.sig.keep ? 'var(--text-tertiary)' : 'var(--accent)',
+          prevClass: s.sig.bg === 'transparent' || s.sig.keep ? 'sg-checker' : '', prevBg: s.sig.bg === 'white' && !s.sig.keep ? '#FFFFFF' : 'transparent',
+          previewEl: this.previewFor(s.sig, 'Martin Moralo'),
+          meta: s.sig.keep ? 'Keeping drawn signature from 28 Aug 2026' : s.sig.mode === 'draw' ? `Drawn · ${s.sig.strokes} strokes · ${s.sig.ink === '#1e3a8a' ? 'dark blue' : 'black'} ink` : s.sig.mode === 'type' ? `Typed – ${styleSamples[s.sig.style]}` : 'Uploaded · background removed',
+          fp: s.sig.keep ? 'SHA-256 unchanged · 7c1e…b4a9' : 'SHA-256 (client preview) · f30a…9dd2',
+        },
+        {
+          title: 'Initials',
+          pill: s.ini.keep ? 'Unchanged' : (s.ini.bg === 'white' ? 'White background' : 'Transparent'),
+          pillBg: s.ini.keep ? 'var(--bg-surface-raised)' : 'var(--accent-soft)',
+          pillColor: s.ini.keep ? 'var(--text-tertiary)' : 'var(--accent)',
+          prevClass: 'sg-checker', prevBg: 'transparent',
+          previewEl: this.previewFor(s.ini, 'MM'),
+          meta: s.ini.keep ? 'Keeping typed initials from 28 Aug 2026' : s.ini.mode === 'draw' ? `Drawn · ${s.ini.strokes} strokes` : s.ini.mode === 'type' ? `Typed – ${styleSamples[s.ini.style]}` : 'Uploaded',
+          fp: s.ini.keep ? 'SHA-256 unchanged · 2b9c…e771' : 'SHA-256 (client preview) · a114…c05e',
+        },
+        {
+          title: 'Security',
+          pill: 'Step-up on', pillBg: 'var(--accent-soft)', pillColor: 'var(--accent)',
+          prevClass: '', prevBg: 'var(--bg-surface-raised)',
+          previewEl: React.createElement('span', { style: { fontSize: '12px', color: 'var(--text-secondary)', textAlign: 'center', padding: '0 12px' } }, `Email OTP enrolled · device trust ${s.deviceTrust ? 'on (1 device)' : 'off'}`),
+          meta: 'Changes require a one-time code, always.',
+          fp: '',
+        },
+      ],
+
+      // action bar
+      showActionBar: isWizScreen && screen !== 'saved',
+      wizBack: () => { if (screen !== 'wiz1') this.go('wiz' + (stepN - 1)); },
+      backDisabled: screen === 'wiz1',
+      backBg: screen === 'wiz1' ? disabledBg : 'transparent',
+      backColor: screen === 'wiz1' ? disabledColor : 'var(--text-secondary)',
+      backCursor: screen === 'wiz1' ? 'not-allowed' : 'pointer',
+      wizNext: () => {
+        if (contDisabled) return;
+        if (screen === 'wiz4') { this.setState({ dialog: 'stepup', suAck: false, otp: '', otpError: '', resendIn: 28 }); this.tickResend(); return; }
+        const next = stepN + 1;
+        this.go('wiz' + next, { maxStep: Math.max(s.maxStep, next) });
+      },
+      contLabel, contDisabled,
+      contBg: contDisabled ? disabledBg : accentGrad,
+      contColor: contDisabled ? disabledColor : 'var(--text-on-accent)',
+      contCursor: contDisabled ? 'not-allowed' : 'pointer',
+      contHint, contHintColor: contDisabled ? 'var(--warning)' : 'var(--text-tertiary)',
+
+      // step-up dialog
+      dlgStepUp: s.dialog === 'stepup',
+      dlgClose: () => this.setState({ dialog: null, suAck: false, otp: '', otpError: '' }),
+      changeList: [
+        !s.sig.keep ? { label: `Signature: replacing drawn signature from 28 Aug 2026 with a ${s.sig.mode === 'draw' ? 'new drawn signature' : s.sig.mode === 'type' ? 'typed signature (' + styleSamples[s.sig.style] + ')' : 'uploaded image'}` } : null,
+        !s.ini.keep ? { label: 'Initials: replacing typed initials from 28 Aug 2026' } : null,
+      ].filter(Boolean),
+      suAck: s.suAck, toggleSuAck: (e) => this.setState({ suAck: e.target.checked }),
+      otpVal: s.otp, setOtp: (e) => this.setState({ otp: e.target.value.replace(/[^0-9]/g, '').slice(0, 6), otpError: '' }),
+      resendDisabled: s.resendIn > 0,
+      resendLabel: s.resendIn > 0 ? `Resend code in ${s.resendIn}s` : 'Resend code',
+      resendColor: s.resendIn > 0 ? 'var(--text-tertiary)' : 'var(--accent)',
+      resendCursor: s.resendIn > 0 ? 'not-allowed' : 'pointer',
+      resend: () => { if (s.resendIn <= 0) { this.setState({ resendIn: 28 }); this.tickResend(); this.toastMsg('New code sent'); } },
+      otpError: s.otpError,
+      suDisabled: !suReady,
+      suBg: suReady ? accentGrad : disabledBg,
+      suColor: suReady ? 'var(--text-on-accent)' : disabledColor,
+      suCursor: suReady ? 'pointer' : 'not-allowed',
+      suVerify: () => {
+        if (!suReady) return;
+        this.go('saved', { saveStage: 0, dialog: null });
+        this.runSave();
+        // evidence goes Pending briefly on overview, then Verified
+        this.setState({ replaced: true, evidencePending: true });
+        clearTimeout(this._et);
+        this._et = setTimeout(() => { this.setState({ evidencePending: false }); }, 14000);
+      },
+
+      saveTitle: saveDone ? 'Saved — all stages complete' : 'Saving your signature setup…',
+      saveStages, saveDone,
+      finishSave: () => this.go('overview'),
+
+      valChecks,
+      toastShow: !!s.toast, toast: s.toast || '',
+    };
+  }
+}
+</script>
+</body>
+</html>

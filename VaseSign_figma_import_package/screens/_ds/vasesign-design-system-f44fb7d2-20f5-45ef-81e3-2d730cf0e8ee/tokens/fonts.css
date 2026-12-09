@@ -1,0 +1,9 @@
+/* VaseSign — Webfonts
+   NOTE (flag to user): no local font binaries (.woff2/.ttf) were found in the
+   attached codebase — the source app loads these via next/font/google at build
+   time, so no static font files ship with the repo. This file substitutes the
+   same families directly from Google Fonts CDN so the design system works
+   standalone. If you have the licensed static files, swap these @import lines
+   for local @font-face + woff2 files under assets/fonts/. */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap');

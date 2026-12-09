@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: var(--bg-canvas); }
+    a { color: var(--accent); text-decoration: none; } a:hover { color: var(--accent-hover); }
+    .ic { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+    .ic svg { width: 1em; height: 1em; display: block; }
+    .ob-roles { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    .ob-form2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 760px) { .ob-roles { grid-template-columns: 1fr; } .ob-form2 { grid-template-columns: 1fr; } .ob-wrap { padding: 16px !important; } }
+  </style>
+</helmet>
+
+<div class="{{ themeClass }}" style="min-height: 100vh; background: var(--bg-canvas); font-family: var(--font-body);">
+  <header style="height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid var(--border-hairline); background: var(--bg-surface); position: sticky; top: 0; z-index: 20;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <x-import component-from-global-scope="vasesign-logo" from="./vasesign-logo.js" surface="dark" height="30" hint-size="96px,30px"></x-import>
+      <span style="font-size: 14px; color: var(--text-tertiary); border-left: 1px solid var(--border-hairline); padding-left: 12px; margin-left: 4px;">Get started</span>
+    </div>
+    <button onclick="{{ toggleTheme }}" style="width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 16px;">{{ themeEl }}</span></button>
+  </header>
+
+  <div class="ob-wrap" style="max-width: 720px; margin: 0 auto; padding: 32px 24px 64px;">
+
+    <!-- ROLE CHOOSER -->
+    <sc-if value="{{ isChooser }}" hint-placeholder-val="{{ true }}">
+      <div style="text-align: center; margin-bottom: 28px;">
+        <h1 style="font-family: var(--font-display); font-size: 28px; font-weight: 600; color: var(--text-primary); margin: 0;">How will you use VaseSign?</h1>
+        <p style="font-size: 14px; color: var(--text-secondary); margin: 8px 0 0;">Choose your account type. Each journey is tailored to the verification you need.</p>
+      </div>
+      <div class="ob-roles">
+        <sc-for list="{{ roles }}" as="r" hint-placeholder-count="4">
+          <div onclick="{{ r.go }}" style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 20px; cursor: pointer; display: flex; flex-direction: column; gap: 12px;">
+            <div style="width: 46px; height: 46px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 22px;">{{ r.iconEl }}</span></div>
+            <div><div style="font-size: 15px; font-weight: 600; color: var(--text-primary);">{{ r.title }}</div><div style="font-size: 12px; color: var(--text-secondary); line-height: 1.6; margin-top: 4px;">{{ r.desc }}</div></div>
+            <div style="display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: {{ r.tagColor }};"><span class="ic" style="font-size: 13px;">{{ r.tagIconEl }}</span>{{ r.tag }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="text-align: center; font-size: 12px; color: var(--text-tertiary); margin-top: 24px;">Already have an account? <a href="#">Sign in</a></div>
+    </sc-if>
+
+    <!-- FLOW -->
+    <sc-if value="{{ isFlow }}" hint-placeholder-val="{{ false }}">
+      <div onclick="{{ backToChooser }}" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-tertiary); cursor: pointer; margin-bottom: 20px;"><span class="ic" style="font-size: 15px;">{{ backEl }}</span>Change account type</div>
+
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 6px;">
+        <div style="width: 40px; height: 40px; border-radius: 11px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span class="ic" style="font-size: 20px;">{{ flowIconEl }}</span></div>
+        <div><h1 style="font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--text-primary); margin: 0;">{{ flowTitle }}</h1><div style="font-size: 13px; color: var(--text-tertiary);">{{ flowSub }}</div></div>
+      </div>
+
+      <!-- Progress -->
+      <div style="display: flex; align-items: center; gap: 6px; margin: 22px 0 24px; flex-wrap: wrap;">
+        <sc-for list="{{ stepPills }}" as="p" hint-placeholder-count="4">
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <div style="width: 26px; height: 26px; border-radius: 50%; background: {{ p.bg }}; color: {{ p.color }}; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center;"><sc-if value="{{ p.done }}" hint-placeholder-val="{{ false }}"><span class="ic" style="font-size: 13px;">{{ checkEl }}</span></sc-if><sc-if value="{{ p.notDone }}" hint-placeholder-val="{{ true }}">{{ p.num }}</sc-if></div>
+            <span class="ob-steplabel" style="font-size: 12px; font-weight: 600; color: {{ p.labelColor }};">{{ p.label }}</span>
+            <sc-if value="{{ p.hasDivider }}" hint-placeholder-val="{{ true }}"><div style="width: 18px; height: 1px; background: var(--border-strong);"></div></sc-if>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- Verification banner (role-specific) -->
+      <sc-if value="{{ hasVerifyBanner }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; gap: 12px; border: 1px solid {{ bannerBorder }}; border-left: 3px solid {{ bannerAccent }}; border-radius: var(--r-lg); background: var(--bg-surface); padding: 14px 16px; margin-bottom: 20px;">
+          <span class="ic" style="font-size: 18px; color: {{ bannerAccent }}; flex-shrink: 0;">{{ bannerIconEl }}</span>
+          <div><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ bannerTitle }}</div><div style="font-size: 12px; color: var(--text-secondary); line-height: 1.6; margin-top: 2px;">{{ bannerBody }}</div></div>
+        </div>
+      </sc-if>
+
+      <!-- Step panel -->
+      <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 22px;">
+        <div style="font-size: 16px; font-weight: 600; color: var(--text-primary);">{{ panel.title }}</div>
+        <div style="font-size: 13px; color: var(--text-secondary); margin: 4px 0 18px; line-height: 1.6;">{{ panel.desc }}</div>
+
+        <!-- form fields -->
+        <sc-if value="{{ panel.isForm }}" hint-placeholder-val="{{ true }}">
+          <div class="ob-form2">
+            <sc-for list="{{ panel.fields }}" as="f" hint-placeholder-count="4">
+              <div style="grid-column: {{ f.span }};">
+                <div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">{{ f.label }}</div>
+                <sc-if value="{{ f.isText }}" hint-placeholder-val="{{ true }}"><input type="{{ f.type }}" placeholder="{{ f.ph }}" style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); outline: none;" /></sc-if>
+                <sc-if value="{{ f.isSelect }}" hint-placeholder-val="{{ false }}"><select style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; outline: none;"><sc-for list="{{ f.opts }}" as="o" hint-placeholder-count="3"><option>{{ o }}</option></sc-for></select></sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <!-- KYC upload -->
+        <sc-if value="{{ panel.isKyc }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <sc-for list="{{ kycItems }}" as="k" hint-placeholder-count="2">
+              <div style="display: flex; align-items: center; gap: 12px; border: 1px dashed var(--border-strong); border-radius: 10px; background: var(--bg-canvas); padding: 14px; cursor: pointer;">
+                <div style="width: 38px; height: 38px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span class="ic" style="font-size: 18px;">{{ k.iconEl }}</span></div>
+                <div style="flex: 1; min-width: 0;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ k.label }}</div><div style="font-size: 11px; color: var(--text-tertiary);">{{ k.hint }}</div></div>
+                <span class="ic" style="font-size: 18px; color: var(--text-tertiary);">{{ uploadEl }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <!-- Physical verification locations -->
+        <sc-if value="{{ panel.isPhysical }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <sc-for list="{{ locations }}" as="l" hint-placeholder-count="4">
+              <div onclick="{{ l.go }}" style="display: flex; align-items: center; gap: 12px; border: 1px solid {{ l.border }}; border-radius: 10px; background: {{ l.bg }}; padding: 14px; cursor: pointer;">
+                <div style="width: 38px; height: 38px; border-radius: 9px; background: var(--bg-surface-raised); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span class="ic" style="font-size: 18px;">{{ l.iconEl }}</span></div>
+                <div style="flex: 1; min-width: 0;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ l.name }}</div><div style="font-size: 11px; color: var(--text-tertiary);">{{ l.detail }}</div></div>
+                <span style="width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid {{ l.dotBorder }}; background: {{ l.dotBg }}; flex-shrink: 0;"></span>
+              </div>
+            </sc-for>
+            <div style="border: 1px solid var(--border-hairline); border-radius: 10px; background: var(--bg-canvas); padding: 14px; margin-top: 4px;">
+              <div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">What to bring</div>
+              <sc-for list="{{ bringItems }}" as="b" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary); margin-top: 6px;"><span class="ic" style="font-size: 14px; color: var(--accent);">{{ checkEl }}</span>{{ b }}</div></sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- Team invite (business admin) -->
+        <sc-if value="{{ panel.isTeam }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;">
+            <sc-for list="{{ team }}" as="m" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 10px; border: 1px solid var(--border-hairline); border-radius: 9px; background: var(--bg-canvas); padding: 10px 12px;"><div style="width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{ m.initials }}</div><div style="flex: 1; min-width: 0;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ m.name }}</div><div style="font-size: 11px; color: var(--text-tertiary);">{{ m.email }}</div></div><span style="font-size: 11px; font-weight: 600; color: var(--text-secondary);">{{ m.role }}</span></div></sc-for>
+          </div>
+          <div class="ob-form2">
+            <input placeholder="Colleague email" style="grid-column: span 2; height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); outline: none;" />
+            <select style="height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; outline: none;"><option>Member</option><option>Administrator</option><option>Signer only</option><option>Billing</option></select>
+            <button style="height: 40px; border-radius: 9px; border: none; background: var(--accent); color: var(--text-on-accent); font-size: 13px; font-weight: 600; cursor: pointer;">+ Invite</button>
+          </div>
+        </sc-if>
+
+        <!-- Signer / no-account note -->
+        <sc-if value="{{ panel.isSignerNote }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <sc-for list="{{ signerPoints }}" as="p" hint-placeholder-count="3"><div style="display: flex; gap: 10px;"><span class="ic" style="font-size: 16px; color: var(--accent); flex-shrink: 0;">{{ p.iconEl }}</span><div><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ p.title }}</div><div style="font-size: 12px; color: var(--text-secondary); line-height: 1.6;">{{ p.body }}</div></div></div></sc-for>
+          </div>
+        </sc-if>
+
+        <!-- Done -->
+        <sc-if value="{{ panel.isDone }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align: center; padding: 12px 0;">
+            <div style="width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 50%; background: {{ doneBg }}; color: {{ doneColor }}; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 28px;">{{ doneIconEl }}</span></div>
+            <div style="font-size: 16px; font-weight: 600; color: var(--text-primary);">{{ doneTitle }}</div>
+            <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-top: 6px; max-width: 420px; margin-left: auto; margin-right: auto;">{{ doneBody }}</div>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- Nav -->
+      <div style="display: flex; justify-content: space-between; margin-top: 22px; gap: 10px;">
+        <button onclick="{{ prev }}" disabled="{{ prevDisabled }}" style="height: 44px; padding: 0 20px; border-radius: 10px; border: 1px solid var(--border-strong); background: transparent; color: {{ prevColor }}; font-size: 14px; font-weight: 600; cursor: {{ prevCursor }};">← Back</button>
+        <button onclick="{{ next }}" style="height: 44px; padding: 0 22px; border-radius: 10px; border: none; cursor: pointer; font-size: 14px; font-weight: 600; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); display: flex; align-items: center; gap: 8px;">{{ nextLabel }} <span class="ic" style="font-size: 16px;">{{ arrowEl }}</span></button>
+      </div>
+    </sc-if>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 720, &quot;height&quot;: 880}}">
+class Component extends DCLogic {
+  state = { theme: 'dark', role: null, step: 0, location: null };
+
+  componentDidMount() { try { const s = localStorage.getItem('vs-theme'); if (s && s !== this.state.theme) this.setState({ theme: s }); } catch (e) {} }
+  toggleTheme() { this.setState(s => { const theme = s.theme === 'dark' ? 'ivory' : 'dark'; try { localStorage.setItem('vs-theme', theme); } catch (e) {} return { theme }; }); }
+
+  icon(name) {
+    const P = {
+      star: '<polygon points="12 2 15 9 22 9.3 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9.3 9 9"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',
+      moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+      user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 12 0v1"/>',
+      building: '<rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 8h6v13h-6"/><path d="M7 7h2M7 11h2M7 15h2"/>',
+      pen: '<path d="M4 20h4L18 10l-4-4L4 16z"/><path d="M14 6l4 4"/>',
+      gavel: '<path d="M13 4l7 7M11 6l7 7M14 10l-8 8M4 20h8"/>',
+      check: '<path d="M20 6L9 17l-5-5"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+      upload: '<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>',
+      shield: '<path d="M12 2l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V5z"/><path d="M9 12l2 2 4-4"/>',
+      mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/>',
+      finger: '<path d="M12 11v3a5 5 0 0 1-5 5M7 11a5 5 0 0 1 10 0v2a8 8 0 0 1-1 4M12 11v4"/>',
+      pin: '<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+      clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+      users: '<circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M17 4a4 4 0 0 1 0 8"/>',
+      idcard: '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M14 10h5M14 14h5"/>',
+      award: '<circle cx="12" cy="9" r="6"/><path d="M9 14l-1 7 4-2 4 2-1-7"/>',
+      briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+    };
+    return React.createElement('svg', { width: '1em', height: '1em', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', dangerouslySetInnerHTML: { __html: P[name] || P.user } });
+  }
+
+  flows() {
+    const F = (label, kind, ph, opts, span) => ({ label, kind: kind || 'text', ph: ph || '', opts: opts || [], span: span || 'span 1', isText: kind !== 'select', isSelect: kind === 'select', type: kind === 'email' ? 'email' : kind === 'password' ? 'password' : kind === 'tel' ? 'tel' : 'text' });
+    return {
+      individual: {
+        title: 'Individual account', sub: 'Sign and manage your own documents',
+        steps: ['Quick sign-up', 'Verify email', 'Done'],
+        panels: [
+          { kind: 'form', title: 'Quick sign-up', desc: 'Just four details to get started — you can complete your full profile later.', fields: [ F('Name', 'text', 'First name'), F('Surname', 'text', 'Last name'), F('Email address', 'email', 'you@email.com'), F('Contact number', 'tel', '0XX XXX XXXX') ] },
+          { kind: 'form', title: 'Verify your email', desc: 'We sent a 6-digit code to your inbox. Enter it to activate your account.', fields: [ F('Verification code', 'text', '● ● ● ● ● ●', [], 'span 2') ] },
+          { kind: 'done', title: "You're all set", body: 'Your VaseSign account is ready. You can start signing now and complete your full profile (address, ID, KYC) any time from Settings.', good: true },
+        ],
+      },
+      business: {
+        title: 'Business administrator', sub: 'Manage your company, staff, and configuration',
+        steps: ['Register business', 'Verify email', 'Invite team', 'Done'],
+        panels: [
+          { kind: 'form', title: 'Register your business', desc: 'Set up your company workspace. You become the workspace owner and first administrator.', fields: [ F('Your full name', 'text', 'Admin name', [], 'span 2'), F('Work email', 'email', 'you@company.co.za'), F('Mobile number', 'tel', '0XX XXX XXXX'), F('Company name', 'text', 'Registered entity name', [], 'span 2'), F('Registration number', 'text', 'YYYY/######/##'), F('Package', 'select', '', ['Starter (5 users)', 'Growth (25 users)', 'Business (100 users)', 'Enterprise (custom)']) ] },
+          { kind: 'form', title: 'Verify your email', desc: 'Confirm your work email with the 6-digit code we sent before inviting your team.', fields: [ F('Verification code', 'text', '● ● ● ● ● ●', [], 'span 2') ] },
+          { kind: 'team', title: 'Invite your team', desc: 'Add colleagues and assign roles. Invitations are limited by your package seat count — upgrade any time to add more.' },
+          { kind: 'done', title: 'Workspace ready', body: 'Your company workspace is live. Manage staff, roles, billing, seats, and signing configuration from the admin console.', good: true },
+        ],
+      },
+      signer: {
+        title: 'General signer', sub: 'Invited to sign via secure link — no account needed',
+        steps: ['Open secure link', 'Verify to sign', 'Sign document', 'Account for evidence'],
+        panels: [
+          { kind: 'signernote', title: 'Opened from your secure link', desc: 'You reached this document from the secure link sent to you. You can view and sign it — but not edit it.' },
+          { kind: 'form', title: 'Verify to sign', desc: 'A one-time code confirms it is you before your signature is applied.', fields: [ F('Full name', 'text', 'As it should appear', [], 'span 2'), F('Email or mobile', 'text', 'Where the code was sent', [], 'span 2'), F('One-time code', 'text', '● ● ● ● ● ●', [], 'span 2') ] },
+          { kind: 'signernote', title: 'Sign the document', desc: 'Review the read-only document and complete the signing ceremony.', variant: 'sign' },
+          { kind: 'form', title: 'Create an account for evidence', desc: 'Where a signature must carry legal evidence, an account is required so your identity and audit trail are bound to it. Set a password to keep this account.', fields: [ F('Password', 'password', 'Create a password', [], 'span 2'), F('Confirm password', 'password', 'Re-enter password', [], 'span 2') ] },
+        ],
+      },
+      commissioner: {
+        title: 'Legal practitioner / Commissioner of Oaths',
+        sub: 'Requires in-person verification at an accredited institution',
+        steps: ['Professional details', 'Credentials', 'Book verification', 'In-person', 'Approved'],
+        panels: [
+          { kind: 'form', title: 'Professional details', desc: 'Tell us about your practice and designation.', fields: [ F('Full name', 'text', 'e.g. Adv. Sarah Ndlovu', [], 'span 2'), F('Designation', 'select', '', ['Commissioner of Oaths', 'Attorney', 'Advocate', 'Notary Public', 'Justice of the Peace']), F('Professional body', 'select', '', ['Legal Practice Council (LPC)', 'General Council of the Bar', 'SAPS (ex officio)', 'Other']), F('Practice / firm', 'text', 'Firm or institution'), F('Jurisdiction', 'select', '', ['Gauteng', 'Western Cape', 'KwaZulu-Natal', 'Eastern Cape', 'Free State', 'Other']) ] },
+          { kind: 'kyc', title: 'Upload credentials', desc: 'Provide proof of your appointment and professional registration for review.' },
+          { kind: 'physical', title: 'Book in-person verification', desc: 'Commissioners are verified face-to-face. Choose an accredited institution to complete identity and credential verification.' },
+          { kind: 'form', title: 'In-person verification', desc: 'Present yourself at the booked location. Once the official confirms your identity and credentials, your appointment is verified against our records.', fields: [ F('Booking reference', 'text', 'VS-COMM-XXXX', [], 'span 2'), F('Preferred date', 'text', 'Select a date'), F('Preferred time', 'select', '', ['Morning', 'Afternoon']) ] },
+          { kind: 'done', title: 'Verification pending approval', body: 'Once the institution confirms your in-person verification, your Commissioner account is activated and you can accept commissioning requests.', good: false },
+        ],
+      },
+    };
+  }
+
+  next() {
+    const f = this.flows()[this.state.role];
+    const last = f.panels.length - 1;
+    if (this.state.step < last) this.setState({ step: this.state.step + 1 });
+  }
+  prev() { if (this.state.step > 0) this.setState({ step: this.state.step - 1 }); }
+
+  renderVals() {
+    const s = this.state;
+    const roleDefs = [
+      { id: 'individual', icon: 'user', title: 'Individual', desc: 'Sign and manage your own documents.', tag: 'Email + optional KYC', tagIcon: 'mail', tagColor: 'var(--text-tertiary)' },
+      { id: 'business', icon: 'building', title: 'Business administrator', desc: "Manage your company's staff, roles, billing, and signing configuration.", tag: 'FICA / business KYC', tagIcon: 'shield', tagColor: 'var(--text-tertiary)' },
+      { id: 'signer', icon: 'pen', title: 'General signer', desc: 'Invited to sign. No account needed — unless the signature must carry evidence.', tag: 'Account only if evidence required', tagIcon: 'lock', tagColor: 'var(--text-tertiary)' },
+      { id: 'commissioner', icon: 'gavel', title: 'Legal practitioner / Commissioner', desc: 'Commission oaths and provide legal services on VaseSign.', tag: 'In-person verification required', tagIcon: 'finger', tagColor: 'var(--warning)' },
+    ];
+    const roles = roleDefs.map(r => ({ ...r, iconEl: this.icon(r.icon), tagIconEl: this.icon(r.tagIcon), go: () => this.setState({ role: r.id, step: 0 }) }));
+
+    const base = {
+      themeClass: s.theme === 'ivory' ? 'theme-ivory' : '',
+      themeEl: this.icon(s.theme === 'ivory' ? 'moon' : 'sun'), toggleTheme: () => this.toggleTheme(),
+      starEl: this.icon('star'), backEl: this.icon('back'), checkEl: this.icon('check'), arrowEl: this.icon('arrow'), uploadEl: this.icon('upload'),
+      isChooser: !s.role, isFlow: !!s.role, roles,
+      backToChooser: () => this.setState({ role: null, step: 0 }),
+    };
+    if (!s.role) return base;
+
+    const f = this.flows()[s.role];
+    const roleDef = roleDefs.find(r => r.id === s.role);
+    const panel0 = f.panels[s.step];
+    const last = f.panels.length - 1;
+
+    const stepPills = f.steps.map((label, i) => ({ label, num: i + 1, done: i < s.step, notDone: i >= s.step, bg: i <= s.step ? 'var(--accent)' : 'var(--bg-surface-raised)', color: i <= s.step ? 'var(--text-on-accent)' : 'var(--text-tertiary)', labelColor: i === s.step ? 'var(--text-primary)' : 'var(--text-tertiary)', hasDivider: i < f.steps.length - 1 }));
+
+    const panel = {
+      title: panel0.title, desc: panel0.desc,
+      isForm: panel0.kind === 'form', isKyc: panel0.kind === 'kyc', isPhysical: panel0.kind === 'physical', isTeam: panel0.kind === 'team', isSignerNote: panel0.kind === 'signernote', isDone: panel0.kind === 'done',
+      fields: (panel0.fields || []),
+    };
+
+    // role-specific verification banner
+    let banner = null;
+    if (s.role === 'commissioner' && s.step === 0) banner = { title: 'Physical verification required', body: 'Commissioner and legal-practitioner accounts must be verified in person at an accredited institution (SA Post Office, PostNet, or a Police Station) before activation.', accent: 'var(--warning)', icon: 'finger' };
+    if (s.role === 'signer' && s.step === 2) banner = { title: 'Why an account is needed here', body: 'This document requires an evidence-backed signature, so your identity and audit trail must be bound to a VaseSign account.', accent: 'var(--accent)', icon: 'lock' };
+
+    const locDefs = [
+      ['post', 'building', 'SA Post Office', 'Branches nationwide · identity & credential check'],
+      ['postnet', 'briefcase', 'PostNet', 'Select stores · appointment recommended'],
+      ['police', 'shield', 'Police Station (SAPS)', 'Ex officio Commissioner verification'],
+      ['branch', 'pin', 'VaseSign partner branch', 'By appointment · fastest turnaround'],
+    ];
+    const locations = locDefs.map(([k, ic, name, detail]) => ({ name, detail, iconEl: this.icon(ic), go: () => this.setState({ location: k }), border: s.location === k ? 'var(--accent)' : 'var(--border-hairline)', bg: s.location === k ? 'var(--accent-soft)' : 'var(--bg-canvas)', dotBorder: s.location === k ? 'var(--accent)' : 'var(--border-strong)', dotBg: s.location === k ? 'var(--accent)' : 'transparent' }));
+
+    return {
+      ...base,
+      flowTitle: f.title, flowSub: f.sub, flowIconEl: this.icon(roleDef.icon),
+      stepPills, panel,
+      hasVerifyBanner: !!banner, bannerTitle: banner ? banner.title : '', bannerBody: banner ? banner.body : '', bannerAccent: banner ? banner.accent : 'var(--accent)', bannerBorder: 'var(--border-hairline)', bannerIconEl: this.icon(banner ? banner.icon : 'shield'),
+      kycItems: s.role === 'commissioner'
+        ? [ { label: 'Certificate of appointment', hint: 'PDF or image · Commissioner of Oaths designation', iconEl: this.icon('award') }, { label: 'Professional registration', hint: 'LPC / Bar / SAPS proof', iconEl: this.icon('idcard') }, { label: 'Government-issued ID', hint: 'ID document or passport', iconEl: this.icon('idcard') } ]
+        : [ { label: 'ID document', hint: 'SA ID, passport, or driver\u2019s licence', iconEl: this.icon('idcard') }, { label: 'Selfie / liveness check', hint: 'Take a live photo to match your ID', iconEl: this.icon('finger') } ],
+      locations, bringItems: ['Original government-issued ID', 'Proof of professional appointment', 'Your VaseSign booking reference'],
+      team: [ { initials: 'TN', name: 'Thabo Naidoo', email: 'thabo@company.co.za', role: 'Owner' }, { initials: 'SM', name: 'Sarah Molefe', email: 'sarah@company.co.za', role: 'Admin' } ],
+      signerPoints: [
+        { title: 'Opened from a secure link', body: 'You reached this document from the secure, single-use link sent to you — no account required to view or sign.', iconEl: this.icon('lock') },
+        { title: 'View-only — you cannot edit', body: 'You can read every page and sign where indicated, but the document content is locked and cannot be changed.', iconEl: this.icon('shield') },
+        { title: 'Account only if evidence is required', body: 'When the sender needs a legally evidence-backed signature, a lightweight account is created to bind your identity and audit trail.', iconEl: this.icon('mail') },
+      ],
+      doneIconEl: this.icon(panel0.good ? 'check' : 'clock'),
+      doneBg: panel0.good ? 'var(--success)' : 'var(--warning-soft)', doneColor: panel0.good ? '#06281d' : 'var(--warning)',
+      doneTitle: panel0.title, doneBody: panel0.body,
+      prev: () => this.prev(), prevDisabled: s.step === 0, prevColor: s.step === 0 ? 'var(--text-tertiary)' : 'var(--text-secondary)', prevCursor: s.step === 0 ? 'not-allowed' : 'pointer',
+      next: () => this.next(), nextLabel: s.step >= last ? 'Go to dashboard' : (panel0.kind === 'kyc' && s.role !== 'commissioner' ? 'Verify & continue' : panel0.kind === 'physical' ? 'Confirm booking' : 'Continue'),
+    };
+  }
+}
+</script>
+</body>
+</html>

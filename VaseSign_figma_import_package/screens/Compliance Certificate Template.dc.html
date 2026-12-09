@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+<link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+<link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+<link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+<script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+<script src="./doc-page.js"></script>
+<style>doc-page:not(:defined){visibility:hidden}body{margin:0;font-family:'Plus Jakarta Sans',Inter,sans-serif;color:#2A2F3A}a{color:#8E6F2C;text-decoration:none}a:hover{color:#B8923F}.kv{display:grid;grid-template-columns:132px 1fr;gap:4px 12px;font-size:10.5pt;line-height:1.45}.kv dt{color:#5B6472;margin:0}.kv dd{margin:0;color:#101A3F;overflow-wrap:anywhere}.card{border:1px solid #E6E3DA;border-radius:8px;padding:14px 16px;background:#FFFFFF;break-inside:avoid}.sec{font-family:'JetBrains Mono',monospace;font-size:9pt;letter-spacing:.14em;text-transform:uppercase;color:#8E6F2C;margin:0 0 10px;display:flex;align-items:center;gap:10px}.sec::after{content:'';flex:1;height:1px;background:#E6E3DA}.mono{font-family:'JetBrains Mono',monospace}</style>
+</helmet>
+<doc-page size="a4" margin="0.6in" lang="en">
+  <div slot="header" style="display:flex;justify-content:space-between;align-items:center;padding:0 0 8px;margin-bottom:18px;border-bottom:1px solid #E6E3DA;font-size:9pt;color:#5B6472;gap:12px">
+    <span style="font-family:Outfit,sans-serif;font-weight:700;font-size:12pt;color:#101A3F">Vase<span style="color:#C9A24B">Sign</span></span>
+    <span style="white-space:nowrap">Compliance Certificate · <span class="mono">{{ ref }}</span></span>
+  </div>
+  <div slot="footer" style="display:flex;justify-content:space-between;align-items:center;padding:8px 0 0;margin-top:18px;border-top:1px solid #E6E3DA;font-size:8.5pt;color:#5B6472;gap:12px">
+    <span style="white-space:nowrap">VaseSign Digital Trust Platform · PAdES-B-B signed</span>
+    <span style="white-space:nowrap;flex:none">Verify: <a href="{{ verifyUrl }}" class="mono">vasesign.com/verify/{{ ref }}</a></span>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:18px">
+    <div style="display:flex;justify-content:space-between;gap:24px;align-items:flex-start;padding:22px 24px;border-radius:12px;background:#0A1230;color:#FFFFFF;break-inside:avoid">
+      <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+        <div class="mono" style="font-size:9pt;letter-spacing:.14em;text-transform:uppercase;color:#C9A24B">Secure document exchange · CERT v1</div>
+        <h1 style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:24pt;line-height:1.15;letter-spacing:-0.01em">Compliance Certificate</h1>
+        <div style="font-size:10.5pt;color:#C7CCD6">Electronic Communications and Transactions Act 25 of 2002, section 11(1) — proof of dispatch and receipt</div>
+        <dl class="kv" style="margin:8px 0 0;grid-template-columns:96px 1fr">
+          <dt style="color:#8B93AD">Reference</dt><dd class="mono" style="color:#FFFFFF">{{ ref }}</dd>
+          <dt style="color:#8B93AD">Certificate ID</dt><dd class="mono" style="color:#FFFFFF">{{ certId }}</dd>
+          <dt style="color:#8B93AD">Generated</dt><dd style="color:#FFFFFF">{{ generated }}</dd>
+        </dl>
+      </div>
+      <div style="flex:none;display:flex;flex-direction:column;align-items:center;gap:6px">
+        <div style="width:96px;height:96px;border-radius:8px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;color:#5B6472;font-size:8pt;text-align:center">Verification QR</div>
+        <span style="font-size:8pt;color:#8B93AD">Scan to verify</span>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;break-inside:avoid">
+      <sc-for list="{{ summary }}" as="s" hint-placeholder-count="4">
+        <div class="card" style="padding:10px 14px"><div style="font-size:8.5pt;color:#5B6472">{{ s.label }}</div><div style="font-weight:600;font-size:11pt;color:{{ s.color }}">{{ s.value }}</div></div>
+      </sc-for>
+    </div>
+
+    <section>
+      <h2 class="sec">Parties</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <sc-for list="{{ parties }}" as="p" hint-placeholder-count="2">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><strong style="color:#101A3F;font-size:11pt">{{ p.name }}</strong><span style="font-size:9pt;color:#8E6F2C;font-weight:600">{{ p.role }}</span></div>
+            <dl class="kv" style="margin:0;grid-template-columns:84px 1fr">
+              <dt>Email</dt><dd>{{ p.email }}</dd><dt>Timestamp</dt><dd>{{ p.at }}</dd><dt>IP address</dt><dd class="mono">{{ p.ip }}</dd><dt>Location</dt><dd>{{ p.location }}</dd><dt>Coordinates</dt><dd class="mono">{{ p.coords }}</dd><dt>ISP · TZ</dt><dd>{{ p.ispTz }}</dd>
+            </dl>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="sec">Message</h2>
+      <div style="font-weight:600;color:#101A3F;font-size:12pt;margin-bottom:10px;text-wrap:pretty">{{ subject }}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 24px">
+        <dl class="kv" style="margin:0"><sc-for list="{{ msgLeft }}" as="k" hint-placeholder-count="5"><dt>{{ k.k }}</dt><dd>{{ k.v }}</dd></sc-for></dl>
+        <dl class="kv" style="margin:0"><sc-for list="{{ msgRight }}" as="k" hint-placeholder-count="5"><dt>{{ k.k }}</dt><dd>{{ k.v }}</dd></sc-for></dl>
+      </div>
+      <h3 style="margin:14px 0 6px;font-size:9pt;text-transform:uppercase;letter-spacing:.1em;color:#5B6472">Delivery timeline</h3>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px">
+        <sc-for list="{{ timeline }}" as="t" hint-placeholder-count="6">
+          <div style="display:flex;flex-direction:column;gap:4px;padding:8px 10px;border-radius:6px;background:{{ t.bg }};border:1px solid #E6E3DA"><div style="font-size:8.5pt;color:#5B6472">{{ t.label }}</div><div style="font-size:9pt;font-weight:600;color:{{ t.color }};overflow-wrap:anywhere">{{ t.value }}</div></div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec">Documents ({{ docCount }} attachment)</h2>
+      <sc-for list="{{ docs }}" as="d" hint-placeholder-count="1">
+        <div class="card" style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;justify-content:space-between;gap:12px"><strong style="color:#101A3F">{{ d.n }}. {{ d.name }}</strong><span style="color:#5B6472;font-size:10pt;white-space:nowrap">{{ d.size }} · {{ d.pages }}</span></div>
+          <div style="font-size:9.5pt;color:#5B6472">SHA-256 <span class="mono" style="color:#2A2F3A;overflow-wrap:anywhere">{{ d.hash }}</span></div>
+          <div style="font-size:9.5pt;color:#5B6472">Attached {{ d.attached }} · Signed {{ d.signed }}</div>
+        </div>
+      </sc-for>
+    </section>
+
+    <section>
+      <h2 class="sec">Email authentication</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <sc-for list="{{ domains }}" as="dm" hint-placeholder-count="2">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><div><div style="font-size:9pt;color:#5B6472">{{ dm.side }} domain</div><strong class="mono" style="color:#101A3F">{{ dm.domain }}</strong></div><span style="padding:2px 10px;border-radius:999px;font-size:9pt;font-weight:600;background:{{ dm.bg }};color:{{ dm.color }}">Score: {{ dm.score }}</span></div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <sc-for list="{{ dm.checks }}" as="c" hint-placeholder-count="3">
+                <div style="display:grid;grid-template-columns:52px 48px 1fr;gap:8px;font-size:9.5pt;align-items:baseline"><strong style="color:#101A3F">{{ c.name }}</strong><span style="font-weight:600;color:{{ c.color }}">{{ c.result }}</span><span style="color:#5B6472;text-wrap:pretty">{{ c.note }}</span></div>
+              </sc-for>
+            </div>
+            <div style="margin-top:8px;font-size:8.5pt;color:#8A919E">Analysed {{ dm.analysed }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="sec">Access signals ({{ originCount }} distinct origin)</h2>
+      <sc-for list="{{ origins }}" as="o" hint-placeholder-count="1"><div style="font-size:10.5pt;color:#101A3F">{{ o.n }}. {{ o.client }} · <span class="mono">{{ o.ip }}</span> — first seen {{ o.at }}</div></sc-for>
+      <p style="margin:10px 0 0;font-size:9pt;color:#5B6472;text-wrap:pretty">Access signals record the network and client an exchange was opened from. A new origin is consistent with the link having been opened by someone else, and equally with the recipient changing device or network. It is not evidence of forwarding, and no record of a message being deleted is available to any email system.</p>
+    </section>
+
+    <section>
+      <h2 class="sec">Audit trail</h2>
+      <table style="width:100%;border-collapse:collapse;font-size:9.5pt">
+        <thead><tr style="background:#F4F4EE;color:#5B6472;text-align:left"><th style="padding:7px 10px;width:28px">#</th><th style="padding:7px 10px;width:170px">Timestamp (SAST)</th><th style="padding:7px 10px">Event</th><th style="padding:7px 10px">Origin</th></tr></thead>
+        <tbody>
+          <sc-for list="{{ audit }}" as="a" hint-placeholder-count="7">
+            <tr style="border-top:1px solid #ECE9DF;break-inside:avoid"><td style="padding:6px 10px;color:#8A919E">{{ a.n }}</td><td style="padding:6px 10px" class="mono">{{ a.at }}</td><td style="padding:6px 10px"><span style="display:inline-block;padding:1px 8px;border-radius:999px;font-size:8.5pt;font-weight:600;background:#F3EFE3;color:#8E6F2C" class="mono">{{ a.event }}</span></td><td style="padding:6px 10px;color:#5B6472">{{ a.origin }}</td></tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </section>
+
+    <section style="break-before:page">
+      <h2 class="sec">Legal compliance</h2>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{ legal }}" as="l" hint-placeholder-count="5">
+          <div style="display:grid;grid-template-columns:200px 1fr;gap:12px;font-size:10pt;padding:8px 0;border-bottom:1px solid #ECE9DF;break-inside:avoid"><div><strong style="color:#101A3F">{{ l.act }}</strong><div style="color:#8E6F2C;font-size:9pt">{{ l.section }}</div></div><div style="color:#2A2F3A;text-wrap:pretty">{{ l.text }}</div></div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section class="card" style="background:#FAFAF7;border-color:#C9A24B">
+      <h2 class="sec">Compliance statement</h2>
+      <p style="margin:0;font-size:10pt;line-height:1.55;text-wrap:pretty">This certificate confirms that the electronic communication detailed above was sent and received in accordance with the Electronic Communications and Transactions Act 25 of 2002, Section 11(1). The time of dispatch and receipt have been recorded, domain email authentication (SPF, DKIM, DMARC) has been analysed, sender and recipient IP geolocations have been resolved, and a complete audit trail of all interactions has been maintained. This certificate is digitally signed via the DSS server (PAdES-BASELINE-B) to ensure tamper-evident integrity. Personal information has been processed in accordance with the Protection of Personal Information Act 4 of 2013 (POPIA). This certificate serves as proof of sending and delivery for legal purposes.</p>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:18px">
+        <div style="display:flex;flex-direction:column;gap:4px;font-size:9pt;color:#5B6472;flex:1 1 auto;min-width:0"><span>Digitally signed by</span><strong style="font-family:Fraunces,serif;font-style:italic;font-size:14pt;line-height:1.2;color:#101A3F;font-weight:400;white-space:nowrap">VaseSign Digital Trust Platform</strong><span class="mono">{{ generated }}</span></div>
+        <div style="width:72px;height:72px;border-radius:999px;border:2px solid #C9A24B;display:flex;align-items:center;justify-content:center;text-align:center;font-size:7pt;color:#8E6F2C;line-height:1.2">PAdES<br>B-B<br>SEAL</div>
+      </div>
+    </section>
+  </div>
+</doc-page>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic{
+renderVals(){
+const ref='RM-20260429-4C08B5',bad='#B9342F',badbg='#FBE7E6',ok='#1F8F67',okbg='#E3F5EC',dim='#8A919E';
+const party=(name,role,email,at)=>({name,role,email,at,ip:'196.39.66.175',location:'Johannesburg, Gauteng, South Africa',coords:'-26.2309, 28.0583',ispTz:'ISDIAL · Africa/Johannesburg'});
+const checks=[['SPF','No DNS TXT records found.'],['DKIM','No record across 9 common selectors; a non-standard selector may be in use.'],['DMARC','No DMARC DNS record found.']].map(c=>({name:c[0],result:'NONE',color:bad,note:c[1]}));
+const dom=side=>({side,domain:'moralo.co.za',score:'NONE',bg:badbg,color:bad,checks,analysed:'20 Oct 2026, 10:21:35'});
+return{ref,certId:'eeed45d6-95cc-4660-9c23-436b501c2c5b',generated:'20 Oct 2026, 10:21:35 SAST',verifyUrl:'https://app.vasesign.com/certificates/validate?ref='+ref,
+summary:[{label:'Status',value:'SENT',color:ok},{label:'Type',value:'Bid submission',color:'#101A3F'},{label:'Attachments',value:'1 · 240 KB',color:'#101A3F'},{label:'Email authentication',value:'NONE (both domains)',color:bad}],
+parties:[party('Martin Moralo','Sender','martin@moralo.co.za','20 Oct 2026, 10:21:34'),party('Software Licenses','Recipient','martin@moralo.co.za','29 Apr 2026, 20:59:56')],
+subject:'Bid Submission RFP-2026-001 — Software Licenses',
+msgLeft:[{k:'Bid number',v:'RFP-2026-001'},{k:'Bid subject',v:'Software Licenses'},{k:'Company',v:'Mortech'},{k:'Bid closing',v:'30 Apr 2026, 20:55:00'},{k:'Body',v:'first test'}],
+msgRight:[{k:'Type',v:'bid_submission'},{k:'Submitted',v:'29 Apr 2026, 20:59:51'},{k:'Attachments recorded',v:'29 Apr 2026, 20:59:51'},{k:'Scheduled for',v:'29 Apr 2026, 21:01:00'},{k:'Dispatch started',v:'20 Oct 2026, 10:21:34'}],
+timeline:[['Sent','20 Oct 10:21:34',ok,okbg],['Delivered','—',dim,'#FAFAF7'],['Opened','29 Apr 20:59:56',ok,okbg],['Acknowledged','—',dim,'#FAFAF7'],['Scheduled','29 Apr 21:01:00','#101A3F','#FFFFFF'],['Closing','30 Apr 20:55:00','#101A3F','#FFFFFF']].map(t=>({label:t[0],value:t[1],color:t[2],bg:t[3]})),
+docCount:1,docs:[{n:1,name:'Questions and Answers DHA03-2026.pdf',size:'240 KB',pages:'no page count',hash:'62f823a2a98cf0e10eafdafcb3edb4dc3ddcfaeebf27c4c2b05d7ffafbab9951',attached:'29 Apr 2026, 20:59:52',signed:'29 Apr 2026, 20:59:51'}],
+domains:[dom('Sender'),dom('Recipient')],
+originCount:1,origins:[{n:1,client:'Chrome on macOS',ip:'196.39.66.x',at:'29 Apr 2026, 20:59:56 SAST'}],
+audit:[['29 Apr 2026, 20:59:51','CREATED'],['29 Apr 2026, 20:59:51','SUBMISSION_RECORDED'],['29 Apr 2026, 20:59:52','ATTACHMENTS_SIGNED'],['29 Apr 2026, 20:59:52','SCHEDULED'],['29 Apr 2026, 20:59:56','OPENED'],['20 Oct 2026, 10:21:34','DISPATCH_STARTED',''],['20 Oct 2026, 10:21:34','SENT','']].map((a,i)=>({n:i+1,at:a[0],event:a[1],origin:a.length>2?'System':'196.39.66.175 · Johannesburg, South Africa'})),
+legal:[['ECT Act 25 of 2002','Section 11(1)','Time of dispatch and receipt of data messages — a data message is deemed received when it enters the information system designated by the addressee.'],['ECT Act 25 of 2002','Section 12','Attribution of data messages — a data message originates from the originator if sent by the originator or by an information system programmed to operate on their behalf.'],['ECT Act 25 of 2002','Section 15','Admissibility and evidential weight of data messages in legal proceedings.'],['POPIA 4 of 2013','Section 19','Security safeguards — appropriate technical and organisational measures to secure the integrity and confidentiality of personal information.'],['Law of Evidence Amendment Act 45 of 1988','Section 3','Admissibility of computer-generated evidence — output produced by a computer is admissible as evidence of any fact recorded in it.']].map(l=>({act:l[0],section:l[1],text:l[2]}))}}}
+</script>
+</body>
+</html>

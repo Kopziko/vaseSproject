@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: var(--bg-canvas); }
+    a { color: var(--accent); text-decoration: none; } a:hover { color: var(--accent-hover); }
+    .ic { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+    .ic svg { width: 1em; height: 1em; display: block; }
+    .vs-scroll::-webkit-scrollbar { width: 8px; } .vs-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+    .ss-stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+    .ss-compose { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 16px; align-items: start; }
+    .ss-form2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 900px) { .ss-stats { grid-template-columns: repeat(2, minmax(0,1fr)); } .ss-compose { grid-template-columns: 1fr; } .ss-form2 { grid-template-columns: 1fr; } .ss-wrap { padding: 16px !important; } }
+  </style>
+</helmet>
+
+<div class="{{ themeClass }}" style="min-height: 100vh; background: var(--bg-canvas); font-family: var(--font-body);">
+  <header style="height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid var(--border-hairline); background: var(--bg-surface); position: sticky; top: 0; z-index: 20;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <x-import component-from-global-scope="vasesign-logo" from="./vasesign-logo.js" surface="dark" height="30" hint-size="96px,30px"></x-import>
+      <span style="font-size: 14px; color: var(--text-tertiary); border-left: 1px solid var(--border-hairline); padding-left: 12px; margin-left: 4px;">Secure Submissions</span>
+    </div>
+    <button onclick="{{ toggleTheme }}" style="width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 16px;">{{ themeEl }}</span></button>
+  </header>
+
+  <div class="ss-wrap" style="max-width: 1120px; margin: 0 auto; padding: 24px;">
+    <div style="margin-bottom: 18px;"><h1 style="font-family: var(--font-display); font-size: 24px; font-weight: 600; color: var(--text-primary); margin: 0;">Secure Submissions</h1><p style="font-size: 14px; color: var(--text-secondary); margin: 4px 0 0;">Send encrypted messages, submit tenders and invoices — every submission fully tracked with delivery evidence.</p></div>
+
+    <div class="ss-stats" style="margin-bottom: 20px;">
+      <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4"><div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 16px;"><div style="display: flex; align-items: center; gap: 8px;"><span class="ic" style="font-size: 15px; color: {{ s.color }};">{{ s.iconEl }}</span><span style="font-size: 12px; color: var(--text-tertiary);">{{ s.label }}</span></div><div style="font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--text-primary); margin-top: 8px;">{{ s.value }}</div></div></sc-for>
+    </div>
+
+    <!-- type tabs -->
+    <div style="display: flex; gap: 4px; padding: 4px; background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 10px; margin-bottom: 20px; width: fit-content; max-width: 100%; overflow-x: auto;">
+      <sc-for list="{{ typeTabs }}" as="t" hint-placeholder-count="4"><div onclick="{{ t.go }}" style="display: flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; color: {{ t.color }}; background: {{ t.bg }};"><span class="ic" style="font-size: 15px;">{{ t.iconEl }}</span>{{ t.label }}</div></sc-for>
+    </div>
+
+    <!-- COMPOSE (email / tender / invoice) -->
+    <sc-if value="{{ isCompose }}" hint-placeholder-val="{{ true }}">
+      <div class="ss-compose">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 20px;">
+          <div style="font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 16px;">{{ composeTitle }}</div>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <sc-for list="{{ composeFields }}" as="f" hint-placeholder-count="4">
+              <div style="grid-column: {{ f.span }};">
+                <div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">{{ f.label }}</div>
+                <sc-if value="{{ f.isText }}" hint-placeholder-val="{{ true }}"><input type="{{ f.type }}" placeholder="{{ f.ph }}" style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); outline: none;" /></sc-if>
+                <sc-if value="{{ f.isArea }}" hint-placeholder-val="{{ false }}"><textarea placeholder="{{ f.ph }}" style="min-height: 120px; width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); line-height: 1.7; resize: vertical; outline: none;"></textarea></sc-if>
+                <sc-if value="{{ f.isSelect }}" hint-placeholder-val="{{ false }}"><select style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; outline: none;"><sc-for list="{{ f.opts }}" as="o" hint-placeholder-count="3"><option>{{ o }}</option></sc-for></select></sc-if>
+              </div>
+            </sc-for>
+
+            <div>
+              <div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">{{ attachLabel }}</div>
+              <div style="border: 2px dashed var(--border-strong); border-radius: 10px; padding: 18px; text-align: center; font-size: 12px; color: var(--text-tertiary); cursor: pointer;"><span class="ic" style="font-size: 16px; color: var(--accent); margin-right: 6px;">{{ paperclipEl }}</span>{{ attachHint }}</div>
+            </div>
+
+            <!-- delivery timing -->
+            <div>
+              <div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">Delivery</div>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <sc-for list="{{ timingOpts }}" as="tm" hint-placeholder-count="2"><div onclick="{{ tm.go }}" style="display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid {{ tm.border }}; background: {{ tm.bg }}; color: {{ tm.color }};"><span class="ic" style="font-size: 14px;">{{ tm.iconEl }}</span>{{ tm.label }}</div></sc-for>
+              </div>
+              <sc-if value="{{ isScheduled }}" hint-placeholder-val="{{ false }}">
+                <div class="ss-form2" style="margin-top: 10px;"><input type="datetime-local" style="height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); outline: none;" /><select style="height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; outline: none;"><option>SAST (UTC+2)</option><option>UTC</option></select></div>
+              </sc-if>
+            </div>
+
+            <!-- tracking options -->
+            <div>
+              <div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">Tracking &amp; security</div>
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <sc-for list="{{ trackToggles }}" as="tg" hint-placeholder-count="3"><div onclick="{{ tg.go }}" style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><div style="width: 38px; height: 22px; border-radius: 999px; background: {{ tg.bg }}; position: relative; flex-shrink: 0;"><div style="position: absolute; top: 2px; left: {{ tg.knob }}; width: 18px; height: 18px; border-radius: 50%; background: #fff;"></div></div><span style="font-size: 13px; color: var(--text-secondary);">{{ tg.label }}</span></div></sc-for>
+              </div>
+            </div>
+
+            <button style="height: 46px; border: none; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); display: flex; align-items: center; justify-content: center; gap: 8px;"><span class="ic" style="font-size: 16px;">{{ submitIconEl }}</span>{{ submitLabel }}</button>
+          </div>
+        </div>
+
+        <!-- right rail: how tracking works + deadline for tenders -->
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <sc-if value="{{ hasDeadline }}" hint-placeholder-val="{{ false }}">
+            <div style="border: 1px solid var(--warning); border-radius: var(--r-lg); background: var(--warning-soft); padding: 16px;">
+              <div style="display: flex; align-items: center; gap: 8px;"><span class="ic" style="font-size: 16px; color: var(--warning);">{{ clockEl }}</span><span style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Tender deadline</span></div>
+              <div style="font-size: 12px; color: var(--text-secondary); margin-top: 6px;">Closes 31 Jul 2026, 12:00. Scheduled submissions are transmitted and time-stamped before the deadline automatically.</div>
+            </div>
+          </sc-if>
+          <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 12px;">Every submission is tracked</div>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <sc-for list="{{ trackPoints }}" as="p" hint-placeholder-count="4"><div style="display: flex; gap: 10px;"><span class="ic" style="font-size: 16px; color: var(--accent); flex-shrink: 0;">{{ p.iconEl }}</span><div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary);">{{ p.title }}</div><div style="font-size: 11px; color: var(--text-tertiary); line-height: 1.5;">{{ p.body }}</div></div></div></sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- TRACKING dashboard -->
+    <sc-if value="{{ isTracking }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; gap: 4px; padding: 4px; background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 10px; margin-bottom: 16px; width: fit-content; max-width: 100%; overflow-x: auto;">
+        <sc-for list="{{ trackTabs }}" as="t" hint-placeholder-count="4"><div onclick="{{ t.go }}" style="padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; color: {{ t.color }}; background: {{ t.bg }};">{{ t.label }}<span style="font-size: 11px; opacity: 0.8;">{{ t.count }}</span></div></sc-for>
+      </div>
+      <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); overflow: hidden;">
+        <sc-for list="{{ submissions }}" as="sub" hint-placeholder-count="6">
+          <div style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-bottom: 1px solid var(--border-hairline);">
+            <div style="width: 38px; height: 38px; flex-shrink: 0; border-radius: 9px; background: var(--bg-surface-raised); color: var(--accent); display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 17px;">{{ sub.iconEl }}</span></div>
+            <div style="min-width: 0; flex: 1;"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;"><span style="font-size: 14px; font-weight: 600; color: var(--text-primary);">{{ sub.title }}</span><span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--bg-surface-raised); color: var(--text-tertiary);">{{ sub.type }}</span></div><div style="font-size: 12px; color: var(--text-tertiary); margin-top: 2px;">{{ sub.recipient }} · {{ sub.time }}</div></div>
+            <div style="min-width: 130px; flex-shrink: 0;">
+              <div style="display: flex; align-items: center; gap: 6px; font-size: 11px; margin-bottom: 4px;"><span class="ic" style="font-size: 12px; color: {{ sub.trackColor }};">{{ sub.trackIconEl }}</span><span style="color: {{ sub.trackColor }}; font-weight: 600;">{{ sub.trackStage }}</span></div>
+              <div style="height: 4px; border-radius: 999px; background: var(--bg-surface-raised); overflow: hidden;"><div style="height: 100%; width: {{ sub.pct }}%; background: {{ sub.trackColor }}; border-radius: 999px;"></div></div>
+            </div>
+            <a href="#" style="font-size: 12px; font-weight: 600; flex-shrink: 0;">Trail →</a>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1120, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  state = { theme: 'dark', type: 'email', timing: 'now', track: {}, trackTab: 'all' };
+
+  componentDidMount() { try { const s = localStorage.getItem('vs-theme'); if (s && s !== this.state.theme) this.setState({ theme: s }); } catch (e) {} }
+  toggleTheme() { this.setState(s => { const theme = s.theme === 'dark' ? 'ivory' : 'dark'; try { localStorage.setItem('vs-theme', theme); } catch (e) {} return { theme }; }); }
+
+  icon(name) {
+    const P = {
+      star: '<polygon points="12 2 15 9 22 9.3 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9.3 9 9"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',
+      moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+      mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/>',
+      briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+      invoice: '<path d="M14 2H6a2 2 0 0 0-2 2v16l3-2 3 2 3-2 3 2V8z"/><path d="M9 8h4M9 12h6"/>',
+      list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+      send: '<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      paperclip: '<path d="M21 8l-9.5 9.5a4 4 0 0 1-6-6L14 3a2.5 2.5 0 0 1 4 4l-8.5 8.5a1 1 0 0 1-1.5-1.5L15 7"/>',
+      lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+      shield: '<path d="M12 2l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V5z"/><path d="M9 12l2 2 4-4"/>',
+      check: '<path d="M20 6L9 17l-5-5"/>', eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+      calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/>',
+      download: '<path d="M12 3v12M7 11l5 5 5-5M5 21h14"/>', truck: '<rect x="1" y="6" width="14" height="11" rx="1"/><path d="M15 9h4l3 3v5h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
+    };
+    return React.createElement('svg', { width: '1em', height: '1em', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', dangerouslySetInnerHTML: { __html: P[name] || P.mail } });
+  }
+
+  composeCfg() {
+    const F = (label, kind, ph, opts, span) => ({ label, kind: kind || 'text', ph: ph || '', opts: opts || [], span: span || 'span 1', isText: kind !== 'select' && kind !== 'area', isArea: kind === 'area', isSelect: kind === 'select', type: kind === 'email' ? 'email' : 'text' });
+    return {
+      email: { title: 'Secure email message', submit: 'Send securely', submitIcon: 'lock', attachLabel: 'Attachments', attachHint: 'Encrypted attachments · up to 100 MB', deadline: false,
+        fields: [ F('Recipient email', 'email', 'recipient@domain.co.za', [], 'span 2'), F('Subject', 'text', 'Message subject', [], 'span 2'), F('Access control', 'select', '', ['Recipient email OTP', 'Password protected', 'ID verification required']), F('Expiry', 'select', '', ['No expiry', '7 days', '30 days', 'After first open']), F('Message', 'area', 'Type your secure message…', [], 'span 2') ] },
+      tender: { title: 'Tender submission', submit: 'Submit tender', submitIcon: 'send', attachLabel: 'Tender documents', attachHint: 'Bid pack, pricing schedule, compliance docs (PDF/ZIP)', deadline: true,
+        fields: [ F('Tender reference', 'text', 'e.g. RFP-2026-0142'), F('Issuing body', 'text', 'e.g. Dept of Public Works'), F('Submission portal / email', 'text', 'Where to submit', [], 'span 2'), F('Bid amount (ZAR)', 'text', 'R'), F('Contact person', 'text', 'Your bid contact'), F('Cover note', 'area', 'Cover note to accompany the submission…', [], 'span 2') ] },
+      invoice: { title: 'Invoice submission', submit: 'Submit invoice', submitIcon: 'send', attachLabel: 'Invoice document', attachHint: 'Invoice PDF + supporting documents', deadline: false,
+        fields: [ F('Invoice number', 'text', 'INV-XXXX'), F('Bill to', 'text', 'Client / debtor'), F('Submission email / portal', 'text', 'Accounts payable contact', [], 'span 2'), F('Amount (ZAR)', 'text', 'R'), F('Due date', 'text', 'Payment due'), F('PO / reference', 'text', 'Purchase order no.'), F('Notes', 'area', 'Notes for the payer…', [], 'span 2') ] },
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const stat = (icon, color, label, value) => ({ iconEl: this.icon(icon), color, label, value });
+
+    const typeDefs = [['email', 'Secure email', 'mail'], ['tender', 'Tenders', 'briefcase'], ['invoice', 'Invoices', 'invoice'], ['tracking', 'Tracking', 'list']];
+    const typeTabs = typeDefs.map(([k, label, ic]) => ({ label, iconEl: this.icon(ic), go: () => this.setState({ type: k }), color: s.type === k ? 'var(--accent)' : 'var(--text-secondary)', bg: s.type === k ? 'var(--accent-soft)' : 'transparent' }));
+
+    const isCompose = s.type !== 'tracking';
+    const cc = this.composeCfg()[isCompose ? s.type : 'email'];
+
+    const timingOpts = [['now', 'Send now', 'send'], ['scheduled', 'Schedule', 'calendar']].map(([k, label, ic]) => ({ label, iconEl: this.icon(ic), go: () => this.setState({ timing: k }), border: s.timing === k ? 'var(--accent)' : 'var(--border-strong)', bg: s.timing === k ? 'var(--accent-soft)' : 'var(--bg-surface)', color: s.timing === k ? 'var(--accent)' : 'var(--text-secondary)' }));
+
+    const trackDefs = [['delivery', 'Delivery receipt', true], ['open', 'Open & read tracking', true], ['download', 'Download confirmation', s.type === 'tender' || s.type === 'invoice']];
+    const trackToggles = trackDefs.map(([k, label, defOn]) => { const on = s.track[k] !== undefined ? s.track[k] : defOn; return { label, go: () => this.setState(st => ({ track: { ...st.track, [k]: !on } })), bg: on ? 'var(--accent)' : 'var(--border-strong)', knob: on ? '18px' : '2px' }; });
+
+    // tracking dashboard
+    const trStage = (st) => ({ Sent: ['var(--info)', 'send', 40], Delivered: ['var(--accent)', 'check', 70], Opened: ['var(--warning)', 'eye', 85], Downloaded: ['var(--success)', 'download', 100], Scheduled: ['var(--text-tertiary)', 'clock', 15] }[st] || ['var(--text-tertiary)', 'clock', 10]);
+    const subDefs = [
+      ['Q3 pricing update', 'Secure email', 'nomsa@client.co.za', '20m ago', 'Opened', 'email'],
+      ['RFP-2026-0142 — bid pack', 'Tender', 'Dept of Public Works', '2h ago', 'Delivered', 'tender'],
+      ['INV-2041 — services', 'Invoice', 'Acme AP · accounts@acme', '5h ago', 'Downloaded', 'invoice'],
+      ['RFP-2026-0139 — response', 'Tender', 'City of Cape Town', 'Scheduled 31 Jul', 'Scheduled', 'tender'],
+      ['Contract addendum', 'Secure email', 'legal@bluechip.co.za', '1d ago', 'Sent', 'email'],
+      ['INV-2038 — retainer', 'Invoice', 'BlueChip AP', '2d ago', 'Downloaded', 'invoice'],
+    ];
+    const filterMap = { all: null, email: 'Secure email', tender: 'Tender', invoice: 'Invoice' };
+    const trackTabDefs = [['all', 'All', subDefs.length], ['email', 'Emails', 2], ['tender', 'Tenders', 2], ['invoice', 'Invoices', 2]];
+    const trackTabs = trackTabDefs.map(([k, label, count]) => ({ label, count, go: () => this.setState({ trackTab: k }), color: s.trackTab === k ? 'var(--accent)' : 'var(--text-secondary)', bg: s.trackTab === k ? 'var(--accent-soft)' : 'transparent' }));
+    const wantType = filterMap[s.trackTab];
+    const submissions = subDefs.filter(d => !wantType || d[1] === wantType).map(([title, type, recipient, time, stage, ic]) => { const t = trStage(stage); return { title, type, recipient, time, iconEl: this.icon(ic), trackStage: stage, trackColor: t[0], trackIconEl: this.icon(t[1]), pct: t[2] }; });
+
+    return {
+      themeClass: s.theme === 'ivory' ? 'theme-ivory' : '',
+      themeEl: this.icon(s.theme === 'ivory' ? 'moon' : 'sun'), toggleTheme: () => this.toggleTheme(),
+      starEl: this.icon('star'), paperclipEl: this.icon('paperclip'), clockEl: this.icon('clock'),
+      stats: [stat('send', 'var(--accent)', 'Sent (MTD)', '146'), stat('check', 'var(--success)', 'Delivered', '139'), stat('clock', 'var(--warning)', 'Scheduled', '4'), stat('eye', 'var(--info)', 'Opened', '121')],
+      typeTabs, isCompose, isTracking: s.type === 'tracking',
+      composeTitle: cc.title, composeFields: cc.fields, attachLabel: cc.attachLabel, attachHint: cc.attachHint,
+      submitLabel: cc.submit, submitIconEl: this.icon(cc.submitIcon),
+      timingOpts, isScheduled: s.timing === 'scheduled',
+      trackToggles, hasDeadline: cc.deadline,
+      trackPoints: [
+        { title: 'Encrypted in transit & at rest', body: 'Every message and attachment is encrypted end to end.', iconEl: this.icon('lock') },
+        { title: 'Delivery receipt', body: 'Confirmation the recipient received the submission.', iconEl: this.icon('check') },
+        { title: 'Open & read tracking', body: 'See when and where the submission was opened.', iconEl: this.icon('eye') },
+        { title: 'Tamper-evident evidence', body: 'A signed audit trail and timestamp for every event.', iconEl: this.icon('shield') },
+      ],
+      trackTabs, submissions,
+    };
+  }
+}
+</script>
+</body>
+</html>

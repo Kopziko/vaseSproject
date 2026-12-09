@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <link rel="stylesheet" href="brand-teal.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: var(--bg-canvas); }
+    a { color: var(--accent); text-decoration: none; } a:hover { color: var(--accent-hover); }
+    .ic { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+    .ic svg { width: 1em; height: 1em; display: block; }
+    .ss-wrap { max-width: 860px; margin: 0 auto; padding: 28px 24px 64px; }
+    @media (max-width: 720px) { .ss-wrap { padding: 16px 14px 48px; } }
+  </style>
+</helmet>
+
+<div class="{{ themeClass }}" style="min-height: 100vh; background: var(--bg-canvas); font-family: var(--font-body);">
+  <div style="position: fixed; top: 16px; right: 16px; z-index: 10;"><button onclick="{{ toggleTheme }}" style="width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 16px;">{{ themeEl }}</span></button></div>
+
+  <div class="ss-wrap">
+    <!-- header -->
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px;">
+      <div style="width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span class="ic" style="font-size: 21px;">{{ shieldEl }}</span></div>
+      <div>
+        <h1 style="font-family: var(--font-display); font-size: 24px; font-weight: 600; color: var(--text-primary); margin: 0;">Signature security</h1>
+        <p style="font-size: 13px; color: var(--text-secondary); margin: 2px 0 0;">Protect your signature with MFA and device trust.</p>
+      </div>
+    </div>
+
+    <!-- security score strip -->
+    <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 14px 16px; margin-bottom: 18px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+      <div style="flex: 1; min-width: 200px;">
+        <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px;"><span style="color: var(--text-secondary); font-weight: 600;">Signature protection level</span><span style="color: {{ scoreColor }}; font-weight: 700;">{{ scoreLabel }}</span></div>
+        <div style="height: 6px; border-radius: 999px; background: var(--bg-surface-raised); overflow: hidden;"><div style="height: 100%; width: {{ scorePct }}%; border-radius: 999px; background: {{ scoreColor }}; transition: width .3s;"></div></div>
+      </div>
+      <div style="font-size: 11px; color: var(--text-tertiary); max-width: 300px; line-height: 1.5;">{{ scoreHint }}</div>
+    </div>
+
+    <!-- tabs -->
+    <div style="display: flex; gap: 4px; padding: 4px; background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 10px; margin-bottom: 18px; width: fit-content; max-width: 100%; overflow-x: auto;">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><div onclick="{{ t.go }}" style="display: flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; color: {{ t.color }}; background: {{ t.bg }};"><span class="ic" style="font-size: 15px;">{{ t.iconEl }}</span>{{ t.label }}<sc-if value="{{ t.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--danger-soft); color: var(--danger);">{{ t.badge }}</span></sc-if></div></sc-for>
+    </div>
+
+    <!-- ===== MFA ===== -->
+    <sc-if value="{{ isMfa }}" hint-placeholder-val="{{ true }}">
+      <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 20px;">
+        <div style="font-size: 16px; font-weight: 600; color: var(--text-primary);">Multi-factor authentication</div>
+        <div style="font-size: 13px; color: var(--text-secondary); margin: 3px 0 16px;">Require a second verification step before your signature can be used or changed.</div>
+
+        <div style="border: 1px solid {{ mfaBorder }}; border-radius: 12px; background: {{ mfaRowBg }}; padding: 16px; display: flex; align-items: center; gap: 14px;">
+          <div style="width: 40px; height: 40px; border-radius: 10px; background: {{ mfaIconBg }}; color: {{ mfaIconColor }}; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span class="ic" style="font-size: 18px;">{{ mfaStateEl }}</span></div>
+          <div style="flex: 1; min-width: 0;">
+            <div style="font-size: 14px; font-weight: 600; color: var(--text-primary);">{{ mfaTitle }}</div>
+            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 1px;">{{ mfaSub }}</div>
+          </div>
+          <div onclick="{{ toggleMfa }}" style="width: 44px; height: 25px; border-radius: 999px; background: {{ mfaTrack }}; position: relative; cursor: pointer; flex-shrink: 0; transition: background .15s;"><div style="position: absolute; top: 2.5px; left: {{ mfaKnob }}; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.3); transition: left .15s;"></div></div>
+        </div>
+
+        <sc-if value="{{ mfaOn }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
+            <sc-for list="{{ methods }}" as="m" hint-placeholder-count="3">
+              <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--border-hairline); border-radius: 10px;">
+                <span class="ic" style="font-size: 17px; color: var(--accent); flex-shrink: 0;">{{ m.iconEl }}</span>
+                <div style="flex: 1; min-width: 0;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ m.name }}</div><div style="font-size: 11px; color: var(--text-tertiary);">{{ m.detail }}</div></div>
+                <sc-if value="{{ m.active }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--success-soft); color: var(--success);">Active</span></sc-if>
+                <sc-if value="{{ m.inactive }}" hint-placeholder-val="{{ true }}"><a href="Verify Device.dc.html" style="font-size: 12px; font-weight: 600;">Set up →</a></sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <div style="margin-top: 14px; border: 1px solid var(--border-hairline); border-radius: 10px; background: var(--bg-canvas); padding: 14px;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;"><span class="ic" style="font-size: 15px; color: var(--info);">{{ infoEl }}</span><span style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Why enable MFA?</span></div>
+          <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.65;">MFA requires verification from your phone or authenticator app before allowing signature changes — even if someone knows your password, they cannot use your signature.</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ===== DEVICES ===== -->
+    <sc-if value="{{ isDevices }}" hint-placeholder-val="{{ false }}">
+      <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 20px;">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
+          <div><div style="font-size: 16px; font-weight: 600; color: var(--text-primary);">Trusted devices</div><div style="font-size: 13px; color: var(--text-secondary); margin-top: 3px;">Devices allowed to perform signature operations.</div></div>
+          <button onclick="{{ addDevice }}" style="height: 38px; padding: 0 16px; border-radius: 9px; border: none; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 7px;"><span class="ic" style="font-size: 15px;">{{ plusEl }}</span>Add this device</button>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
+          <div style="flex: 1; min-width: 0;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Only allow signature changes on trusted devices</div><div style="font-size: 11px; color: var(--text-tertiary); margin-top: 1px;">{{ lockHint }}</div></div>
+          <div onclick="{{ toggleLock }}" style="width: 44px; height: 25px; border-radius: 999px; background: {{ lockTrack }}; position: relative; cursor: {{ lockCursor }}; opacity: {{ lockOpacity }}; flex-shrink: 0; transition: background .15s;"><div style="position: absolute; top: 2.5px; left: {{ lockKnob }}; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.3); transition: left .15s;"></div></div>
+        </div>
+
+        <sc-if value="{{ noDevices }}" hint-placeholder-val="{{ false }}">
+          <div style="border: 1.5px dashed var(--border-strong); border-radius: 12px; padding: 34px 20px; text-align: center;">
+            <div style="width: 48px; height: 48px; margin: 0 auto 10px; border-radius: 12px; background: var(--bg-surface-raised); color: var(--text-tertiary); display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 22px;">{{ laptopEl }}</span></div>
+            <div style="font-size: 14px; font-weight: 600; color: var(--text-primary);">No trusted devices yet</div>
+            <div style="font-size: 12px; color: var(--text-tertiary); margin: 3px 0 14px;">Add the device you're using now to get started.</div>
+            <button onclick="{{ addDevice }}" style="height: 36px; padding: 0 16px; border-radius: 9px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer;">Add this device</button>
+          </div>
+        </sc-if>
+
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <sc-for list="{{ devices }}" as="d" hint-placeholder-count="0">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 13px 14px; border: 1px solid var(--border-hairline); border-radius: 10px;">
+              <div style="width: 38px; height: 38px; border-radius: 10px; background: var(--bg-surface-raised); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span class="ic" style="font-size: 17px;">{{ d.iconEl }}</span></div>
+              <div style="flex: 1; min-width: 0;">
+                <div style="display: flex; align-items: center; gap: 8px;"><span style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ d.name }}</span><sc-if value="{{ d.current }}" hint-placeholder-val="{{ false }}"><span style="font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);">THIS DEVICE</span></sc-if></div>
+                <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 1px;">{{ d.meta }}</div>
+              </div>
+              <button onclick="{{ d.remove }}" style="height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: transparent; color: var(--danger); font-size: 11px; font-weight: 600; cursor: pointer;">Remove</button>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ===== ACTIVITY ===== -->
+    <sc-if value="{{ isActivity }}" hint-placeholder-val="{{ false }}">
+      <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 20px;">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
+          <div><div style="font-size: 16px; font-weight: 600; color: var(--text-primary);">Security activity</div><div style="font-size: 13px; color: var(--text-secondary); margin-top: 3px;">Recent MFA, device, and signature-security events.</div></div>
+          <div style="display: flex; gap: 4px; padding: 3px; background: var(--bg-canvas); border: 1px solid var(--border-hairline); border-radius: 8px;">
+            <sc-for list="{{ filters }}" as="f" hint-placeholder-count="3"><div onclick="{{ f.go }}" style="padding: 5px 11px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; color: {{ f.color }}; background: {{ f.bg }};">{{ f.label }}</div></sc-for>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column;">
+          <sc-for list="{{ events }}" as="e" hint-placeholder-count="6">
+            <div style="display: flex; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--border-hairline);">
+              <div style="width: 34px; height: 34px; border-radius: 50%; background: {{ e.iconBg }}; color: {{ e.iconColor }}; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span class="ic" style="font-size: 15px;">{{ e.iconEl }}</span></div>
+              <div style="flex: 1; min-width: 0;">
+                <div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ e.title }}</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--text-tertiary); margin-top: 2px;">
+                  <span>{{ e.time }}</span><span style="font-family: var(--font-mono);">{{ e.ip }}</span><span>{{ e.device }}</span><span>{{ e.location }}</span>
+                </div>
+              </div>
+              <span style="align-self: center; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: {{ e.stBg }}; color: {{ e.stColor }}; flex-shrink: 0;">{{ e.status }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ noEvents }}" hint-placeholder-val="{{ false }}"><div style="padding: 28px; text-align: center; font-size: 13px; color: var(--text-tertiary);">No events match this filter.</div></sc-if>
+      </div>
+    </sc-if>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 900, &quot;height&quot;: 780}}">
+class Component extends DCLogic {
+  state = { theme: 'dark', tab: 'mfa', mfa: false, lock: false, filter: 'all',
+    devices: [] };
+
+  componentDidMount() { try { const s = localStorage.getItem('vs-theme'); if (s && s !== this.state.theme) this.setState({ theme: s }); } catch (e) {} }
+  toggleTheme() { this.setState(s => { const theme = s.theme === 'dark' ? 'ivory' : 'dark'; try { localStorage.setItem('vs-theme', theme); } catch (e) {} return { theme }; }); }
+
+  icon(name) {
+    const P = {
+      shield: '<path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/>',
+      shieldX: '<path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M10 10l4 4M14 10l-4 4"/>',
+      lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+      unlock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.9-.9"/>',
+      laptop: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+      phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+      key: '<circle cx="8" cy="15" r="4"/><path d="M11 12L20 3M17 6l3 3M14 9l2 2"/>',
+      mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/>',
+      login: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>',
+      activity: '<path d="M22 12h-4l-3 8-6-16-3 8H2"/>',
+      info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+      plus: '<path d="M12 5v14M5 12h14"/>',
+      check: '<path d="M20 6L9 17l-5-5"/>',
+      pen: '<path d="M4 20h4L18 10l-4-4L4 16z"/><path d="M14 6l4 4"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',
+      moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+    };
+    return React.createElement('svg', { width: '1em', height: '1em', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', dangerouslySetInnerHTML: { __html: P[name] } });
+  }
+
+  eventData() {
+    return [
+      { kind: 'mfa', title: 'MFA challenge failed — signature change blocked', time: '21 minutes ago', ip: '168.210.87.143', device: 'Chrome · Windows', location: 'Johannesburg, ZA', ok: false },
+      { kind: 'login', title: 'Signed in with password + authenticator app', time: '17 hours ago', ip: '168.210.87.143', device: 'Chrome · Windows', location: 'Johannesburg, ZA', ok: true },
+      { kind: 'device', title: 'Trusted device added — MacBook Pro', time: '20 hours ago', ip: '168.210.87.143', device: 'Safari · macOS', location: 'Johannesburg, ZA', ok: true },
+      { kind: 'sig', title: 'Signature applied — Lease Agreement.pdf', time: '21 hours ago', ip: '168.210.87.143', device: 'Chrome · Windows', location: 'Johannesburg, ZA', ok: true },
+      { kind: 'login', title: 'Signed in with password + authenticator app', time: '21 hours ago', ip: '168.210.87.143', device: 'Chrome · Windows', location: 'Johannesburg, ZA', ok: true },
+      { kind: 'mfa', title: 'Authenticator app enrolled', time: '22 hours ago', ip: '168.210.87.143', device: 'Chrome · Windows', location: 'Johannesburg, ZA', ok: true },
+      { kind: 'sig', title: 'Signature style updated', time: '2 days ago', ip: '41.13.22.9', device: 'Safari · iPhone', location: 'Cape Town, ZA', ok: true },
+    ];
+  }
+
+  renderVals() {
+    const s = this.state;
+    const score = 25 + (s.mfa ? 35 : 0) + (s.devices.length ? 25 : 0) + (s.lock ? 15 : 0);
+    const scoreColor = score >= 75 ? 'var(--success)' : score >= 50 ? 'var(--warning)' : 'var(--danger)';
+
+    const tabs = [['mfa', 'Multi-factor authentication', 'lock'], ['devices', 'Trusted devices', 'laptop'], ['activity', 'Security activity', 'activity']].map(([k, label, ic]) => ({
+      label, iconEl: this.icon(ic), go: () => this.setState({ tab: k }),
+      color: s.tab === k ? 'var(--accent)' : 'var(--text-secondary)', bg: s.tab === k ? 'var(--accent-soft)' : 'transparent',
+      hasBadge: k === 'activity', badge: 1 }));
+
+    const devices = s.devices.map((d, i) => ({ ...d, iconEl: this.icon(d.kind), remove: () => this.setState(st => ({ devices: st.devices.filter((_, j) => j !== i), lock: st.devices.length <= 1 ? false : st.lock })) }));
+
+    const evIcon = { mfa: 'shield', login: 'login', device: 'laptop', sig: 'pen' };
+    const all = this.eventData();
+    const filtered = s.filter === 'all' ? all : s.filter === 'failed' ? all.filter(e => !e.ok) : all.filter(e => e.kind === s.filter);
+    const events = filtered.map(e => ({
+      title: e.title, time: e.time, ip: e.ip, device: e.device, location: e.location,
+      iconEl: this.icon(e.ok ? evIcon[e.kind] : 'shieldX'),
+      iconBg: e.ok ? 'var(--bg-surface-raised)' : 'var(--danger-soft)', iconColor: e.ok ? 'var(--text-secondary)' : 'var(--danger)',
+      status: e.ok ? 'Success' : 'Failed', stBg: e.ok ? 'var(--success-soft)' : 'var(--danger-soft)', stColor: e.ok ? 'var(--success)' : 'var(--danger)' }));
+
+    const canLock = s.devices.length > 0;
+
+    return {
+      themeClass: s.theme === 'ivory' ? 'theme-ivory' : '',
+      themeEl: this.icon(s.theme === 'ivory' ? 'moon' : 'sun'), toggleTheme: () => this.toggleTheme(),
+      shieldEl: this.icon('shield'), infoEl: this.icon('info'), plusEl: this.icon('plus'), laptopEl: this.icon('laptop'),
+      tabs, isMfa: s.tab === 'mfa', isDevices: s.tab === 'devices', isActivity: s.tab === 'activity',
+      scorePct: score, scoreColor,
+      scoreLabel: score >= 75 ? 'Strong' : score >= 50 ? 'Fair' : 'At risk',
+      scoreHint: score >= 75 ? 'Your signature is well protected.' : s.mfa ? 'Add a trusted device and enable device-lock to reach Strong.' : 'Enable MFA to significantly strengthen protection.',
+      // mfa
+      mfaOn: s.mfa, toggleMfa: () => this.setState({ mfa: !s.mfa }),
+      mfaTitle: s.mfa ? 'MFA is protecting your signature' : 'MFA is off',
+      mfaSub: s.mfa ? 'A second factor is required for signature changes.' : 'Your signature can be changed with your password alone.',
+      mfaStateEl: this.icon(s.mfa ? 'shield' : 'shieldX'),
+      mfaBorder: s.mfa ? 'var(--success)' : 'var(--warning)', mfaRowBg: s.mfa ? 'var(--success-soft)' : 'var(--warning-soft)',
+      mfaIconBg: s.mfa ? 'var(--success)' : 'var(--warning)', mfaIconColor: '#0A1230',
+      mfaTrack: s.mfa ? 'var(--success)' : 'var(--border-strong)', mfaKnob: s.mfa ? '21px' : '3px',
+      methods: [
+        { name: 'Authenticator app', detail: 'Time-based codes (recommended)', iconEl: this.icon('phone'), active: true, inactive: false },
+        { name: 'Email codes', detail: 'One-time codes to t***@moralo.co.za', iconEl: this.icon('mail'), active: false, inactive: true },
+        { name: 'Backup codes', detail: '10 single-use recovery codes', iconEl: this.icon('key'), active: false, inactive: true },
+      ],
+      // devices
+      addDevice: () => this.setState(st => st.devices.some(d => d.current) ? {} : ({ devices: [...st.devices, { kind: 'laptop', name: 'Chrome on Windows', meta: 'Added just now · Johannesburg, ZA · 168.210.87.143', current: true }] })),
+      devices, noDevices: s.devices.length === 0,
+      toggleLock: () => { if (canLock) this.setState({ lock: !s.lock }); },
+      lockTrack: s.lock ? 'var(--success)' : 'var(--border-strong)', lockKnob: s.lock ? '21px' : '3px',
+      lockCursor: canLock ? 'pointer' : 'not-allowed', lockOpacity: canLock ? 1 : 0.45,
+      lockHint: canLock ? 'Signature operations from untrusted devices will be refused.' : 'Add at least one trusted device before turning this on.',
+      // activity
+      filters: [['all', 'All'], ['mfa', 'MFA'], ['device', 'Devices'], ['sig', 'Signature'], ['failed', 'Failed']].map(([k, label]) => ({ label, go: () => this.setState({ filter: k }), color: s.filter === k ? 'var(--accent)' : 'var(--text-tertiary)', bg: s.filter === k ? 'var(--accent-soft)' : 'transparent' })),
+      events, noEvents: events.length === 0,
+    };
+  }
+}
+</script>
+</body>
+</html>

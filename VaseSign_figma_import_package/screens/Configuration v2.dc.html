@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: var(--bg-canvas); color: var(--text-primary); font-family: var(--font-body, 'Plus Jakarta Sans', Inter, sans-serif); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); }
+    input, select, textarea, button { font-family: inherit; }
+    @keyframes cfgfade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    @keyframes cfgbar { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  </style>
+</helmet>
+<div data-screen-label="Configuration" style="min-height: 100vh; background: var(--bg-canvas); display: flex; flex-direction: column; padding-bottom: 96px;">
+  <header style="padding: 20px 28px 16px; border-bottom: 1px solid var(--border-hairline);">
+    <div style="font-size: 11px; color: var(--text-tertiary); font-family: var(--font-mono, monospace); letter-spacing: 0.04em;">Home › Admin › Configuration</div>
+    <h1 style="font-family: var(--font-display, Fraunces, serif); font-size: 26px; font-weight: 550; letter-spacing: -0.01em; margin: 4px 0 0;">Configuration</h1>
+  </header>
+  <div style="display: flex; flex: 1; align-items: stretch; min-height: 0;">
+    <nav aria-label="Configuration sections" style="width: 224px; flex-shrink: 0; border-right: 1px solid var(--border-hairline); background: var(--bg-surface-sunken); padding: 16px 10px 40px;">
+      <sc-for list="{{ rail }}" as="g" hint-placeholder-count="3">
+        <div style="font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-tertiary); padding: 12px 10px 6px; font-family: var(--font-mono, monospace);">{{ g.label }}</div>
+        <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+          <button aria-current="{{ it.current }}" onClick="{{ it.select }}" style="display: flex; width: 100%; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 9px; border: none; border-left: 3px solid {{ it.marker }}; background: {{ it.bg }}; color: {{ it.color }}; font-size: 13px; font-weight: 600; cursor: pointer; text-align: left; margin-bottom: 2px;">
+            <span style="flex: 1;">{{ it.label }}</span>
+            <sc-if value="{{ it.flag }}" hint-placeholder-val="{{ false }}"><span title="Needs attention" style="width: 7px; height: 7px; border-radius: 999px; background: var(--warning, #E0A458); flex-shrink: 0;"></span></sc-if>
+          </button>
+        </sc-for>
+      </sc-for>
+    </nav>
+    <main style="flex: 1; min-width: 0; padding: 22px 28px; max-width: 880px;">
+      <section role="status" aria-label="Environment" style="border: 1px solid var(--border-strong); background: var(--bg-surface); border-radius: 14px; padding: 16px 18px; margin-bottom: 22px; box-shadow: var(--shadow-card);">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700;">
+          <span style="width: 8px; height: 8px; border-radius: 999px; background: var(--danger, #D9534F);"></span> Production
+          <span style="font-weight: 600; color: var(--warning, #E0A458); margin-left: 8px;">2 settings need attention</span>
+        </div>
+        <ul style="margin: 8px 0 0; padding-left: 20px; font-size: 12.5px; color: var(--text-secondary); display: grid; gap: 4px;">
+          <li>KYC provider is set to <strong style="color: var(--warning, #E0A458);">Mock</strong> — identity checks are not being performed against a real provider. <a href="#" onClick="{{ goKyc }}">Review</a></li>
+          <li><strong style="color: var(--warning, #E0A458);">No retention policy is configured.</strong> Documents and AI data are retained indefinitely. <a href="#" onClick="{{ goRetention }}">Set a policy</a></li>
+        </ul>
+      </section>
+      <sc-if value="{{ isOrg }}" hint-placeholder-val="{{ true }}">
+        <section aria-label="Organisation" style="background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 14px; padding: 22px; box-shadow: var(--shadow-card);">
+          <h2 style="font-size: 15px; font-weight: 700; margin: 0 0 18px;">Organisation</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+            <sc-for list="{{ orgFields }}" as="f" hint-placeholder-count="4">
+              <div>
+                <label for="{{ f.id }}" style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">{{ f.label }} <sc-if value="{{ f.optional }}" hint-placeholder-val="{{ false }}"><span style="font-weight: 500; color: var(--text-tertiary);">(optional)</span></sc-if></label>
+                <input id="{{ f.id }}" type="{{ f.type }}" value="{{ f.value }}" onChange="{{ f.onChange }}" style="width: 100%; box-sizing: border-box; background: var(--bg-surface-sunken); border: 1px solid var(--border-strong); border-radius: 10px; color: var(--text-primary); font-size: 13px; padding: 9px 12px;">
+                <div style="font-size: 11.5px; color: var(--text-tertiary); margin-top: 5px;">{{ f.help }}</div>
+              </div>
+            </sc-for>
+            <div>
+              <label for="org-tier" style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">Signature tier ceiling</label>
+              <select id="org-tier" value="{{ tier }}" onChange="{{ onTier }}" style="width: 100%; background: var(--bg-surface-sunken); border: 1px solid var(--border-strong); color: var(--text-primary); border-radius: 10px; padding: 9px 10px; font-size: 13px;"><option>standard</option><option>advanced</option><option>qualified</option></select>
+              <div style="font-size: 11.5px; color: var(--text-tertiary); margin-top: 5px;">The highest signature tier this organisation may request.</div>
+            </div>
+          </div>
+        </section>
+      </sc-if>
+      <sc-if value="{{ isRows }}" hint-placeholder-val="{{ false }}">
+        <section aria-label="{{ sectionTitle }}" style="background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 14px; padding: 10px 22px 12px; box-shadow: var(--shadow-card);">
+          <h2 style="font-size: 15px; font-weight: 700; margin: 12px 0 6px;">{{ sectionTitle }}</h2>
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 0 14px 12px; border-top: 1px solid var(--border-hairline); border-left: 3px solid {{ r.riskBar }}; margin-left: -12px;">
+              <div style="flex: 1; min-width: 240px;">
+                <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;">
+                  <label for="{{ r.id }}" style="font-size: 13.5px; font-weight: 600; color: var(--text-primary);">{{ r.label }}</label>
+                  <button onClick="{{ r.copyKey }}" title="Copy key" style="font-size: 11px; color: var(--text-tertiary); font-family: var(--font-mono, monospace); background: none; border: none; cursor: pointer; padding: 0;" style-hover="color: var(--accent);">{{ r.key }} ⧉</button>
+                </div>
+                <div id="{{ r.descId }}" style="font-size: 12px; color: {{ r.noteColor }}; margin-top: 3px; overflow-wrap: break-word;">{{ r.note }}</div>
+              </div>
+              <sc-if value="{{ r.isSwitch }}" hint-placeholder-val="{{ false }}">
+                <span style="display: inline-flex; align-items: center; gap: 9px;">
+                  <button id="{{ r.id }}" role="switch" aria-checked="{{ r.on }}" aria-describedby="{{ r.descId }}" aria-label="{{ r.label }}" onClick="{{ r.toggle }}" style="width: 40px; height: 22px; border-radius: 999px; border: 1px solid {{ r.swBorder }}; background: {{ r.swBg }}; position: relative; cursor: pointer; padding: 0; transition: background 0.15s cubic-bezier(0.2,0.8,0.2,1);">
+                    <span style="position: absolute; top: 2px; left: {{ r.swKnob }}; width: 16px; height: 16px; border-radius: 999px; background: #fff; transition: left 0.15s cubic-bezier(0.2,0.8,0.2,1);"></span>
+                  </button>
+                  <span style="font-size: 12.5px; font-weight: 700; color: {{ r.onColor }}; width: 24px;">{{ r.onLabel }}</span>
+                </span>
+              </sc-if>
+              <sc-if value="{{ r.isNumber }}" hint-placeholder-val="{{ false }}">
+                <input id="{{ r.id }}" type="number" value="{{ r.value }}" min="{{ r.min }}" max="{{ r.max }}" onChange="{{ r.onChange }}" aria-describedby="{{ r.descId }}" style="width: 120px; background: var(--bg-surface-sunken); border: 1px solid var(--border-strong); border-radius: 10px; color: var(--text-primary); font-size: 13px; padding: 8px 11px;">
+              </sc-if>
+              <sc-if value="{{ r.isSelect }}" hint-placeholder-val="{{ false }}">
+                <select id="{{ r.id }}" value="{{ r.value }}" onChange="{{ r.onChange }}" aria-describedby="{{ r.descId }}" style="width: 150px; background: var(--bg-surface-sunken); border: 1px solid var(--border-strong); color: var(--text-primary); border-radius: 10px; padding: 8px 10px; font-size: 13px;">
+                  <sc-for list="{{ r.options }}" as="o" hint-placeholder-count="3"><option>{{ o }}</option></sc-for>
+                </select>
+              </sc-if>
+              <sc-if value="{{ r.isText }}" hint-placeholder-val="{{ false }}">
+                <input id="{{ r.id }}" type="text" value="{{ r.value }}" onChange="{{ r.onChange }}" aria-describedby="{{ r.descId }}" style="width: 200px; background: var(--bg-surface-sunken); border: 1px solid var(--border-strong); border-radius: 10px; color: var(--text-primary); font-size: 13px; padding: 8px 11px;">
+              </sc-if>
+            </div>
+          </sc-for>
+        </section>
+      </sc-if>
+      <sc-if value="{{ isRetention }}" hint-placeholder-val="{{ false }}">
+        <section aria-label="Data retention" style="background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 14px; padding: 22px; box-shadow: var(--shadow-card); margin-bottom: 18px;">
+          <h2 style="font-size: 15px; font-weight: 700; margin: 0 0 14px;">Data retention</h2>
+          <sc-if value="{{ noPolicy }}" hint-placeholder-val="{{ true }}">
+            <div role="alert" style="display: flex; gap: 12px; border: 1px solid rgba(224,164,88,0.4); background: rgba(224,164,88,0.08); border-radius: 12px; padding: 14px 16px; margin-bottom: 18px;">
+              <span aria-hidden="true" style="color: var(--warning, #E0A458); font-weight: 700;">⚠</span>
+              <div style="font-size: 13px; color: var(--text-primary);"><strong>No retention policy is configured.</strong> Documents and AI data are currently retained indefinitely. Set a policy below to enable sweeps.</div>
+            </div>
+          </sc-if>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+            <div>
+              <label for="ret-docs" style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">Document retention (days)</label>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <input id="ret-docs" type="number" min="1" value="{{ retDocs }}" onChange="{{ onRetDocs }}" placeholder="Not set" style="width: 130px; background: var(--bg-surface-sunken); border: 1px solid var(--border-strong); border-radius: 10px; color: var(--text-primary); font-size: 13px; padding: 9px 11px;">
+                <span style="font-size: 12px; color: {{ retDocsNoteColor }}; font-weight: 600;">{{ retDocsNote }}</span>
+              </div>
+              <div style="font-size: 11.5px; color: var(--text-tertiary); margin-top: 5px;">Legal minimum for signed documents in South Africa is 5 years (1,825 days).</div>
+            </div>
+            <div>
+              <label for="ret-ai" style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">AI data retention (days)</label>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <input id="ret-ai" type="number" min="1" value="{{ retAi }}" onChange="{{ onRetAi }}" placeholder="Not set" style="width: 130px; background: var(--bg-surface-sunken); border: 1px solid var(--border-strong); border-radius: 10px; color: var(--text-primary); font-size: 13px; padding: 9px 11px;">
+                <span style="font-size: 12px; color: {{ retAiNoteColor }}; font-weight: 600;">{{ retAiNote }}</span>
+              </div>
+              <div style="font-size: 11.5px; color: var(--text-tertiary); margin-top: 5px;">Rafiki conversations and AI review artefacts.</div>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: flex-end; margin-top: 18px;">
+            <button onClick="{{ savePolicy }}" disabled="{{ policySaveDisabled }}" style="padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 700; border: none; background: linear-gradient(180deg, var(--gold-300, #D4B270), var(--gold-500, #C8A45C)); color: var(--text-on-accent, #1A1206); cursor: {{ policyCursor }}; opacity: {{ policyOpacity }};">Save policy</button>
+          </div>
+        </section>
+        <section aria-label="Retention sweep" style="background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 14px; padding: 22px; box-shadow: var(--shadow-card);">
+          <h2 style="font-size: 15px; font-weight: 700; margin: 0 0 6px;">Retention sweep</h2>
+          <p style="font-size: 13px; color: var(--text-secondary); margin: 0 0 14px;">Permanently deletes records that have passed the retention policy above. <strong style="color: var(--text-primary);">This cannot be undone.</strong> Sweeps are manual — no scheduled job is running.</p>
+          <div style="display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 13px; margin-bottom: 16px; font-family: var(--font-mono, monospace);">
+            <span style="color: var(--text-tertiary);">Last run</span><span>never</span>
+            <span style="color: var(--text-tertiary);">Policy in effect</span><span style="color: {{ policyEffectColor }};">{{ policyEffect }}</span>
+          </div>
+          <button onClick="{{ previewSweep }}" disabled="{{ sweepPreviewDisabled }}" style="padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; border: 1px solid var(--border-strong); background: var(--bg-surface-sunken); color: var(--text-primary); cursor: {{ previewCursor }}; opacity: {{ previewOpacity }};">Preview what would be deleted</button>
+          <sc-if value="{{ sweepPreviewOn }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top: 16px; border: 1px solid var(--border-strong); border-radius: 12px; padding: 16px; background: var(--bg-surface-sunken); animation: cfgfade 0.2s cubic-bezier(0.2,0.8,0.2,1);">
+              <div style="font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 10px;">Preview (as at 09 Sep 2026, 14:22 SAST)</div>
+              <div style="display: grid; grid-template-columns: 1fr auto; gap: 7px 16px; font-size: 13px; font-family: var(--font-mono, monospace);">
+                <span>Documents older than {{ retDocs }} days</span><strong>1,284 records</strong>
+                <span>AI conversation data older than {{ retAi }} days</span><strong>9,117 records</strong>
+                <span>Oldest record affected</span><strong>12 Mar 2023</strong>
+              </div>
+              <div style="display: flex; gap: 10px; margin-top: 16px;">
+                <button onClick="{{ askSweep }}" style="padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; border: none; background: var(--danger, #D9534F); color: #fff; cursor: pointer;">Run sweep…</button>
+                <button onClick="{{ cancelPreview }}" style="padding: 9px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 600; border: 1px solid var(--border-strong); background: none; color: var(--text-secondary); cursor: pointer;">Cancel</button>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ sweepDone }}" hint-placeholder-val="{{ false }}">
+            <div role="status" style="margin-top: 16px; font-size: 13px; color: var(--success, #3FB68B); font-weight: 600;">✓ Sweep complete — 10,401 records deleted. Audit entry recorded: Martin Moralo · 09 Sep 2026 14:24 SAST · policy {{ retDocs }}/{{ retAi }} days · 1,284 documents + 9,117 AI records.</div>
+          </sc-if>
+        </section>
+      </sc-if>
+      <sc-if value="{{ isAdvanced }}" hint-placeholder-val="{{ false }}">
+        <section aria-label="Advanced configuration" style="background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 14px; padding: 22px; box-shadow: var(--shadow-card);">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <h2 style="font-size: 15px; font-weight: 700; margin: 0; flex: 1;">Advanced (JSON)</h2>
+            <button onClick="{{ toggleAdv }}" aria-expanded="{{ advOpen }}" style="font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: none; color: var(--text-primary); cursor: pointer;">{{ advToggleLabel }}</button>
+          </div>
+          <p style="font-size: 12.5px; color: var(--warning, #E0A458); margin: 8px 0 0; font-weight: 600;">⚠ Edits here replace unstructured overflow settings. Secrets are masked and merged server-side — a paste cannot delete a stored credential.</p>
+          <sc-if value="{{ advOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="animation: cfgfade 0.2s cubic-bezier(0.2,0.8,0.2,1);">
+              <label for="adv-json" style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin: 16px 0 6px;">Organisation settings overflow</label>
+              <textarea id="adv-json" rows="9" value="{{ advJson }}" onChange="{{ onAdvJson }}" spellCheck="false" style="width: 100%; box-sizing: border-box; background: var(--bg-canvas); border: 1px solid {{ advBorder }}; border-radius: 12px; color: var(--text-primary); font-size: 12.5px; font-family: var(--font-mono, 'JetBrains Mono', monospace); padding: 14px; resize: vertical; line-height: 1.55;"></textarea>
+              <div role="alert" style="font-size: 12px; color: {{ advMsgColor }}; margin-top: 6px; font-weight: 600; min-height: 16px;">{{ advMsg }}</div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                <button style="font-size: 12.5px; font-weight: 600; padding: 8px 13px; border-radius: 9px; border: 1px solid var(--border-strong); background: none; color: var(--text-secondary); cursor: pointer;">Restore previous version…</button>
+                <button onClick="{{ askAdvSave }}" disabled="{{ advSaveDisabled }}" style="padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; border: none; background: linear-gradient(180deg, var(--gold-300, #D4B270), var(--gold-500, #C8A45C)); color: var(--text-on-accent, #1A1206); cursor: {{ advCursor }}; opacity: {{ advOpacity }};">Review changes…</button>
+              </div>
+            </div>
+          </sc-if>
+        </section>
+      </sc-if>
+    </main>
+  </div>
+  <sc-if value="{{ dirtyCount }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 13px 28px 16px; background: rgba(11,18,32,0.88); backdrop-filter: blur(18px); border-top: 1px solid var(--border-strong); animation: cfgbar 0.2s cubic-bezier(0.2,0.8,0.2,1); display: flex; align-items: center; gap: 16px;">
+      <div role="status" aria-live="polite" style="flex: 1; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px;"><span style="width: 8px; height: 8px; border-radius: 999px; background: var(--gold-500, #C8A45C);"></span>{{ dirtyCount }} unsaved {{ dirtyWord }}</div>
+      <button onClick="{{ discardAll }}" style="padding: 9px 15px; border-radius: 10px; font-size: 13px; font-weight: 600; border: 1px solid var(--border-strong); background: none; color: var(--text-secondary); cursor: pointer;">Discard</button>
+      <button onClick="{{ saveAll }}" style="padding: 9px 18px; border-radius: 10px; font-size: 13px; font-weight: 700; border: none; background: linear-gradient(180deg, var(--gold-300, #D4B270), var(--gold-500, #C8A45C)); color: var(--text-on-accent, #1A1206); cursor: pointer;">Save</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{ sweepDialog }}" hint-placeholder-val="{{ false }}">
+    <div role="presentation" onClick="{{ cancelSweep }}" style="position: fixed; inset: 0; background: rgba(7,12,24,0.72); backdrop-filter: blur(6px); z-index: 80; display: flex; align-items: center; justify-content: center; padding: 24px;">
+      <div role="alertdialog" aria-modal="true" aria-label="Confirm retention sweep" onClick="{{ stop }}" style="width: 470px; max-width: 100%; background: var(--bg-surface-raised, #17284A); border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: var(--shadow-raised); padding: 22px; animation: cfgfade 0.18s cubic-bezier(0.2,0.8,0.2,1);">
+        <h2 style="font-size: 16px; font-weight: 700; margin: 0;">Delete 10,401 records?</h2>
+        <p style="font-size: 13px; color: var(--text-secondary); margin: 10px 0 0;">This permanently deletes <strong style="color: var(--text-primary);">1,284 documents</strong> and <strong style="color: var(--text-primary);">9,117 AI records</strong>. Deleted documents cannot be recovered, including their signature certificates.</p>
+        <label for="cfg-sweep-confirm" style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin: 16px 0 6px;">Type SWEEP to confirm</label>
+        <input id="cfg-sweep-confirm" value="{{ sweepTyped }}" onChange="{{ onSweepTyped }}" placeholder="SWEEP" style="width: 100%; box-sizing: border-box; background: var(--bg-surface-sunken); border: 1px solid var(--border-strong); border-radius: 10px; color: var(--text-primary); font-size: 13px; padding: 10px 12px; font-family: var(--font-mono, monospace); letter-spacing: 0.08em;">
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px;">
+          <button onClick="{{ cancelSweep }}" style="font-size: 12.5px; font-weight: 600; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border-strong); background: none; color: var(--text-secondary); cursor: pointer;">Cancel</button>
+          <button onClick="{{ confirmSweep }}" disabled="{{ sweepBlocked }}" style="font-size: 12.5px; font-weight: 700; padding: 9px 16px; border-radius: 10px; border: none; background: var(--danger, #D9534F); color: #fff; cursor: {{ sweepCursor }}; opacity: {{ sweepOpacity }};">Delete permanently</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ advDialog }}" hint-placeholder-val="{{ false }}">
+    <div role="presentation" onClick="{{ cancelAdv }}" style="position: fixed; inset: 0; background: rgba(7,12,24,0.72); backdrop-filter: blur(6px); z-index: 80; display: flex; align-items: center; justify-content: center; padding: 24px;">
+      <div role="alertdialog" aria-modal="true" aria-label="Review settings changes" onClick="{{ stop }}" style="width: 500px; max-width: 100%; background: var(--bg-surface-raised, #17284A); border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: var(--shadow-raised); padding: 22px; animation: cfgfade 0.18s cubic-bezier(0.2,0.8,0.2,1);">
+        <h2 style="font-size: 16px; font-weight: 700; margin: 0 0 14px;">Review changes to organisation settings</h2>
+        <div style="display: grid; gap: 7px; font-size: 12.5px; font-family: var(--font-mono, monospace);">
+          <div style="display: flex; gap: 10px;"><span style="color: var(--warning, #E0A458); font-weight: 800; width: 12px;">~</span><span>signatureTierCeiling &nbsp;"advanced" → "qualified"</span></div>
+          <div style="display: flex; gap: 10px;"><span style="color: var(--success, #3FB68B); font-weight: 800; width: 12px;">+</span><span>featureFlags.betaSigning &nbsp;true</span></div>
+        </div>
+        <p style="font-size: 12.5px; color: var(--text-secondary); margin: 14px 0 0;">Stored credentials are masked and merged server-side — they are not part of this write. The previous revision remains restorable.</p>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px;">
+          <button onClick="{{ cancelAdv }}" style="font-size: 12.5px; font-weight: 600; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border-strong); background: none; color: var(--text-secondary); cursor: pointer;">Cancel</button>
+          <button onClick="{{ confirmAdv }}" style="font-size: 12.5px; font-weight: 700; padding: 9px 16px; border-radius: 10px; border: none; background: linear-gradient(180deg, var(--gold-300, #D4B270), var(--gold-500, #C8A45C)); color: var(--text-on-accent, #1A1206); cursor: pointer;">Apply 2 changes</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <div role="status" aria-live="polite" style="position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 90; pointer-events: none;">
+    <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+      <div style="background: var(--bg-surface-raised, #17284A); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow-raised); padding: 11px 18px; font-size: 13px; font-weight: 600; color: var(--text-primary); animation: cfgfade 0.2s cubic-bezier(0.2,0.8,0.2,1); white-space: nowrap;">{{ toast }}</div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1240}}">
+class Component extends DCLogic {
+  state = {
+    section: 'org',
+    org: { name: 'Moralo Attorneys Inc.', email: 'martin@moralo.co.za', phone: '+27 11 234 5678' },
+    tier: 'advanced',
+    values: {},           // key -> edited value
+    dirty: {},            // key -> true
+    retDocs: '', retAi: '',
+    policySaved: false,
+    sweepPreview: false, sweepDialog: false, sweepTyped: '', sweepDone: false,
+    advOpen: false,
+    advJson: '{\n  "featureFlags": { "betaSigning": false },\n  "integrations": {\n    "m365": { "apiKeyEnc": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022", "apiKeyHint": "\u2026kQ2f" }\n  },\n  "signatureTierCeiling": "advanced"\n}',
+    advDirty: false, advError: null, advDialog: false,
+    toast: null,
+  };
+  sections = {
+    legal: { title: 'Legal jobs', rows: [
+      ['Legal job intake', 'legal_job_intake_enabled', 'switch', true, 'Accept new legal job requests through the platform.'],
+      ['Registration verification fee (ZAR)', 'registration_verification_fee_cents', 'number', 100, 'Charged when verifying a practitioner registration.', { min: 0, max: 10000 }],
+      ['Job assignment batch size', 'legal_job_batch_size', 'number', 25, 'Jobs assigned per matching run.', { min: 1, max: 200 }],
+    ]},
+    kyc: { title: 'KYC & identity', rows: [
+      ['KYC provider', 'kyc_provider', 'select', 'Mock', 'Identity checks are not being performed against a real provider.', { options: ['Mock', 'Didit', 'Smile ID'], risk: true }],
+      ['KYC for affidavits', 'kyc_enabled_for_affidavits', 'switch', true, 'Require identity verification before commissioning.'],
+      ['KYC fee (ZAR)', 'kyc_fee_cents', 'number', 45, 'Per-check fee passed to the requestor.', { min: 0, max: 10000 }],
+      ['Requestor fee (ZAR)', 'kyc_requestor_fee_zar', 'number', 25, 'Charged to the requesting party.', { min: 0, max: 10000 }],
+    ]},
+    lpc: { title: 'LPC automation', rows: [
+      ['Weekly status check', 'lpc_weekly_status_check_enabled', 'switch', true, 'Sweep practitioner status against the LPC register weekly.'],
+      ['Status check cron', 'lpc_weekly_status_check_cron', 'text', '0 6 * * 1', 'Schedule for the weekly sweep (SAST).'],
+      ['Check interval (days)', 'lpc_check_interval_days', 'number', 7, 'Minimum days between checks per practitioner.', { min: 1, max: 90 }],
+      ['Auto-deactivate lapsed practitioners', 'lpc_auto_deactivate_enabled', 'switch', false, 'Suspends accounts whose LPC status lapses.'],
+    ]},
+    signing: { title: 'Signing & trust', rows: [
+      ['EU Advanced trust provider path', 'eu_advanced_trust_providers_enabled', 'switch', false, 'Allows AES credentials from EU trust providers. Requires a configured provider.', { risk: true }],
+      ['EU Qualified trust provider path', 'eu_qualified_trust_providers_enabled', 'switch', false, 'Enables QES signing recognised under eIDAS. Requires a configured QTSP.', { risk: true }],
+      ['Certificate signing providers', 'certificate_signing_providers_enabled', 'switch', true, 'Allow certificate-backed signing flows.'],
+      ['Auto-accept on deadline passed', 'auto_accept_on_deadline_passed', 'switch', false, 'Marks unanswered requests accepted after the deadline — has legal weight.', { risk: true }],
+    ]},
+    affidavits: { title: 'Affidavits', rows: [
+      ['Remote commissioning', 'affidavit_remote_commissioning_enabled', 'switch', true, 'Allow commissioners to attest affidavits over video.'],
+      ['B-BBEE EME general affidavits', 'affidavit_bbbee_eme_general_enabled', 'switch', true, 'Enable the B-BBEE EME affidavit template family.'],
+      ['Public verification PDF export', 'affidavit_public_verification_pdf_export_enabled', 'switch', true, 'Let verifiers download a stamped verification PDF.'],
+      ['Signature validation refresh', 'affidavit_signature_validation_refresh_enabled', 'switch', false, 'Re-validate stored signatures on a schedule.'],
+    ]},
+    wallet: { title: 'Wallet & credits', rows: [
+      ['Unlimited credit for super admin', 'wallet_allow_unlimited_credit_for_super_admin', 'switch', true, 'Bypasses billing and credit limits for super-admin accounts — confirm this is deliberate in production.', { risk: true }],
+    ]},
+    branding: { title: 'Branding', rows: [
+      ['Public product name', 'brand.public_name', 'text', 'VaseSign', 'Customer-facing product name. Internal identifiers remain supported for compatibility.'],
+      ['Legacy name', 'brand.legacy_name', 'text', 'StarSign', 'Preserved for redirects and backward compatibility.'],
+      ['Full brand expression', 'brand.full_expression', 'text', 'VaseSign by Stars in a Vase', 'Used in legal footers and certificates.'],
+    ]},
+  };
+  railDef = [
+    ['Organisation', [['org', 'Organisation'], ['branding', 'Branding']]],
+    ['Domains', [['legal', 'Legal jobs'], ['kyc', 'KYC & identity'], ['lpc', 'LPC automation'], ['signing', 'Signing & trust'], ['affidavits', 'Affidavits'], ['wallet', 'Wallet & credits']]],
+    ['Data', [['retention', 'Data retention'], ['advanced', 'Advanced (JSON)']]],
+  ];
+  showToast(msg) {
+    clearTimeout(this._tt);
+    this.setState({ toast: msg });
+    this._tt = setTimeout(() => this.setState({ toast: null }), 3600);
+  }
+  markDirty(key, value) {
+    this.setState({ values: { ...this.state.values, [key]: value }, dirty: { ...this.state.dirty, [key]: true } });
+  }
+  renderVals() {
+    const s = this.state;
+    const flagged = { kyc: true, retention: !s.policySaved };
+    const rail = this.railDef.map(([label, items]) => ({
+      label,
+      items: items.map(([id, l]) => ({
+        label: l, current: s.section === id ? 'true' : 'false',
+        marker: s.section === id ? 'var(--accent)' : 'transparent',
+        bg: s.section === id ? 'var(--accent-soft)' : 'transparent',
+        color: s.section === id ? 'var(--text-primary)' : 'var(--text-secondary)',
+        flag: !!flagged[id],
+        select: () => this.setState({ section: id }),
+      })),
+    }));
+    const sec = this.sections[s.section];
+    const rows = !sec ? [] : sec.rows.map(([label, key, type, def, note, opts]) => {
+      const o = opts || {};
+      const val = s.values[key] !== undefined ? s.values[key] : def;
+      const on = type === 'switch' ? !!val : false;
+      return {
+        label, key, note,
+        id: 'cfg-' + key.replace(/\./g, '-'),
+        descId: 'cfgd-' + key.replace(/\./g, '-'),
+        noteColor: o.risk ? 'var(--warning, #E0A458)' : 'var(--text-tertiary)',
+        riskBar: o.risk ? 'var(--warning, #E0A458)' : 'transparent',
+        isSwitch: type === 'switch', isNumber: type === 'number', isSelect: type === 'select', isText: type === 'text',
+        value: val, on,
+        onLabel: on ? 'On' : 'Off',
+        onColor: on ? 'var(--text-primary)' : 'var(--text-tertiary)',
+        swBg: on ? 'var(--accent)' : 'var(--bg-surface-sunken)',
+        swBorder: on ? 'var(--accent)' : 'var(--border-strong)',
+        swKnob: on ? '20px' : '2px',
+        min: o.min !== undefined ? o.min : null, max: o.max !== undefined ? o.max : null,
+        options: o.options || [],
+        toggle: () => this.markDirty(key, !val),
+        onChange: (e) => this.markDirty(key, e.target.value),
+        copyKey: () => this.showToast('Copied ' + key + ' to clipboard'),
+      };
+    });
+    const dirtyCount = Object.keys(s.dirty).length;
+    const policyIncomplete = !(Number(s.retDocs) >= 1 && Number(s.retAi) >= 1);
+    const noPolicy = !s.policySaved;
+    let advParsed = true;
+    try { JSON.parse(s.advJson); } catch (e) { advParsed = false; }
+    return {
+      rail,
+      isOrg: s.section === 'org',
+      isRows: !!sec,
+      isRetention: s.section === 'retention',
+      isAdvanced: s.section === 'advanced',
+      sectionTitle: sec ? sec.title : '',
+      rows,
+      goKyc: (e) => { e.preventDefault(); this.setState({ section: 'kyc' }); },
+      goRetention: (e) => { e.preventDefault(); this.setState({ section: 'retention' }); },
+      orgFields: [
+        { id: 'org-name', label: 'Organisation name', type: 'text', value: s.org.name, optional: false, help: 'Appears on certificates, evidence packs and invoices.', onChange: (e) => { this.setState({ org: { ...s.org, name: e.target.value } }); this.markDirty('org.name', e.target.value); } },
+        { id: 'org-email', label: 'Organisation email', type: 'email', value: s.org.email, optional: true, help: 'Used as the reply-to address on signature requests.', onChange: (e) => { this.setState({ org: { ...s.org, email: e.target.value } }); this.markDirty('org.email', e.target.value); } },
+        { id: 'org-phone', label: 'Phone', type: 'tel', value: s.org.phone, optional: true, help: 'Shown on signing invitations.', onChange: (e) => { this.setState({ org: { ...s.org, phone: e.target.value } }); this.markDirty('org.phone', e.target.value); } },
+      ],
+      tier: s.tier,
+      onTier: (e) => { this.setState({ tier: e.target.value }); this.markDirty('org.tier', e.target.value); },
+      retDocs: s.retDocs, retAi: s.retAi,
+      onRetDocs: (e) => this.setState({ retDocs: e.target.value, policySaved: false }),
+      onRetAi: (e) => this.setState({ retAi: e.target.value, policySaved: false }),
+      retDocsNote: s.retDocs ? '' : 'Not set',
+      retDocsNoteColor: 'var(--warning, #E0A458)',
+      retAiNote: s.retAi ? '' : 'Not set',
+      retAiNoteColor: 'var(--warning, #E0A458)',
+      noPolicy,
+      policySaveDisabled: policyIncomplete,
+      policyCursor: policyIncomplete ? 'not-allowed' : 'pointer',
+      policyOpacity: policyIncomplete ? '0.45' : '1',
+      savePolicy: () => {
+        if (policyIncomplete) return;
+        this.setState({ policySaved: true });
+        this.showToast('✓ Retention policy saved — ' + s.retDocs + ' / ' + s.retAi + ' days. Audit event recorded.');
+      },
+      policyEffect: s.policySaved ? ('documents ' + s.retDocs + ' days · AI data ' + s.retAi + ' days') : 'none configured',
+      policyEffectColor: s.policySaved ? 'var(--text-primary)' : 'var(--warning, #E0A458)',
+      sweepPreviewDisabled: !s.policySaved,
+      previewCursor: !s.policySaved ? 'not-allowed' : 'pointer',
+      previewOpacity: !s.policySaved ? '0.45' : '1',
+      previewSweep: () => { if (s.policySaved) this.setState({ sweepPreview: true, sweepDone: false }); },
+      cancelPreview: () => this.setState({ sweepPreview: false }),
+      sweepPreviewOn: s.sweepPreview,
+      askSweep: () => this.setState({ sweepDialog: true, sweepTyped: '' }),
+      sweepDialog: s.sweepDialog,
+      sweepTyped: s.sweepTyped,
+      onSweepTyped: (e) => this.setState({ sweepTyped: e.target.value }),
+      sweepBlocked: s.sweepTyped.trim() !== 'SWEEP',
+      sweepCursor: s.sweepTyped.trim() === 'SWEEP' ? 'pointer' : 'not-allowed',
+      sweepOpacity: s.sweepTyped.trim() === 'SWEEP' ? '1' : '0.45',
+      cancelSweep: () => this.setState({ sweepDialog: false, sweepTyped: '' }),
+      confirmSweep: () => {
+        if (s.sweepTyped.trim() !== 'SWEEP') return;
+        this.setState({ sweepDialog: false, sweepPreview: false, sweepDone: true });
+      },
+      sweepDone: s.sweepDone,
+      advOpen: s.advOpen,
+      toggleAdv: () => this.setState({ advOpen: !s.advOpen }),
+      advToggleLabel: s.advOpen ? 'Collapse' : 'Show advanced editor',
+      advJson: s.advJson,
+      onAdvJson: (e) => this.setState({ advJson: e.target.value, advDirty: true }),
+      advBorder: advParsed ? 'var(--border-strong)' : 'var(--danger, #D9534F)',
+      advMsg: advParsed ? (s.advDirty ? 'Valid JSON — review before applying.' : '') : 'Not valid JSON — fix the highlighted content to enable saving.',
+      advMsgColor: advParsed ? 'var(--text-tertiary)' : 'var(--danger, #D9534F)',
+      advSaveDisabled: !s.advDirty || !advParsed,
+      advCursor: (!s.advDirty || !advParsed) ? 'not-allowed' : 'pointer',
+      advOpacity: (!s.advDirty || !advParsed) ? '0.45' : '1',
+      askAdvSave: () => { if (s.advDirty && advParsed) this.setState({ advDialog: true }); },
+      advDialog: s.advDialog,
+      cancelAdv: () => this.setState({ advDialog: false }),
+      confirmAdv: () => {
+        this.setState({ advDialog: false, advDirty: false });
+        this.showToast('✓ 2 changes applied — previous revision restorable. Audit event recorded.');
+      },
+      dirtyCount,
+      dirtyWord: dirtyCount === 1 ? 'change' : 'changes',
+      discardAll: () => this.setState({ values: {}, dirty: {} }),
+      saveAll: () => {
+        const n = dirtyCount;
+        this.setState({ values: { ...s.values }, dirty: {} });
+        this.showToast('✓ Saved ' + n + ' change' + (n === 1 ? '' : 's') + ' — only edited keys were transmitted.');
+      },
+      stop: (e) => e.stopPropagation(),
+      toast: s.toast,
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: #0B1220; }
+    a { color: #C8A45C; text-decoration: none; }
+    a:hover { color: #D4B270; }
+    input, textarea, select { font-family: inherit; }
+    input::placeholder, textarea::placeholder { color: #6E768F; }
+    select option { background: #111A2E; color: #E7EAF3; }
+    .shell { display: grid; grid-template-columns: 200px minmax(0,1fr); height: calc(100vh - 48px); }
+    .split { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0,1fr); min-height: 0; min-width: 0; }
+    .detail { display: grid; grid-template-columns: minmax(360px,1fr) 272px; min-height: 0; }
+    .rail { border-left: 1px solid rgba(255,255,255,0.06); overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    @media (max-width: 1280px) { .detail { grid-template-columns: minmax(0,1fr); } .rail { display: none; } }
+    @media (max-width: 1000px) { .shell { grid-template-columns: 160px minmax(0,1fr); } .split { grid-template-columns: minmax(240px, 280px) minmax(0,1fr); } }
+    .sel { all: unset; box-sizing: border-box; height: 30px; padding: 0 9px; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; font-size: 11.5px; color: #E7EAF3; background: rgba(255,255,255,0.02); cursor: pointer; max-width: 100%; }
+    .user-grid { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 24px; }
+    .user-detail { display: grid; grid-template-columns: minmax(0,1fr) 260px; gap: 16px; align-items: start; }
+    @media (max-width: 900px) { .user-grid { grid-template-columns: minmax(0,1fr); } .user-detail { grid-template-columns: minmax(0,1fr); } }
+  </style>
+</helmet>
+<div style="min-height: 100vh; background: #0B1220; color: #E7EAF3; font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif; display: flex; flex-direction: column;">
+
+  <div style="display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 20px; border-bottom: 1px solid rgba(255,255,255,0.06); background: rgba(11,18,32,0.85); backdrop-filter: blur(16px); flex-shrink: 0;">
+    <span style="font-size: 12px; color: #8B93AD;">Home</span><span style="font-size: 12px; color: #4C5470;">/</span>
+    <span style="font-size: 12px; color: #8B93AD;">Settings</span><span style="font-size: 12px; color: #4C5470;">/</span>
+    <span style="font-size: 12px; font-weight: 600; color: #E7EAF3;">Support</span>
+    <div style="flex: 1;"></div>
+    <div style="display: flex; gap: 3px; padding: 3px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px;">
+      <sc-for list="{{ roleTabs }}" as="r" hint-placeholder-count="3">
+        <button onClick="{{ r.onClick }}" style="all: unset; cursor: pointer; padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: {{ r.color }}; background: {{ r.bg }}; white-space: nowrap;">{{ r.label }}</button>
+      </sc-for>
+    </div>
+    <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.06em; color: #8B93AD; border: 1px solid rgba(255,255,255,0.08); border-radius: 999px; padding: 3px 10px; white-space: nowrap;">v2.0.0 · 9aa3878a</span>
+  </div>
+
+  <!-- ================= USER ================= -->
+  <sc-if value="{{ isUser }}" hint-placeholder-val="{{ true }}">
+    <div class="user-grid" style="flex: 1; max-width: 1240px; width: 100%; margin: 0 auto; padding: 24px 20px; box-sizing: border-box;">
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <sc-for list="{{ userNav }}" as="n" hint-placeholder-count="4">
+          <button onClick="{{ n.onClick }}" style="all: unset; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-radius: 10px; font-size: 13px; color: {{ n.color }}; background: {{ n.bg }};" style-hover="background: rgba(255,255,255,0.04);">
+            <span>{{ n.label }}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6E768F;">{{ n.count }}</span>
+          </button>
+        </sc-for>
+        <div style="margin-top: 20px; padding: 14px; border-radius: 12px; border: 1px solid rgba(200,164,92,0.2); background: rgba(200,164,92,0.06);">
+          <div style="font-size: 12px; font-weight: 600; color: #C8A45C; margin-bottom: 4px;">Ask Rafiki first</div>
+          <p style="margin: 0 0 10px; font-size: 11.5px; line-height: 1.5; color: #A8AFC4;">Most questions are answered in under a minute — no ticket needed.</p>
+          <button style="all: unset; cursor: pointer; box-sizing: border-box; display: block; width: 100%; text-align: center; white-space: nowrap; font-size: 12px; font-weight: 600; color: #1A1204; background: linear-gradient(180deg, #D4B270, #C8A45C); padding: 6px 12px; border-radius: 8px;">Open Rafiki</button>
+        </div>
+      </div>
+
+      <div style="min-width: 0;">
+        <sc-if value="{{ userPageTickets }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px;">
+            <div style="flex: 1; min-width: 0;">
+              <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 26px; letter-spacing: -0.02em; color: #F4F1E9;">My support tickets</h1>
+              <p style="margin: 3px 0 0; font-size: 12.5px; color: #8B93AD;">{{ userSubtitle }}</p>
+            </div>
+            <button onClick="{{ goNew }}" style="all: unset; cursor: pointer; height: 34px; padding: 0 14px; border-radius: 10px; font-size: 12.5px; font-weight: 600; color: #1A1204; background: linear-gradient(180deg, #D4B270, #C8A45C); white-space: nowrap;">＋ New ticket</button>
+          </div>
+          <div style="display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 200px; display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 11px; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; background: rgba(255,255,255,0.02);">
+              <span style="color: #8B93AD; font-size: 12px;">⌕</span><input placeholder="Search subject or ticket number" style="all: unset; flex: 1; font-size: 12.5px; color: #E7EAF3;" />
+            </div>
+            <sc-for list="{{ userFilters }}" as="f" hint-placeholder-count="3">
+              <button onClick="{{ f.onClick }}" style="all: unset; cursor: pointer; height: 32px; padding: 0 12px; border-radius: 999px; font-size: 12px; color: {{ f.color }}; background: {{ f.bg }}; border: 1px solid {{ f.border }}; white-space: nowrap;">{{ f.label }}</button>
+            </sc-for>
+          </div>
+          <div style="border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; background: #111A2E; overflow: hidden; box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 8px 24px rgba(0,0,0,0.28);">
+            <sc-for list="{{ userTickets }}" as="t" hint-placeholder-count="4">
+              <div onClick="{{ t.onClick }}" style="cursor: pointer; display: grid; grid-template-columns: 4px minmax(0,1fr) auto; gap: 14px; align-items: center; padding: 12px 16px 12px 12px; border-bottom: 1px solid rgba(255,255,255,0.04);" style-hover="background: rgba(255,255,255,0.025);">
+                <span style="width: 4px; height: 36px; border-radius: 999px; background: {{ t.statusColor }};"></span>
+                <div style="min-width: 0;">
+                  <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 3px; flex-wrap: wrap;">
+                    <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6E768F;">{{ t.number }}</span>
+                    <span style="font-size: 11px; color: {{ t.statusColor }}; font-weight: 600; white-space: nowrap;">{{ t.statusLabel }}</span>
+                    <sc-if value="{{ t.needsYou }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 600; color: #1A1204; background: #E0A458; border-radius: 999px; padding: 1px 7px; white-space: nowrap;">Needs your reply</span></sc-if>
+                    <sc-if value="{{ t.escalated }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 600; color: #D9534F; border: 1px solid rgba(217,83,79,0.4); border-radius: 999px; padding: 1px 7px; white-space: nowrap;">Escalated</span></sc-if>
+                  </div>
+                  <div style="font-size: 14px; font-weight: 500; color: #F4F1E9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ t.subject }}</div>
+                  <div style="font-size: 11.5px; color: #8B93AD; margin-top: 3px;">{{ t.category }} · {{ t.lastLine }}</div>
+                </div>
+                <div style="text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 6px;">
+                  <span style="font-size: 11.5px; color: #8B93AD; white-space: nowrap;">{{ t.updated }}</span>
+                  <span style="font-size: 11px; color: #A8AFC4; white-space: nowrap;">{{ t.userEta }}</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ userPageDetail }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ goTickets }}" style="all: unset; cursor: pointer; font-size: 12px; color: #8B93AD; margin-bottom: 14px; display: block; white-space: nowrap;">← My tickets</button>
+          <div class="user-detail">
+            <div style="min-width: 0;">
+              <div style="margin-bottom: 14px;">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap;">
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #6E768F;">{{ sel.number }}</span>
+                  <span style="font-size: 11px; font-weight: 600; color: {{ sel.statusColor }}; white-space: nowrap;">● {{ sel.statusLabel }}</span>
+                  <sc-if value="{{ sel.escalated }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 600; color: #D9534F; border: 1px solid rgba(217,83,79,0.4); border-radius: 999px; padding: 1px 7px;">Escalated to a supervisor</span></sc-if>
+                </div>
+                <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 22px; letter-spacing: -0.02em; color: #F4F1E9; line-height: 1.3;">{{ sel.subject }}</h1>
+              </div>
+
+              <sc-if value="{{ sel.rfiBanner }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 12px; background: rgba(224,164,88,0.08); border: 1px solid rgba(224,164,88,0.3); margin-bottom: 12px;">
+                  <span style="color: #E0A458; font-size: 14px;">⏸</span>
+                  <div style="font-size: 12.5px; color: #D8C3A0; line-height: 1.5;"><strong style="color: #E0A458;">Waiting on you.</strong> The resolver asked for more information — reply below to resume work on this ticket.</div>
+                </div>
+              </sc-if>
+
+              <div style="border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; background: #111A2E; padding: 4px 16px;">
+                <sc-for list="{{ sel.publicThread }}" as="m" hint-placeholder-count="3">
+                  <div style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.04);">
+                    <span style="width: 28px; height: 28px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: {{ m.avatarFg }}; background: {{ m.avatarBg }};">{{ m.initials }}</span>
+                    <div style="min-width: 0;">
+                      <div style="display: flex; gap: 8px; align-items: baseline; margin-bottom: 4px; flex-wrap: wrap;">
+                        <span style="font-size: 12.5px; font-weight: 600; color: #F4F1E9;">{{ m.who }}</span>
+                        <span style="font-size: 11px; color: #6E768F; white-space: nowrap;">{{ m.role }}</span>
+                        <span style="flex: 1;"></span><span style="font-size: 11px; color: #6E768F;">{{ m.at }}</span>
+                      </div>
+                      <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #C6CBDA; text-wrap: pretty;">{{ m.text }}</p>
+                    </div>
+                  </div>
+                </sc-for>
+
+                <sc-if value="{{ sel.isOpen }}" hint-placeholder-val="{{ true }}">
+                  <div style="padding: 14px 0;">
+                    <textarea placeholder="Reply to the support team…" style="all: unset; box-sizing: border-box; width: 100%; min-height: 72px; padding: 10px 12px; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; background: rgba(255,255,255,0.02); font-size: 13px; color: #E7EAF3; line-height: 1.5;"></textarea>
+                    <div style="display: flex; gap: 8px; margin-top: 10px; align-items: center; flex-wrap: wrap;">
+                      <button style="all: unset; cursor: pointer; height: 32px; padding: 0 14px; border-radius: 10px; font-size: 12.5px; font-weight: 600; color: #1A1204; background: linear-gradient(180deg, #D4B270, #C8A45C);">Send reply</button>
+                      <button style="all: unset; cursor: pointer; height: 32px; padding: 0 12px; border-radius: 10px; font-size: 12.5px; color: #A8AFC4; border: 1px solid rgba(255,255,255,0.12);">Attach file</button>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+
+              <!-- Escalate panel -->
+              <sc-if value="{{ sel.canEscalate }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top: 12px; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; background: #111A2E; padding: 16px;">
+                  <sc-if value="{{ escalateOpen }}" hint-placeholder-val="{{ false }}">
+                    <div style="font-size: 13.5px; font-weight: 600; color: #F4F1E9; margin-bottom: 4px;">Escalate this ticket</div>
+                    <p style="margin: 0 0 10px; font-size: 12px; color: #8B93AD; line-height: 1.5;">A support supervisor will review it within 2 business hours. Tell us why so they can act quickly.</p>
+                    <select class="sel" style="width: 100%; height: 34px; margin-bottom: 8px;"><option>Response is taking too long</option><option>The issue is blocking my business</option><option>I disagree with the resolution</option><option>Other</option></select>
+                    <textarea placeholder="Anything else the supervisor should know (optional)" style="all: unset; box-sizing: border-box; width: 100%; min-height: 60px; padding: 10px 12px; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; background: rgba(255,255,255,0.02); font-size: 13px; color: #E7EAF3; line-height: 1.5;"></textarea>
+                    <div style="display: flex; gap: 8px; margin-top: 10px;">
+                      <button onClick="{{ doEscalate }}" style="all: unset; cursor: pointer; height: 32px; padding: 0 14px; border-radius: 10px; font-size: 12.5px; font-weight: 600; color: #F4F1E9; background: #D9534F;">Confirm escalation</button>
+                      <button onClick="{{ toggleEscalate }}" style="all: unset; cursor: pointer; height: 32px; padding: 0 12px; border-radius: 10px; font-size: 12.5px; color: #A8AFC4; border: 1px solid rgba(255,255,255,0.12);">Cancel</button>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ escalateClosed }}" hint-placeholder-val="{{ true }}">
+                    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                      <div style="flex: 1; min-width: 200px;">
+                        <div style="font-size: 13px; font-weight: 600; color: #F4F1E9;">Not getting what you need?</div>
+                        <div style="font-size: 12px; color: #8B93AD; margin-top: 2px;">Escalate to a supervisor, or close the ticket if it's sorted.</div>
+                      </div>
+                      <button onClick="{{ toggleEscalate }}" style="all: unset; cursor: pointer; height: 30px; padding: 0 12px; border-radius: 9px; font-size: 12px; font-weight: 600; color: #D9534F; border: 1px solid rgba(217,83,79,0.4); white-space: nowrap;">Escalate</button>
+                      <button onClick="{{ toggleClose }}" style="all: unset; cursor: pointer; height: 30px; padding: 0 12px; border-radius: 9px; font-size: 12px; font-weight: 600; color: #3FB68B; border: 1px solid rgba(63,182,139,0.4); white-space: nowrap;">Close ticket</button>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-if>
+
+              <!-- Close + rate panel -->
+              <sc-if value="{{ closeOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top: 12px; border: 1px solid rgba(63,182,139,0.3); border-radius: 14px; background: rgba(63,182,139,0.05); padding: 16px;">
+                  <div style="font-size: 13.5px; font-weight: 600; color: #F4F1E9; margin-bottom: 4px;">Close this ticket</div>
+                  <p style="margin: 0 0 12px; font-size: 12px; color: #8B93AD;">You can reopen it within 14 days if the issue comes back.</p>
+                  <div style="font-size: 12px; font-weight: 600; color: #C6CBDA; margin-bottom: 6px;">How was the support you received? <span style="color: #6E768F; font-weight: 400;">(optional)</span></div>
+                  <div style="display: flex; gap: 6px; margin-bottom: 12px;">
+                    <sc-for list="{{ stars }}" as="st" hint-placeholder-count="5">
+                      <button onClick="{{ st.onClick }}" style="all: unset; cursor: pointer; width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: {{ st.color }}; background: {{ st.bg }};">★</button>
+                    </sc-for>
+                    <span style="align-self: center; font-size: 12px; color: #8B93AD; margin-left: 6px;">{{ ratingLabel }}</span>
+                  </div>
+                  <textarea placeholder="Any comments for the team? (optional)" style="all: unset; box-sizing: border-box; width: 100%; min-height: 60px; padding: 10px 12px; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; background: rgba(255,255,255,0.02); font-size: 13px; color: #E7EAF3; line-height: 1.5;"></textarea>
+                  <div style="display: flex; gap: 8px; margin-top: 10px;">
+                    <button onClick="{{ doClose }}" style="all: unset; cursor: pointer; height: 32px; padding: 0 14px; border-radius: 10px; font-size: 12.5px; font-weight: 600; color: #1A1204; background: #3FB68B;">Close ticket</button>
+                    <button onClick="{{ toggleClose }}" style="all: unset; cursor: pointer; height: 32px; padding: 0 12px; border-radius: 10px; font-size: 12.5px; color: #A8AFC4; border: 1px solid rgba(255,255,255,0.12);">Keep open</button>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ sel.isClosedByUser }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top: 12px; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; background: #111A2E; padding: 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+                  <div style="flex: 1; min-width: 200px;">
+                    <div style="font-size: 13px; font-weight: 600; color: #F4F1E9;">This ticket is {{ sel.statusLower }}.</div>
+                    <div style="font-size: 12px; color: #8B93AD; margin-top: 2px;">{{ sel.ratingText }}</div>
+                  </div>
+                  <button onClick="{{ doReopen }}" style="all: unset; cursor: pointer; height: 30px; padding: 0 12px; border-radius: 9px; font-size: 12px; font-weight: 600; color: #C8A45C; border: 1px solid rgba(200,164,92,0.4);">Reopen</button>
+                </div>
+              </sc-if>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div style="border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; background: #111A2E; padding: 16px;">
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #8B93AD; margin-bottom: 12px;">Status progress</div>
+                <sc-for list="{{ sel.steps }}" as="s" hint-placeholder-count="5">
+                  <div style="display: grid; grid-template-columns: 14px minmax(0,1fr); gap: 10px; align-items: start; padding-bottom: 12px;">
+                    <span style="width: 10px; height: 10px; margin-top: 3px; border-radius: 999px; background: {{ s.dot }}; border: 2px solid {{ s.ring }}; box-sizing: border-box;"></span>
+                    <div>
+                      <div style="font-size: 12.5px; font-weight: 600; color: {{ s.color }};">{{ s.label }}</div>
+                      <div style="font-size: 11px; color: #6E768F; margin-top: 1px;">{{ s.when }}</div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; background: #111A2E; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+                <div style="display: grid; grid-template-columns: auto minmax(0,1fr); gap: 12px; font-size: 12px;"><span style="color: #8B93AD; white-space: nowrap;">Category</span><span style="color: #E7EAF3; text-align: right; overflow-wrap: anywhere;">{{ sel.category }}</span></div>
+                <div style="display: grid; grid-template-columns: auto minmax(0,1fr); gap: 12px; font-size: 12px;"><span style="color: #8B93AD; white-space: nowrap;">Priority</span><span style="color: #E7EAF3; text-align: right; overflow-wrap: anywhere;">{{ sel.priorityLabel }}</span></div>
+                <div style="display: grid; grid-template-columns: auto minmax(0,1fr); gap: 12px; font-size: 12px;"><span style="color: #8B93AD; white-space: nowrap;">Expected response</span><span style="color: #E7EAF3; text-align: right; overflow-wrap: anywhere;">{{ sel.userEta }}</span></div>
+                <div style="display: grid; grid-template-columns: auto minmax(0,1fr); gap: 12px; font-size: 12px;"><span style="color: #8B93AD; white-space: nowrap;">Handled by</span><span style="color: #E7EAF3; text-align: right; overflow-wrap: anywhere;">{{ sel.assigneeLabel }}</span></div>
+                <div style="display: grid; grid-template-columns: auto minmax(0,1fr); gap: 12px; font-size: 12px;"><span style="color: #8B93AD; white-space: nowrap;">Opened via</span><span style="color: #E7EAF3; text-align: right; overflow-wrap: anywhere;">{{ sel.source }}</span></div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ userPageNew }}" hint-placeholder-val="{{ false }}">
+          <div style="max-width: 620px;">
+            <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 26px; letter-spacing: -0.02em; color: #F4F1E9;">New support ticket</h1>
+            <p style="margin: 3px 0 20px; font-size: 12.5px; color: #8B93AD;">Describe your issue. A resolver responds in-app; you'll also be notified by your preferred channel.</p>
+            <div style="display: flex; gap: 12px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(200,164,92,0.25); background: rgba(200,164,92,0.06); margin-bottom: 16px; align-items: center;">
+              <span style="width: 32px; height: 32px; border-radius: 999px; background: rgba(200,164,92,0.15); color: #C8A45C; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0;">✦</span>
+              <div style="flex: 1; min-width: 0;"><div style="font-size: 12.5px; font-weight: 600; color: #F4F1E9;">Try Rafiki first</div><div style="font-size: 11.5px; color: #A8AFC4;">Rafiki can often resolve this instantly — and if not, it drafts the ticket for you.</div></div>
+              <button style="all: unset; cursor: pointer; font-size: 12px; font-weight: 600; color: #C8A45C; border: 1px solid rgba(200,164,92,0.4); padding: 6px 12px; border-radius: 8px; white-space: nowrap;">Ask Rafiki</button>
+            </div>
+            <div style="border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; background: #111A2E; padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+              <div><label style="display: block; font-size: 12px; font-weight: 600; color: #C6CBDA; margin-bottom: 6px;">Subject</label><input placeholder="Short summary, e.g. Signer never received the OTP" style="all: unset; box-sizing: border-box; width: 100%; height: 36px; padding: 0 12px; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; background: rgba(255,255,255,0.02); font-size: 13px; color: #E7EAF3;" /></div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div><label style="display: block; font-size: 12px; font-weight: 600; color: #C6CBDA; margin-bottom: 6px;">Category</label><select class="sel" style="width: 100%; height: 36px;"><option>Signing &amp; documents</option><option>API / Integration</option><option>Billing &amp; wallet</option><option>Account &amp; access</option><option>Bug report</option><option>Security concern</option></select></div>
+                <div><label style="display: block; font-size: 12px; font-weight: 600; color: #C6CBDA; margin-bottom: 6px;">How urgent is this?</label><select class="sel" style="width: 100%; height: 36px;"><option>I'm blocked — can't sign or send (P1)</option><option>Significant impact, workaround exists (P2)</option><option selected>Normal — within a business day (P3)</option><option>Low — question or suggestion (P4)</option></select></div>
+              </div>
+              <div><label style="display: block; font-size: 12px; font-weight: 600; color: #C6CBDA; margin-bottom: 6px;">What happened?</label><textarea placeholder="What did you do, what did you expect, what happened instead?" style="all: unset; box-sizing: border-box; width: 100%; min-height: 120px; padding: 10px 12px; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; background: rgba(255,255,255,0.02); font-size: 13px; color: #E7EAF3; line-height: 1.5;"></textarea></div>
+              <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px dashed rgba(255,255,255,0.14); border-radius: 10px; font-size: 12px; color: #8B93AD;"><span>⎘</span><span>Drop screenshots or files here, or <a href="#">browse</a> · PDF, PNG, JPG up to 10 MB</span></div>
+              <div style="display: flex; gap: 8px; align-items: center; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.06); flex-wrap: wrap;">
+                <button style="all: unset; cursor: pointer; height: 34px; padding: 0 16px; border-radius: 10px; font-size: 12.5px; font-weight: 600; color: #1A1204; background: linear-gradient(180deg, #D4B270, #C8A45C);">Submit ticket</button>
+                <button onClick="{{ goTickets }}" style="all: unset; cursor: pointer; height: 34px; padding: 0 14px; border-radius: 10px; font-size: 12.5px; color: #A8AFC4; border: 1px solid rgba(255,255,255,0.12);">Cancel</button>
+                <span style="flex: 1;"></span><span style="font-size: 11.5px; color: #6E768F;">P3 · first response within 8 business hours</span>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ userPagePrefs }}" hint-placeholder-val="{{ false }}">
+          <div style="max-width: 620px;">
+            <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 26px; letter-spacing: -0.02em; color: #F4F1E9;">Support preferences</h1>
+            <p style="margin: 3px 0 20px; font-size: 12.5px; color: #8B93AD;">How we reach you when a ticket changes.</p>
+            <div style="border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; background: #111A2E; overflow: hidden;">
+              <sc-for list="{{ channels }}" as="c" hint-placeholder-count="3">
+                <div style="display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 16px; align-items: center; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,0.04);">
+                  <div><div style="font-size: 13.5px; font-weight: 600; color: #F4F1E9;">{{ c.label }}</div><div style="font-size: 12px; color: #8B93AD; margin-top: 2px;">{{ c.detail }}</div></div>
+                  <button onClick="{{ c.toggle }}" style="all: unset; cursor: pointer; width: 38px; height: 22px; border-radius: 999px; background: {{ c.trackBg }}; position: relative;"><span style="position: absolute; top: 3px; left: {{ c.knobLeft }}; width: 16px; height: 16px; border-radius: 999px; background: #F4F1E9;"></span></button>
+                </div>
+              </sc-for>
+              <div style="padding: 16px 18px;">
+                <div style="font-size: 12px; font-weight: 600; color: #C6CBDA; margin-bottom: 6px;">WhatsApp number</div>
+                <div style="display: flex; gap: 8px;"><input placeholder="+27 82 123 4567" style="all: unset; box-sizing: border-box; flex: 1; height: 36px; padding: 0 12px; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; background: rgba(255,255,255,0.02); font-size: 13px; color: #E7EAF3;" /><button style="all: unset; cursor: pointer; height: 36px; padding: 0 14px; border-radius: 10px; font-size: 12.5px; font-weight: 600; color: #1A1204; background: linear-gradient(180deg, #D4B270, #C8A45C); white-space: nowrap;">Link number</button></div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ================= RESOLVER / SUPERVISOR CONSOLE ================= -->
+  <sc-if value="{{ isConsole }}" hint-placeholder-val="{{ false }}">
+    <div class="shell" style="flex: 1; min-height: 0;">
+      <div style="border-right: 1px solid rgba(255,255,255,0.06); padding: 18px 12px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E768F; padding: 0 10px 8px;">{{ navHeading }}</div>
+        <sc-for list="{{ queues }}" as="q" hint-placeholder-count="6">
+          <button onClick="{{ q.onClick }}" style="all: unset; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 10px; border-radius: 9px; font-size: 12.5px; color: {{ q.color }}; background: {{ q.bg }};" style-hover="background: rgba(255,255,255,0.04);">
+            <span style="display: flex; align-items: center; gap: 7px; min-width: 0;"><sc-if value="{{ q.alert }}" hint-placeholder-val="{{ false }}"><span style="width: 6px; height: 6px; border-radius: 999px; background: #D9534F; flex-shrink: 0;"></span></sc-if><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ q.label }}</span></span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: {{ q.countColor }};">{{ q.count }}</span>
+          </button>
+        </sc-for>
+        <div style="flex: 1;"></div>
+        <div style="padding: 12px 10px; border-top: 1px solid rgba(255,255,255,0.06);">
+          <div style="font-size: 12px; font-weight: 600; color: #F4F1E9;">{{ meName }}</div>
+          <div style="font-size: 10.5px; color: #6E768F;">{{ meRole }}</div>
+        </div>
+      </div>
+
+      <!-- Supervisor: analytics / backlog -->
+      <sc-if value="{{ supOverview }}" hint-placeholder-val="{{ false }}">
+        <div style="min-width: 0; overflow-y: auto; padding: 22px 24px;">
+          <div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; flex-wrap: wrap;">
+            <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 24px; letter-spacing: -0.02em; color: #F4F1E9; white-space: nowrap;">Support overview</h1>
+            <span style="font-size: 12px; color: #8B93AD; white-space: nowrap;">Last 7 days · live</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 22px;">
+            <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="6">
+              <div style="padding: 14px 16px; border: 1px solid {{ k.border }}; border-radius: 12px; background: #111A2E;">
+                <div style="font-size: 11px; color: #8B93AD; margin-bottom: 4px; white-space: nowrap;">{{ k.label }}</div>
+                <div style="font-family: Fraunces, Georgia, serif; font-size: 26px; color: {{ k.color }}; line-height: 1;">{{ k.value }}</div>
+                <div style="font-size: 10.5px; color: #6E768F; margin-top: 5px; white-space: nowrap;">{{ k.sub }}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-bottom: 22px;">
+            <div style="border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; background: #111A2E; padding: 16px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px;"><div style="font-size: 13.5px; font-weight: 600; color: #F4F1E9;">Open tickets by status</div><span style="font-size: 11px; color: #6E768F; white-space: nowrap;">{{ openTotal }} open</span></div>
+              <div style="display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,0.06); margin-bottom: 12px;">
+                <sc-for list="{{ statusBars }}" as="b" hint-placeholder-count="5"><span style="width: {{ b.pct }}; background: {{ b.color }};"></span></sc-for>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px;">
+                <sc-for list="{{ statusBars }}" as="b" hint-placeholder-count="5">
+                  <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;"><span style="width: 8px; height: 8px; border-radius: 999px; background: {{ b.color }};"></span><span style="color: #A8AFC4; flex: 1;">{{ b.label }}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #E7EAF3;">{{ b.count }}</span></div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; background: #111A2E; padding: 16px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px;"><div style="font-size: 13.5px; font-weight: 600; color: #F4F1E9;">Tickets by priority</div><span style="font-size: 11px; color: #6E768F; white-space: nowrap;">SLA breach rate {{ breachRate }}</span></div>
+              <div style="display: flex; flex-direction: column; gap: 9px;">
+                <sc-for list="{{ prioBars }}" as="p" hint-placeholder-count="4">
+                  <div style="display: grid; grid-template-columns: 28px minmax(0,1fr) 28px; gap: 10px; align-items: center; font-size: 12px;">
+                    <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: {{ p.color }};">{{ p.label }}</span>
+                    <span style="height: 8px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden;"><span style="display: block; height: 8px; width: {{ p.pct }}; background: {{ p.color }};"></span></span>
+                    <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #E7EAF3; text-align: right;">{{ p.count }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+
+          <div style="border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; background: #111A2E; overflow: hidden; margin-bottom: 22px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.06);"><div style="font-size: 13.5px; font-weight: 600; color: #F4F1E9;">Resolver backlog</div><span style="font-size: 11px; color: #6E768F;">Capacity = 6 open per resolver</span></div>
+            <div style="display: grid; grid-template-columns: minmax(140px,1.4fr) 60px 60px 70px minmax(120px,2fr) 80px; gap: 12px; padding: 8px 16px; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: #8B93AD; border-bottom: 1px solid rgba(255,255,255,0.06);">
+              <span>Resolver</span><span>Open</span><span>On hold</span><span>Breaching</span><span>Load</span><span style="text-align: right;">Resolved 7d</span>
+            </div>
+            <sc-for list="{{ backlog }}" as="r" hint-placeholder-count="4">
+              <div style="display: grid; grid-template-columns: minmax(140px,1.4fr) 60px 60px 70px minmax(120px,2fr) 80px; gap: 12px; align-items: center; padding: 11px 16px; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 12.5px;">
+                <div style="min-width: 0;"><div style="color: #F4F1E9; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ r.name }}</div><div style="font-size: 10.5px; color: #6E768F;">{{ r.role }}</div></div>
+                <span style="font-family: 'JetBrains Mono', monospace; color: #E7EAF3;">{{ r.open }}</span>
+                <span style="font-family: 'JetBrains Mono', monospace; color: #E0A458;">{{ r.hold }}</span>
+                <span style="font-family: 'JetBrains Mono', monospace; color: {{ r.breachColor }};">{{ r.breaching }}</span>
+                <span style="height: 8px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden;"><span style="display: block; height: 8px; width: {{ r.loadPct }}; background: {{ r.loadColor }};"></span></span>
+                <span style="font-family: 'JetBrains Mono', monospace; color: #3FB68B; text-align: right;">{{ r.resolved }}</span>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="border: 1px solid rgba(217,83,79,0.25); border-radius: 14px; background: rgba(217,83,79,0.04); overflow: hidden;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 14px 16px; border-bottom: 1px solid rgba(217,83,79,0.2);"><div style="font-size: 13.5px; font-weight: 600; color: #F4F1E9;">Escalations needing a decision</div><span style="font-size: 11px; color: #D9534F; font-weight: 600;">{{ escCount }} open</span></div>
+            <sc-for list="{{ escalations }}" as="e" hint-placeholder-count="2">
+              <div onClick="{{ e.onClick }}" style="cursor: pointer; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; align-items: center; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.04);" style-hover="background: rgba(255,255,255,0.03);">
+                <div style="min-width: 0;">
+                  <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 2px; flex-wrap: wrap;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: {{ e.priorityColor }};">{{ e.priority }}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6E768F;">{{ e.number }}</span><span style="font-size: 11px; color: #8B93AD;">{{ e.org }} · {{ e.reason }}</span></div>
+                  <div style="font-size: 13px; color: #F4F1E9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ e.subject }}</div>
+                </div>
+                <span style="font-size: 11.5px; color: #C8A45C; white-space: nowrap;">Review →</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- Ticket list + detail -->
+      <sc-if value="{{ consoleList }}" hint-placeholder-val="{{ false }}">
+        <div class="split">
+          <div style="border-right: 1px solid rgba(255,255,255,0.06); display: flex; flex-direction: column; min-height: 0;">
+            <div style="padding: 14px 14px 10px; border-bottom: 1px solid rgba(255,255,255,0.06);">
+              <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px;">
+                <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 19px; letter-spacing: -0.02em; color: #F4F1E9; white-space: nowrap;">{{ queueTitle }}</h1>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6E768F;">{{ queueCount }}</span><span style="flex: 1;"></span>
+                <span style="font-size: 11px; color: #D9534F; font-weight: 600; white-space: nowrap;">{{ breachSummary }}</span>
+              </div>
+              <div style="display: flex; gap: 6px;">
+                <div style="flex: 1; display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border: 1px solid rgba(255,255,255,0.12); border-radius: 9px;"><span style="color: #8B93AD; font-size: 11px;">⌕</span><input placeholder="Search" style="all: unset; flex: 1; font-size: 12px; color: #E7EAF3;" /></div>
+                <select class="sel"><option>SLA due</option><option>Newest</option><option>Priority</option></select>
+              </div>
+            </div>
+            <div style="flex: 1; min-height: 0; overflow-y: auto;">
+              <sc-for list="{{ listTickets }}" as="t" hint-placeholder-count="6">
+                <div onClick="{{ t.onClick }}" style="cursor: pointer; display: grid; grid-template-columns: 4px minmax(0,1fr); gap: 10px; padding: 11px 14px 11px 10px; border-bottom: 1px solid rgba(255,255,255,0.04); background: {{ t.rowBg }};" style-hover="background: rgba(255,255,255,0.03);">
+                  <span style="width: 4px; border-radius: 999px; background: {{ t.priorityColor }};"></span>
+                  <div style="min-width: 0;">
+                    <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 3px; flex-wrap: wrap;">
+                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: {{ t.priorityColor }};">{{ t.priority }}</span>
+                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6E768F; white-space: nowrap;">{{ t.number }}</span>
+                      <sc-if value="{{ t.escalated }}" hint-placeholder-val="{{ false }}"><span style="font-size: 9px; font-weight: 700; color: #D9534F; letter-spacing: 0.06em;">ESC</span></sc-if>
+                      <span style="flex: 1;"></span>
+                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; color: {{ t.slaColor }}; white-space: nowrap;">{{ t.slaText }}</span>
+                    </div>
+                    <div style="font-size: 13px; font-weight: 500; color: #F4F1E9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ t.subject }}</div>
+                    <div style="display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 11px; color: #8B93AD;">
+                      <span style="color: {{ t.statusColor }}; font-weight: 600; white-space: nowrap;">{{ t.statusLabel }}</span><span>·</span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ t.org }}</span>
+                      <span style="flex: 1;"></span><span style="white-space: nowrap; flex-shrink: 0;">{{ t.assigneeShort }}</span>
+                    </div>
+                  </div>
+                </div>
+              </sc-for>
+              <sc-if value="{{ listEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding: 40px 20px; text-align: center; font-size: 12.5px; color: #6E768F;">Nothing here.</div></sc-if>
+            </div>
+          </div>
+
+          <div class="detail">
+            <div style="display: flex; flex-direction: column; min-height: 0; min-width: 0;">
+              <div style="padding: 16px 20px 12px; border-bottom: 1px solid rgba(255,255,255,0.06);">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap;">
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #6E768F; white-space: nowrap;">{{ sel.number }}</span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: {{ sel.priorityColor }}; border: 1px solid {{ sel.priorityColor }}; border-radius: 4px; padding: 0 5px;">{{ sel.priority }}</span>
+                  <span style="font-size: 11px; font-weight: 600; color: {{ sel.statusColor }}; white-space: nowrap;">● {{ sel.statusLabel }}</span>
+                  <sc-if value="{{ sel.escalated }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 600; color: #D9534F; border: 1px solid rgba(217,83,79,0.4); border-radius: 999px; padding: 1px 7px; white-space: nowrap;">Escalated by customer · {{ sel.escReason }}</span></sc-if>
+                  <span style="flex: 1;"></span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; color: {{ sel.slaColor }}; white-space: nowrap;">{{ sel.slaLong }}</span>
+                </div>
+                <h2 style="margin: 0 0 10px; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 19px; letter-spacing: -0.02em; color: #F4F1E9; line-height: 1.3;">{{ sel.subject }}</h2>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                  <sc-for list="{{ actions }}" as="a" hint-placeholder-count="3">
+                    <button onClick="{{ a.onClick }}" style="all: unset; cursor: pointer; height: 28px; padding: 0 11px; border-radius: 8px; font-size: 11.5px; font-weight: 600; color: {{ a.color }}; border: 1px solid {{ a.border }}; white-space: nowrap;">{{ a.label }}</button>
+                  </sc-for>
+                </div>
+              </div>
+
+              <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 4px 20px;">
+                <sc-for list="{{ sel.thread }}" as="m" hint-placeholder-count="4">
+                  <div style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.04);">
+                    <span style="width: 28px; height: 28px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: {{ m.avatarFg }}; background: {{ m.avatarBg }};">{{ m.initials }}</span>
+                    <div style="min-width: 0;">
+                      <div style="display: flex; gap: 8px; align-items: baseline; margin-bottom: 4px; flex-wrap: wrap;">
+                        <span style="font-size: 12.5px; font-weight: 600; color: #F4F1E9;">{{ m.who }}</span>
+                        <span style="font-size: 11px; color: #6E768F; white-space: nowrap;">{{ m.role }}</span>
+                        <sc-if value="{{ m.internal }}" hint-placeholder-val="{{ false }}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: #E0A458; border: 1px solid rgba(224,164,88,0.4); border-radius: 4px; padding: 0 5px;">Internal</span></sc-if>
+                        <span style="flex: 1;"></span><span style="font-size: 11px; color: #6E768F;">{{ m.at }}</span>
+                      </div>
+                      <p style="margin: 0; font-size: 13px; line-height: 1.6; color: {{ m.textColor }}; text-wrap: pretty; padding: {{ m.pad }}; background: {{ m.bg }}; border-radius: 8px;">{{ m.text }}</p>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+
+              <div style="padding: 12px 20px 16px; border-top: 1px solid rgba(255,255,255,0.06);">
+                <div style="display: flex; gap: 4px; margin-bottom: 8px; flex-wrap: wrap;">
+                  <button onClick="{{ setReplyPublic }}" style="all: unset; cursor: pointer; padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600; color: {{ pubColor }}; background: {{ pubBg }};">Reply to customer</button>
+                  <button onClick="{{ setReplyInternal }}" style="all: unset; cursor: pointer; padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600; color: {{ intColor }}; background: {{ intBg }};">{{ noteLabel }}</button>
+                  <span style="flex: 1;"></span>
+                  <select class="sel" style="height: 26px; font-size: 11px; color: #8B93AD;"><option>Insert macro…</option><option>Ask for OTP logs</option><option>Entitlement check steps</option><option>Escalation ack</option></select>
+                </div>
+                <textarea placeholder="{{ replyPlaceholder }}" style="all: unset; box-sizing: border-box; width: 100%; min-height: 68px; padding: 10px 12px; border: 1px solid {{ replyBorder }}; border-radius: 10px; background: {{ replyBg }}; font-size: 13px; color: #E7EAF3; line-height: 1.5;"></textarea>
+                <div style="display: flex; gap: 8px; margin-top: 8px; align-items: center; flex-wrap: wrap;">
+                  <button onClick="{{ sendReply }}" style="all: unset; cursor: pointer; height: 30px; padding: 0 14px; border-radius: 9px; font-size: 12px; font-weight: 600; color: #1A1204; background: linear-gradient(180deg, #D4B270, #C8A45C); white-space: nowrap;">{{ replyCta }}</button>
+                  <sc-if value="{{ isResolverRole }}" hint-placeholder-val="{{ false }}"><button onClick="{{ sendAndHold }}" style="all: unset; cursor: pointer; height: 30px; padding: 0 12px; border-radius: 9px; font-size: 12px; color: #E0A458; border: 1px solid rgba(224,164,88,0.4); white-space: nowrap;">Send &amp; request information</button></sc-if>
+                  <span style="flex: 1;"></span><span style="font-size: 11px; color: #6E768F; white-space: nowrap;">Customer replies via {{ sel.source }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="rail">
+              <div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #8B93AD; margin-bottom: 8px;">SLA</div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                  <div><div style="display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 4px;"><span style="color: #A8AFC4;">First response</span><span style="color: {{ sel.frColor }}; font-weight: 600;">{{ sel.frText }}</span></div><div style="height: 4px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden;"><div style="height: 4px; width: {{ sel.frPct }}; background: {{ sel.frColor }};"></div></div></div>
+                  <div><div style="display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 4px;"><span style="color: #A8AFC4;">Resolution</span><span style="color: {{ sel.slaColor }}; font-weight: 600;">{{ sel.slaText }}</span></div><div style="height: 4px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden;"><div style="height: 4px; width: {{ sel.resPct }}; background: {{ sel.slaColor }};"></div></div></div>
+                  <div style="font-size: 10.5px; color: #6E768F;">{{ sel.slaPolicy }}</div>
+                </div>
+              </div>
+
+              <sc-if value="{{ isSupervisorRole }}" hint-placeholder-val="{{ false }}">
+                <div style="border-top: 1px solid rgba(255,255,255,0.06); padding-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #8B93AD;">Triage controls</div>
+                  <div><div style="font-size: 10.5px; color: #8B93AD; margin-bottom: 3px;">Assigned resolver</div><select class="sel" style="width: 100%;" value="{{ sel.assignee }}" onChange="{{ onAssign }}"><sc-for list="{{ resolverOptions }}" as="o" hint-placeholder-count="4"><option value="{{ o }}">{{ o }}</option></sc-for></select></div>
+                  <div><div style="font-size: 10.5px; color: #8B93AD; margin-bottom: 3px;">Priority</div><select class="sel" style="width: 100%;" value="{{ sel.priority }}" onChange="{{ onPriority }}"><option value="P1">P1 — Critical</option><option value="P2">P2 — High</option><option value="P3">P3 — Normal</option><option value="P4">P4 — Low</option></select></div>
+                  <div><div style="font-size: 10.5px; color: #8B93AD; margin-bottom: 3px;">Category</div><select class="sel" style="width: 100%;" value="{{ sel.category }}" onChange="{{ onCategory }}"><sc-for list="{{ categoryOptions }}" as="c" hint-placeholder-count="6"><option value="{{ c }}">{{ c }}</option></sc-for></select></div>
+                  <div style="font-size: 10.5px; color: #6E768F;">Changes are audited with before/after state.</div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ isResolverRole }}" hint-placeholder-val="{{ false }}">
+                <div style="border-top: 1px solid rgba(255,255,255,0.06); padding-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #8B93AD;">Ticket</div>
+                  <div style="display: flex; justify-content: space-between; font-size: 12px;"><span style="color: #8B93AD;">Category</span><span style="color: #E7EAF3;">{{ sel.category }}</span></div>
+                  <div style="display: flex; justify-content: space-between; font-size: 12px;"><span style="color: #8B93AD;">Priority</span><span style="color: #E7EAF3;">{{ sel.priorityLabel }}</span></div>
+                  <div style="font-size: 10.5px; color: #6E768F;">Need a change? Ask a supervisor in an internal note.</div>
+                </div>
+              </sc-if>
+
+              <div style="border-top: 1px solid rgba(255,255,255,0.06); padding-top: 14px; display: flex; flex-direction: column; gap: 6px;">
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #8B93AD; margin-bottom: 2px;">Requester</div>
+                <div style="font-size: 13px; font-weight: 600; color: #F4F1E9;">{{ sel.requester }}</div>
+                <div style="font-size: 11.5px; color: #8B93AD;">{{ sel.org }} · {{ sel.plan }}</div>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px;">
+                  <span style="font-size: 10.5px; color: #A8AFC4; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; padding: 2px 8px;">{{ sel.openCount }} open</span>
+                  <span style="font-size: 10.5px; color: #A8AFC4; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; padding: 2px 8px;">via {{ sel.source }}</span>
+                  <sc-if value="{{ sel.hasRating }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10.5px; color: #C8A45C; border: 1px solid rgba(200,164,92,0.3); border-radius: 999px; padding: 2px 8px;">{{ sel.ratingText }}</span></sc-if>
+                </div>
+              </div>
+
+              <div style="border-top: 1px solid rgba(255,255,255,0.06); padding-top: 14px;">
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #8B93AD; margin-bottom: 8px;">Rafiki triage</div>
+                <p style="margin: 0; font-size: 11.5px; line-height: 1.55; color: #A8AFC4; text-wrap: pretty;">{{ sel.rafiki }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const STATUS = {
+  NEW: ["New", "#6B8AFB"], TRIAGED: ["Triaged", "#6B8AFB"], AWAITING_CUSTOMER: ["Awaiting User", "#E0A458"],
+  AWAITING_RESOLVER: ["Assigned", "#C8A45C"], IN_PROGRESS: ["In Progress", "#C8A45C"], ESCALATED: ["Escalated", "#D9534F"],
+  RESOLVED: ["Resolved", "#3FB68B"], CLOSED: ["Closed", "#8B93AD"], REOPENED: ["Reopened", "#E0A458"], SPAM: ["Spam", "#6E768F"],
+};
+const PRIO = { P1: ["#D9534F", "P1 — Critical", "30 min / 4 h, 24×7"], P2: ["#E0A458", "P2 — High", "2 h / 8 h, business hours"], P3: ["#C8A45C", "P3 — Normal", "8 h / 24 h, business hours"], P4: ["#8B93AD", "P4 — Low", "16 h / 120 h, business hours"] };
+const USER_ETA = { P1: "within 30 minutes", P2: "within 2 business hours", P3: "within 1 business day", P4: "within 2 business days" };
+const RESOLVERS = [["Thabo M.", "SUPPORT_LEAD", 11], ["Naledi K.", "SUPPORT_AGENT", 14], ["Sipho D.", "ENGINEER", 4], ["Zanele P.", "SUPPORT_AGENT", 9]];
+const RESOLVER_OPTS = ["Unassigned", ...RESOLVERS.map(r => `${r[0]} — ${r[1]}`)];
+const CATEGORIES = ["Signing & documents", "API / Integration", "Bulk signing", "Billing & wallet", "Account & access", "Bug report", "Security concern"];
+const ME_RESOLVER = "Naledi K. — SUPPORT_AGENT";
+const OPEN = st => !["RESOLVED", "CLOSED", "SPAM"].includes(st);
+
+const SEED = [
+  { id: 1, number: "STS-2026-000006", subject: "Signer never receives SMS OTP on MTN numbers", status: "IN_PROGRESS", priority: "P1", category: "Signing & documents", source: "WHATSAPP", org: "Moralo Holdings", plan: "Business", requester: "Martin Moralo", assignee: "Sipho D. — ENGINEER", updated: "12 min ago", frLeft: -0.4, resLeft: 0.35, escalated: true, escReason: "Blocking my business", rating: 0,
+    rafiki: "Pattern matches 4 tickets in 48 h, all MTN prefixes. Suggests SMS gateway route issue. Recommend ENGINEER, P1.",
+    thread: [["Martin Moralo", "Customer · WhatsApp", "09:02", "Our signer on 083 tried three times, no OTP. Blocked on a tender signature due 14:00.", false], ["Rafiki", "AI triage", "09:02", "Auto-triaged P1. Similar: STS-000002, 000004.", true], ["Thabo M.", "SUPPORT_LEAD", "09:14", "Gateway confirms MTN route degraded since 08:40. Failover requested.", true], ["Martin Moralo", "Customer · Escalation", "09:40", "Escalated: The issue is blocking my business — tender deadline 14:00.", false]] },
+  { id: 2, number: "STS-2026-000003", subject: "Automatic document classification: AI model not found or not entitled", status: "IN_PROGRESS", priority: "P2", category: "API / Integration", source: "API", org: "Stars in a Vase", plan: "Enterprise", requester: "System", assignee: "Thabo M. — SUPPORT_LEAD", updated: "1 h ago", frLeft: 0.6, resLeft: 0.55, escalated: false, rating: 0,
+    rafiki: "Entitlement check failed after plan change. Check module registry gating for 'ai'.",
+    thread: [["System", "Incident", "Yesterday 21:32", "Classification job failed: model not entitled (org 7f2c). 14 documents queued.", false], ["Thabo M.", "SUPPORT_LEAD", "Yesterday 22:10", "Org downgraded plan; AI module still enabled in registry. Checking with Config.", true]] },
+  { id: 3, number: "STS-2026-000004", subject: "AI document review: AI model not found or not entitled", status: "NEW", priority: "P2", category: "API / Integration", source: "API", org: "Stars in a Vase", plan: "Enterprise", requester: "System", assignee: "Unassigned", updated: "1 h ago", frLeft: 0.2, resLeft: 0.7, escalated: false, rating: 0,
+    rafiki: "Duplicate of STS-000003. Recommend merge.", thread: [["System", "Incident", "Yesterday 21:22", "AI review failed: model not entitled (org 7f2c).", false]] },
+  { id: 4, number: "STS-2026-000005", subject: "Bulk batch stuck at 'validating' with 212 rows", status: "AWAITING_CUSTOMER", priority: "P3", category: "Bulk signing", source: "APP", org: "Rosebank Lettings", plan: "Business", requester: "Ayesha Patel", assignee: ME_RESOLVER, updated: "3 h ago", frLeft: 1, resLeft: 0.45, escalated: false, rating: 0,
+    rafiki: "Row 118 has an invalid email; readiness matrix should surface it.",
+    thread: [["Ayesha Patel", "Customer · App", "Yesterday 14:05", "Batch has been validating for 40 minutes. Can't send.", false], ["Naledi K.", "SUPPORT_AGENT", "Yesterday 14:31", "Hi Ayesha — row 118 has an email without a domain, which blocks the readiness check. Could you fix that row and re-upload?", false]] },
+  { id: 5, number: "STS-2026-000001", subject: "Invoice shows VAT twice on wallet top-up", status: "RESOLVED", priority: "P3", category: "Billing & wallet", source: "EMAIL", org: "Moralo Holdings", plan: "Business", requester: "Martin Moralo", assignee: ME_RESOLVER, updated: "May 21", frLeft: 1, resLeft: 1, escalated: false, rating: 5,
+    rafiki: "Display bug in invoice template; amounts correct.",
+    thread: [["Martin Moralo", "Customer · Email", "May 21 09:51", "Invoice INV-0142 lists VAT as two line items.", false], ["Naledi K.", "SUPPORT_AGENT", "May 21 11:20", "This was a template display issue; the charged amount was correct. A corrected invoice is now in Billing.", false]] },
+  { id: 6, number: "STS-2026-000007", subject: "Suspicious login from new device on admin account", status: "TRIAGED", priority: "P1", category: "Security concern", source: "RAFIKI", org: "Glen Austin Trust", plan: "Enterprise", requester: "Lerato N.", assignee: "Unassigned", updated: "25 min ago", frLeft: 0.15, resLeft: 0.8, escalated: false, rating: 0,
+    rafiki: "Security category — requires can_escalate_security. Two failed MFA attempts then success from new device.",
+    thread: [["Rafiki", "AI triage", "25 min ago", "Created from Rafiki conversation. Customer reports an unrecognised login alert.", false]] },
+  { id: 7, number: "STS-2026-000008", subject: "Cannot download sealed PDF — 'evidence pack pending'", status: "IN_PROGRESS", priority: "P3", category: "Signing & documents", source: "APP", org: "Moralo Holdings", plan: "Business", requester: "Martin Moralo", assignee: ME_RESOLVER, updated: "40 min ago", frLeft: 1, resLeft: 0.6, escalated: false, rating: 0,
+    rafiki: "Evidence pack job retried twice; timestamp authority slow. Likely self-resolves; monitor.",
+    thread: [["Martin Moralo", "Customer · App", "08:55", "Signed doc completed at 08:30 but download says evidence pack pending.", false], ["Naledi K.", "SUPPORT_AGENT", "09:05", "Looking into this now — the timestamp step is running slow this morning. I'll update you shortly.", false]] },
+  { id: 8, number: "STS-2026-000009", subject: "Rate limit 429 on partner API after key rotation", status: "AWAITING_RESOLVER", priority: "P2", category: "API / Integration", source: "EMAIL", org: "Rosebank Lettings", plan: "Business", requester: "Dev team", assignee: "Zanele P. — SUPPORT_AGENT", updated: "2 h ago", frLeft: 0.1, resLeft: 0.5, escalated: true, escReason: "Response too slow", rating: 0,
+    rafiki: "New key inherits default tier; org is on Business. Metering entitlement needs refresh.",
+    thread: [["Dev team", "Customer · Email", "07:10", "Rotated key at 06:30, now every call returns 429.", false], ["Dev team", "Customer · Escalation", "09:20", "Escalated: Response is taking too long.", false]] },
+];
+
+class Component extends DCLogic {
+  state = { role: "user", userPage: "tickets", userFilter: "Open", selId: 1, queue: "mine", replyMode: "public", channels: { app: true, email: true, wa: false }, tickets: SEED, escalateOpen: false, closeOpen: false, rating: 0 };
+
+  patch(id, fn) { this.setState(s => ({ tickets: s.tickets.map(t => t.id === id ? { ...t, ...fn(t) } : t) })); }
+  addMsg(id, msg, extra) { this.patch(id, t => ({ thread: [...t.thread, msg], updated: "Just now", ...(extra || {}) })); }
+
+  renderVals() {
+    const s = this.state, T = s.tickets;
+    const gold = "linear-gradient(180deg, #D4B270, #C8A45C)";
+    const isUser = s.role === "user", isRes = s.role === "resolver", isSup = s.role === "supervisor";
+    const sel0 = T.find(t => t.id === s.selId) || T[0];
+    const [selLabel, selColor] = STATUS[sel0.status];
+    const [pColor, pLabel, pPolicy] = PRIO[sel0.priority];
+    const open = OPEN(sel0.status);
+    const slaColor = v => v < 0 ? "#D9534F" : v < 0.3 ? "#E0A458" : "#3FB68B";
+    const slaText = (v, unit) => v < 0 ? `Breached ${Math.round(-v * unit)}${unit === 60 ? "m" : "h"} ago` : `${Math.round(v * unit)}${unit === 60 ? "m" : "h"} left`;
+    const pct = v => v < 0 ? "100%" : `${Math.round((1 - v) * 100)}%`;
+    const avatar = role => role.startsWith("Customer") ? ["#0B1220", "#C8A45C"] : (role.includes("AI") || role.includes("Incident")) ? ["#E7EAF3", "#26324A"] : role.includes("MANAGER") ? ["#1A1204", "#E0A458"] : ["#F4F1E9", "#3FB68B"];
+    const mkMsg = ([who, role, at, text, internal]) => { const [fg, bg] = avatar(role); return { who, role, at, text, internal, initials: who.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase(), avatarFg: fg, avatarBg: bg, textColor: internal ? "#D8C3A0" : "#C6CBDA", bg: internal ? "rgba(224,164,88,0.07)" : "transparent", pad: internal ? "8px 10px" : "0" }; };
+    const breaching = t => OPEN(t.status) && (t.frLeft < 0 || t.resLeft < 0.3);
+
+    // ---- USER ----
+    const mine = T.filter(t => t.org === "Moralo Holdings");
+    const userFiltered = mine.filter(t => s.userFilter === "All" ? true : s.userFilter === "Open" ? OPEN(t.status) : !OPEN(t.status));
+    const stepIdx = { NEW: 0, TRIAGED: 1, AWAITING_RESOLVER: 1, IN_PROGRESS: 2, AWAITING_CUSTOMER: 2, ESCALATED: 2, REOPENED: 2, RESOLVED: 3, CLOSED: 4, SPAM: 4 }[sel0.status];
+    const steps = ["Received", "Assigned to a resolver", sel0.status === "AWAITING_CUSTOMER" ? "On hold — waiting for you" : "Being worked on", "Resolved", "Closed"].map((label, i) => ({ label, when: i < stepIdx ? "Done" : i === stepIdx ? "Now" : "—", color: i <= stepIdx ? "#F4F1E9" : "#6E768F", dot: i < stepIdx ? "#3FB68B" : i === stepIdx ? (sel0.status === "AWAITING_CUSTOMER" && i === 2 ? "#E0A458" : "#C8A45C") : "transparent", ring: i < stepIdx ? "#3FB68B" : i === stepIdx ? (sel0.status === "AWAITING_CUSTOMER" && i === 2 ? "#E0A458" : "#C8A45C") : "rgba(255,255,255,0.2)" }));
+    const ratingWords = ["", "Poor", "Fair", "Good", "Very good", "Excellent"];
+
+    // ---- CONSOLE ----
+    const resQueues = [["mine", "Assigned to me", t => t.assignee === ME_RESOLVER && OPEN(t.status) && t.status !== "AWAITING_CUSTOMER"], ["hold", "On hold (RFI)", t => t.assignee === ME_RESOLVER && t.status === "AWAITING_CUSTOMER"], ["done", "Resolved by me", t => t.assignee === ME_RESOLVER && !OPEN(t.status)]];
+    const supQueues = [["overview", "Overview & analytics", () => false], ["all", "All open", t => OPEN(t.status)], ["escalations", "Escalations", t => OPEN(t.status) && t.escalated], ["unassigned", "Unassigned", t => OPEN(t.status) && t.assignee === "Unassigned"], ["breaching", "Breaching SLA", breaching], ["security", "Security", t => t.category === "Security concern"], ["closed", "Resolved & closed", t => !OPEN(t.status)]];
+    const queues = isRes ? resQueues : supQueues;
+    const cur = queues.find(q => q[0] === s.queue) || queues[0];
+    const qList = T.filter(cur[2]);
+    const listRow = t => { const [label, color] = STATUS[t.status]; const v = t.frLeft < 1 ? t.frLeft : t.resLeft; return { number: t.number, subject: t.subject, priority: t.priority, priorityColor: PRIO[t.priority][0], statusLabel: label, statusColor: color, org: t.org, escalated: t.escalated, assigneeShort: t.assignee.split(" — ")[0], slaColor: OPEN(t.status) ? slaColor(v) : "#6E768F", slaText: OPEN(t.status) ? slaText(v, t.frLeft < 1 ? 60 : 24) : "Met", rowBg: t.id === s.selId ? "rgba(200,164,92,0.08)" : "transparent", onClick: () => this.setState({ selId: t.id }) }; };
+
+    const me = isRes ? "Naledi K." : "Bongani S.";
+    const meRole = isRes ? "SUPPORT_AGENT" : "SUPPORT_MANAGER";
+    const say = (text, internal) => [me, meRole, "Just now", text, internal];
+    const act = (label, tone, fn) => ({ label, color: tone === "good" ? "#3FB68B" : tone === "warn" ? "#E0A458" : tone === "bad" ? "#D9534F" : "#C6CBDA", border: tone === "good" ? "rgba(63,182,139,0.4)" : tone === "warn" ? "rgba(224,164,88,0.4)" : tone === "bad" ? "rgba(217,83,79,0.4)" : "rgba(255,255,255,0.12)", onClick: fn });
+    let actions = [];
+    if (isRes) {
+      if (open && sel0.status !== "AWAITING_CUSTOMER") actions.push(act("⏸ Request information (hold)", "warn", () => this.addMsg(sel0.id, ["System", "Status", "Just now", "Ticket placed on hold — awaiting information from customer.", true], { status: "AWAITING_CUSTOMER" })));
+      if (sel0.status === "AWAITING_CUSTOMER") actions.push(act("▶ Resume work", "", () => this.patch(sel0.id, () => ({ status: "IN_PROGRESS" }))));
+      if (open) actions.push(act("✓ Resolve", "good", () => this.addMsg(sel0.id, say("Marking this as resolved. Reply here if the issue returns and it will reopen automatically.", false), { status: "RESOLVED" })));
+      if (!open) actions.push(act("Reopen", "", () => this.patch(sel0.id, () => ({ status: "REOPENED" }))));
+    } else {
+      if (sel0.escalated) actions.push(act("Acknowledge escalation", "bad", () => this.addMsg(sel0.id, say("Escalation acknowledged. I'm reviewing this personally and will update you within the hour.", false), { escalated: false, status: "IN_PROGRESS" })));
+      if (sel0.assignee !== "Unassigned") actions.push(act("Reassign…", "", () => this.setState({ replyMode: "internal" })));
+      if (sel0.assignee === "Unassigned") actions.push(act("Assign to Naledi K.", "", () => this.patch(sel0.id, () => ({ assignee: ME_RESOLVER, status: "AWAITING_RESOLVER" }))));
+      if (open) actions.push(act("✓ Resolve", "good", () => this.patch(sel0.id, () => ({ status: "RESOLVED" }))));
+      if (open) actions.push(act("Close", "", () => this.patch(sel0.id, () => ({ status: "CLOSED" }))));
+      if (open) actions.push(act("Spam", "bad", () => this.patch(sel0.id, () => ({ status: "SPAM" }))));
+      if (!open) actions.push(act("Reopen", "", () => this.patch(sel0.id, () => ({ status: "REOPENED" }))));
+    }
+
+    // analytics
+    const openT = T.filter(t => OPEN(t.status));
+    const statusOrder = ["NEW", "TRIAGED", "AWAITING_RESOLVER", "IN_PROGRESS", "AWAITING_CUSTOMER", "REOPENED"];
+    const statusBars = statusOrder.map(st => ({ label: STATUS[st][0], color: STATUS[st][1], count: openT.filter(t => t.status === st).length })).filter(b => b.count).map(b => ({ ...b, pct: `${(b.count / openT.length) * 100}%` }));
+    const prioBars = ["P1", "P2", "P3", "P4"].map(p => { const c = openT.filter(t => t.priority === p).length; return { label: p, color: PRIO[p][0], count: c, pct: `${openT.length ? (c / openT.length) * 100 : 0}%` }; });
+    const rated = T.filter(t => t.rating);
+    const csat = rated.length ? (rated.reduce((a, t) => a + t.rating, 0) / rated.length).toFixed(1) : "—";
+    const backlog = RESOLVERS.map(([name, role, resolved]) => { const rt = T.filter(t => t.assignee.startsWith(name)); const o = rt.filter(t => OPEN(t.status)).length, h = rt.filter(t => t.status === "AWAITING_CUSTOMER").length, b = rt.filter(breaching).length; const load = Math.min(1, o / 6); return { name, role, open: o, hold: h, breaching: b, breachColor: b ? "#D9534F" : "#6E768F", loadPct: `${load * 100}%`, loadColor: load > 0.8 ? "#D9534F" : load > 0.5 ? "#E0A458" : "#3FB68B", resolved }; });
+    const escs = T.filter(t => t.escalated && OPEN(t.status));
+
+    return {
+      isUser, isConsole: !isUser, isResolverRole: isRes, isSupervisorRole: isSup,
+      roleTabs: [["user", "User"], ["resolver", "Resolver"], ["supervisor", "Supervisor"]].map(([k, label]) => ({ label, color: s.role === k ? "#1A1204" : "#A8AFC4", bg: s.role === k ? gold : "transparent", onClick: () => this.setState({ role: k, queue: k === "resolver" ? "mine" : "overview", selId: k === "resolver" ? 7 : 1, replyMode: "public" }) })),
+
+      userPageTickets: s.userPage === "tickets", userPageDetail: s.userPage === "detail", userPageNew: s.userPage === "new", userPagePrefs: s.userPage === "prefs",
+      goNew: () => this.setState({ userPage: "new" }), goTickets: () => this.setState({ userPage: "tickets", escalateOpen: false, closeOpen: false }),
+      userNav: [["tickets", "My tickets", mine.filter(t => OPEN(t.status)).length], ["new", "New ticket", ""], ["resolved", "Resolved", mine.filter(t => !OPEN(t.status)).length], ["prefs", "Preferences", ""]].map(([k, label, count]) => { const on = s.userPage === k || (k === "resolved" && s.userPage === "tickets" && s.userFilter === "Resolved") || (k === "tickets" && s.userPage === "detail"); return { label, count, color: on ? "#F4F1E9" : "#A8AFC4", bg: on ? "rgba(200,164,92,0.12)" : "transparent", onClick: () => this.setState(k === "resolved" ? { userPage: "tickets", userFilter: "Resolved" } : k === "tickets" ? { userPage: "tickets", userFilter: "Open" } : { userPage: k }) }; }),
+      userSubtitle: `${mine.filter(t => OPEN(t.status)).length} open · ${mine.filter(t => t.status === "AWAITING_CUSTOMER").length} waiting on you`,
+      userFilters: ["Open", "Resolved", "All"].map(label => { const on = s.userFilter === label; return { label, color: on ? "#F4F1E9" : "#A8AFC4", bg: on ? "rgba(200,164,92,0.14)" : "transparent", border: on ? "rgba(200,164,92,0.4)" : "rgba(255,255,255,0.08)", onClick: () => this.setState({ userFilter: label }) }; }),
+      userTickets: userFiltered.map(t => { const [label, color] = STATUS[t.status]; return { number: t.number, subject: t.subject, statusLabel: label, statusColor: color, category: t.category, updated: t.updated, escalated: t.escalated, needsYou: t.status === "AWAITING_CUSTOMER", userEta: OPEN(t.status) ? `Reply ${USER_ETA[t.priority]}` : "Closed", lastLine: t.thread[t.thread.length - 1][0] + " replied", onClick: () => this.setState({ selId: t.id, userPage: "detail", escalateOpen: false, closeOpen: false, rating: 0 }) }; }),
+      channels: [["app", "In-app", "Bell notification and ticket thread"], ["email", "Email", "Every reply and status change"], ["wa", "WhatsApp", "Reply directly from WhatsApp — linked number required"]].map(([k, label, detail]) => ({ label, detail, trackBg: s.channels[k] ? "#3FB68B" : "rgba(255,255,255,0.14)", knobLeft: s.channels[k] ? "19px" : "3px", toggle: () => this.setState(p => ({ channels: { ...p.channels, [k]: !p.channels[k] } })) })),
+      escalateOpen: s.escalateOpen, escalateClosed: !s.escalateOpen, closeOpen: s.closeOpen,
+      toggleEscalate: () => this.setState(p => ({ escalateOpen: !p.escalateOpen, closeOpen: false })),
+      toggleClose: () => this.setState(p => ({ closeOpen: !p.closeOpen, escalateOpen: false })),
+      doEscalate: () => { this.addMsg(sel0.id, ["Martin Moralo", "Customer · Escalation", "Just now", "Escalated: Response is taking too long.", false], { escalated: true, escReason: "Response too slow" }); this.setState({ escalateOpen: false }); },
+      doClose: () => { this.addMsg(sel0.id, ["Martin Moralo", "Customer", "Just now", s.rating ? `Closed by customer · rated ${s.rating}/5.` : "Closed by customer.", false], { status: "CLOSED", rating: s.rating }); this.setState({ closeOpen: false }); },
+      doReopen: () => this.patch(sel0.id, () => ({ status: "REOPENED" })),
+      stars: [1, 2, 3, 4, 5].map(n => ({ onClick: () => this.setState({ rating: n }), color: n <= s.rating ? "#C8A45C" : "#4C5470", bg: n <= s.rating ? "rgba(200,164,92,0.12)" : "rgba(255,255,255,0.03)" })),
+      ratingLabel: ratingWords[s.rating],
+
+      navHeading: isRes ? "My work" : "Supervisor", meName: me, meRole: isRes ? "SUPPORT_AGENT · Platform, Bulk" : "SUPPORT_MANAGER · All queues",
+      queues: queues.map(([k, label, fn]) => { const on = s.queue === k; const n = k === "overview" ? "" : T.filter(fn).length; return { label, count: n, alert: (k === "breaching" || k === "escalations") && n > 0, color: on ? "#F4F1E9" : "#A8AFC4", bg: on ? "rgba(200,164,92,0.12)" : "transparent", countColor: on ? "#C8A45C" : "#6E768F", onClick: () => this.setState({ queue: k, selId: (T.filter(fn)[0] || sel0).id }) }; }),
+      supOverview: isSup && s.queue === "overview", consoleList: !(isSup && s.queue === "overview"),
+      queueTitle: cur[1], queueCount: qList.length, breachSummary: qList.filter(breaching).length ? `${qList.filter(breaching).length} breaching` : "",
+      listTickets: qList.map(listRow), listEmpty: qList.length === 0,
+      actions,
+
+      setReplyPublic: () => this.setState({ replyMode: "public" }), setReplyInternal: () => this.setState({ replyMode: "internal" }),
+      pubBg: s.replyMode === "public" ? "rgba(255,255,255,0.08)" : "transparent", pubColor: s.replyMode === "public" ? "#F4F1E9" : "#8B93AD",
+      intBg: s.replyMode === "internal" ? "rgba(224,164,88,0.14)" : "transparent", intColor: s.replyMode === "internal" ? "#E0A458" : "#8B93AD",
+      noteLabel: isSup ? "Supervisor comment" : "Internal note",
+      replyPlaceholder: s.replyMode === "public" ? `Reply to ${sel0.requester}… (sent via ${sel0.source})` : isSup ? "Comment for the resolver — never shown to the customer" : "Internal note — never shown to the customer",
+      replyBorder: s.replyMode === "public" ? "rgba(255,255,255,0.12)" : "rgba(224,164,88,0.4)", replyBg: s.replyMode === "public" ? "rgba(255,255,255,0.02)" : "rgba(224,164,88,0.05)",
+      replyCta: s.replyMode === "public" ? "Send reply" : isSup ? "Add comment" : "Add note",
+      sendReply: () => this.addMsg(sel0.id, say(s.replyMode === "public" ? "Thanks — we're on it and will update you here." : isSup ? "Please prioritise this today and confirm root cause before replying." : "Checked logs; awaiting gateway confirmation.", s.replyMode === "internal")),
+      sendAndHold: () => this.addMsg(sel0.id, say("To continue we need one more detail from you — please reply with the signer's number and the time of the last attempt.", false), { status: "AWAITING_CUSTOMER" }),
+      onAssign: e => this.patch(sel0.id, () => ({ assignee: e.target.value, status: e.target.value === "Unassigned" ? "TRIAGED" : "AWAITING_RESOLVER" })),
+      onPriority: e => this.patch(sel0.id, () => ({ priority: e.target.value })),
+      onCategory: e => this.patch(sel0.id, () => ({ category: e.target.value })),
+      resolverOptions: RESOLVER_OPTS, categoryOptions: CATEGORIES,
+
+      kpis: [
+        ["Open tickets", openT.length, "across all queues", "#F4F1E9", "rgba(255,255,255,0.06)"],
+        ["Breaching SLA", openT.filter(breaching).length, "first response or resolution", openT.filter(breaching).length ? "#D9534F" : "#3FB68B", openT.filter(breaching).length ? "rgba(217,83,79,0.35)" : "rgba(255,255,255,0.06)"],
+        ["Escalations", escs.length, "awaiting supervisor decision", escs.length ? "#D9534F" : "#3FB68B", escs.length ? "rgba(217,83,79,0.35)" : "rgba(255,255,255,0.06)"],
+        ["Unassigned", openT.filter(t => t.assignee === "Unassigned").length, "need a resolver", "#E0A458", "rgba(255,255,255,0.06)"],
+        ["Median first response", "1 h 42 m", "target P2: 2 h", "#F4F1E9", "rgba(255,255,255,0.06)"],
+        ["CSAT", csat, `${rated.length} rating${rated.length === 1 ? "" : "s"} · out of 5`, "#C8A45C", "rgba(200,164,92,0.3)"],
+      ].map(([label, value, sub, color, border]) => ({ label, value, sub, color, border })),
+      openTotal: openT.length, statusBars, prioBars, breachRate: `${Math.round((openT.filter(breaching).length / Math.max(1, openT.length)) * 100)}%`,
+      backlog, escCount: escs.length,
+      escalations: escs.map(t => ({ number: t.number, subject: t.subject, org: t.org, priority: t.priority, priorityColor: PRIO[t.priority][0], reason: t.escReason, onClick: () => this.setState({ queue: "escalations", selId: t.id }) })),
+
+      sel: {
+        number: sel0.number, subject: sel0.subject, statusLabel: selLabel, statusLower: selLabel.toLowerCase(), statusColor: selColor, priority: sel0.priority, priorityColor: pColor, priorityLabel: pLabel, slaPolicy: `${pLabel} · ${pPolicy}`,
+        category: sel0.category, source: sel0.source, org: sel0.org, plan: sel0.plan, requester: sel0.requester, assignee: sel0.assignee, assigneeLabel: sel0.assignee === "Unassigned" ? "Support team" : sel0.assignee.split(" — ")[0] + " (VaseSign Support)",
+        escalated: sel0.escalated, escReason: sel0.escReason || "", isOpen: open, canEscalate: open && !sel0.escalated, isClosedByUser: !open,
+        hasRating: sel0.rating > 0, ratingText: sel0.rating ? `You rated this ${sel0.rating}/5 · ${ratingWords[sel0.rating]}` : "No rating given.",
+        userEta: open ? USER_ETA[sel0.priority] : "—", openCount: T.filter(t => t.org === sel0.org && OPEN(t.status)).length, rafiki: sel0.rafiki,
+        frColor: !open || sel0.frLeft >= 1 ? "#3FB68B" : slaColor(sel0.frLeft), frText: !open || sel0.frLeft >= 1 ? "Met" : slaText(sel0.frLeft, 60), frPct: sel0.frLeft >= 1 ? "100%" : pct(sel0.frLeft),
+        slaColor: !open ? "#3FB68B" : slaColor(sel0.resLeft), slaText: !open ? "Met" : slaText(sel0.resLeft, 24), slaLong: !open ? "SLA met" : sel0.resLeft < 0 ? "RESOLUTION SLA BREACHED" : `Resolution due in ${Math.round(sel0.resLeft * 24)}h`, resPct: !open ? "100%" : pct(sel0.resLeft),
+        thread: sel0.thread.map(mkMsg), publicThread: sel0.thread.filter(m => !m[4]).map(mkMsg), steps, rfiBanner: sel0.status === "AWAITING_CUSTOMER",
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

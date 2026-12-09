@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <link rel="stylesheet" href="brand-teal.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: var(--bg-canvas); }
+    a { color: var(--accent); text-decoration: none; } a:hover { color: var(--accent-hover); }
+    .ic { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+    .ic svg { width: 1em; height: 1em; display: block; }
+    .bkx-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+    .bkx-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+    .bkx-kpis { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+    .bkx-map { display: grid; grid-template-columns: 218px minmax(0,1fr) 248px; gap: 14px; align-items: start; }
+    .bkx-rev { display: grid; grid-template-columns: 330px minmax(0,1fr); gap: 16px; align-items: start; }
+    .bkx-dkpis { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; }
+    .bkx-room { display: grid; grid-template-columns: minmax(0,1fr) 350px; gap: 16px; align-items: start; }
+    input:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @keyframes bkxspin { to { transform: rotate(360deg); } }
+    @media (max-width: 980px) { .bkx-map, .bkx-rev, .bkx-room { grid-template-columns: 1fr; } .bkx-dkpis { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 760px) { .bkx-kpis { grid-template-columns: repeat(2, minmax(0,1fr)); } .bkx-wrap { padding: 14px !important; } }
+  </style>
+</helmet>
+
+<div class="{{ themeClass }}" style="min-height: 100vh; background: var(--bg-canvas); font-family: var(--font-body); color: var(--text-primary);">
+
+  <header style="height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; border-bottom: 1px solid var(--border-hairline); background: var(--bg-surface); position: sticky; top: 0; z-index: 40;">
+    <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
+      <x-import component-from-global-scope="vasesign-logo" from="./vasesign-logo.js" surface="dark" height="28" hint-size="92px,28px"></x-import>
+      <nav aria-label="Breadcrumb" style="font-size: 13px; color: var(--text-tertiary); border-left: 1px solid var(--border-hairline); padding-left: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ crumb }}</nav>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <button aria-label="Notifications" style="width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 15px;">{{ bellEl }}</span></button>
+      <button aria-label="Toggle theme" onclick="{{ toggleTheme }}" style="width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 15px;">{{ themeEl }}</span></button>
+    </div>
+  </header>
+
+  <main class="bkx-wrap" style="max-width: 1180px; margin: 0 auto; padding: 24px 24px 64px;">
+
+  <!-- ============ HUB ============ -->
+  <sc-if value="{{ isHub }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px;">
+      <div>
+        <h1 style="font-family: var(--font-display); font-size: 27px; font-weight: 600; margin: 0;">Bulk signing</h1>
+        <p style="font-size: 14px; color: var(--text-secondary); margin: 5px 0 0;">Send many documents to the same signers as one tracked batch, and clear your own signing queue.</p>
+      </div>
+      <button onclick="{{ newBatch }}" style="height: 42px; padding: 0 18px; border-radius: 10px; border: none; cursor: pointer; font-size: 14px; font-weight: 600; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); display: flex; align-items: center; gap: 8px;"><span class="ic" style="font-size: 16px;">{{ plusEl }}</span>New batch</button>
+    </div>
+
+    <div role="tablist" aria-label="Bulk signing sections" style="display: flex; gap: 4px; padding: 4px; background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 10px; margin-bottom: 18px; width: fit-content;">
+      <sc-for list="{{ hubTabs }}" as="t" hint-placeholder-count="2">
+        <button role="tab" aria-selected="{{ t.sel }}" onclick="{{ t.go }}" style="display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 8px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; color: {{ t.color }}; background: {{ t.bg }};"><span class="ic" style="font-size: 15px;">{{ t.iconEl }}</span>{{ t.label }}<sc-if value="{{ t.showBadge }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--accent); color: var(--text-on-accent);">{{ t.badge }}</span></sc-if></button>
+      </sc-for>
+    </div>
+
+    <!-- Batches tab -->
+    <sc-if value="{{ isBatchesTab }}" hint-placeholder-val="{{ true }}">
+      <div class="bkx-kpis" style="margin-bottom: 18px;">
+        <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+          <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 16px;">
+            <div style="display: flex; align-items: center; gap: 8px;"><span class="ic" style="font-size: 15px; color: {{ k.color }};">{{ k.iconEl }}</span><span style="font-size: 12px; color: var(--text-tertiary);">{{ k.label }}</span></div>
+            <div style="font-family: var(--font-display); font-size: 24px; font-weight: 600; margin-top: 8px;">{{ k.value }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px;" aria-label="Filter batches by status">
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+          <button onclick="{{ f.go }}" style="height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid {{ f.border }}; background: {{ f.bg }}; color: {{ f.color }}; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">{{ f.label }}</button>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <sc-for list="{{ batches }}" as="b" hint-placeholder-count="4">
+          <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 16px 18px;">
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+              <div style="min-width: 0; flex: 1;">
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                  <a href="#" onclick="{{ b.open }}" style="font-size: 14px; font-weight: 600; color: var(--text-primary);">{{ b.name }}</a>
+                  <span style="font-size: 10px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: {{ b.pillBg }}; color: {{ b.pillColor }};">{{ b.pillLabel }}</span>
+                  <span style="font-family: var(--font-mono, monospace); font-size: 11px; color: var(--text-tertiary);">{{ b.id }}</span>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 7px; font-size: 12px; color: var(--text-tertiary);">
+                  <span style="display: flex; align-items: center; gap: 5px;"><span class="ic" style="font-size: 13px;">{{ fileEl }}</span>{{ b.docsLabel }}</span>
+                  <span style="display: flex; align-items: center; gap: 5px;"><span class="ic" style="font-size: 13px;">{{ usersEl }}</span>{{ b.signersLabel }}</span>
+                  <span style="display: flex; align-items: center; gap: 5px;"><span class="ic" style="font-size: 13px;">{{ calEl }}</span>{{ b.deadline }}</span>
+                </div>
+                <sc-if value="{{ b.hasNote }}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; align-items: center; gap: 6px; margin-top: 9px; font-size: 12px; color: var(--warning); font-weight: 600;"><span class="ic" style="font-size: 14px;">{{ alertEl }}</span>{{ b.note }}</div>
+                </sc-if>
+                <sc-if value="{{ b.hasProgress }}" hint-placeholder-val="{{ true }}">
+                  <div style="margin-top: 11px; max-width: 520px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; margin-bottom: 5px;">
+                      <span style="color: var(--text-tertiary);">{{ b.progressLabel }}</span>
+                      <span style="font-weight: 600;">{{ b.pct }}%</span>
+                    </div>
+                    <div style="height: 6px; border-radius: 999px; background: var(--bg-surface-raised); overflow: hidden;"><div style="height: 100%; width: {{ b.pctW }}; border-radius: 999px; background: {{ b.barColor }};"></div></div>
+                  </div>
+                </sc-if>
+              </div>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button onclick="{{ b.open }}" style="height: 32px; padding: 0 13px; border-radius: 9px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">{{ b.primaryAction }}</button>
+                <sc-if value="{{ b.canRemind }}" hint-placeholder-val="{{ false }}"><button onclick="{{ b.remind }}" style="height: 32px; padding: 0 13px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">Remind</button></sc-if>
+                <button style="height: 32px; padding: 0 13px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">Duplicate</button>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- Sign queue tab -->
+    <sc-if value="{{ isQueueTab }}" hint-placeholder-val="{{ false }}">
+      <sc-for list="{{ queueGroups }}" as="g" hint-placeholder-count="1">
+        <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); overflow: hidden; margin-bottom: 14px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 15px 18px; border-bottom: 1px solid var(--border-hairline); background: var(--bg-surface-raised);">
+            <div style="min-width: 0;">
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;"><span class="ic" style="font-size: 16px; color: var(--accent);">{{ layersEl }}</span><span style="font-size: 14px; font-weight: 600;">{{ g.name }}</span><span style="font-size: 10px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);">Batch</span></div>
+              <div style="font-size: 12px; color: var(--text-tertiary); margin-top: 3px;">From {{ g.from }} · {{ g.deadline }} · {{ g.progress }}</div>
+            </div>
+            <button onclick="{{ g.openBatch }}" style="height: 36px; padding: 0 15px; border-radius: 9px; border: none; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; display: flex; align-items: center; gap: 7px;">Open batch<span class="ic" style="font-size: 14px;">{{ chevREl }}</span></button>
+          </div>
+          <ul style="list-style: none; margin: 0; padding: 6px 8px;">
+            <sc-for list="{{ g.docs }}" as="d" hint-placeholder-count="4">
+              <li style="display: flex; align-items: center; gap: 12px; padding: 10px 10px; border-radius: 9px;">
+                <span class="ic" style="font-size: 15px; color: {{ d.iconColor }};">{{ d.iconEl }}</span>
+                <span style="flex: 1; min-width: 0; font-size: 13px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary);">{{ d.title }}</span>
+                <span style="font-size: 10px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: {{ d.pillBg }}; color: {{ d.pillColor }};">{{ d.pillLabel }}</span>
+                <button onclick="{{ g.openBatch }}" style="height: 28px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">Open</button>
+              </li>
+            </sc-for>
+          </ul>
+        </div>
+      </sc-for>
+      <h2 style="font-size: 13px; font-weight: 600; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; margin: 20px 0 10px;">Other documents</h2>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <sc-for list="{{ queueSingles }}" as="s" hint-placeholder-count="2">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 13px 16px; border: 1px solid var(--border-hairline); border-radius: 12px; background: var(--bg-surface);">
+            <span class="ic" style="font-size: 16px; color: var(--text-tertiary);">{{ fileEl }}</span>
+            <div style="flex: 1; min-width: 0;">
+              <div style="font-size: 13px; font-weight: 600;">{{ s.title }}</div>
+              <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 2px;">From {{ s.from }} · {{ s.received }}</div>
+            </div>
+            <button style="height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">Open</button>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </sc-if>
+
+  <!-- ============ WIZARD ============ -->
+  <sc-if value="{{ isWiz }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+      <button onclick="{{ goHub }}" aria-label="Back to Bulk signing" style="width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 15px;">{{ arrowLEl }}</span></button>
+      <h1 style="font-family: var(--font-display); font-size: 24px; font-weight: 600; margin: 0;">New batch</h1>
+      <span style="font-size: 12px; color: var(--text-tertiary);">{{ draftSavedLabel }}</span>
+    </div>
+    <ol style="list-style: none; display: flex; gap: 6px; padding: 0; margin: 14px 0 22px; flex-wrap: wrap;">
+      <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+        <li onclick="{{ st.go }}" style="display: flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px; border: 1px solid {{ st.border }}; background: {{ st.bg }}; cursor: {{ st.cursor }}; font-size: 12.5px; font-weight: 600; color: {{ st.color }};">
+          <span style="width: 19px; height: 19px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 10.5px; background: {{ st.numBg }}; color: {{ st.numColor }};">{{ st.num }}</span>{{ st.label }}
+        </li>
+      </sc-for>
+    </ol>
+
+    <!-- STEP 1 : UPLOAD -->
+    <sc-if value="{{ isStep1 }}" hint-placeholder-val="{{ true }}">
+      <div style="border: 2px dashed var(--border-strong); border-radius: 14px; background: var(--bg-surface); padding: 30px; text-align: center; margin-bottom: 16px;">
+        <div style="width: 46px; height: 46px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 21px;">{{ uploadEl }}</span></div>
+        <div style="font-size: 14px; font-weight: 600; margin-top: 10px;">Drop documents here, or <a href="#" onclick="{{ noop }}">browse</a></div>
+        <div style="font-size: 12px; color: var(--text-tertiary); margin-top: 5px;">PDF, DOCX, DOC, XLSX, TXT, JPEG, PNG or WebP · up to 20 MB each · up to 50 documents per batch</div>
+      </div>
+      <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 8px 10px; margin-bottom: 16px;">
+        <ul style="list-style: none; margin: 0; padding: 0;">
+          <sc-for list="{{ upFiles }}" as="f" hint-placeholder-count="6">
+            <li style="display: flex; align-items: center; gap: 11px; padding: 11px 8px; border-bottom: 1px solid var(--border-hairline);">
+              <span class="ic" aria-hidden="true" style="font-size: 14px; color: var(--text-tertiary); cursor: grab;">{{ gripEl }}</span>
+              <span style="width: 34px; height: 42px; border-radius: 5px; background: var(--bg-surface-raised); border: 1px solid var(--border-hairline); display: inline-flex; align-items: center; justify-content: center; color: var(--text-tertiary); flex-shrink: 0;"><span class="ic" style="font-size: 15px;">{{ fileEl }}</span></span>
+              <div style="flex: 1; min-width: 0;">
+                <div style="font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ f.title }}</div>
+                <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 2px;">{{ f.meta }}</div>
+              </div>
+              <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: {{ f.pillBg }}; color: {{ f.pillColor }};"><span class="ic" style="font-size: 12px; {{ f.spin }}">{{ f.pillIconEl }}</span>{{ f.pillLabel }}</span>
+              <sc-if value="{{ f.canRetry }}" hint-placeholder-val="{{ false }}"><button onclick="{{ f.retry }}" style="height: 27px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit;">Retry</button></sc-if>
+              <button aria-label="Remove {{ f.title }}" onclick="{{ f.remove }}" style="width: 28px; height: 28px; border-radius: 8px; border: none; background: transparent; color: var(--text-tertiary); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 14px;">{{ trashEl }}</span></button>
+            </li>
+          </sc-for>
+        </ul>
+        <sc-if value="{{ hasDupe }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; align-items: center; gap: 7px; padding: 10px 8px; font-size: 12px; color: var(--warning); font-weight: 600;"><span class="ic" style="font-size: 14px;">{{ alertEl }}</span>“POPIA consent &amp; processing notice.pdf” looks like a duplicate of document 3. Remove one if unintended.</div>
+        </sc-if>
+      </div>
+      <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 16px 18px; margin-bottom: 20px; max-width: 560px;">
+        <label for="bkx-batchname" style="display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px;">Batch name</label>
+        <input id="bkx-batchname" value="{{ batchName }}" onchange="{{ setBatchName }}" style="width: 100%; box-sizing: border-box; height: 38px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-surface-raised); color: var(--text-primary); padding: 0 12px; font-size: 13px; font-family: inherit;">
+        <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 6px;">Autosaves as a draft while you work.</div>
+      </div>
+    </sc-if>
+
+    <!-- STEP 2 : MAP FIELDS -->
+    <sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ false }}">
+      <div class="bkx-map">
+        <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 10px; align-self: stretch;">
+          <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-tertiary); padding: 4px 6px 8px;">Documents</div>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px;">
+            <sc-for list="{{ mapRail }}" as="m" hint-placeholder-count="6">
+              <li onclick="{{ m.go }}" style="display: flex; align-items: center; gap: 8px; padding: 9px 8px; border-radius: 9px; cursor: pointer; background: {{ m.bg }}; border: 1px solid {{ m.border }};">
+                <span style="width: 20px; height: 26px; border-radius: 3px; background: var(--bg-surface-raised); border: 1px solid var(--border-hairline); flex-shrink: 0;"></span>
+                <div style="flex: 1; min-width: 0;">
+                  <div style="font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary);">{{ m.title }}</div>
+                  <div style="font-size: 10.5px; color: {{ m.badgeColor }}; font-weight: 600; margin-top: 1px;">{{ m.badge }}</div>
+                </div>
+              </li>
+            </sc-for>
+          </ul>
+          <button onclick="{{ nextUnmapped }}" style="width: 100%; margin-top: 10px; height: 32px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">Next document without fields</button>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 14px; min-height: 480px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+            <div style="font-size: 13px; font-weight: 600;">{{ mapDocTitle }} <span style="color: var(--text-tertiary); font-weight: 500;">· {{ mapDocPages }}</span></div>
+            <div style="display: flex; gap: 6px;">
+              <button onclick="{{ applyToggle }}" style="height: 30px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--border-strong); background: {{ applyBtnBg }}; color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">Apply this layout to…</button>
+              <button onclick="{{ autoDetect }}" style="height: 30px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">{{ autoDetectLabel }}</button>
+            </div>
+          </div>
+          <sc-if value="{{ applyOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg-surface-raised); padding: 12px 14px; margin-bottom: 12px;">
+              <div style="font-size: 12px; font-weight: 600; margin-bottom: 8px;">Copy this document’s field layout to:</div>
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <sc-for list="{{ applyTargets }}" as="a" hint-placeholder-count="3">
+                  <label style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: {{ a.color }}; cursor: {{ a.cursor }};"><input type="checkbox" disabled="{{ a.disabled }}" checked="{{ a.checked }}" onchange="{{ a.toggle }}" style="accent-color: var(--accent);">{{ a.title }}<span style="font-size: 11px; color: var(--text-tertiary);">{{ a.why }}</span></label>
+                </sc-for>
+              </div>
+              <button onclick="{{ applyDo }}" style="margin-top: 10px; height: 30px; padding: 0 13px; border-radius: 8px; border: none; background: var(--accent); color: var(--text-on-accent); font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;">Apply layout</button>
+            </div>
+          </sc-if>
+          <div style="background: var(--bg-surface-raised); border: 1px solid var(--border-hairline); border-radius: 10px; padding: 18px; display: flex; justify-content: center;">
+            <div style="position: relative; width: 100%; max-width: 430px; aspect-ratio: 210/297; background: #FDFCF9; border-radius: 4px; box-shadow: 0 4px 16px rgba(0,0,0,0.25);">
+              <div style="position: absolute; left: 9%; right: 9%; top: 7%; height: 9px; background: #E4E1D8; border-radius: 3px;"></div>
+              <div style="position: absolute; left: 9%; right: 30%; top: 13%; height: 6px; background: #ECEAE2; border-radius: 3px;"></div>
+              <div style="position: absolute; left: 9%; right: 12%; top: 20%; height: 5px; background: #F0EEE7; border-radius: 3px;"></div>
+              <div style="position: absolute; left: 9%; right: 16%; top: 24%; height: 5px; background: #F0EEE7; border-radius: 3px;"></div>
+              <div style="position: absolute; left: 9%; right: 12%; top: 28%; height: 5px; background: #F0EEE7; border-radius: 3px;"></div>
+              <div style="position: absolute; left: 9%; right: 45%; top: 32%; height: 5px; background: #F0EEE7; border-radius: 3px;"></div>
+              <sc-for list="{{ mapFields }}" as="fl" hint-placeholder-count="3">
+                <div tabindex="0" style="position: absolute; left: {{ fl.x }}; top: {{ fl.y }}; width: {{ fl.w }}; height: {{ fl.h }}; border: 1.5px solid {{ fl.color }}; background: {{ fl.bg }}; border-radius: 5px; display: flex; align-items: center; gap: 5px; padding: 0 7px; box-sizing: border-box; cursor: move;">
+                  <span style="width: 8px; height: 8px; border-radius: 999px; background: {{ fl.color }}; flex-shrink: 0;"></span>
+                  <span style="font-size: 10px; font-weight: 700; color: {{ fl.labelColor }}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ fl.label }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="font-size: 11.5px; color: var(--text-tertiary); margin-top: 10px;">Drag fields onto the page. Arrow keys nudge the selected field · every document needs at least one signature field per signer slot.</div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 12px; align-self: stretch;">
+          <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 13px;">
+            <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-tertiary); margin-bottom: 9px;">Assign fields to</div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <sc-for list="{{ slots }}" as="sl" hint-placeholder-count="2">
+                <button onclick="{{ sl.go }}" style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 9px; border: 1px solid {{ sl.border }}; background: {{ sl.bg }}; cursor: pointer; font-family: inherit; text-align: left;">
+                  <span style="width: 10px; height: 10px; border-radius: 999px; background: {{ sl.color }};"></span>
+                  <span style="font-size: 12.5px; font-weight: 600; color: var(--text-primary); flex: 1;">{{ sl.label }}</span>
+                  <sc-if value="{{ sl.active }}" hint-placeholder-val="{{ false }}"><span class="ic" style="font-size: 13px; color: var(--accent);">{{ checkEl }}</span></sc-if>
+                </button>
+              </sc-for>
+            </div>
+            <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 8px;">Slots become named people in Step 3.</div>
+          </div>
+          <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 13px;">
+            <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-tertiary); margin-bottom: 9px;">Field palette</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+              <sc-for list="{{ palette }}" as="p" hint-placeholder-count="8">
+                <button onclick="{{ p.add }}" style="display: flex; align-items: center; gap: 7px; padding: 8px 9px; border-radius: 9px; border: 1px solid var(--border-hairline); background: var(--bg-surface-raised); cursor: pointer; font-family: inherit;">
+                  <span class="ic" style="font-size: 13px; color: var(--text-tertiary);">{{ p.iconEl }}</span><span style="font-size: 11.5px; font-weight: 600; color: var(--text-secondary);">{{ p.label }}</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 13px; font-size: 12px; color: var(--text-tertiary);">
+            <span style="color: var(--text-secondary); font-weight: 600;">Template auto-placement</span> — coming soon. Field layouts from saved templates will apply automatically.
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- STEP 3 : SIGNERS -->
+    <sc-if value="{{ isStep3 }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: center; gap: 10px; border: 1px solid var(--accent); background: var(--accent-soft); border-radius: 12px; padding: 13px 16px; margin-bottom: 18px;">
+        <span class="ic" style="font-size: 17px; color: var(--accent);">{{ usersEl }}</span>
+        <div style="font-size: 13px; color: var(--text-primary);"><strong>These signers will receive every document in this batch.</strong> Per-document signer changes aren’t available in bulk batches.</div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-bottom: 16px;">
+        <sc-for list="{{ signerCards }}" as="sc" hint-placeholder-count="2">
+          <div style="border: 1px solid {{ sc.border }}; border-radius: 14px; background: var(--bg-surface); padding: 16px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+              <span style="width: 10px; height: 10px; border-radius: 999px; background: {{ sc.color }};"></span>
+              <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-tertiary);">{{ sc.slotLabel }}</span>
+              <sc-if value="{{ sc.seqShow }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--bg-surface-raised); color: var(--text-tertiary);">Signs {{ sc.seq }}</span></sc-if>
+            </div>
+            <sc-if value="{{ sc.filled }}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; align-items: center; gap: 11px;">
+                <span style="width: 40px; height: 40px; border-radius: 999px; background: {{ sc.avatarBg }}; color: {{ sc.avatarColor }}; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;">{{ sc.initials }}</span>
+                <div style="flex: 1; min-width: 0;">
+                  <div style="font-size: 14px; font-weight: 600;">{{ sc.name }}</div>
+                  <div style="font-size: 12px; color: var(--text-tertiary); margin-top: 1px;">{{ sc.email }} · {{ sc.cell }}</div>
+                </div>
+                <button onclick="{{ sc.clear }}" aria-label="Remove {{ sc.name }}" style="width: 28px; height: 28px; border-radius: 8px; border: none; background: transparent; color: var(--text-tertiary); cursor: pointer;"><span class="ic" style="font-size: 14px;">{{ xEl }}</span></button>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px; margin-top: 13px;">
+                <span style="font-size: 12px; color: var(--text-tertiary);">Authentication</span>
+                <div style="display: flex; gap: 4px;">
+                  <sc-for list="{{ sc.auths }}" as="au" hint-placeholder-count="3">
+                    <button onclick="{{ au.go }}" style="height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid {{ au.border }}; background: {{ au.bg }}; color: {{ au.color }}; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit;">{{ au.label }}</button>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ sc.empty }}" hint-placeholder-val="{{ false }}">
+              <input placeholder="Search directory or previous signers…" onchange="{{ noop }}" style="width: 100%; box-sizing: border-box; height: 38px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-surface-raised); color: var(--text-primary); padding: 0 12px; font-size: 13px; font-family: inherit;">
+              <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 8px;">
+                <sc-for list="{{ sc.suggestions }}" as="sg" hint-placeholder-count="2">
+                  <button onclick="{{ sg.pick }}" style="display: flex; align-items: center; gap: 9px; padding: 8px 9px; border-radius: 9px; border: 1px solid var(--border-hairline); background: var(--bg-surface-raised); cursor: pointer; font-family: inherit; text-align: left;">
+                    <span style="width: 28px; height: 28px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700;">{{ sg.initials }}</span>
+                    <div><div style="font-size: 12.5px; font-weight: 600; color: var(--text-primary);">{{ sg.name }}</div><div style="font-size: 11px; color: var(--text-tertiary);">{{ sg.email }}</div></div>
+                  </button>
+                </sc-for>
+                <button style="display: flex; align-items: center; gap: 7px; padding: 9px; border-radius: 9px; border: 1px dashed var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer; font-family: inherit; font-size: 12.5px; font-weight: 600; justify-content: center;"><span class="ic" style="font-size: 14px;">{{ plusEl }}</span>Add a new signer</button>
+              </div>
+              <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 9px; line-height: 1.5;">New signers need full name, email and SA cell number for OTP. ID numbers are optional and processed under our <a href="#" onclick="{{ noop }}">POPIA notice</a>.</div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 14px 16px; margin-bottom: 16px;">
+        <span style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">Signing order</span>
+        <div style="display: flex; gap: 4px; padding: 3px; background: var(--bg-surface-raised); border-radius: 9px;">
+          <sc-for list="{{ orderOpts }}" as="o" hint-placeholder-count="2">
+            <button onclick="{{ o.go }}" style="height: 28px; padding: 0 13px; border-radius: 7px; border: none; background: {{ o.bg }}; color: {{ o.color }}; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">{{ o.label }}</button>
+          </sc-for>
+        </div>
+        <span style="font-size: 12px; color: var(--text-tertiary);">{{ orderHint }}</span>
+      </div>
+      <sc-if value="{{ resolvedShow }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; align-items: center; gap: 9px; border: 1px solid var(--border-hairline); border-radius: 12px; background: var(--bg-surface-raised); padding: 12px 16px; margin-bottom: 4px; font-size: 13px; color: var(--text-secondary);">
+          <span class="ic" style="font-size: 15px; color: var(--success);">{{ check2El }}</span>{{ resolvedPreview }}
+        </div>
+      </sc-if>
+    </sc-if>
+
+    <!-- STEP 4 : REVIEW & SEND -->
+    <sc-if value="{{ isStep4 }}" hint-placeholder-val="{{ false }}">
+      <div class="bkx-rev">
+        <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 18px;">
+          <h2 style="font-size: 14px; font-weight: 600; margin: 0 0 14px;">Batch summary</h2>
+          <dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 9px 14px; font-size: 12.5px;">
+            <sc-for list="{{ summary }}" as="r" hint-placeholder-count="8">
+              <dt style="color: var(--text-tertiary);">{{ r.k }}</dt><dd style="margin: 0; color: var(--text-primary); font-weight: 500;">{{ r.v }}</dd>
+            </sc-for>
+          </dl>
+          <label for="bkx-msg" style="display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin: 16px 0 6px;">Message to signers</label>
+          <textarea id="bkx-msg" rows="3" style="width: 100%; box-sizing: border-box; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-surface-raised); color: var(--text-primary); padding: 9px 12px; font-size: 12.5px; font-family: inherit; resize: vertical;">Hi — please review and sign your onboarding pack by Friday 12 September. Shout if anything looks off.</textarea>
+        </div>
+        <div>
+          <sc-if value="{{ hasBlockers }}" hint-placeholder-val="{{ true }}">
+            <div style="border: 1px solid var(--warning); background: var(--warning-soft); border-radius: 12px; padding: 13px 16px; margin-bottom: 14px;">
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--warning);"><span class="ic" style="font-size: 15px;">{{ alertEl }}</span>1 blocker before this batch can send</div>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; flex-wrap: wrap;">
+                <span style="font-size: 12.5px; color: var(--text-primary);">“B-BBEE declaration affidavit” has no signature field for Signer 2 (Lerato Dube).</span>
+                <button onclick="{{ fixBlocker }}" style="height: 28px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--warning); background: transparent; color: var(--warning); font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;">Fix in Step 2</button>
+              </div>
+            </div>
+          </sc-if>
+          <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 16px 18px;">
+            <h2 style="font-size: 14px; font-weight: 600; margin: 0 0 4px;">Readiness matrix</h2>
+            <p style="font-size: 12px; color: var(--text-tertiary); margin: 0 0 12px;">Fields per document, per signer. Every cell must be ready before Send unlocks.</p>
+            <div style="overflow-x: auto;" class="bkx-scroll">
+              <table style="width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 420px;">
+                <thead><tr>
+                  <th scope="col" style="text-align: left; padding: 7px 8px; color: var(--text-tertiary); font-weight: 600; border-bottom: 1px solid var(--border-hairline);">Document</th>
+                  <th scope="col" style="text-align: center; padding: 7px 8px; color: var(--text-tertiary); font-weight: 600; border-bottom: 1px solid var(--border-hairline);">Thabo N.</th>
+                  <th scope="col" style="text-align: center; padding: 7px 8px; color: var(--text-tertiary); font-weight: 600; border-bottom: 1px solid var(--border-hairline);">Lerato D.</th>
+                </tr></thead>
+                <tbody>
+                  <sc-for list="{{ matrix }}" as="mx" hint-placeholder-count="6">
+                    <tr>
+                      <td style="padding: 8px; border-bottom: 1px solid var(--border-hairline); color: var(--text-primary); font-weight: 500;">{{ mx.title }}</td>
+                      <td style="text-align: center; padding: 8px; border-bottom: 1px solid var(--border-hairline);"><span style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: {{ mx.c1Bg }}; color: {{ mx.c1Color }};">{{ mx.c1 }}</span></td>
+                      <td style="text-align: center; padding: 8px; border-bottom: 1px solid var(--border-hairline);"><span style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: {{ mx.c2Bg }}; color: {{ mx.c2Color }};">{{ mx.c2 }}</span></td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- Wizard footer -->
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border-hairline);">
+      <button onclick="{{ wizBack }}" style="height: 38px; padding: 0 16px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;">Back</button>
+      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <span style="font-size: 12.5px; color: {{ wizHintColor }};">{{ wizHint }}</span>
+        <button onclick="{{ noop }}" style="height: 38px; padding: 0 15px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;">Save draft</button>
+        <sc-if value="{{ isStep4 }}" hint-placeholder-val="{{ false }}"><button onclick="{{ noop }}" style="height: 38px; padding: 0 15px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;">Send a test to myself</button></sc-if>
+        <button onclick="{{ wizNext }}" disabled="{{ wizNextDisabled }}" style="height: 40px; padding: 0 20px; border-radius: 10px; border: none; font-size: 14px; font-weight: 600; font-family: inherit; background: {{ wizNextBg }}; color: {{ wizNextColor }}; cursor: {{ wizNextCursor }};">{{ wizNextLabel }}</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ SENT ============ -->
+  <sc-if value="{{ isSent }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width: 560px; margin: 48px auto 0; text-align: center;">
+      <div style="width: 62px; height: 62px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 29px;">{{ sendEl }}</span></div>
+      <h1 style="font-family: var(--font-display); font-size: 26px; font-weight: 600; margin: 18px 0 6px;">Batch sent</h1>
+      <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">“{{ batchName }}” · <span style="font-family: var(--font-mono, monospace); font-size: 12.5px;">BAT-2609-018</span></p>
+      <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 16px 20px; margin: 22px 0; text-align: left;">
+        <sc-for list="{{ sentTimeline }}" as="t" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px;">
+            <span class="ic" style="font-size: 15px; color: {{ t.color }}; {{ t.spin }}">{{ t.iconEl }}</span>
+            <span style="color: {{ t.textColor }};">{{ t.label }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <p style="font-size: 12.5px; color: var(--text-tertiary); margin: 0 0 20px;">Signers are notified by email and SMS. You’ll see per-signer delivery, opens and signatures on the tracking page, and we’ll flag anything that needs attention.</p>
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <button onclick="{{ goDetail }}" style="height: 40px; padding: 0 18px; border-radius: 10px; border: none; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); font-size: 13.5px; font-weight: 600; cursor: pointer; font-family: inherit;">Track batch</button>
+        <button onclick="{{ newBatch }}" style="height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 13.5px; font-weight: 600; cursor: pointer; font-family: inherit;">Create another</button>
+        <button onclick="{{ goHub }}" style="height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 13.5px; font-weight: 600; cursor: pointer; font-family: inherit;">Back to Bulk signing</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ BATCH DETAIL ============ -->
+  <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
+      <button onclick="{{ goHub }}" aria-label="Back to Bulk signing" style="width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 15px;">{{ arrowLEl }}</span></button>
+      <h1 style="font-family: var(--font-display); font-size: 23px; font-weight: 600; margin: 0;">Onboarding – T. Nkosi</h1>
+      <span style="font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);">In progress</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-tertiary); margin: 6px 0 14px; padding-left: 42px;">
+      <button onclick="{{ copyId }}" style="display: inline-flex; align-items: center; gap: 5px; border: none; background: none; color: var(--text-tertiary); font-family: var(--font-mono, monospace); font-size: 12px; cursor: pointer; padding: 0;">BAT-2609-014<span class="ic" style="font-size: 12px;">{{ copyEl }}</span></button>
+      <span>Created by Nomsa Dlamini · 04 Sep 2026, 09:12 SAST</span>
+      <span>Deadline 12 Sep 2026</span>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 16px;">
+      <div style="flex: 1; min-width: 240px; max-width: 460px;">
+        <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px;"><span style="color: var(--text-tertiary);">14 of 24 signatures collected</span><span style="font-weight: 600;">58%</span></div>
+        <div style="height: 7px; border-radius: 999px; background: var(--bg-surface-raised); overflow: hidden;"><div style="height: 100%; width: 58%; border-radius: 999px; background: var(--accent);"></div></div>
+      </div>
+      <div style="display: flex; gap: 7px; flex-wrap: wrap;">
+        <button onclick="{{ remindAll }}" style="height: 34px; padding: 0 13px; border-radius: 9px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit;">Remind all pending</button>
+        <button style="height: 34px; padding: 0 13px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit;">Duplicate</button>
+        <button style="height: 34px; padding: 0 13px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit;">Export evidence</button>
+        <button style="height: 34px; padding: 0 13px; border-radius: 9px; border: 1px solid var(--danger); background: transparent; color: var(--danger); font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit;">Cancel batch</button>
+      </div>
+    </div>
+    <sc-if value="{{ showAttention }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border: 1px solid var(--danger); background: rgba(217,83,79,0.09); border-radius: 12px; padding: 13px 16px; margin-bottom: 16px;">
+        <div style="display: flex; align-items: center; gap: 9px; font-size: 13px;"><span class="ic" style="font-size: 16px; color: var(--danger);">{{ alertEl }}</span><span><strong>Delivery failed for Lerato Dube</strong> — mailbox rejected (lerato.dube@vaseholdngs.co.za). No documents reached her yet.</span></div>
+        <button onclick="{{ fixDelivery }}" style="height: 32px; padding: 0 13px; border-radius: 9px; border: none; background: var(--danger); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;">Edit email &amp; resend</button>
+      </div>
+    </sc-if>
+    <div role="tablist" aria-label="Batch detail sections" style="display: flex; gap: 2px; border-bottom: 1px solid var(--border-hairline); margin-bottom: 18px; overflow-x: auto;" class="bkx-scroll">
+      <sc-for list="{{ detailTabs }}" as="dt" hint-placeholder-count="5">
+        <button role="tab" aria-selected="{{ dt.sel }}" onclick="{{ dt.go }}" style="padding: 10px 15px; border: none; background: none; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; color: {{ dt.color }}; border-bottom: 2px solid {{ dt.border }}; white-space: nowrap;">{{ dt.label }}</button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{ dOverview }}" hint-placeholder-val="{{ true }}">
+      <div class="bkx-dkpis" style="margin-bottom: 18px;">
+        <sc-for list="{{ dKpis }}" as="k" hint-placeholder-count="5">
+          <div style="border: 1px solid var(--border-hairline); border-radius: 12px; background: var(--bg-surface); padding: 14px;">
+            <div style="font-size: 11.5px; color: var(--text-tertiary);">{{ k.label }}</div>
+            <div style="font-family: var(--font-display); font-size: 22px; font-weight: 600; margin-top: 6px; color: {{ k.color }};">{{ k.value }}</div>
+            <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 2px;">{{ k.sub }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 16px 18px; max-width: 640px;">
+        <h2 style="font-size: 13px; font-weight: 600; margin: 0 0 12px;">Signature funnel</h2>
+        <sc-for list="{{ funnel }}" as="fn" hint-placeholder-count="4">
+          <div style="display: flex; align-items: center; gap: 10px; padding: 5px 0;">
+            <span style="width: 74px; font-size: 12px; color: var(--text-tertiary); flex-shrink: 0;">{{ fn.label }}</span>
+            <div style="flex: 1; height: 18px; border-radius: 5px; background: var(--bg-surface-raised); overflow: hidden;"><div style="height: 100%; width: {{ fn.w }}; background: {{ fn.color }}; border-radius: 5px;"></div></div>
+            <span style="width: 56px; font-size: 12px; font-weight: 600; text-align: right;">{{ fn.value }}</span>
+          </div>
+        </sc-for>
+        <div style="font-size: 12px; color: var(--text-tertiary); margin-top: 10px;">Next action: Lerato Dube’s delivery must be fixed before her 12 documents can progress.</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ dDocs }}" hint-placeholder-val="{{ false }}">
+      <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); overflow: hidden;">
+        <div style="overflow-x: auto;" class="bkx-scroll">
+          <table style="width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 640px;">
+            <thead><tr>
+              <th scope="col" style="text-align: left; padding: 11px 16px; color: var(--text-tertiary); font-weight: 600; border-bottom: 1px solid var(--border-hairline);">Document</th>
+              <th scope="col" style="text-align: left; padding: 11px 10px; color: var(--text-tertiary); font-weight: 600; border-bottom: 1px solid var(--border-hairline);">Thabo N.</th>
+              <th scope="col" style="text-align: left; padding: 11px 10px; color: var(--text-tertiary); font-weight: 600; border-bottom: 1px solid var(--border-hairline);">Lerato D.</th>
+              <th scope="col" style="text-align: left; padding: 11px 10px; color: var(--text-tertiary); font-weight: 600; border-bottom: 1px solid var(--border-hairline);">Last activity</th>
+              <th scope="col" style="padding: 11px 16px; border-bottom: 1px solid var(--border-hairline);"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Actions</span></th>
+            </tr></thead>
+            <tbody>
+              <sc-for list="{{ dDocRows }}" as="r" hint-placeholder-count="6">
+                <tr>
+                  <td style="padding: 10px 16px; border-bottom: 1px solid var(--border-hairline); font-weight: 500;">{{ r.title }}<span style="color: var(--text-tertiary); font-weight: 400;"> · {{ r.pages }}</span></td>
+                  <td style="padding: 10px 10px; border-bottom: 1px solid var(--border-hairline);"><span style="font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: {{ r.s1Bg }}; color: {{ r.s1Color }};">{{ r.s1 }}</span></td>
+                  <td style="padding: 10px 10px; border-bottom: 1px solid var(--border-hairline);"><span style="font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: {{ r.s2Bg }}; color: {{ r.s2Color }};">{{ r.s2 }}</span></td>
+                  <td style="padding: 10px 10px; border-bottom: 1px solid var(--border-hairline); color: var(--text-tertiary);">{{ r.last }}</td>
+                  <td style="padding: 10px 16px; border-bottom: 1px solid var(--border-hairline); text-align: right; white-space: nowrap;"><button style="height: 26px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 11.5px; font-weight: 600; cursor: pointer; font-family: inherit;">Open</button> <button style="height: 26px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 11.5px; font-weight: 600; cursor: pointer; font-family: inherit;">Evidence</button></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ dSigners }}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px;">
+        <sc-for list="{{ dSignerCards }}" as="s" hint-placeholder-count="2">
+          <div style="border: 1px solid {{ s.border }}; border-radius: 14px; background: var(--bg-surface); padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 11px;">
+              <span style="width: 40px; height: 40px; border-radius: 999px; background: {{ s.avatarBg }}; color: {{ s.avatarColor }}; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;">{{ s.initials }}</span>
+              <div style="flex: 1; min-width: 0;"><div style="font-size: 14px; font-weight: 600;">{{ s.name }}</div><div style="font-size: 12px; color: var(--text-tertiary);">{{ s.email }}</div></div>
+              <span style="font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: {{ s.pillBg }}; color: {{ s.pillColor }};">{{ s.pillLabel }}</span>
+            </div>
+            <dl style="margin: 14px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; font-size: 12px;">
+              <sc-for list="{{ s.rows }}" as="r" hint-placeholder-count="4">
+                <dt style="color: var(--text-tertiary);">{{ r.k }}</dt><dd style="margin: 0; font-weight: 500;">{{ r.v }}</dd>
+              </sc-for>
+            </dl>
+            <div style="display: flex; gap: 7px; margin-top: 14px;">
+              <button onclick="{{ s.action }}" style="height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">{{ s.actionLabel }}</button>
+              <button style="height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">View activity</button>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ dActivity }}" hint-placeholder-val="{{ false }}">
+      <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 18px 20px; max-width: 760px;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px;"><span class="ic" style="font-size: 15px; color: var(--text-tertiary);">{{ shieldEl }}</span><span style="font-size: 12px; color: var(--text-tertiary);">Immutable timeline — entries cannot be edited or deleted. All times SAST.</span></div>
+        <ol style="list-style: none; margin: 0; padding: 0;">
+          <sc-for list="{{ activity }}" as="a" hint-placeholder-count="8">
+            <li style="display: flex; gap: 13px; padding: 10px 0; border-bottom: 1px solid var(--border-hairline);">
+              <span style="width: 30px; height: 30px; border-radius: 999px; background: {{ a.iconBg }}; color: {{ a.iconColor }}; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;"><span class="ic" style="font-size: 14px;">{{ a.iconEl }}</span></span>
+              <div style="flex: 1; min-width: 0;">
+                <div style="font-size: 13px;"><strong>{{ a.actor }}</strong> {{ a.what }}</div>
+                <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 2px; font-family: var(--font-mono, monospace);">{{ a.when }} · {{ a.device }}</div>
+              </div>
+            </li>
+          </sc-for>
+        </ol>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ dEvidence }}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; max-width: 900px;">
+        <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 18px;">
+          <div style="display: flex; align-items: center; gap: 9px; margin-bottom: 10px;"><span class="ic" style="font-size: 17px; color: var(--seal-gold, #D9A62E);">{{ shieldEl }}</span><span style="font-size: 14px; font-weight: 600;">Batch certificate</span></div>
+          <p style="font-size: 12.5px; color: var(--text-secondary); margin: 0 0 12px;">Covers all 12 documents: signer identities, authentication events, timestamps and the batch hash chain.</p>
+          <div style="font-family: var(--font-mono, monospace); font-size: 11px; color: var(--text-tertiary); background: var(--bg-surface-raised); border-radius: 8px; padding: 9px 11px; margin-bottom: 12px; word-break: break-all;">chain: 9f42c1…a7e3 → d08b55…4c1f (14 links verified)</div>
+          <button style="height: 34px; padding: 0 14px; border-radius: 9px; border: none; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 7px;"><span class="ic" style="font-size: 14px;">{{ downloadEl }}</span>Download batch certificate</button>
+        </div>
+        <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 18px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;"><span style="font-size: 14px; font-weight: 600;">Per-document certificates</span><button style="height: 28px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 11.5px; font-weight: 600; cursor: pointer; font-family: inherit;">Download all (ZIP)</button></div>
+          <ul style="list-style: none; margin: 0; padding: 0;">
+            <sc-for list="{{ evidenceDocs }}" as="e" hint-placeholder-count="4">
+              <li style="display: flex; align-items: center; gap: 9px; padding: 8px 0; border-bottom: 1px solid var(--border-hairline); font-size: 12.5px;">
+                <span class="ic" style="font-size: 14px; color: {{ e.color }};">{{ e.iconEl }}</span>
+                <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ e.title }}</span>
+                <span style="font-size: 11px; color: var(--text-tertiary);">{{ e.state }}</span>
+              </li>
+            </sc-for>
+          </ul>
+        </div>
+      </div>
+    </sc-if>
+  </sc-if>
+
+  <!-- ============ SIGNING ROOM ============ -->
+  <sc-if value="{{ isRoom }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width: 860px; margin: 0 auto;">
+      <div style="border: 1px solid var(--border-hairline); border-radius: 16px; background: var(--bg-surface); padding: 20px 24px; margin-bottom: 16px;">
+        <div style="font-size: 12px; color: var(--text-tertiary);">Stars in a Vase Holdings · sent by Lerato Dube</div>
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 4px;">
+          <h1 style="font-family: var(--font-display); font-size: 23px; font-weight: 600; margin: 0;">Director pack – Vase Holdings</h1>
+          <span style="font-size: 12.5px; color: var(--text-secondary);">Due 10 Sep 2026 · <strong>{{ roomLeftLabel }}</strong></span>
+        </div>
+        <div style="margin-top: 13px;">
+          <div style="height: 7px; border-radius: 999px; background: var(--bg-surface-raised); overflow: hidden;"><div style="height: 100%; width: {{ roomPctW }}; border-radius: 999px; background: var(--accent); transition: width 0.4s;"></div></div>
+        </div>
+        <div style="display: flex; gap: 9px; margin-top: 15px; flex-wrap: wrap;">
+          <button onclick="{{ roomContinue }}" style="height: 38px; padding: 0 16px; border-radius: 10px; border: none; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;">{{ roomContinueLabel }}</button>
+          <button onclick="{{ signRemainingOpen }}" disabled="{{ signRemDisabled }}" style="height: 38px; padding: 0 15px; border-radius: 10px; border: 1px solid {{ signRemBorder }}; background: {{ signRemBg }}; color: {{ signRemColor }}; font-size: 13px; font-weight: 600; font-family: inherit; cursor: {{ signRemCursor }};">{{ signRemLabel }}</button>
+        </div>
+        <sc-if value="{{ signRemHintShow }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size: 11.5px; color: var(--text-tertiary); margin-top: 8px;">To sign several at once, open any document, capture your signature and tick “use for the remaining documents”. Signatures are never stored between sessions.</div>
+        </sc-if>
+      </div>
+      <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px;" aria-label="Documents in this batch">
+        <sc-for list="{{ roomDocs }}" as="d" hint-placeholder-count="7">
+          <li style="display: flex; align-items: center; gap: 13px; padding: 13px 16px; border: 1px solid {{ d.border }}; border-radius: 12px; background: var(--bg-surface);">
+            <span style="width: 36px; height: 36px; border-radius: 999px; background: {{ d.iconBg }}; color: {{ d.iconColor }}; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;"><span class="ic" style="font-size: 16px;">{{ d.iconEl }}</span></span>
+            <div style="flex: 1; min-width: 0;">
+              <div style="font-size: 13.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ d.title }}</div>
+              <div style="font-size: 11.5px; color: var(--text-tertiary); margin-top: 2px;">{{ d.meta }}</div>
+            </div>
+            <span style="font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: {{ d.pillBg }}; color: {{ d.pillColor }};">{{ d.pillLabel }}</span>
+            <button onclick="{{ d.open }}" style="height: 32px; padding: 0 14px; border-radius: 9px; border: 1px solid {{ d.btnBorder }}; background: {{ d.btnBg }}; color: {{ d.btnColor }}; font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit;">{{ d.btnLabel }}</button>
+          </li>
+        </sc-for>
+      </ul>
+    </div>
+  </sc-if>
+
+  <!-- ============ VIEWER ============ -->
+  <sc-if value="{{ isViewer }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
+      <button onclick="{{ backToRoom }}" aria-label="Back to batch" style="width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 15px;">{{ arrowLEl }}</span></button>
+      <div style="flex: 1; min-width: 0;">
+        <h1 style="font-size: 16px; font-weight: 600; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ viewerTitle }}</h1>
+        <div style="font-size: 11.5px; color: var(--text-tertiary);">Director pack – Vase Holdings · {{ viewerMeta }}</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 7px;">
+        <span style="font-size: 12px; color: var(--text-secondary);">{{ fieldCountLabel }}</span>
+        <button onclick="{{ nextField }}" style="height: 32px; padding: 0 13px; border-radius: 9px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">Next field ↓</button>
+        <button style="height: 32px; padding: 0 13px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">Open in new tab</button>
+      </div>
+    </div>
+    <div class="bkx-room">
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <sc-for list="{{ viewerPages }}" as="pg" hint-placeholder-count="2">
+          <div style="position: relative; background: #FDFCF9; border-radius: 6px; box-shadow: 0 4px 18px rgba(0,0,0,0.28); aspect-ratio: 210/280; width: 100%;">
+            <div style="position: absolute; left: 8%; right: 8%; top: 6%; height: 10px; background: #E4E1D8; border-radius: 3px;"></div>
+            <div style="position: absolute; left: 8%; right: 26%; top: 12%; height: 6px; background: #ECEAE2; border-radius: 3px;"></div>
+            <div style="position: absolute; left: 8%; right: 10%; top: 19%; height: 5px; background: #F0EEE7; border-radius: 3px;"></div>
+            <div style="position: absolute; left: 8%; right: 14%; top: 23%; height: 5px; background: #F0EEE7; border-radius: 3px;"></div>
+            <div style="position: absolute; left: 8%; right: 11%; top: 27%; height: 5px; background: #F0EEE7; border-radius: 3px;"></div>
+            <div style="position: absolute; left: 8%; right: 40%; top: 31%; height: 5px; background: #F0EEE7; border-radius: 3px;"></div>
+            <sc-for list="{{ pg.fields }}" as="f" hint-placeholder-count="2">
+              <div style="position: absolute; left: {{ f.x }}; top: {{ f.y }}; width: {{ f.w }}; height: 8.5%; border: 2px solid {{ f.border }}; background: {{ f.bg }}; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: {{ f.color }}; box-shadow: {{ f.glow }};">{{ f.label }}</div>
+            </sc-for>
+            <div style="position: absolute; right: 4%; bottom: 3%; font-size: 10px; color: #A9A390;">Page {{ pg.num }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="position: sticky; top: 76px; display: flex; flex-direction: column; gap: 12px;">
+        <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 15px;">
+          <div style="font-size: 13px; font-weight: 600; margin-bottom: 3px;">Your signature</div>
+          <div style="font-size: 11.5px; color: var(--text-tertiary); margin-bottom: 11px;">Captured fresh for this session — nothing is stored between visits.</div>
+          <div style="display: flex; gap: 3px; padding: 3px; background: var(--bg-surface-raised); border-radius: 9px; margin-bottom: 11px;" role="tablist" aria-label="Signature method">
+            <sc-for list="{{ sigTabs }}" as="t" hint-placeholder-count="4">
+              <button role="tab" aria-selected="{{ t.sel }}" onclick="{{ t.go }}" style="flex: 1; height: 28px; border-radius: 7px; border: none; background: {{ t.bg }}; color: {{ t.color }}; font-size: 11.5px; font-weight: 600; cursor: pointer; font-family: inherit;">{{ t.label }}</button>
+            </sc-for>
+          </div>
+          <sc-if value="{{ sigIsDraw }}" hint-placeholder-val="{{ true }}">
+            {{ sigPadEl }}
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 7px;">
+              <span style="font-size: 11px; color: var(--text-tertiary);">Draw with mouse or finger</span>
+              <button onclick="{{ clearPad }}" style="height: 25px; padding: 0 9px; border-radius: 7px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 11px; font-weight: 600; cursor: pointer; font-family: inherit;">Clear</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ sigIsType }}" hint-placeholder-val="{{ false }}">
+            <input placeholder="Type your full name" value="{{ typedSig }}" onchange="{{ setTypedSig }}" style="width: 100%; box-sizing: border-box; height: 36px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-surface-raised); color: var(--text-primary); padding: 0 12px; font-size: 13px; font-family: inherit;">
+            <div style="height: 54px; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-style: italic; font-size: 24px; color: var(--text-primary); border: 1px dashed var(--border-strong); border-radius: 9px; margin-top: 8px;">{{ typedPreview }}</div>
+          </sc-if>
+          <sc-if value="{{ sigIsUpload }}" hint-placeholder-val="{{ false }}">
+            <button onclick="{{ fakeUpload }}" style="width: 100%; height: 64px; border-radius: 9px; border: 1px dashed var(--border-strong); background: var(--bg-surface-raised); color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;">{{ uploadSigLabel }}</button>
+          </sc-if>
+          <sc-if value="{{ sigIsSaved }}" hint-placeholder-val="{{ false }}">
+            <div style="border: 1px solid var(--border-hairline); border-radius: 9px; background: var(--bg-surface-raised); padding: 11px 13px; display: flex; align-items: center; justify-content: space-between; gap: 9px;">
+              <div><div style="font-family: var(--font-display); font-style: italic; font-size: 19px;">Thabo Nkosi</div><div style="font-size: 10.5px; color: var(--text-tertiary); margin-top: 2px;">Saved to your profile</div></div>
+              <button onclick="{{ applySaved }}" style="height: 28px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--accent); background: {{ savedBtnBg }}; color: {{ savedBtnColor }}; font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: inherit;">{{ savedBtnLabel }}</button>
+            </div>
+            <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 7px;">Saved signatures must be deliberately re-applied every session.</div>
+          </sc-if>
+          <label style="display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; font-size: 12px; color: var(--text-secondary); cursor: pointer;">
+            <input type="checkbox" checked="{{ reuse }}" onchange="{{ toggleReuse }}" style="accent-color: var(--accent); margin-top: 2px;">
+            Use this signature for the remaining documents in this batch <span style="color: var(--text-tertiary);">(this session only)</span>
+          </label>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 15px;">
+          <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: var(--text-primary); cursor: pointer;">
+            <input type="checkbox" checked="{{ ack }}" onchange="{{ toggleAck }}" style="accent-color: var(--accent); margin-top: 2px;">
+            <span>I have reviewed <strong>{{ viewerTitle }}</strong> and intend to sign it.</span>
+          </label>
+          <button onclick="{{ signOpen }}" disabled="{{ signDisabled }}" style="width: 100%; margin-top: 12px; height: 42px; border-radius: 10px; border: none; font-size: 14px; font-weight: 600; font-family: inherit; background: {{ signBg }}; color: {{ signColor }}; cursor: {{ signCursor }};">Sign document</button>
+          <sc-if value="{{ signHintShow }}" hint-placeholder-val="{{ true }}"><div style="font-size: 11px; color: var(--text-tertiary); margin-top: 7px; text-align: center;">{{ signHint }}</div></sc-if>
+          <button onclick="{{ declineOpenFn }}" style="width: 100%; margin-top: 9px; height: 34px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--danger); font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit;">Decline to sign…</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ COMPLETION ============ -->
+  <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width: 560px; margin: 48px auto 0; text-align: center;">
+      <div style="width: 62px; height: 62px; border-radius: 999px; background: rgba(63,182,139,0.14); color: var(--success); display: inline-flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 30px;">{{ check2El }}</span></div>
+      <h1 style="font-family: var(--font-display); font-size: 26px; font-weight: 600; margin: 18px 0 6px;">All 7 documents signed</h1>
+      <p style="font-size: 14px; color: var(--text-secondary); margin: 0 0 22px;">Director pack – Vase Holdings is complete. The server has confirmed zero remaining. Lerato Dube has been notified.</p>
+      <div style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); padding: 6px 18px; margin-bottom: 22px; text-align: left;">
+        <sc-for list="{{ doneDocs }}" as="d" hint-placeholder-count="7">
+          <div style="display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border-hairline); font-size: 13px;">
+            <span class="ic" style="font-size: 15px; color: var(--success);">{{ checkEl }}</span>
+            <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ d.title }}</span>
+            <a href="#" onclick="{{ noop }}" style="font-size: 12px;">Evidence</a>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <button style="height: 40px; padding: 0 18px; border-radius: 10px; border: none; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); font-size: 13.5px; font-weight: 600; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 8px;"><span class="ic" style="font-size: 15px;">{{ downloadEl }}</span>Download all (ZIP)</button>
+        <button onclick="{{ goHub }}" style="height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 13.5px; font-weight: 600; cursor: pointer; font-family: inherit;">Back to Bulk signing</button>
+      </div>
+      <p style="font-size: 12px; color: var(--text-tertiary); margin-top: 16px;">You can close this window.</p>
+    </div>
+  </sc-if>
+
+  </main>
+
+  <!-- ============ DIALOGS ============ -->
+  <sc-if value="{{ anyDialog }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; background: rgba(5,9,20,0.72); backdrop-filter: blur(6px); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px;">
+      <div role="dialog" aria-modal="true" style="width: 100%; max-width: 480px; background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: 0 16px 48px rgba(0,0,0,0.5); padding: 22px 24px; max-height: 84vh; overflow-y: auto;" class="bkx-scroll">
+
+        <sc-if value="{{ dlgSend }}" hint-placeholder-val="{{ false }}">
+          <h2 style="font-size: 16px; font-weight: 600; margin: 0 0 8px;">Send this batch?</h2>
+          <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0 0 18px; line-height: 1.55;">Send batch <strong>“{{ batchName }}”</strong> — 6 documents to 2 signers. Signers will be notified immediately by email and SMS.</p>
+          <div style="display: flex; gap: 9px; justify-content: flex-end;">
+            <button onclick="{{ dlgClose }}" style="height: 38px; padding: 0 15px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;">Cancel</button>
+            <button onclick="{{ sendBatch }}" style="height: 38px; padding: 0 17px; border-radius: 9px; border: none; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;">Send batch</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ dlgSign }}" hint-placeholder-val="{{ false }}">
+          <h2 style="font-size: 16px; font-weight: 600; margin: 0 0 8px;">Sign “{{ viewerTitle }}”?</h2>
+          <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0 0 18px; line-height: 1.55;">Your signature will be applied to {{ viewerFieldsLabel }} in this document and sealed with a timestamp. <strong>This cannot be undone.</strong></p>
+          <div style="display: flex; gap: 9px; justify-content: flex-end;">
+            <button onclick="{{ dlgClose }}" style="height: 38px; padding: 0 15px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;">Cancel</button>
+            <button onclick="{{ signConfirm }}" style="height: 38px; padding: 0 17px; border-radius: 9px; border: none; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;">Sign</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ dlgDecline }}" hint-placeholder-val="{{ false }}">
+          <h2 style="font-size: 16px; font-weight: 600; margin: 0 0 8px;">Decline “{{ viewerTitle }}”?</h2>
+          <p style="font-size: 13px; color: var(--text-secondary); margin: 0 0 12px;">Lerato Dube will be notified with your reason. The rest of the batch stays available to sign.</p>
+          <textarea rows="3" placeholder="Reason for declining (required)" style="width: 100%; box-sizing: border-box; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-surface-raised); color: var(--text-primary); padding: 9px 12px; font-size: 12.5px; font-family: inherit; resize: vertical;"></textarea>
+          <div style="display: flex; gap: 9px; justify-content: flex-end; margin-top: 16px;">
+            <button onclick="{{ dlgClose }}" style="height: 38px; padding: 0 15px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;">Keep reviewing</button>
+            <button onclick="{{ dlgClose }}" style="height: 38px; padding: 0 17px; border-radius: 9px; border: none; background: var(--danger); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;">Decline document</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ dlgRemAck }}" hint-placeholder-val="{{ false }}">
+          <h2 style="font-size: 16px; font-weight: 600; margin: 0 0 8px;">Sign the remaining {{ remCount }} documents</h2>
+          <p style="font-size: 13px; color: var(--text-secondary); margin: 0 0 12px;">Your session signature will be applied to each of these, one at a time:</p>
+          <ul style="margin: 0 0 14px; padding: 0 0 0 4px; list-style: none;">
+            <sc-for list="{{ remList }}" as="r" hint-placeholder-count="5">
+              <li style="display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 12.5px; border-bottom: 1px solid var(--border-hairline);"><span class="ic" style="font-size: 13px; color: var(--text-tertiary);">{{ fileEl }}</span>{{ r.title }}</li>
+            </sc-for>
+          </ul>
+          <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: var(--text-primary); cursor: pointer;">
+            <input type="checkbox" checked="{{ remAck }}" onchange="{{ toggleRemAck }}" style="accent-color: var(--accent); margin-top: 2px;">
+            <span>I have reviewed all {{ remCount }} documents listed above and intend to sign each of them.</span>
+          </label>
+          <div style="display: flex; gap: 9px; justify-content: flex-end; margin-top: 18px;">
+            <button onclick="{{ dlgClose }}" style="height: 38px; padding: 0 15px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;">Cancel</button>
+            <button onclick="{{ remToConfirm }}" disabled="{{ remAckDisabled }}" style="height: 38px; padding: 0 17px; border-radius: 9px; border: none; font-size: 13px; font-weight: 600; font-family: inherit; background: {{ remNextBg }}; color: {{ remNextColor }}; cursor: {{ remNextCursor }};">Sign {{ remCount }} remaining</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ dlgRemConfirm }}" hint-placeholder-val="{{ false }}">
+          <h2 style="font-size: 16px; font-weight: 600; margin: 0 0 8px;">Final confirmation</h2>
+          <p style="font-size: 13.5px; color: var(--text-secondary); margin: 0 0 12px; line-height: 1.55;">Sign <strong>{{ remCount }} documents</strong> in “Director pack – Vase Holdings”? Each will be sealed individually. <strong>This cannot be undone.</strong></p>
+          <div style="font-size: 12px; color: var(--text-tertiary); margin-bottom: 16px;">{{ remTitlesInline }}</div>
+          <div style="display: flex; gap: 9px; justify-content: flex-end;">
+            <button onclick="{{ dlgClose }}" style="height: 38px; padding: 0 15px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;">Cancel</button>
+            <button onclick="{{ remRun }}" style="height: 38px; padding: 0 17px; border-radius: 9px; border: none; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;">Sign {{ remCount }} documents</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ dlgRemRun }}" hint-placeholder-val="{{ false }}">
+          <h2 style="font-size: 16px; font-weight: 600; margin: 0 0 4px;">{{ remRunTitle }}</h2>
+          <p aria-live="polite" style="font-size: 12.5px; color: var(--text-tertiary); margin: 0 0 14px;">{{ remRunSub }}</p>
+          <ul style="margin: 0; padding: 0; list-style: none;">
+            <sc-for list="{{ remResults }}" as="r" hint-placeholder-count="5">
+              <li style="display: flex; align-items: center; gap: 9px; padding: 8px 0; font-size: 12.5px; border-bottom: 1px solid var(--border-hairline);">
+                <span class="ic" style="font-size: 14px; color: {{ r.color }}; {{ r.spin }}">{{ r.iconEl }}</span>
+                <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ r.title }}</span>
+                <span style="font-size: 11px; font-weight: 600; color: {{ r.color }};">{{ r.state }}</span>
+                <sc-if value="{{ r.canRetry }}" hint-placeholder-val="{{ false }}"><button onclick="{{ r.retry }}" style="height: 25px; padding: 0 9px; border-radius: 7px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit;">Retry</button></sc-if>
+              </li>
+            </sc-for>
+          </ul>
+          <div style="display: flex; gap: 9px; justify-content: flex-end; margin-top: 16px;">
+            <button onclick="{{ remFinish }}" disabled="{{ remFinishDisabled }}" style="height: 38px; padding: 0 17px; border-radius: 9px; border: none; font-size: 13px; font-weight: 600; font-family: inherit; background: {{ remFinishBg }}; color: {{ remFinishColor }}; cursor: {{ remFinishCursor }};">{{ remFinishLabel }}</button>
+          </div>
+        </sc-if>
+
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toastShow }}" hint-placeholder-val="{{ false }}">
+    <div aria-live="polite" style="position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--bg-surface-raised); border: 1px solid var(--border-strong); color: var(--text-primary); font-size: 13px; font-weight: 500; padding: 10px 18px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); z-index: 200;">{{ toast }}</div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;theme&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;dark&quot;, &quot;ivory&quot;], &quot;default&quot;: &quot;dark&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;View&quot; },
+  &quot;startView&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;hub&quot;, &quot;new-batch&quot;, &quot;batch-detail&quot;, &quot;signing-room&quot;], &quot;default&quot;: &quot;hub&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;View&quot; },
+  &quot;showNeedsAttention&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Scenario&quot; }
+}">
+class Component extends DCLogic {
+  state = {
+    theme: null, screen: null, hubTab: 'batches',
+    batchName: 'Batch – 06 Sep 2026 – 6 documents',
+    upFiles: null, // statuses array
+    mapIdx: 0, mapStatus: ['ready','ready','inprog','none','none','ready'],
+    applyOpen: false, applySel: {}, autoDetecting: false, activeSlot: 0,
+    slot2: null, order: 'parallel', auth1: 'OTP', auth2: 'Email link',
+    blockerFixed: false, detailTab: 'overview', attentionFixed: false,
+    roomStatus: null, // per-doc: signed | viewed | tosign
+    viewerIdx: null, sigTab: 'draw', drawn: false, typed: '', uploaded: false, savedApplied: false,
+    reuse: false, ack: false, sessionSig: false,
+    dialog: null, remAck: false, remResults: null, remRunning: false,
+    sentSteps: 0, toast: null,
+  };
+
+  W = [
+    { t: 'Employment contract – T Nkosi', pages: 9, size: '1.2 MB' },
+    { t: 'Confidentiality & IP undertaking', pages: 4, size: '380 KB' },
+    { t: 'POPIA consent & processing notice', pages: 2, size: '210 KB' },
+    { t: 'Device & acceptable use policy', pages: 6, size: '540 KB' },
+    { t: 'Medical aid nomination form', pages: 3, size: '290 KB' },
+    { t: 'B-BBEE declaration affidavit', pages: 2, size: '180 KB' },
+  ];
+  R = [
+    { t: 'Shareholders resolution – FY26 dividends', pages: 3 },
+    { t: 'Director indemnity agreement', pages: 11 },
+    { t: 'Board charter amendment', pages: 6 },
+    { t: 'Conflict of interest declaration', pages: 2 },
+    { t: 'AGM notice approval', pages: 4 },
+    { t: 'Delegation of authority schedule', pages: 8 },
+    { t: 'Trust deed addendum – Vase Holdings', pages: 5 },
+  ];
+
+  icon(name) {
+    const S = {
+      plus: [{d:'M12 5v14'},{d:'M5 12h14'}],
+      x: [{d:'M18 6 6 18'},{d:'m6 6 12 12'}],
+      check: [{d:'M20 6 9 17l-5-5'}],
+      check2: [{c:[12,12,10]},{d:'m9 12 2 2 4-4'}],
+      alert: [{c:[12,12,10]},{d:'M12 8v4'},{d:'M12 16h.01'}],
+      clock: [{c:[12,12,10]},{d:'M12 6v6l4 2'}],
+      file: [{d:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'},{d:'M14 2v6h6'}],
+      users: [{d:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'},{c:[9,7,4]},{d:'M22 21v-2a4 4 0 0 0-3-3.87'},{d:'M16 3.13a4 4 0 0 1 0 7.75'}],
+      layers: [{d:'m12 2 10 6.5-10 6.5L2 8.5z'},{d:'m2 15.5 10 6.5 10-6.5'}],
+      inbox: [{d:'M22 12h-6l-2 3h-4l-2-3H2'},{d:'M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'}],
+      send: [{d:'m22 2-7 20-4-9-9-4z'},{d:'M22 2 11 13'}],
+      eye: [{d:'M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z'},{c:[12,12,3]}],
+      pen: [{d:'M12 20h9'},{d:'M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4z'}],
+      refresh: [{d:'M21 12a9 9 0 1 1-2.64-6.36L21 8'},{d:'M21 3v5h-5'}],
+      shield: [{d:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'}],
+      download: [{d:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'},{d:'m7 10 5 5 5-5'},{d:'M12 15V3'}],
+      copy: [{d:'M20 9h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2z'},{d:'M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'}],
+      bell: [{d:'M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9'},{d:'M13.73 21a2 2 0 0 1-3.46 0'}],
+      sun: [{c:[12,12,4]},{d:'M12 2v2'},{d:'M12 20v2'},{d:'m4.93 4.93 1.41 1.41'},{d:'m17.66 17.66 1.41 1.41'},{d:'M2 12h2'},{d:'M20 12h2'},{d:'m6.34 17.66-1.41 1.41'},{d:'m19.07 4.93-1.41 1.41'}],
+      moon: [{d:'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'}],
+      grip: [{c:[9,6,1]},{c:[9,12,1]},{c:[9,18,1]},{c:[15,6,1]},{c:[15,12,1]},{c:[15,18,1]}],
+      trash: [{d:'M3 6h18'},{d:'M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6'},{d:'M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'}],
+      cal: [{d:'M8 2v4'},{d:'M16 2v4'},{d:'M3 10h18'},{d:'M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z'}],
+      chevR: [{d:'m9 18 6-6-6-6'}],
+      arrowL: [{d:'M19 12H5'},{d:'m12 19-7-7 7-7'}],
+      mail: [{d:'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z'},{d:'m22 6-10 7L2 6'}],
+      upload: [{d:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'},{d:'m17 8-5-5-5 5'},{d:'M12 3v12'}],
+      zap: [{d:'M13 2 3 14h9l-1 8 10-12h-9l1-8z'}],
+      type: [{d:'M4 7V4h16v3'},{d:'M9 20h6'},{d:'M12 4v16'}],
+      square: [{d:'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z'}],
+      hash: [{d:'M4 9h16'},{d:'M4 15h16'},{d:'M10 3 8 21'},{d:'M16 3l-2 18'}],
+      brief: [{d:'M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'},{d:'M4 7h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z'}],
+    };
+    const shapes = S[name] || S.file;
+    return React.createElement('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' },
+      shapes.map((s, i) => s.c ? React.createElement('circle', { key: i, cx: s.c[0], cy: s.c[1], r: s.c[2] }) : React.createElement('path', { key: i, d: s.d })));
+  }
+
+  getTheme() { return this.state.theme ?? this.props.theme ?? 'dark'; }
+  getScreen() {
+    if (this.state.screen) return this.state.screen;
+    const m = { 'hub': 'hub', 'new-batch': 'wiz1', 'batch-detail': 'detail', 'signing-room': 'room' };
+    return m[this.props.startView] ?? 'hub';
+  }
+  go(screen, extra) { this.setState({ screen, dialog: null, ...(extra || {}) }); window.scrollTo(0, 0); }
+  toastMsg(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this._toastT);
+    this._toastT = setTimeout(() => this.setState({ toast: null }), 2400);
+  }
+
+  getUpFiles() { return this.state.upFiles ?? ['ready','ready','ready','converting','ready','failed']; }
+  getRoomStatus() { return this.state.roomStatus ?? ['signed','signed','viewed','tosign','tosign','tosign','tosign']; }
+  hasSessionSig() {
+    const s = this.state;
+    if (s.sigTab === 'draw') return s.drawn;
+    if (s.sigTab === 'type') return s.typed.trim().length > 2;
+    if (s.sigTab === 'upload') return s.uploaded;
+    return s.savedApplied;
+  }
+  clearSigState() {
+    if (this._pad) { const c = this._pad.getContext('2d'); c.clearRect(0, 0, this._pad.width, this._pad.height); }
+    this.setState({ drawn: false, typed: '', uploaded: false, savedApplied: false, ack: false });
+  }
+
+  padRef = (el) => {
+    if (!el) { this._pad = null; return; }
+    this._pad = el;
+    el.width = 600; el.height = 150;
+  };
+  padPos(e) {
+    const r = this._pad.getBoundingClientRect();
+    return [(e.clientX - r.left) * (this._pad.width / r.width), (e.clientY - r.top) * (this._pad.height / r.height)];
+  }
+  padDown = (e) => {
+    e.preventDefault(); e.target.setPointerCapture(e.pointerId);
+    this._drawing = true;
+    const ctx = this._pad.getContext('2d');
+    ctx.strokeStyle = this.getTheme() === 'dark' ? '#DCE6F5' : '#1B2A4A';
+    ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const [x, y] = this.padPos(e);
+    ctx.beginPath(); ctx.moveTo(x, y);
+  };
+  padMove = (e) => {
+    if (!this._drawing) return;
+    const ctx = this._pad.getContext('2d');
+    const [x, y] = this.padPos(e);
+    ctx.lineTo(x, y); ctx.stroke();
+    if (!this.state.drawn) this.setState({ drawn: true, sessionSig: true });
+  };
+  padUp = () => { this._drawing = false; };
+
+  pill(status) {
+    const map = {
+      draft: { label: 'Draft', bg: 'var(--bg-surface-raised)', color: 'var(--text-tertiary)' },
+      sending: { label: 'Sending', bg: 'rgba(107,138,251,0.14)', color: '#8CA3FC' },
+      inprog: { label: 'In progress', bg: 'var(--accent-soft)', color: 'var(--accent)' },
+      attention: { label: 'Needs attention', bg: 'var(--warning-soft)', color: 'var(--warning)' },
+      done: { label: 'Completed', bg: 'rgba(63,182,139,0.14)', color: 'var(--success)' },
+      cancelled: { label: 'Cancelled', bg: 'rgba(217,83,79,0.13)', color: 'var(--danger)' },
+      failed: { label: 'Failed', bg: 'rgba(217,83,79,0.13)', color: 'var(--danger)' },
+      signed: { label: 'Signed', bg: 'rgba(63,182,139,0.14)', color: 'var(--success)' },
+      viewed: { label: 'Viewed', bg: 'rgba(107,138,251,0.14)', color: '#8CA3FC' },
+      tosign: { label: 'To sign', bg: 'var(--warning-soft)', color: 'var(--warning)' },
+      delivered: { label: 'Delivered', bg: 'var(--bg-surface-raised)', color: 'var(--text-secondary)' },
+      ready: { label: 'Ready', bg: 'rgba(63,182,139,0.14)', color: 'var(--success)' },
+    };
+    return map[status] || map.draft;
+  }
+
+  runRemaining() {
+    const results = this.state.remResults;
+    let i = results.findIndex(r => r.st === 'pending');
+    if (i === -1) { this.setState({ remRunning: false }); return; }
+    this._remT = setTimeout(() => {
+      const next = this.state.remResults.map((r, j) => {
+        if (j !== i) return r;
+        // "Delegation of authority schedule" fails on first attempt
+        if (r.title.startsWith('Delegation') && !r.retried) return { ...r, st: 'fail', reason: 'Field validation failed' };
+        return { ...r, st: 'ok' };
+      });
+      this.setState({ remResults: next });
+      this.runRemaining();
+    }, 750);
+  }
+
+  componentWillUnmount() { clearTimeout(this._toastT); clearTimeout(this._remT); clearTimeout(this._convT); clearTimeout(this._doneT); }
+
+  renderVals() {
+    const s = this.state;
+    const theme = this.getTheme();
+    const screen = this.getScreen();
+    const I = (n) => this.icon(n);
+    const setD = (patch) => this.setState(patch);
+
+    // conversion auto-resolve for step 1
+    const upFiles = this.getUpFiles();
+    if (screen === 'wiz1' && upFiles.includes('converting') && !this._convT) {
+      this._convT = setTimeout(() => { this._convT = null; this.setState({ upFiles: this.getUpFiles().map(x => x === 'converting' ? 'ready' : x) }); }, 2600);
+    }
+
+    const crumbs = {
+      hub: 'Home › Bulk', wiz1: 'Home › Bulk › New batch', wiz2: 'Home › Bulk › New batch', wiz3: 'Home › Bulk › New batch', wiz4: 'Home › Bulk › New batch',
+      sent: 'Home › Bulk › New batch › Sent', detail: 'Home › Bulk › BAT-2609-014', room: 'Signing room › Director pack', viewer: 'Signing room › Director pack', done: 'Signing room › Complete',
+    };
+
+    const isWiz = ['wiz1','wiz2','wiz3','wiz4'].includes(screen);
+    const stepN = isWiz ? Number(screen.slice(3)) : 0;
+
+    // ---- step 1 ----
+    const upReady = upFiles.every(x => x === 'ready');
+    const upList = this.W.map((w, i) => {
+      const st = upFiles[i];
+      const pills = {
+        ready: { pillLabel: 'Ready', pillBg: 'rgba(63,182,139,0.14)', pillColor: 'var(--success)', icon: 'check' },
+        converting: { pillLabel: 'Converting', pillBg: 'rgba(107,138,251,0.14)', pillColor: '#8CA3FC', icon: 'refresh', spin: 'animation: bkxspin 1s linear infinite;' },
+        failed: { pillLabel: 'Failed — encrypted PDF', pillBg: 'rgba(217,83,79,0.13)', pillColor: 'var(--danger)', icon: 'alert' },
+      };
+      const p = pills[st] || pills.ready;
+      return {
+        title: w.t, meta: `${w.pages} pages · ${w.size} · PDF`,
+        pillLabel: p.pillLabel, pillBg: p.pillBg, pillColor: p.pillColor, pillIconEl: I(p.icon), spin: p.spin || '',
+        canRetry: st === 'failed',
+        retry: () => setD({ upFiles: this.getUpFiles().map((x, j) => j === i ? 'ready' : x) }),
+        remove: () => this.toastMsg('Removing files is disabled in this prototype'),
+      };
+    });
+
+    // ---- step 2 ----
+    const mapStatus = s.mapStatus;
+    const mapBadge = { ready: ['Ready', 'var(--success)'], inprog: ['In progress', 'var(--warning)'], none: ['Not started', 'var(--text-tertiary)'] };
+    const mapRail = this.W.map((w, i) => ({
+      title: w.t,
+      badge: mapBadge[mapStatus[i]][0], badgeColor: mapBadge[mapStatus[i]][1],
+      bg: i === s.mapIdx ? 'var(--accent-soft)' : 'transparent',
+      border: i === s.mapIdx ? 'var(--accent)' : 'transparent',
+      go: () => setD({ mapIdx: i, applyOpen: false }),
+    }));
+    const notReady = mapStatus.filter(x => x !== 'ready').length;
+    const slot1C = 'var(--accent)', slot2C = '#D9A62E';
+    const fieldSets = {
+      ready: [
+        { x: '9%', y: '62%', w: '36%', h: '9%', label: 'Signature · S1', slot: 1 },
+        { x: '54%', y: '62%', w: '36%', h: '9%', label: 'Signature · S2', slot: 2 },
+        { x: '9%', y: '76%', w: '26%', h: '7.5%', label: 'Date · S1', slot: 1 },
+      ],
+      inprog: [{ x: '9%', y: '62%', w: '36%', h: '9%', label: 'Signature · S1', slot: 1 }],
+      none: [],
+    };
+    const mapFields = (fieldSets[mapStatus[s.mapIdx]] || []).map(f => ({
+      ...f, color: f.slot === 1 ? slot1C : slot2C,
+      bg: f.slot === 1 ? 'rgba(23,191,172,0.13)' : 'rgba(217,166,46,0.13)',
+      labelColor: f.slot === 1 ? '#0E8478' : '#8A6A1E',
+    }));
+    const curPages = this.W[s.mapIdx].pages;
+    const applyTargets = this.W.map((w, i) => {
+      if (i === s.mapIdx) return null;
+      const ok = w.pages === curPages;
+      return {
+        title: w.t, disabled: !ok, checked: !!s.applySel[i], cursor: ok ? 'pointer' : 'not-allowed',
+        color: ok ? 'var(--text-primary)' : 'var(--text-tertiary)',
+        why: ok ? '' : `— different page count (${w.pages} vs ${curPages})`,
+        toggle: () => setD({ applySel: { ...s.applySel, [i]: !s.applySel[i] } }),
+      };
+    }).filter(Boolean);
+
+    // ---- step 3 ----
+    const slot2Person = s.slot2;
+    const mkAuths = (which, current) => ['Email link','OTP','KYC (DIDIT)'].map(a => ({
+      label: a,
+      border: a === current ? 'var(--accent)' : 'var(--border-strong)',
+      bg: a === current ? 'var(--accent-soft)' : 'transparent',
+      color: a === current ? 'var(--accent)' : 'var(--text-tertiary)',
+      go: () => setD(which === 1 ? { auth1: a } : { auth2: a }),
+    }));
+    const signerCards = [
+      {
+        slotLabel: 'Signer 1', color: slot1C, border: 'var(--border-hairline)', filled: true, empty: false,
+        name: 'Thabo Nkosi', email: 'thabo.nkosi@vaseholdings.co.za', cell: '+27 82 445 1190', initials: 'TN',
+        avatarBg: 'var(--accent-soft)', avatarColor: 'var(--accent)',
+        auths: mkAuths(1, s.auth1), clear: () => this.toastMsg('Signer 1 is required in this prototype'),
+        seqShow: s.order === 'sequential', seq: 'first',
+      },
+      slot2Person ? {
+        slotLabel: 'Signer 2', color: slot2C, border: 'var(--border-hairline)', filled: true, empty: false,
+        name: slot2Person.name, email: slot2Person.email, cell: slot2Person.cell, initials: slot2Person.initials,
+        avatarBg: 'var(--seal-gold-soft, rgba(217,166,46,0.14))', avatarColor: '#D9A62E',
+        auths: mkAuths(2, s.auth2), clear: () => setD({ slot2: null }),
+        seqShow: s.order === 'sequential', seq: 'second',
+      } : {
+        slotLabel: 'Signer 2', color: slot2C, border: 'var(--border-strong)', filled: false, empty: true,
+        suggestions: [
+          { name: 'Lerato Dube', email: 'lerato.dube@vaseholdings.co.za', initials: 'LD', pick: () => setD({ slot2: { name: 'Lerato Dube', email: 'lerato.dube@vaseholdings.co.za', cell: '+27 71 220 8834', initials: 'LD' } }) },
+          { name: 'Sipho Khumalo', email: 'sipho.k@vaseholdings.co.za', initials: 'SK', pick: () => setD({ slot2: { name: 'Sipho Khumalo', email: 'sipho.k@vaseholdings.co.za', cell: '+27 83 902 5567', initials: 'SK' } }) },
+        ],
+      },
+    ];
+    const orderOpts = ['parallel','sequential'].map(o => ({
+      label: o === 'parallel' ? 'Parallel' : 'Sequential',
+      bg: s.order === o ? 'var(--accent)' : 'transparent',
+      color: s.order === o ? 'var(--text-on-accent)' : 'var(--text-tertiary)',
+      go: () => setD({ order: o }),
+    }));
+
+    // ---- step 4 ----
+    const hasBlockers = !s.blockerFixed;
+    const matrix = this.W.map((w, i) => {
+      const bad = i === 5 && hasBlockers;
+      const okPill = { bg: 'rgba(63,182,139,0.14)', color: 'var(--success)' };
+      const warnPill = { bg: 'var(--warning-soft)', color: 'var(--warning)' };
+      return {
+        title: w.t,
+        c1: i === 0 ? '3 fields ✓' : '2 fields ✓', c1Bg: okPill.bg, c1Color: okPill.color,
+        c2: bad ? 'No fields ⚠' : (i === 0 ? '2 fields ✓' : '1 field ✓'),
+        c2Bg: bad ? warnPill.bg : okPill.bg, c2Color: bad ? warnPill.color : okPill.color,
+      };
+    });
+
+    // wizard footer
+    let wizNextLabel = 'Continue', wizNextDisabled = false, wizHint = '';
+    if (screen === 'wiz1') { wizNextDisabled = !upReady; wizHint = upReady ? 'All 6 documents ready' : 'Waiting for every document to be Ready'; }
+    if (screen === 'wiz2') { wizNextDisabled = notReady > 0; wizHint = notReady > 0 ? `${notReady} document${notReady === 1 ? '' : 's'} still need${notReady === 1 ? 's' : ''} fields` : 'All 6 documents mapped'; }
+    if (screen === 'wiz3') { wizNextDisabled = !slot2Person; wizHint = slot2Person ? '' : 'Fill Signer 2 to continue (or remove the slot in Step 2)'; }
+    if (screen === 'wiz4') { wizNextLabel = 'Send batch'; wizNextDisabled = hasBlockers; wizHint = hasBlockers ? 'Resolve 1 blocker to enable Send' : 'Zero blockers — ready to send'; }
+
+    // ---- hub data ----
+    const batchesData = [
+      { name: 'Onboarding – T. Nkosi', id: 'BAT-2609-014', status: 'inprog', docs: 12, signers: 'Thabo N. + Lerato D.', signed: 14, total: 24, deadline: 'Due 12 Sep 2026', open: () => this.go('detail'), primary: 'Open', canRemind: true },
+      { name: 'Q3 board resolutions', id: 'BAT-2609-011', status: 'attention', docs: 5, signers: '4 signers', signed: 9, total: 20, deadline: 'Due 09 Sep 2026', note: '1 delivery failed — Sipho Khumalo’s mailbox rejected the invitation.', open: () => this.go('detail'), primary: 'Open', canRemind: true },
+      { name: 'Supplier affidavits – September', id: 'BAT-2609-008', status: 'done', docs: 8, signers: 'Palesa V.', signed: 8, total: 8, deadline: 'Completed 03 Sep 2026', open: () => this.go('detail'), primary: 'Open' },
+      { name: 'Batch – 06 Sep 2026 – 6 documents', id: 'BAT-2609-017', status: 'draft', docs: 6, signers: 'No signers yet', signed: 0, total: 0, deadline: 'No deadline set', open: () => this.go('wiz1'), primary: 'Resume draft' },
+    ];
+    const batches = batchesData.map(b => {
+      const p = this.pill(b.status);
+      const pct = b.total ? Math.round(100 * b.signed / b.total) : 0;
+      return {
+        name: b.name, id: b.id, pillLabel: p.label, pillBg: p.bg, pillColor: p.color,
+        docsLabel: `${b.docs} documents`, signersLabel: b.signers, deadline: b.deadline,
+        hasNote: !!b.note, note: b.note || '',
+        hasProgress: b.total > 0, progressLabel: `${b.signed} of ${b.total} signatures`, pct, pctW: pct + '%',
+        barColor: b.status === 'done' ? 'var(--success)' : 'var(--accent)',
+        open: b.open, primaryAction: b.primary, canRemind: !!b.canRemind,
+        remind: () => this.toastMsg('Reminder queued for all pending signers'),
+      };
+    });
+    const roomStatus = this.getRoomStatus();
+    const queueLeft = roomStatus.filter(x => x !== 'signed').length;
+
+    const hubTabs = [
+      { key: 'batches', label: 'Batches', icon: 'layers' },
+      { key: 'queue', label: 'Sign queue', icon: 'inbox', badge: String(queueLeft + 2), showBadge: true },
+    ].map(t => ({
+      label: t.label, iconEl: I(t.icon), badge: t.badge || '', showBadge: !!t.showBadge && s.hubTab !== t.key,
+      sel: s.hubTab === t.key,
+      color: s.hubTab === t.key ? 'var(--text-primary)' : 'var(--text-tertiary)',
+      bg: s.hubTab === t.key ? 'var(--bg-surface-raised)' : 'transparent',
+      go: () => setD({ hubTab: t.key }),
+    }));
+
+    const kpis = [
+      { label: 'Active batches', value: '2', icon: 'layers', color: 'var(--accent)' },
+      { label: 'Documents in flight', value: '17', icon: 'send', color: '#8CA3FC' },
+      { label: 'Awaiting signature', value: '11', icon: 'clock', color: 'var(--warning)' },
+      { label: 'Completed this month', value: '3', icon: 'check2', color: 'var(--success)' },
+    ].map(k => ({ ...k, iconEl: I(k.icon) }));
+
+    const filters = ['All','In progress','Needs attention','Completed','Draft'].map((f, i) => ({
+      label: f,
+      border: i === 0 ? 'var(--accent)' : 'var(--border-strong)',
+      bg: i === 0 ? 'var(--accent-soft)' : 'transparent',
+      color: i === 0 ? 'var(--accent)' : 'var(--text-tertiary)',
+      go: () => this.toastMsg('Filters are visual-only in this prototype'),
+    }));
+
+    const queueGroups = [{
+      name: 'Director pack – Vase Holdings', from: 'Lerato Dube · Stars in a Vase Holdings',
+      deadline: 'Due 10 Sep 2026', progress: `${7 - queueLeft} of 7 signed`,
+      openBatch: () => this.go('room'),
+      docs: this.R.map((r, i) => {
+        const st = roomStatus[i];
+        const p = this.pill(st);
+        return {
+          title: r.t, pillLabel: p.label, pillBg: p.bg, pillColor: p.color,
+          iconEl: I(st === 'signed' ? 'check' : 'file'),
+          iconColor: st === 'signed' ? 'var(--success)' : 'var(--text-tertiary)',
+        };
+      }),
+    }];
+    const queueSingles = [
+      { title: 'Lease renewal – Unit 12, Midrand', from: 'Naledi Properties', received: 'Received 05 Sep 2026' },
+      { title: 'Mutual NDA – Kagiso Media', from: 'Kagiso Media Legal', received: 'Received 03 Sep 2026' },
+    ];
+
+    // ---- detail ----
+    const detailTabs = [['overview','Overview'],['docs','Documents'],['signers','Signers'],['activity','Activity'],['evidence','Evidence']].map(([k, label]) => ({
+      label, sel: s.detailTab === k,
+      color: s.detailTab === k ? 'var(--text-primary)' : 'var(--text-tertiary)',
+      border: s.detailTab === k ? 'var(--accent)' : 'transparent',
+      go: () => setD({ detailTab: k }),
+    }));
+    const dKpis = [
+      { label: 'Delivered', value: '12', sub: 'of 12 documents', color: 'var(--text-primary)' },
+      { label: 'Viewed', value: '9', sub: 'by Thabo N.', color: 'var(--text-primary)' },
+      { label: 'Signed', value: '7', sub: '14 of 24 fields', color: 'var(--accent)' },
+      { label: 'Declined', value: '0', sub: '—', color: 'var(--text-primary)' },
+      { label: 'Failed', value: s.attentionFixed ? '0' : '1', sub: s.attentionFixed ? 'resolved' : 'delivery to Lerato D.', color: s.attentionFixed ? 'var(--text-primary)' : 'var(--danger)' },
+    ];
+    const funnel = [
+      { label: 'Sent', value: '24', w: '100%', color: 'var(--bg-surface-raised)' },
+      { label: 'Delivered', value: s.attentionFixed ? '24' : '12', w: s.attentionFixed ? '100%' : '50%', color: '#5B6E96' },
+      { label: 'Viewed', value: '9', w: '37%', color: '#8CA3FC' },
+      { label: 'Signed', value: '14', w: '58%', color: 'var(--accent)' },
+    ];
+    const docStates = ['signed','signed','signed','signed','signed','signed','signed','viewed','viewed','delivered','delivered','delivered'];
+    const dDocRows = ['Employment contract','Confidentiality & IP undertaking','POPIA consent notice','Acceptable use policy','Medical aid nomination','B-BBEE declaration affidavit','Pension fund election','Payroll banking mandate','Leave policy acknowledgement','Company vehicle agreement','Remote work addendum','Code of conduct'].map((t, i) => {
+      const s1 = this.pill(docStates[i]);
+      const s2 = this.pill(s.attentionFixed ? 'delivered' : 'failed');
+      return {
+        title: t, pages: `${2 + (i % 7)} pages`,
+        s1: s1.label, s1Bg: s1.bg, s1Color: s1.color,
+        s2: s.attentionFixed ? 'Delivered' : 'Not delivered', s2Bg: s2.bg, s2Color: s2.color,
+        last: i < 7 ? `06 Sep, ${(8 + i)}:${(11 + i * 3) % 60 < 10 ? '0' : ''}${(11 + i * 3) % 60} SAST` : '05 Sep, 16:40 SAST',
+      };
+    });
+    const dSignerCards = [
+      {
+        name: 'Thabo Nkosi', email: 'thabo.nkosi@vaseholdings.co.za', initials: 'TN',
+        avatarBg: 'var(--accent-soft)', avatarColor: 'var(--accent)', border: 'var(--border-hairline)',
+        pillLabel: 'In progress', pillBg: 'var(--accent-soft)', pillColor: 'var(--accent)',
+        rows: [
+          { k: 'Delivery', v: 'Delivered · 04 Sep, 09:14 SAST' }, { k: 'Last opened', v: '06 Sep, 08:40 SAST' },
+          { k: 'Signed', v: '7 of 12 documents' }, { k: 'Reminders', v: '1 sent · 05 Sep' }, { k: 'Authentication', v: 'OTP to +27 82 ••• 1190' },
+        ],
+        action: () => this.toastMsg('Reminder sent to Thabo Nkosi'), actionLabel: 'Remind',
+      },
+      s.attentionFixed ? {
+        name: 'Lerato Dube', email: 'lerato.dube@vaseholdings.co.za', initials: 'LD',
+        avatarBg: 'var(--seal-gold-soft, rgba(217,166,46,0.14))', avatarColor: '#D9A62E', border: 'var(--border-hairline)',
+        pillLabel: 'Delivered', pillBg: 'var(--bg-surface-raised)', pillColor: 'var(--text-secondary)',
+        rows: [
+          { k: 'Delivery', v: 'Redelivered · 06 Sep, 21:44 SAST' }, { k: 'Last opened', v: 'Not yet opened' },
+          { k: 'Signed', v: '0 of 12 documents' }, { k: 'Reminders', v: 'None' }, { k: 'Authentication', v: 'Email link' },
+        ],
+        action: () => this.toastMsg('Reminder sent to Lerato Dube'), actionLabel: 'Remind',
+      } : {
+        name: 'Lerato Dube', email: 'lerato.dube@vaseholdngs.co.za', initials: 'LD',
+        avatarBg: 'rgba(217,83,79,0.13)', avatarColor: 'var(--danger)', border: 'var(--danger)',
+        pillLabel: 'Delivery failed', pillBg: 'rgba(217,83,79,0.13)', pillColor: 'var(--danger)',
+        rows: [
+          { k: 'Delivery', v: 'Failed · mailbox rejected · 04 Sep, 09:14 SAST' }, { k: 'Last opened', v: '—' },
+          { k: 'Signed', v: '0 of 12 documents' }, { k: 'Reminders', v: 'Blocked until delivery fixed' }, { k: 'Authentication', v: 'Email link' },
+        ],
+        action: () => setD({ attentionFixed: true }) || this.toastMsg('Email corrected — resending 12 documents'), actionLabel: 'Edit email & resend',
+      },
+    ];
+    const activity = [
+      { icon: 'check', tone: 'ok', actor: 'Thabo Nkosi', what: 'signed “B-BBEE declaration affidavit” (2 fields)', when: '06 Sep 2026, 08:52:14 SAST', device: '41.13.22.108 · Chrome on Android' },
+      { icon: 'eye', tone: 'info', actor: 'Thabo Nkosi', what: 'opened “Pension fund election”', when: '06 Sep 2026, 08:40:03 SAST', device: '41.13.22.108 · Chrome on Android' },
+      { icon: 'bell', tone: 'muted', actor: 'Nomsa Dlamini', what: 'sent a reminder to Thabo Nkosi (11 outstanding)', when: '05 Sep 2026, 10:15:47 SAST', device: '196.25.60.14 · Edge on Windows' },
+      { icon: 'alert', tone: 'bad', actor: 'System', what: 'delivery to lerato.dube@vaseholdngs.co.za failed — mailbox rejected (550)', when: '04 Sep 2026, 09:14:31 SAST', device: 'mail.vasesign.com' },
+      { icon: 'check', tone: 'ok', actor: 'Thabo Nkosi', what: 'signed “Employment contract – T Nkosi” (3 fields)', when: '04 Sep 2026, 11:02:56 SAST', device: '41.13.22.108 · Chrome on Android' },
+      { icon: 'shield', tone: 'muted', actor: 'Thabo Nkosi', what: 'verified identity by OTP to +27 82 ••• 1190', when: '04 Sep 2026, 10:58:12 SAST', device: '41.13.22.108 · Chrome on Android' },
+      { icon: 'send', tone: 'info', actor: 'System', what: 'delivered 12 documents to Thabo Nkosi', when: '04 Sep 2026, 09:14:02 SAST', device: 'mail.vasesign.com' },
+      { icon: 'layers', tone: 'muted', actor: 'Nomsa Dlamini', what: 'created batch BAT-2609-014 and sent 12 documents to 2 signers', when: '04 Sep 2026, 09:12:44 SAST', device: '196.25.60.14 · Edge on Windows' },
+    ].map(a => {
+      const tones = {
+        ok: ['rgba(63,182,139,0.14)', 'var(--success)'], info: ['rgba(107,138,251,0.14)', '#8CA3FC'],
+        bad: ['rgba(217,83,79,0.13)', 'var(--danger)'], muted: ['var(--bg-surface-raised)', 'var(--text-tertiary)'],
+      };
+      const [iconBg, iconColor] = tones[a.tone];
+      return { ...a, iconEl: I(a.icon), iconBg, iconColor };
+    });
+    const evidenceDocs = [
+      { title: 'Employment contract – T Nkosi', state: 'Sealed · PAdES-LTA', icon: 'check', color: 'var(--success)' },
+      { title: 'Confidentiality & IP undertaking', state: 'Sealed · PAdES-LTA', icon: 'check', color: 'var(--success)' },
+      { title: 'POPIA consent & processing notice', state: 'Sealed · PAdES-LTA', icon: 'check', color: 'var(--success)' },
+      { title: 'B-BBEE declaration affidavit', state: 'Sealed · PAdES-LTA', icon: 'check', color: 'var(--success)' },
+      { title: 'Pension fund election', state: 'Pending signatures', icon: 'clock', color: 'var(--text-tertiary)' },
+      { title: '7 more…', state: 'Pending signatures', icon: 'clock', color: 'var(--text-tertiary)' },
+    ].map(e => ({ ...e, iconEl: I(e.icon) }));
+
+    // ---- room ----
+    const hasSig = this.hasSessionSig();
+    const roomDocs = this.R.map((r, i) => {
+      const st = roomStatus[i];
+      const p = this.pill(st);
+      const toSign = st !== 'signed';
+      return {
+        title: r.t, meta: `${r.pages} pages · Your fields: ${st === 'signed' ? 'complete' : (i % 2 ? '1 signature' : '1 signature, 1 date')}`,
+        pillLabel: p.label, pillBg: p.bg, pillColor: p.color,
+        iconEl: I(st === 'signed' ? 'check' : st === 'viewed' ? 'eye' : 'pen'),
+        iconBg: st === 'signed' ? 'rgba(63,182,139,0.14)' : st === 'viewed' ? 'rgba(107,138,251,0.14)' : 'var(--warning-soft)',
+        iconColor: st === 'signed' ? 'var(--success)' : st === 'viewed' ? '#8CA3FC' : 'var(--warning)',
+        border: 'var(--border-hairline)',
+        btnLabel: toSign ? 'Review & sign' : 'View signed',
+        btnBorder: toSign ? 'var(--accent)' : 'var(--border-strong)',
+        btnBg: toSign ? 'var(--accent-soft)' : 'transparent',
+        btnColor: toSign ? 'var(--accent)' : 'var(--text-secondary)',
+        open: () => this.go('viewer', { viewerIdx: i, ack: false }),
+      };
+    });
+    const firstUnsigned = roomStatus.findIndex(x => x !== 'signed');
+    const signRemReady = hasSig && s.reuse && s.sessionSig;
+    const remIdxs = roomStatus.map((x, i) => x !== 'signed' ? i : -1).filter(i => i >= 0);
+
+    // ---- viewer ----
+    const vIdx = s.viewerIdx ?? firstUnsigned;
+    const vDoc = this.R[vIdx] || this.R[3];
+    const vSigned = roomStatus[vIdx] === 'signed';
+    const viewerPages = [
+      { num: '1', fields: [] },
+      { num: '2', fields: [
+        { x: '8%', y: '58%', w: '40%', label: hasSig ? '✓ Signature' : 'Sign here', border: 'var(--accent)', bg: hasSig ? 'rgba(23,191,172,0.22)' : 'rgba(23,191,172,0.10)', color: theme === 'dark' ? 'var(--accent)' : '#0E8478', glow: '0 0 0 4px rgba(23,191,172,0.15)' },
+        { x: '56%', y: '58%', w: '30%', label: 'Date signed', border: '#B9B2A0', bg: 'rgba(185,178,160,0.12)', color: '#8A8268', glow: 'none' },
+      ] },
+    ];
+    const signDisabled = vSigned || !hasSig || !s.ack;
+    let signHint = '';
+    if (vSigned) signHint = 'Already signed — nothing more to do here.';
+    else if (!hasSig && !s.ack) signHint = 'Capture a signature and tick the acknowledgement to enable signing.';
+    else if (!hasSig) signHint = 'Capture a signature to enable signing.';
+    else if (!s.ack) signHint = 'Tick the acknowledgement to enable signing.';
+
+    const sigPadEl = React.createElement('canvas', {
+      ref: this.padRef, onPointerDown: this.padDown, onPointerMove: this.padMove, onPointerUp: this.padUp,
+      'aria-label': 'Signature pad',
+      style: { width: '100%', height: '110px', borderRadius: '9px', border: '1px dashed var(--border-strong)', background: theme === 'dark' ? 'var(--bg-surface-raised)' : '#FFFFFF', touchAction: 'none', display: 'block', cursor: 'crosshair' },
+    });
+
+    const sigTabs = [['draw','Draw'],['type','Type'],['upload','Upload'],['saved','Saved']].map(([k, label]) => ({
+      label, sel: s.sigTab === k,
+      bg: s.sigTab === k ? 'var(--bg-surface)' : 'transparent',
+      color: s.sigTab === k ? 'var(--text-primary)' : 'var(--text-tertiary)',
+      go: () => setD({ sigTab: k }),
+    }));
+
+    // ---- sign remaining ----
+    const remList = remIdxs.filter(i => i !== vIdx || roomStatus[i] !== 'signed').map(i => ({ title: this.R[i].t }));
+    const remCount = remList.length;
+    const remResults = (s.remResults || []).map((r, j) => ({
+      title: r.title,
+      iconEl: I(r.st === 'ok' ? 'check' : r.st === 'fail' ? 'alert' : 'refresh'),
+      spin: r.st === 'pending' ? 'animation: bkxspin 1s linear infinite;' : '',
+      color: r.st === 'ok' ? 'var(--success)' : r.st === 'fail' ? 'var(--danger)' : 'var(--text-tertiary)',
+      state: r.st === 'ok' ? 'Signed' : r.st === 'fail' ? r.reason : 'Signing…',
+      canRetry: r.st === 'fail',
+      retry: () => {
+        const next = this.state.remResults.map((x, k) => k === j ? { ...x, st: 'pending', retried: true } : x);
+        this.setState({ remResults: next });
+        this.runRemaining();
+      },
+    }));
+    const remAllOk = s.remResults && s.remResults.every(r => r.st === 'ok');
+    const remAnyPending = s.remResults && s.remResults.some(r => r.st === 'pending');
+    const remAnyFail = s.remResults && s.remResults.some(r => r.st === 'fail');
+
+    // ---- sent timeline ----
+    const sentTimeline = [
+      { label: 'Batch created · BAT-2609-018', st: 'ok' },
+      { label: s.sentSteps >= 1 ? 'All 6 documents sealed and queued' : 'Sealing documents…', st: s.sentSteps >= 1 ? 'ok' : 'run' },
+      { label: s.sentSteps >= 2 ? '6 of 6 delivered to 2 signers' : 'Delivering to 2 signers…', st: s.sentSteps >= 2 ? 'ok' : s.sentSteps >= 1 ? 'run' : 'wait' },
+    ].map(t => ({
+      label: t.label,
+      iconEl: I(t.st === 'ok' ? 'check' : t.st === 'run' ? 'refresh' : 'clock'),
+      spin: t.st === 'run' ? 'animation: bkxspin 1s linear infinite;' : '',
+      color: t.st === 'ok' ? 'var(--success)' : 'var(--text-tertiary)',
+      textColor: t.st === 'wait' ? 'var(--text-tertiary)' : 'var(--text-primary)',
+    }));
+    if (screen === 'sent' && s.sentSteps < 2 && !this._sentT) {
+      this._sentT = setTimeout(() => { this._sentT = null; this.setState({ sentSteps: this.state.sentSteps + 1 }); }, 1100);
+    }
+
+    const disabledBg = 'var(--bg-surface-raised)', disabledColor = 'var(--text-tertiary)';
+    const accentGrad = 'linear-gradient(180deg, var(--gold-300), var(--gold-500))';
+
+    return {
+      themeClass: theme === 'ivory' ? 'theme-ivory' : '',
+      themeEl: I(theme === 'dark' ? 'sun' : 'moon'),
+      toggleTheme: () => setD({ theme: theme === 'dark' ? 'ivory' : 'dark' }),
+      crumb: crumbs[screen] || 'Home › Bulk',
+      bellEl: I('bell'), plusEl: I('plus'), fileEl: I('file'), usersEl: I('users'), calEl: I('cal'),
+      alertEl: I('alert'), checkEl: I('check'), check2El: I('check2'), layersEl: I('layers'), chevREl: I('chevR'),
+      arrowLEl: I('arrowL'), uploadEl: I('upload'), gripEl: I('grip'), trashEl: I('trash'), sendEl: I('send'),
+      copyEl: I('copy'), shieldEl: I('shield'), downloadEl: I('download'), xEl: I('x'),
+      noop: (e) => { if (e && e.preventDefault) e.preventDefault(); },
+
+      isHub: screen === 'hub', isWiz, isSent: screen === 'sent', isDetail: screen === 'detail',
+      isRoom: screen === 'room', isViewer: screen === 'viewer', isDone: screen === 'done',
+      isStep1: screen === 'wiz1', isStep2: screen === 'wiz2', isStep3: screen === 'wiz3', isStep4: screen === 'wiz4',
+      isBatchesTab: s.hubTab === 'batches', isQueueTab: s.hubTab === 'queue',
+
+      goHub: () => this.go('hub'),
+      newBatch: () => this.go('wiz1', { sentSteps: 0 }),
+      goDetail: () => this.go('detail'),
+
+      hubTabs, kpis, filters, batches, queueGroups, queueSingles,
+
+      // wizard
+      steps: [['wiz1','Upload'],['wiz2','Map fields'],['wiz3','Select signers'],['wiz4','Review & send']].map(([k, label], i) => {
+        const active = screen === k, done = stepN > i + 1;
+        return {
+          num: done ? '✓' : String(i + 1), label,
+          border: active ? 'var(--accent)' : 'var(--border-hairline)',
+          bg: active ? 'var(--accent-soft)' : 'var(--bg-surface)',
+          color: active ? 'var(--accent)' : done ? 'var(--text-secondary)' : 'var(--text-tertiary)',
+          numBg: active ? 'var(--accent)' : done ? 'rgba(63,182,139,0.2)' : 'var(--bg-surface-raised)',
+          numColor: active ? 'var(--text-on-accent)' : done ? 'var(--success)' : 'var(--text-tertiary)',
+          cursor: done || active ? 'pointer' : 'default',
+          go: () => { if (done) this.go(k); },
+        };
+      }),
+      draftSavedLabel: 'Draft saved · 21:41 SAST',
+      upFiles: upList, hasDupe: true,
+      batchName: s.batchName,
+      setBatchName: (e) => setD({ batchName: e.target.value }),
+
+      mapRail, mapFields,
+      mapDocTitle: this.W[s.mapIdx].t, mapDocPages: `${this.W[s.mapIdx].pages} pages`,
+      nextUnmapped: () => { const i = mapStatus.findIndex(x => x !== 'ready'); if (i >= 0) setD({ mapIdx: i }); },
+      applyToggle: () => setD({ applyOpen: !s.applyOpen }),
+      applyBtnBg: s.applyOpen ? 'var(--bg-surface-raised)' : 'transparent',
+      applyOpen: s.applyOpen, applyTargets,
+      applyDo: () => {
+        const next = [...mapStatus];
+        Object.keys(s.applySel).forEach(k => { if (s.applySel[k]) next[Number(k)] = 'ready'; });
+        setD({ mapStatus: next, applyOpen: false, applySel: {} });
+        this.toastMsg('Layout copied');
+      },
+      autoDetect: () => {
+        if (s.autoDetecting) return;
+        setD({ autoDetecting: true });
+        setTimeout(() => this.setState({ mapStatus: mapStatus.map(() => 'ready'), autoDetecting: false }), 1300);
+      },
+      autoDetectLabel: s.autoDetecting ? 'Detecting…' : 'Auto-detect signature lines (beta)',
+      slots: [
+        { label: 'Signer 1', color: slot1C }, { label: 'Signer 2', color: slot2C },
+      ].map((sl, i) => ({
+        ...sl, active: s.activeSlot === i,
+        border: s.activeSlot === i ? 'var(--accent)' : 'var(--border-hairline)',
+        bg: s.activeSlot === i ? 'var(--accent-soft)' : 'transparent',
+        go: () => setD({ activeSlot: i }),
+      })),
+      palette: [['pen','Signature'],['type','Initials'],['cal','Date signed'],['users','Full name'],['type','Text'],['square','Checkbox'],['hash','ID number'],['brief','Company']].map(([ic, label]) => ({
+        label, iconEl: I(ic),
+        add: () => this.toastMsg(`${label} field added for Signer ${s.activeSlot + 1} — drag to place`),
+      })),
+
+      signerCards, orderOpts,
+      orderHint: s.order === 'parallel' ? 'Everyone is notified at once.' : 'Signer 2 is only notified once Signer 1 has finished every document.',
+      resolvedShow: !!slot2Person,
+      resolvedPreview: slot2Person ? `Thabo Nkosi will sign 6 documents · 8 fields — ${slot2Person.name} will sign 6 documents · 6 fields` : '',
+
+      summary: [
+        { k: 'Batch', v: s.batchName }, { k: 'Batch ID', v: 'BAT-2609-018 (assigned on send)' },
+        { k: 'Documents', v: '6 (26 pages)' }, { k: 'Signers', v: slot2Person ? `Thabo Nkosi, ${slot2Person.name}` : 'Thabo Nkosi' },
+        { k: 'Order', v: s.order === 'parallel' ? 'Parallel' : 'Sequential' }, { k: 'Deadline', v: '12 Sep 2026' },
+        { k: 'Reminders', v: 'Every 2 days until signed' }, { k: 'Sender', v: 'Nomsa Dlamini · Vase Digital Trust PTY Ltd' },
+        { k: 'Certificate', v: 'PAdES-LTA per document + batch certificate' },
+      ],
+      hasBlockers, matrix,
+      fixBlocker: () => { setD({ blockerFixed: true }); this.toastMsg('Signature field added for Signer 2 on “B-BBEE declaration affidavit”'); },
+
+      wizBack: () => { if (screen === 'wiz1') this.go('hub'); else this.go('wiz' + (stepN - 1)); },
+      wizNext: () => {
+        if (wizNextDisabled) return;
+        if (screen === 'wiz4') setD({ dialog: 'send' });
+        else this.go('wiz' + (stepN + 1));
+      },
+      wizNextDisabled, wizNextLabel,
+      wizNextBg: wizNextDisabled ? disabledBg : accentGrad,
+      wizNextColor: wizNextDisabled ? disabledColor : 'var(--text-on-accent)',
+      wizNextCursor: wizNextDisabled ? 'not-allowed' : 'pointer',
+      wizHint, wizHintColor: wizNextDisabled ? 'var(--warning)' : 'var(--text-tertiary)',
+
+      sentTimeline,
+      sendBatch: () => { this.go('sent', { sentSteps: 0 }); },
+
+      // detail
+      detailTabs,
+      dOverview: s.detailTab === 'overview', dDocs: s.detailTab === 'docs', dSigners: s.detailTab === 'signers',
+      dActivity: s.detailTab === 'activity', dEvidence: s.detailTab === 'evidence',
+      dKpis, funnel, dDocRows, dSignerCards, activity, evidenceDocs,
+      showAttention: !s.attentionFixed && (this.props.showNeedsAttention ?? true),
+      fixDelivery: () => { setD({ attentionFixed: true }); this.toastMsg('Email corrected — resending 12 documents to Lerato Dube'); },
+      copyId: () => this.toastMsg('Batch ID copied'),
+      remindAll: () => this.toastMsg('Reminder queued for 1 pending signer'),
+
+      // room
+      roomDocs,
+      roomLeftLabel: queueLeft === 0 ? 'Nothing left to sign' : queueLeft === 1 ? 'You have 1 document left' : `You have ${queueLeft} of 7 left`,
+      roomPctW: Math.round(100 * (7 - queueLeft) / 7) + '%',
+      roomContinueLabel: queueLeft === 7 ? 'Start signing' : 'Continue where you left off',
+      roomContinue: () => { if (firstUnsigned >= 0) this.go('viewer', { viewerIdx: firstUnsigned, ack: false }); },
+      signRemainingOpen: () => { if (signRemReady) setD({ dialog: 'remAck', remAck: false }); },
+      signRemDisabled: !signRemReady,
+      signRemLabel: queueLeft === 1 ? 'Sign 1 remaining' : `Sign ${queueLeft} remaining`,
+      signRemBorder: signRemReady ? 'var(--accent)' : 'var(--border-hairline)',
+      signRemBg: signRemReady ? 'var(--accent-soft)' : disabledBg,
+      signRemColor: signRemReady ? 'var(--accent)' : disabledColor,
+      signRemCursor: signRemReady ? 'pointer' : 'not-allowed',
+      signRemHintShow: !signRemReady && queueLeft > 0,
+
+      // viewer
+      backToRoom: () => this.go('room', { ack: false }),
+      viewerTitle: vDoc.t, viewerMeta: `${vDoc.pages} pages · 2 fields assigned to you`,
+      viewerFieldsLabel: '2 fields',
+      fieldCountLabel: hasSig ? '1 of 2 fields complete' : '0 of 2 fields complete',
+      nextField: () => this.toastMsg('Jumped to the next field'),
+      viewerPages,
+      sigTabs,
+      sigIsDraw: s.sigTab === 'draw', sigIsType: s.sigTab === 'type', sigIsUpload: s.sigTab === 'upload', sigIsSaved: s.sigTab === 'saved',
+      sigPadEl,
+      clearPad: () => { if (this._pad) { const c = this._pad.getContext('2d'); c.clearRect(0, 0, this._pad.width, this._pad.height); } setD({ drawn: false }); },
+      typedSig: s.typed, setTypedSig: (e) => setD({ typed: e.target.value, sessionSig: true }),
+      typedPreview: s.typed.trim() || '—',
+      fakeUpload: () => setD({ uploaded: true, sessionSig: true }),
+      uploadSigLabel: s.uploaded ? '✓ signature-thabo.png uploaded — click to replace' : 'Choose an image of your signature (PNG/JPEG)',
+      applySaved: () => setD({ savedApplied: true, sessionSig: true }),
+      savedBtnBg: s.savedApplied ? 'var(--accent)' : 'var(--accent-soft)',
+      savedBtnColor: s.savedApplied ? 'var(--text-on-accent)' : 'var(--accent)',
+      savedBtnLabel: s.savedApplied ? 'Applied ✓' : 'Apply for this session',
+      reuse: s.reuse, toggleReuse: (e) => setD({ reuse: e.target.checked }),
+      ack: s.ack, toggleAck: (e) => setD({ ack: e.target.checked }),
+      signOpen: () => { if (!signDisabled) setD({ dialog: 'sign' }); },
+      signDisabled,
+      signBg: signDisabled ? disabledBg : accentGrad,
+      signColor: signDisabled ? disabledColor : 'var(--text-on-accent)',
+      signCursor: signDisabled ? 'not-allowed' : 'pointer',
+      signHintShow: !!signHint, signHint,
+      declineOpenFn: () => setD({ dialog: 'decline' }),
+
+      // dialogs
+      anyDialog: !!s.dialog,
+      dlgSend: s.dialog === 'send', dlgSign: s.dialog === 'sign', dlgDecline: s.dialog === 'decline',
+      dlgRemAck: s.dialog === 'remAck', dlgRemConfirm: s.dialog === 'remConfirm', dlgRemRun: s.dialog === 'remRun',
+      dlgClose: () => setD({ dialog: null, remAck: false }),
+      signConfirm: () => {
+        const next = [...roomStatus]; next[vIdx] = 'signed';
+        const left = next.filter(x => x !== 'signed').length;
+        const keepSig = s.reuse;
+        this.setState({ roomStatus: next, dialog: null, ack: false });
+        if (!keepSig) this.clearSigState();
+        if (left === 0) { this._doneT = setTimeout(() => this.go('done'), 700); this.toastMsg('Signed — confirming with server…'); }
+        else { this.go('room'); this.toastMsg(`Signed “${vDoc.t}” · ${left} left`); }
+      },
+      remCount, remList,
+      remTitlesInline: remList.map(r => r.title).join(' · '),
+      remAck: s.remAck, toggleRemAck: (e) => setD({ remAck: e.target.checked }),
+      remAckDisabled: !s.remAck,
+      remNextBg: s.remAck ? accentGrad : disabledBg,
+      remNextColor: s.remAck ? 'var(--text-on-accent)' : disabledColor,
+      remNextCursor: s.remAck ? 'pointer' : 'not-allowed',
+      remToConfirm: () => { if (s.remAck) setD({ dialog: 'remConfirm' }); },
+      remRun: () => {
+        const results = remIdxs.map(i => ({ title: this.R[i].t, idx: i, st: 'pending' }));
+        this.setState({ dialog: 'remRun', remResults: results });
+        this.runRemaining();
+      },
+      remResults,
+      remRunTitle: remAllOk ? 'All documents signed' : remAnyFail && !remAnyPending ? 'Signing paused' : 'Signing documents…',
+      remRunSub: remAllOk ? 'Server confirmed zero remaining.' : remAnyFail && !remAnyPending ? '1 document failed — retry or finish later.' : 'Each document is sealed individually. Don’t close this window.',
+      remFinish: () => {
+        if (remAnyPending) return;
+        const next = [...roomStatus];
+        (s.remResults || []).forEach(r => { if (r.st === 'ok') next[r.idx] = 'signed'; });
+        const left = next.filter(x => x !== 'signed').length;
+        this.setState({ roomStatus: next, dialog: null, remResults: null, remAck: false });
+        if (left === 0) this.go('done'); else { this.go('room'); this.toastMsg(`${left} document${left === 1 ? '' : 's'} still to sign`); }
+      },
+      remFinishDisabled: !!remAnyPending,
+      remFinishLabel: remAllOk ? 'Continue' : remAnyFail && !remAnyPending ? 'Finish for now' : 'Signing…',
+      remFinishBg: remAnyPending ? disabledBg : accentGrad,
+      remFinishColor: remAnyPending ? disabledColor : 'var(--text-on-accent)',
+      remFinishCursor: remAnyPending ? 'not-allowed' : 'pointer',
+
+      doneDocs: this.R.map(r => ({ title: r.t })),
+      toastShow: !!s.toast, toast: s.toast || '',
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: var(--bg-canvas); }
+    a { color: var(--accent); text-decoration: none; } a:hover { color: var(--accent-hover); }
+    .ic { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+    .ic svg { width: 1em; height: 1em; display: block; }
+    .vs-scroll::-webkit-scrollbar { width: 8px; } .vs-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+    .af-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+    .af-form2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @keyframes af-spin { to { transform: rotate(360deg); } }
+    @media (max-width: 720px) { .af-grid { grid-template-columns: 1fr; } .af-form2 { grid-template-columns: 1fr; } .af-wrap { padding: 16px !important; } .af-steplabel { display: none !important; } }
+  </style>
+</helmet>
+
+<div class="{{ themeClass }}" style="min-height: 100vh; background: var(--bg-canvas); font-family: var(--font-body);">
+  <header style="height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid var(--border-hairline); background: var(--bg-surface); position: sticky; top: 0; z-index: 20;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <x-import component-from-global-scope="vasesign-logo" from="./vasesign-logo.js" surface="dark" height="30" hint-size="96px,30px"></x-import>
+      <span style="font-size: 14px; color: var(--text-tertiary); border-left: 1px solid var(--border-hairline); padding-left: 12px; margin-left: 4px;">Affidavits</span>
+    </div>
+    <button onclick="{{ toggleTheme }}" style="width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 16px;">{{ themeEl }}</span></button>
+  </header>
+
+  <div class="af-wrap" style="max-width: 900px; margin: 0 auto; padding: 24px;">
+
+    <!-- LIST -->
+    <sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px;">
+        <div>
+          <h1 style="font-family: var(--font-display); font-size: 24px; font-weight: 600; color: var(--text-primary); margin: 0;">Affidavit templates</h1>
+          <p style="font-size: 14px; color: var(--text-secondary); margin: 4px 0 0;">Ready-to-use South African affidavit templates with required fields and Commissioner of Oaths workflow.</p>
+        </div>
+        <button onclick="{{ startNew }}" style="height: 40px; padding: 0 18px; border-radius: 10px; border: none; cursor: pointer; font-size: 14px; font-weight: 600; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); display: flex; align-items: center; gap: 8px;"><span class="ic" style="font-size: 16px;">{{ plusEl }}</span>New affidavit</button>
+      </div>
+      <div class="af-grid">
+        <sc-for list="{{ templates }}" as="t" hint-placeholder-count="7">
+          <div onclick="{{ t.go }}" style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 16px; cursor: pointer;">
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;">
+              <div style="display: flex; align-items: center; gap: 8px; min-width: 0;"><span class="ic" style="font-size: 16px; color: var(--accent); flex-shrink: 0;">{{ t.iconEl }}</span><span style="font-size: 14px; font-weight: 600; color: var(--text-primary);">{{ t.name }}</span></div>
+              <sc-if value="{{ t.featured }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); flex-shrink: 0;">Featured</span></sc-if>
+            </div>
+            <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.6; margin: 10px 0 12px;">{{ t.desc }}</p>
+            <div style="display: flex; align-items: center; justify-content: space-between;"><span style="font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.06em;">{{ t.category }}</span><span style="font-size: 12px; font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: 4px;">Complete <span class="ic" style="font-size: 13px;">{{ chevEl }}</span></span></div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- WIZARD -->
+    <sc-if value="{{ isWizard }}" hint-placeholder-val="{{ false }}">
+      <div onclick="{{ backToList }}" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-tertiary); cursor: pointer; margin-bottom: 16px;"><span class="ic" style="font-size: 15px;">{{ backEl }}</span>Back to affidavits</div>
+      <h1 style="font-family: var(--font-display); font-size: 24px; font-weight: 600; color: var(--text-primary); margin: 0 0 4px;">New affidavit</h1>
+      <p style="font-size: 14px; color: var(--text-secondary); margin: 0 0 22px;">Draft your affidavit, complete KYC, and select a Commissioner of Oaths.</p>
+
+      <!-- Steps -->
+      <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 26px; flex-wrap: wrap;">
+        <sc-for list="{{ steps }}" as="st" hint-placeholder-count="5">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="width: 30px; height: 30px; border-radius: 50%; background: {{ st.bg }}; color: {{ st.color }}; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;"><sc-if value="{{ st.done }}" hint-placeholder-val="{{ false }}"><span class="ic" style="font-size: 14px;">{{ checkEl }}</span></sc-if><sc-if value="{{ st.notDone }}" hint-placeholder-val="{{ true }}">{{ st.num }}</sc-if></div>
+            <span class="af-steplabel" style="font-size: 13px; font-weight: 600; color: {{ st.labelColor }};">{{ st.label }}</span>
+            <sc-if value="{{ st.hasDivider }}" hint-placeholder-val="{{ true }}"><div style="width: 24px; height: 1px; background: var(--border-strong);"></div></sc-if>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- Step 1: Template -->
+      <sc-if value="{{ sTemplate }}" hint-placeholder-val="{{ true }}">
+        <div style="font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 14px;">Choose affidavit template</div>
+        <div class="af-grid">
+          <sc-for list="{{ pickTemplates }}" as="t" hint-placeholder-count="6">
+            <div onclick="{{ t.pick }}" style="border: 1px solid {{ t.border }}; outline: {{ t.ring }}; border-radius: var(--r-lg); background: {{ t.bg }}; padding: 16px; cursor: pointer;">
+              <div style="display: flex; align-items: center; gap: 8px;"><span class="ic" style="font-size: 16px; color: var(--accent);">{{ t.iconEl }}</span><span style="font-size: 14px; font-weight: 600; color: var(--text-primary);">{{ t.name }}</span></div>
+              <div style="font-size: 12px; color: var(--text-secondary); margin-top: 6px; line-height: 1.5;">{{ t.desc }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- Step 2: Draft — B-BBEE EME sectioned form -->
+      <sc-if value="{{ sBbbee }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">B-BBEE EME Affidavit (General) — details</div>
+        <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">Complete the sworn declaration for an Exempted Micro Enterprise. All fields are validated before the affidavit is locked for signing.</div>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+
+          <div style="border: 1px solid var(--border-hairline); border-left: 3px solid var(--accent); border-radius: var(--r-lg); background: var(--bg-surface); padding: 16px;">
+            <div style="display: flex; align-items: flex-start; gap: 10px;">
+              <div onclick="{{ toggleEligible }}" style="width: 20px; height: 20px; flex-shrink: 0; border-radius: 5px; border: 1.5px solid {{ eligBorder }}; background: {{ eligBg }}; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-on-accent); margin-top: 1px;"><sc-if value="{{ eligible }}" hint-placeholder-val="{{ false }}"><span class="ic" style="font-size: 13px;">{{ checkEl }}</span></sc-if></div>
+              <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">I confirm this enterprise qualifies as an <span style="color: var(--text-primary); font-weight: 600;">Exempted Micro Enterprise (EME)</span> with total annual revenue of R10,000,000.00 or less, and I am duly authorised to depose to this affidavit.</div>
+            </div>
+          </div>
+
+          <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+            <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); margin-bottom: 14px;">Deponent</div>
+            <div class="af-form2">
+              <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Full legal name</div><input placeholder="e.g. Martin Moralo" style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); outline: none;" /></div>
+              <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">SA ID number</div><input placeholder="13-digit ID number" style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); outline: none;" /></div>
+            </div>
+          </div>
+
+          <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+            <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); margin-bottom: 14px;">Enterprise</div>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="af-form2">
+                <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Enterprise name</div><input placeholder="Registered entity name" style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); outline: none;" /></div>
+                <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Trading name <span style="color: var(--text-tertiary); font-weight: 400;">(optional)</span></div><input placeholder="Trading as…" style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); outline: none;" /></div>
+              </div>
+              <div class="af-form2">
+                <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Registration number</div><input placeholder="YYYY/######/##" style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-mono); outline: none;" /></div>
+                <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">VAT number <span style="color: var(--text-tertiary); font-weight: 400;">(optional)</span></div><input placeholder="VAT registration" style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); outline: none;" /></div>
+              </div>
+              <div class="af-form2">
+                <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Entity type</div><select style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; outline: none;"><option>Private company (Pty) Ltd</option><option>Close corporation (CC)</option><option>Sole proprietor</option><option>Partnership</option><option>Non-profit company (NPC)</option><option>Co-operative</option></select></div>
+                <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Nature of business</div><select style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; outline: none;"><option>Agriculture</option><option>Construction</option><option>Financial services</option><option>ICT / technology</option><option>Manufacturing</option><option>Professional services</option><option>Retail &amp; wholesale</option><option>Transport &amp; logistics</option><option>Other</option></select></div>
+              </div>
+              <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Physical address <span style="color: var(--text-tertiary); font-weight: 400;">(exactly 4 lines)</span></div><textarea placeholder="Line 1: Street address&#10;Line 2: Suburb&#10;Line 3: City&#10;Line 4: Postal code" style="min-height: 96px; width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); line-height: 1.7; resize: vertical; outline: none;"></textarea></div>
+            </div>
+          </div>
+
+          <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+            <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); margin-bottom: 4px;">Black ownership</div>
+            <div style="font-size: 11px; color: var(--text-tertiary); margin-bottom: 14px;">As percentages (0–100).</div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+              <sc-for list="{{ ownershipFields }}" as="o" hint-placeholder-count="3">
+                <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">{{ o.label }}</div><div style="position: relative;"><input placeholder="0" style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 28px 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-mono); outline: none;" /><span style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--text-tertiary);">%</span></div></div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+            <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); margin-bottom: 14px;">Designated group breakdown</div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+              <sc-for list="{{ designatedFields }}" as="d" hint-placeholder-count="5">
+                <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">{{ d.label }}</div><div style="position: relative;"><input placeholder="0" style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 28px 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-mono); outline: none;" /><span style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--text-tertiary);">%</span></div></div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+            <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); margin-bottom: 14px;">Financial year</div>
+            <div class="af-form2" style="align-items: end;">
+              <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Latest financial year end</div><input type="date" style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); outline: none;" /></div>
+              <div style="display: flex; align-items: flex-start; gap: 10px; padding-bottom: 8px;">
+                <div onclick="{{ toggleRevenue }}" style="width: 20px; height: 20px; flex-shrink: 0; border-radius: 5px; border: 1.5px solid {{ revBorder }}; background: {{ revBg }}; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-on-accent); margin-top: 1px;"><sc-if value="{{ revenueOk }}" hint-placeholder-val="{{ false }}"><span class="ic" style="font-size: 13px;">{{ checkEl }}</span></sc-if></div>
+                <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.5;">I confirm total annual revenue did not exceed <span style="color: var(--text-primary); font-weight: 600;">R10,000,000.00</span>.</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 12px; border: 1px solid var(--border-hairline); background: var(--accent-soft); border-radius: var(--r-lg); padding: 14px 16px;">
+            <div style="flex: 1;"><div style="font-size: 12px; color: var(--text-secondary);">Computed B-BBEE status</div><div style="font-size: 15px; font-weight: 700; color: var(--text-primary); margin-top: 2px;">Level 1 · 135% recognition</div></div>
+            <span style="font-size: 11px; color: var(--text-tertiary); text-align: right;">Auto-derived from<br/>ownership &amp; EME status</span>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- Step 2: Draft (type-specific) -->
+      <sc-if value="{{ sDraft }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">{{ draftTitle }}</div>
+        <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">{{ draftIntro }}</div>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <sc-for list="{{ draftSections }}" as="sec" hint-placeholder-count="2">
+            <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+              <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); margin-bottom: 14px;">{{ sec.title }}</div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <sc-for list="{{ sec.fields }}" as="f" hint-placeholder-count="2">
+                  <div style="grid-column: {{ f.span }};">
+                    <div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">{{ f.label }}</div>
+                    <sc-if value="{{ f.isText }}" hint-placeholder-val="{{ true }}"><input type="{{ f.type }}" placeholder="{{ f.ph }}" style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); outline: none;" /></sc-if>
+                    <sc-if value="{{ f.isArea }}" hint-placeholder-val="{{ false }}"><textarea placeholder="{{ f.ph }}" style="min-height: 130px; width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); line-height: 1.7; resize: vertical; outline: none;"></textarea></sc-if>
+                    <sc-if value="{{ f.isSelect }}" hint-placeholder-val="{{ false }}"><select style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; outline: none;"><sc-for list="{{ f.opts }}" as="o" hint-placeholder-count="3"><option>{{ o }}</option></sc-for></select></sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- Step 3: KYC -->
+      <sc-if value="{{ sKyc }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 14px;">Identity verification (KYC)</div>
+        <div style="display: flex; align-items: center; gap: 10px; border: 1px solid var(--warning); background: var(--warning-soft); border-radius: 9px; padding: 10px 14px; margin-bottom: 16px;"><span class="ic" style="font-size: 15px; color: var(--warning);">{{ alertEl }}</span><span style="font-size: 12px; color: var(--text-secondary);">KYC verification is required before a Commissioner can sign your affidavit. This is a paid verification.</span></div>
+        <sc-if value="{{ kycVerifying }}" hint-placeholder-val="{{ false }}">
+          <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 56px; text-align: center;">
+            <div style="width: 72px; height: 72px; margin: 0 auto; border-radius: 50%; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; position: relative;"><span class="ic" style="font-size: 30px; color: var(--accent);">{{ fingerEl }}</span><div style="position: absolute; inset: -6px; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--accent); animation: af-spin 1s linear infinite;"></div></div>
+            <div style="font-size: 16px; font-weight: 600; color: var(--text-primary); margin-top: 22px;">Verifying your identity…</div>
+            <div style="font-size: 13px; color: var(--text-tertiary); margin-top: 4px;">Checking documents and biometric data</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ kycVerified }}" hint-placeholder-val="{{ false }}">
+          <div style="border: 1px solid var(--success); border-radius: var(--r-lg); background: var(--success-soft); padding: 40px; text-align: center;">
+            <div style="width: 60px; height: 60px; margin: 0 auto; border-radius: 50%; background: var(--success); color: #06281d; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 28px;">{{ checkEl }}</span></div>
+            <div style="font-size: 16px; font-weight: 600; color: var(--text-primary); margin-top: 14px;">Identity verified</div>
+            <div style="font-size: 13px; color: var(--text-secondary); margin-top: 3px;">Your KYC verification is complete and valid for 12 months.</div>
+            <div style="display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 14px; font-size: 12px; color: var(--success);"><span style="display: flex; align-items: center; gap: 5px;"><span class="ic" style="font-size: 13px;">{{ shieldEl }}</span>AES-256 encrypted</span><span style="display: flex; align-items: center; gap: 5px;"><span class="ic" style="font-size: 13px;">{{ calEl }}</span>Expires Feb 2027</span></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ kycIdle }}" hint-placeholder-val="{{ true }}">
+          <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 20px;">
+            <div style="font-size: 14px; font-weight: 600; color: var(--text-primary);">Start verification</div>
+            <div style="font-size: 13px; color: var(--text-secondary); margin-top: 3px;">Upload your ID document and complete a selfie verification.</div>
+            <div style="display: flex; align-items: center; gap: 12px; margin-top: 18px; border: 1px dashed var(--border-strong); border-radius: 10px; padding: 14px;">
+              <span class="ic" style="font-size: 22px; color: var(--text-tertiary);">{{ fingerEl }}</span>
+              <div style="flex: 1;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">ID document + selfie</div><div style="font-size: 11px; color: var(--text-tertiary);">Upload government-issued ID and take a live photo</div></div>
+              <span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);">R 45.00</span>
+            </div>
+          </div>
+        </sc-if>
+      </sc-if>
+
+      <!-- Step 4: Commissioner -->
+      <sc-if value="{{ sCommissioner }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">Select a Commissioner of Oaths</div>
+        <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">Choose a verified commissioner in your jurisdiction.</div>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <sc-for list="{{ commissioners }}" as="c" hint-placeholder-count="4">
+            <div onclick="{{ c.pick }}" style="display: flex; align-items: center; gap: 14px; border: 1px solid {{ c.border }}; outline: {{ c.ring }}; border-radius: var(--r-lg); background: {{ c.bg }}; padding: 14px; cursor: pointer;">
+              <div style="width: 46px; height: 46px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span class="ic" style="font-size: 20px;">{{ userCheckEl }}</span></div>
+              <div style="flex: 1; min-width: 0;">
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;"><span style="font-size: 14px; font-weight: 600; color: var(--text-primary);">{{ c.name }}</span><span style="display: flex; align-items: center; gap: 3px; font-size: 12px; color: var(--warning);"><span class="ic" style="font-size: 12px;">{{ starEl }}</span>{{ c.rating }}</span><span style="font-size: 10px; color: var(--text-tertiary);">({{ c.reviews }} reviews)</span></div>
+                <div style="display: flex; align-items: center; gap: 14px; margin-top: 4px; font-size: 12px; color: var(--text-tertiary);"><span style="display: flex; align-items: center; gap: 4px;"><span class="ic" style="font-size: 12px;">{{ pinEl }}</span>{{ c.jurisdiction }}</span><span style="display: flex; align-items: center; gap: 4px;"><span class="ic" style="font-size: 12px;">{{ clockEl }}</span>{{ c.nextSlot }}</span></div>
+              </div>
+              <span style="font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: {{ c.availBg }}; color: {{ c.availColor }}; flex-shrink: 0;">{{ c.availLabel }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- Step 5: Review -->
+      <sc-if value="{{ sReview }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 14px;">Review &amp; send</div>
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 20px;">
+          <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 14px;">Affidavit summary</div>
+          <div style="display: flex; flex-direction: column; gap: 11px;">
+            <sc-for list="{{ summary }}" as="r" hint-placeholder-count="5">
+              <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 13px;"><span style="color: var(--text-tertiary);">{{ r.k }}</span><span style="color: var(--text-primary); font-weight: 600; display: flex; align-items: center; gap: 5px;"><sc-if value="{{ r.hasIcon }}" hint-placeholder-val="{{ false }}"><span class="ic" style="font-size: 14px; color: var(--success);">{{ shieldEl }}</span></sc-if>{{ r.v }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; border: 1px solid var(--border-hairline); background: var(--accent-soft); border-radius: 9px; padding: 12px 14px; margin-top: 14px;"><span class="ic" style="font-size: 15px; color: var(--accent);">{{ shieldEl }}</span><span style="font-size: 12px; color: var(--text-secondary);">Once the Commissioner signs, this affidavit is locked and sealed with a tamper-evident receipt and DSS validation for public verification.</span></div>
+      </sc-if>
+
+      <!-- Nav -->
+      <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border-hairline); margin-top: 26px; padding-top: 20px;">
+        <button onclick="{{ back }}" disabled="{{ backDisabled }}" style="height: 42px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--border-strong); background: transparent; color: {{ backColor }}; font-size: 14px; font-weight: 600; cursor: {{ backCursor }}; display: flex; align-items: center; gap: 8px;"><span class="ic" style="font-size: 15px;">{{ backEl }}</span>Back</button>
+        <button onclick="{{ next }}" disabled="{{ nextDisabled }}" style="height: 42px; padding: 0 20px; border-radius: 10px; border: none; cursor: {{ nextCursor }}; font-size: 14px; font-weight: 600; background: {{ nextBg }}; color: {{ nextColor }}; display: flex; align-items: center; gap: 8px;">{{ nextLabel }} <span class="ic" style="font-size: 15px;">{{ nextIconEl }}</span></button>
+      </div>
+    </sc-if>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 900, &quot;height&quot;: 880}}">
+class Component extends DCLogic {
+  state = { theme: 'dark', view: 'list', step: 0, template: null, commissioner: null, kyc: 'idle', eligible: false, revenueOk: false };
+
+  componentDidMount() { try { const s = localStorage.getItem('vs-theme'); if (s && s !== this.state.theme) this.setState({ theme: s }); } catch (e) {} }
+  componentWillUnmount() { if (this._kycTimer) clearTimeout(this._kycTimer); }
+  toggleTheme() { this.setState(s => { const theme = s.theme === 'dark' ? 'ivory' : 'dark'; try { localStorage.setItem('vs-theme', theme); } catch (e) {} return { theme }; }); }
+
+  icon(name) {
+    const P = {
+      star: '<polygon points="12 2 15 9 22 9.3 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9.3 9 9"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',
+      moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+      plus: '<path d="M12 5v14M5 12h14"/>', check: '<path d="M20 6L9 17l-5-5"/>', chev: '<path d="M9 18l6-6-6-6"/>',
+      back: '<path d="M19 12H5M11 6l-6 6 6 6"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+      file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+      sign: '<path d="M3 17c3-1 5-9 8-9s2 6 4 6 2-2 3-2"/><path d="M3 21h18"/>',
+      shield: '<path d="M12 2l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V5z"/><path d="M9 12l2 2 4-4"/>',
+      alert: '<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
+      finger: '<path d="M12 11v3a5 5 0 0 1-5 5M7 11a5 5 0 0 1 10 0v2a8 8 0 0 1-1 4M12 11v4M17 13v1a11 11 0 0 1-1 5"/>',
+      cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/>',
+      userCheck: '<circle cx="9" cy="8" r="4"/><path d="M3 21v-2a5 5 0 0 1 5-5h3M16 11l2 2 4-4"/>',
+      pin: '<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+      clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      send: '<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+    };
+    return React.createElement('svg', { width: '1em', height: '1em', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', dangerouslySetInnerHTML: { __html: P[name] || P.file } });
+  }
+
+  tplData() {
+    return [
+      { id: 'bbbee_eme_general', name: 'B-BBEE EME Affidavit (General)', desc: 'KYC-gated deponent + Commissioner issuance, dual-signature evidence, DSS validation, and public verification.', category: 'Featured', featured: true },
+      { id: 'lost_id', name: 'Lost ID Document', desc: 'Declare the loss, theft, or destruction of your South African Identity Document.', category: 'Lost Documents' },
+      { id: 'lost_passport', name: 'Lost Passport', desc: 'Declare the loss, theft, or damage of your South African passport.', category: 'Lost Documents' },
+      { id: 'lost_drivers_license', name: "Lost Driver's License", desc: "Declare the loss, theft, or damage of your driver's license.", category: 'Lost Documents' },
+      { id: 'proof_of_residence', name: 'Proof of Residence', desc: 'Confirm your current residential address without utility bills.', category: 'Address Verification' },
+      { id: 'change_of_address', name: 'Change of Address', desc: 'Formally declare a change in your residential address.', category: 'Address Verification' },
+      { id: 'minor_travel_consent', name: 'Minor Travel Consent', desc: 'Provide parental consent for a minor child to travel.', category: 'Travel Documents' },
+      { id: 'unmarried_status', name: 'Unmarried / Single Status', desc: 'Declare that you are not currently married.', category: 'Personal Status' },
+      { id: 'name_discrepancy', name: 'Name Discrepancy', desc: 'Clarify differences in how your name appears across documents.', category: 'Personal Documentation' },
+      { id: 'vehicle_accident', name: 'Vehicle Accident Report', desc: 'Report a motor vehicle accident for insurance or legal purposes.', category: 'Vehicle Incidents' },
+      { id: 'lost_bank_card', name: 'Lost Bank Card', desc: 'Declare the loss or theft of your bank card for fraud protection.', category: 'Financial' },
+      { id: 'income_declaration', name: 'Income Declaration', desc: 'Declare your income or employment status for applications.', category: 'Financial' },
+      { id: 'general_declaration', name: 'General Declaration', desc: 'Make a general sworn statement for any purpose.', category: 'General' },
+    ];
+  }
+
+  formFor(id) {
+    const F = (label, kind, ph, opts, span) => ({ label, kind: kind || 'text', ph: ph || '', opts: opts || [], span: span || 'span 1', isText: (kind || 'text') === 'text' || kind === 'date' || kind === 'time' || kind === 'number', isArea: kind === 'area', isSelect: kind === 'select', type: kind === 'date' ? 'date' : kind === 'time' ? 'time' : kind === 'number' ? 'number' : 'text' });
+    const D = (label, extra) => Object.assign({ deponent: true }, extra);
+    const juris = ['Gauteng, South Africa', 'Western Cape, South Africa', 'KwaZulu-Natal, South Africa', 'Eastern Cape, South Africa', 'Free State, South Africa', 'Limpopo, South Africa', 'Mpumalanga, South Africa', 'North West, South Africa', 'Northern Cape, South Africa'];
+    const licenseCodes = ['Code A (Motorcycle)', 'Code A1 (Light motorcycle)', 'Code B (Light motor vehicle)', 'Code C (Heavy motor vehicle)', 'Code C1 (Heavy motor vehicle)', 'Code EB (Articulated vehicle)', 'Code EC (Heavy articulated vehicle)', 'Code EC1 (Articulated vehicle)'];
+    const banks = ['ABSA', 'First National Bank (FNB)', 'Standard Bank', 'Nedbank', 'Capitec Bank', 'African Bank', 'Discovery Bank', 'Investec', 'TymeBank', 'Other'];
+    const opt = (fields) => ({ title: 'Optional details', fields });
+
+    const maps = {
+      lost_id: { title: 'Lost ID Document', intro: 'Declare the loss, theft, or destruction of your South African ID.', sections: [
+        { title: 'Deponent', fields: [ F('Full legal name', 'text', 'e.g. Martin Moralo'), F('ID number', 'text', '13-digit ID'), F('Residential address', 'area', 'Full address', [], 'span 2'), F('Contact number', 'text', '0XX XXX XXXX') ] },
+        { title: 'Loss details', fields: [ F('Date lost / stolen / damaged', 'date'), F('Circumstances', 'select', '', ['Lost', 'Stolen', 'Damaged']), F('Last known location', 'text', 'Where it was last seen', [], 'span 2') ] },
+        opt([ F('Police case number', 'text', 'CAS number', [], 'span 2') ]) ] },
+      lost_passport: { title: 'Lost Passport', intro: 'Declare the loss, theft, or damage of your South African passport.', sections: [
+        { title: 'Deponent', fields: [ F('Full legal name', 'text', 'e.g. Martin Moralo'), F('ID number', 'text', '13-digit ID') ] },
+        { title: 'Passport', fields: [ F('Passport number', 'text', 'Passport no.'), F('Date of issue', 'date'), F('Date lost / stolen / damaged', 'date'), F('Circumstances', 'select', '', ['Stolen', 'Lost', 'Damaged']), F('Last known location', 'text', 'Where it was last seen', [], 'span 2') ] },
+        opt([ F('Police case number', 'text', 'CAS number', [], 'span 2') ]) ] },
+      lost_drivers_license: { title: "Lost Driver's License", intro: "Declare the loss, theft, or damage of your driver's license.", sections: [
+        { title: 'Deponent', fields: [ F('Full legal name', 'text', 'e.g. Martin Moralo'), F('ID number', 'text', '13-digit ID'), F('Contact number', 'text', '0XX XXX XXXX') ] },
+        { title: 'License', fields: [ F('License code', 'select', '', licenseCodes, 'span 2'), F('Date lost / stolen / damaged', 'date'), F('Circumstances', 'select', '', ['Stolen', 'Lost', 'Damaged']), F('Last known location', 'text', 'Where it was last seen', [], 'span 2') ] },
+        opt([ F("Driver's license number", 'text', 'License no.'), F('Police case number', 'text', 'CAS number') ]) ] },
+      proof_of_residence: { title: 'Proof of Residence', intro: 'Confirm your current residential address.', sections: [
+        { title: 'Deponent', fields: [ F('Full legal name', 'text', 'e.g. Martin Moralo'), F('ID number', 'text', '13-digit ID') ] },
+        { title: 'Address', fields: [ F('Street address', 'text', 'Street address', [], 'span 2'), F('Suburb / township', 'text', 'Suburb'), F('City / town', 'text', 'City'), F('Postal code', 'text', '0000'), F('Duration at address', 'select', '', ['Less than 6 months', '6-12 months', '1-2 years', '2+ years']) ] },
+        opt([ F('Landlord / property owner name', 'text', 'Name', [], 'span 2') ]) ] },
+      change_of_address: { title: 'Change of Address', intro: 'Formally declare a change in your residential address.', sections: [
+        { title: 'Deponent', fields: [ F('Full legal name', 'text', 'e.g. Martin Moralo'), F('ID number', 'text', '13-digit ID') ] },
+        { title: 'Previous address', fields: [ F('Previous street address', 'text', 'Street', [], 'span 2'), F('Previous suburb / township', 'text', 'Suburb'), F('Previous city / town', 'text', 'City'), F('Previous postal code', 'text', '0000') ] },
+        { title: 'New address', fields: [ F('New street address', 'text', 'Street', [], 'span 2'), F('New suburb / township', 'text', 'Suburb'), F('New city / town', 'text', 'City'), F('New postal code', 'text', '0000'), F('Date of move', 'date') ] },
+        opt([ F('Reason for move', 'text', 'Reason', [], 'span 2') ]) ] },
+      minor_travel_consent: { title: 'Minor Travel Consent', intro: 'Provide parental consent for a minor child to travel.', sections: [
+        { title: 'Minor', fields: [ F("Minor's full name", 'text', 'Full name'), F("Minor's ID / passport number", 'text', 'ID / passport'), F("Minor's date of birth", 'date') ] },
+        { title: 'Parent / guardian', fields: [ F('Parent / guardian 1 full name', 'text', 'Full name'), F('Parent / guardian 1 ID number', 'text', '13-digit ID') ] },
+        { title: 'Travel', fields: [ F('Destination country', 'text', 'Country'), F('Travel date from', 'date'), F('Travel date to', 'date'), F('Accompanying adult name', 'text', 'Full name'), F('Accompanying adult ID number', 'text', 'ID / passport'), F('Relationship to minor', 'text', 'e.g. Parent') ] },
+        opt([ F('Parent / guardian 2 full name', 'text', 'Full name'), F('Parent / guardian 2 ID number', 'text', '13-digit ID'), F('Flight details', 'area', 'Airline, flight numbers, times', [], 'span 2') ]) ] },
+      unmarried_status: { title: 'Unmarried / Single Status', intro: 'Declare that you are not currently married.', sections: [
+        { title: 'Deponent', fields: [ F('Full legal name', 'text', 'e.g. Martin Moralo'), F('ID number', 'text', '13-digit ID'), F('Date of birth', 'date'), F('Reason for affidavit', 'select', '', ['Marriage abroad', 'Visa application', 'Legal purposes', 'Other']) ] } ] },
+      name_discrepancy: { title: 'Name Discrepancy', intro: 'Clarify differences in how your name appears across documents.', sections: [
+        { title: 'Deponent', fields: [ F('Full legal name (as per ID)', 'text', 'Correct name'), F('ID number', 'text', '13-digit ID') ] },
+        { title: 'Discrepancy', fields: [ F('Name as it appears incorrectly', 'text', 'Incorrect name'), F('Document with incorrect name', 'text', 'e.g. Matric certificate'), F('Reason for discrepancy', 'area', 'Explain the discrepancy…', [], 'span 2') ] },
+        opt([ F('Supporting documents', 'select', '', ['Birth certificate', 'Marriage certificate', 'School records', 'Other'], 'span 2') ]) ] },
+      vehicle_accident: { title: 'Vehicle Accident Report', intro: 'Report a motor vehicle accident for insurance or legal purposes.', sections: [
+        { title: 'Deponent', fields: [ F('Full legal name', 'text', 'e.g. Martin Moralo'), F('ID number', 'text', '13-digit ID'), F('Contact number', 'text', '0XX XXX XXXX') ] },
+        { title: 'Accident', fields: [ F('Date of accident', 'date'), F('Approximate time', 'time'), F('Location of accident', 'text', 'Where it happened', [], 'span 2'), F('Your vehicle registration', 'text', 'Reg no.'), F('Your vehicle make & model', 'text', 'e.g. Toyota Corolla'), F('Injuries', 'select', '', ['No injuries', 'Minor injuries', 'Serious injuries']), F('Description of accident', 'area', 'Describe how the accident occurred…', [], 'span 2') ] },
+        opt([ F('Other vehicle registration', 'text', 'Reg no.'), F('Other driver name', 'text', 'Name'), F('Police case number', 'text', 'CAS number'), F('Insurance claim number', 'text', 'Claim no.') ]) ] },
+      lost_bank_card: { title: 'Lost Bank Card', intro: 'Declare the loss or theft of your bank card for fraud protection.', sections: [
+        { title: 'Deponent', fields: [ F('Full legal name', 'text', 'e.g. Martin Moralo'), F('ID number', 'text', '13-digit ID'), F('Contact number', 'text', '0XX XXX XXXX') ] },
+        { title: 'Card', fields: [ F('Bank name', 'select', '', banks), F('Card type', 'select', '', ['Debit Card', 'Credit Card', 'Cheque Card']), F('Last 4 digits of card', 'text', '0000'), F('Date lost / stolen', 'date'), F('Circumstances', 'select', '', ['Stolen', 'Lost']), F('Card blocked?', 'select', '', ['Yes, I have blocked the card', 'No, not yet blocked']), F('Last known location', 'text', 'Where it was last seen', [], 'span 2') ] },
+        opt([ F('Police case number', 'text', 'CAS number', [], 'span 2') ]) ] },
+      income_declaration: { title: 'Income Declaration', intro: 'Declare your income or employment status for applications.', sections: [
+        { title: 'Deponent', fields: [ F('Full legal name', 'text', 'e.g. Martin Moralo'), F('ID number', 'text', '13-digit ID'), F('Residential address', 'area', 'Full address', [], 'span 2'), F('Contact number', 'text', '0XX XXX XXXX') ] },
+        { title: 'Income', fields: [ F('Employment status', 'select', '', ['Employed full-time', 'Employed part-time', 'Self-employed', 'Unemployed', 'Pensioner', 'Student']), F('Monthly income (gross)', 'number', 'R'), F('Primary source of income', 'select', '', ['Salary/Wages', 'Business Income', 'Pension', 'Social Grant', 'Rental Income', 'Investments', 'Other']), F('Purpose of declaration', 'select', '', ['Loan Application', 'Rental Application', 'Visa Application', 'Legal Matter', 'Government Application', 'Other']) ] },
+        opt([ F('Employer name', 'text', 'Employer'), F('Occupation / job title', 'text', 'Job title') ]) ] },
+      general_declaration: { title: 'General Declaration', intro: 'Make a general sworn statement for any purpose.', sections: [
+        { title: 'Deponent', fields: [ F('Full legal name', 'text', 'e.g. Martin Moralo'), F('ID number', 'text', '13-digit ID'), F('Residential address', 'area', 'Full address', [], 'span 2'), F('Contact number', 'text', '0XX XXX XXXX') ] },
+        { title: 'Declaration', fields: [ F('Purpose of declaration', 'text', 'e.g. To confirm…', [], 'span 2'), F('Your declaration statement', 'area', 'I, the undersigned, do hereby make oath and state that…', [], 'span 2') ] } ] },
+    };
+    return maps[id] || maps.general_declaration;
+  }
+  commData() {
+    return [
+      { id: '1', name: 'Adv. Sarah Ndlovu', jurisdiction: 'Gauteng', rating: '4.9', reviews: 127, available: true, nextSlot: 'Today, 2:00 PM' },
+      { id: '2', name: 'Adv. Michael Dlamini', jurisdiction: 'Gauteng', rating: '4.8', reviews: 89, available: true, nextSlot: 'Today, 3:30 PM' },
+      { id: '3', name: 'Adv. Pieter van Zyl', jurisdiction: 'Gauteng', rating: '4.7', reviews: 64, available: false, nextSlot: 'Tomorrow, 9:00 AM' },
+      { id: '4', name: 'Adv. Fatima Patel', jurisdiction: 'Gauteng', rating: '4.9', reviews: 152, available: true, nextSlot: 'Today, 4:00 PM' },
+    ];
+  }
+
+  startVerify() { this.setState({ kyc: 'verifying' }); if (this._kycTimer) clearTimeout(this._kycTimer); this._kycTimer = setTimeout(() => this.setState({ kyc: 'verified' }), 2500); }
+  next() {
+    const s = this.state;
+    if (s.step === 0 && !s.template) return;
+    if (s.step === 2 && s.kyc !== 'verified') { this.startVerify(); return; }
+    if (s.step < 4) this.setState({ step: s.step + 1 });
+  }
+  back() { if (this.state.step > 0) this.setState({ step: this.state.step - 1 }); }
+
+  renderVals() {
+    const s = this.state;
+    const stepDefs = ['Template', 'Draft', 'KYC verification', 'Commissioner', 'Review & send'];
+    const steps = stepDefs.map((label, i) => ({
+      label, num: i + 1, done: i < s.step, notDone: i >= s.step,
+      bg: i <= s.step ? 'var(--accent)' : 'var(--bg-surface-raised)', color: i <= s.step ? 'var(--text-on-accent)' : 'var(--text-tertiary)',
+      labelColor: i === s.step ? 'var(--text-primary)' : 'var(--text-tertiary)', hasDivider: i < stepDefs.length - 1,
+    }));
+
+    const templates = this.tplData().map(t => ({ ...t, iconEl: this.icon(t.featured ? 'star' : 'sign'), go: () => this.setState({ view: 'wizard', step: 0, template: t.id }) }));
+    const pickTemplates = this.tplData().map(t => ({ name: t.name, desc: t.desc, iconEl: this.icon(t.featured ? 'star' : 'sign'), pick: () => this.setState({ template: t.id }), border: s.template === t.id ? 'var(--accent)' : 'var(--border-hairline)', ring: s.template === t.id ? '1px solid var(--accent)' : 'none', bg: s.template === t.id ? 'var(--accent-soft)' : 'var(--bg-surface)' }));
+    const commissioners = this.commData().map(c => ({ ...c, pick: () => this.setState({ commissioner: c.id }), border: s.commissioner === c.id ? 'var(--accent)' : 'var(--border-hairline)', ring: s.commissioner === c.id ? '1px solid var(--accent)' : 'none', bg: s.commissioner === c.id ? 'var(--accent-soft)' : 'var(--bg-surface)', availLabel: c.available ? 'Available' : 'Busy', availBg: c.available ? 'var(--success-soft)' : 'var(--bg-surface-raised)', availColor: c.available ? 'var(--success)' : 'var(--text-tertiary)' }));
+
+    const tplName = (this.tplData().find(t => t.id === s.template) || {}).name || 'General Affidavit';
+    const commName = (this.commData().find(c => c.id === s.commissioner) || {}).name || 'Adv. Sarah Ndlovu';
+    const summary = [
+      { k: 'Template', v: tplName }, { k: 'Deponent', v: 'Martin Moralo' }, { k: 'Jurisdiction', v: 'Gauteng, South Africa' },
+      { k: 'Commissioner', v: commName }, { k: 'KYC status', v: 'Verified', hasIcon: true },
+    ];
+
+    const isReview = s.step === 4;
+    const nextLabel = isReview ? 'Send to Commissioner' : (s.step === 2 && s.kyc !== 'verified' ? 'Start verification' : 'Next');
+    const nextIcon = isReview ? 'send' : (s.step === 2 && s.kyc !== 'verified' ? 'finger' : 'arrow');
+    const nextEnabled = !(s.step === 0 && !s.template) && !(s.step === 2 && s.kyc === 'verifying');
+
+    return {
+      themeClass: s.theme === 'ivory' ? 'theme-ivory' : '',
+      themeEl: this.icon(s.theme === 'ivory' ? 'moon' : 'sun'), toggleTheme: () => this.toggleTheme(),
+      starEl: this.icon('star'), plusEl: this.icon('plus'), chevEl: this.icon('chev'), checkEl: this.icon('check'),
+      backEl: this.icon('back'), alertEl: this.icon('alert'), fingerEl: this.icon('finger'), shieldEl: this.icon('shield'),
+      calEl: this.icon('cal'), userCheckEl: this.icon('userCheck'), pinEl: this.icon('pin'), clockEl: this.icon('clock'),
+      isList: s.view === 'list', isWizard: s.view === 'wizard',
+      templates, startNew: () => this.setState({ view: 'wizard', step: 0, template: null, commissioner: null, kyc: 'idle' }),
+      backToList: () => this.setState({ view: 'list' }),
+      steps,
+      sTemplate: s.step === 0,
+      sBbbee: s.step === 1 && s.template === 'bbbee_eme_general',
+      sDraft: s.step === 1 && s.template !== 'bbbee_eme_general',
+      sKyc: s.step === 2, sCommissioner: s.step === 3, sReview: isReview,
+      eligible: s.eligible, eligBorder: s.eligible ? 'var(--accent)' : 'var(--border-strong)', eligBg: s.eligible ? 'var(--accent)' : 'transparent', toggleEligible: () => this.setState({ eligible: !s.eligible }),
+      revenueOk: s.revenueOk, revBorder: s.revenueOk ? 'var(--accent)' : 'var(--border-strong)', revBg: s.revenueOk ? 'var(--accent)' : 'transparent', toggleRevenue: () => this.setState({ revenueOk: !s.revenueOk }),
+      ownershipFields: [ { label: 'Black owned' }, { label: 'Black female owned' }, { label: 'Black designated group' } ],
+      designatedFields: [ { label: 'Black youth' }, { label: 'Black disabled' }, { label: 'Black unemployed' }, { label: 'Black rural' }, { label: 'Military veterans' } ],
+      draftTitle: this.formFor(s.template).title, draftIntro: this.formFor(s.template).intro, draftSections: this.formFor(s.template).sections,
+      pickTemplates, commissioners, summary,
+      kycVerifying: s.kyc === 'verifying', kycVerified: s.kyc === 'verified', kycIdle: s.kyc === 'idle',
+      back: () => this.back(), backDisabled: s.step === 0, backColor: s.step === 0 ? 'var(--text-tertiary)' : 'var(--text-secondary)', backCursor: s.step === 0 ? 'not-allowed' : 'pointer',
+      next: () => this.next(), nextLabel, nextIconEl: this.icon(nextIcon), nextDisabled: !nextEnabled, nextCursor: nextEnabled ? 'pointer' : 'not-allowed',
+      nextBg: nextEnabled ? 'linear-gradient(180deg, var(--gold-300), var(--gold-500))' : 'var(--bg-surface-raised)',
+      nextColor: nextEnabled ? 'var(--text-on-accent)' : 'var(--text-tertiary)',
+    };
+  }
+}
+</script>
+</body>
+</html>

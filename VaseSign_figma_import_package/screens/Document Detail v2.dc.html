@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+<link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+<link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+<link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+<link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+<script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+<style>
+body{margin:0;font-family:'Plus Jakarta Sans',Inter,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--gold);text-decoration:none}a:hover{color:var(--gold2)}
+.t-dark{--bg:#0B1220;--bg2:#070C18;--card:#111A2E;--inset:#0B1220;--chip:#1F2C45;--line:rgba(255,255,255,0.06);--line2:rgba(255,255,255,0.12);--fg:#F5F6FA;--fg2:#C7CCD6;--mute:#9AA3B2;--dim:#5B6472;--gold:#C8A45C;--gold2:#D4B270;--ok:#3FB68B;--okbg:#0F2A22;--warn:#E0A458;--warnbg:#2A1F10;--bad:#D9534F;--badbg:#2A1212;--info:#6B8AFB;--hdr:rgba(11,18,32,0.9);--btnfg:#0B1220;--shadow:0 16px 48px rgba(0,0,0,0.45)}
+.t-light{--bg:#F6F5F0;--bg2:#ECEAE2;--card:#FFFFFF;--inset:#F8F7F2;--chip:#EFE8D6;--line:#E6E3DA;--line2:#D5D1C5;--fg:#101A3F;--fg2:#2A2F3A;--mute:#5B6472;--dim:#8A919E;--gold:#8E6F2C;--gold2:#B8923F;--ok:#1F8F67;--okbg:#E3F5EC;--warn:#A86415;--warnbg:#FBF0DD;--bad:#B9342F;--badbg:#FBE7E6;--info:#3B5BDB;--hdr:rgba(246,245,240,0.92);--btnfg:#0B1220;--shadow:0 12px 32px rgba(16,26,63,0.12)}
+</style>
+</helmet>
+<div class="{{ themeClass }}" style="min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg)">
+  <header style="position:sticky;top:0;z-index:5;background:var(--hdr);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)">
+    <div style="max-width:1280px;margin:0 auto;padding:16px 32px 0;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <a href="#" style="font-size:13px;color:var(--mute)">← Documents</a>
+        <button onClick="{{ toggleTheme }}" style="height:30px;padding:0 12px;white-space:nowrap;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--fg2);font:inherit;font-size:12px;cursor:pointer">{{ themeLabel }}</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start">
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:0;flex:1 1 480px">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+            <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;background:var(--okbg);color:var(--ok)">● Completed</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;background:var(--warnbg);color:var(--warn)">◐ Evidence pending</span>
+            <span style="font-size:12px;color:var(--mute)">Signed 8 Oct 2026, 23:32 · 1 of 1 signer</span>
+          </div>
+          <h1 style="margin:0;font-family:Fraunces,serif;font-weight:400;font-size:26px;line-height:1.2;letter-spacing:-0.01em;overflow-wrap:anywhere;text-wrap:pretty">XIQ-GRC-NDA — Contractor, consultant &amp; subcontractor confidentiality agreement 2026</h1>
+          <button onClick="{{ copyRef }}" title="Copy reference" style="align-self:flex-start;display:inline-flex;gap:8px;align-items:center;border:0;background:transparent;padding:0;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim)" style-hover="color:var(--gold)">DOC-c2202314-6292-465d-a264-2cb052db4d20 <span>⧉ {{ copyLabel }}</span></button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button style="height:40px;padding:0 16px;white-space:nowrap;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--fg);font:inherit;font-size:14px;cursor:pointer" style-hover="background:rgba(200,164,92,0.1)">Public verify ↗</button>
+          <button style="height:40px;padding:0 16px;white-space:nowrap;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--fg);font:inherit;font-size:14px;cursor:pointer" style-hover="background:rgba(200,164,92,0.1)">Download signed PDF</button>
+          <button style="height:40px;padding:0 18px;white-space:nowrap;border-radius:10px;border:0;background:linear-gradient(180deg,#D4B270,#B8923F);color:#0B1220;font:inherit;font-size:14px;font-weight:600;cursor:pointer">Evidence pack</button>
+        </div>
+      </div>
+      <nav style="display:flex;gap:4px;overflow-x:auto">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width:1280px;width:100%;margin:0 auto;padding:24px 32px 64px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+    <sc-if value="{{ needsAttention }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:14px 18px;border-radius:14px;background:var(--warnbg);border:1px solid var(--warn)">
+        <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;flex:1 1 420px"><strong style="color:var(--warn)">Trust artifacts still generating</strong><span style="color:var(--fg2);text-wrap:pretty">Signing finished, but the RFC 3161 timestamp and DSS validation haven't completed. The envelope is signed; the evidence pack is sealed when they land.</span></div>
+        <button onClick="{{ rerun }}" style="height:36px;padding:0 14px;white-space:nowrap;border-radius:10px;border:1px solid var(--warn);background:transparent;color:var(--warn);font:inherit;font-size:13px;cursor:pointer">{{ rerunLabel }}</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ sealed }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;gap:12px;align-items:center;padding:14px 18px;border-radius:14px;background:var(--okbg);border:1px solid var(--ok);font-size:14px"><strong style="color:var(--ok)">Evidence sealed</strong><span style="color:var(--fg2)">Timestamp obtained and validation passed. The evidence pack is final.</span></div>
+    </sc-if>
+
+    <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:start">
+      <div style="display:flex;flex-direction:column;gap:20px;min-width:0;grid-column:span 2">
+        <section style="border-radius:14px;background:var(--card);border:1px solid var(--line);overflow:hidden">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)">
+            <div style="font-weight:600">Document preview</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)">
+              <button onClick="{{ prevPage }}" style="width:30px;height:30px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--fg);cursor:pointer">‹</button>
+              <span style="font-family:'JetBrains Mono',monospace;white-space:nowrap">Page {{ page }} / 6</span>
+              <button onClick="{{ nextPage }}" style="width:30px;height:30px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--fg);cursor:pointer">›</button>
+            </div>
+          </div>
+          <div style="background:var(--bg2);padding:24px;display:flex;justify-content:center">
+            <div style="width:100%;max-width:620px;aspect-ratio:1/1.3;background:#FFFFFF;border-radius:4px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;color:#9AA3B2;font-size:13px">Signed PDF page {{ page }} renders here</div>
+          </div>
+        </section>
+        <section style="border-radius:14px;background:var(--card);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div style="font-weight:600">Recipients</div><button style="height:32px;padding:0 12px;white-space:nowrap;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--fg2);font:inherit;font-size:13px;cursor:pointer">Copy status</button></div>
+          <sc-for list="{{ recipients }}" as="r" hint-placeholder-count="3">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;background:var(--inset);border:1px solid var(--line)">
+              <div style="display:flex;gap:12px;align-items:center;min-width:0">
+                <span style="flex:none;width:36px;height:36px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:var(--chip);font-size:12px;font-weight:700;color:var(--gold)">{{ r.initials }}</span>
+                <div style="display:flex;flex-direction:column;gap:2px;min-width:0"><div style="font-weight:600;font-size:14px">{{ r.name }} <span style="font-weight:400;color:var(--mute);font-size:12px">· {{ r.role }}</span></div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);overflow-wrap:anywhere">{{ r.email }}</div></div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px"><span style="{{ r.pillStyle }}">{{ r.status }}</span><span style="font-size:11px;color:var(--dim)">{{ r.when }}</span></div>
+            </div>
+          </sc-for>
+          <div style="font-size:12px;color:var(--dim);text-wrap:pretty">Copy recipients receive the signed document and confirm receipt; they don't sign.</div>
+        </section>
+      </div>
+      <aside style="display:flex;flex-direction:column;gap:20px;min-width:0">
+        <section style="border-radius:14px;background:var(--card);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font-weight:600">Signing progress</div><span style="font-size:12px;color:var(--ok);white-space:nowrap">7 of 7</span></div>
+          <div style="display:flex;flex-direction:column">
+            <sc-for list="{{ milestones }}" as="m" hint-placeholder-count="7">
+              <div style="display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:start;padding:7px 0">
+                <span style="width:22px;height:22px;border-radius:999px;background:var(--okbg);color:var(--ok);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">✓</span>
+                <div style="display:flex;flex-direction:column;gap:1px;min-width:0"><span style="font-size:14px;font-weight:500">{{ m.label }}</span><span style="font-size:12px;color:var(--mute);text-wrap:pretty">{{ m.sub }}</span></div>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);white-space:nowrap">{{ m.at }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <button style="height:36px;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--fg);font:inherit;font-size:13px;cursor:pointer">Export audit snapshot</button>
+        </section>
+        <section style="border-radius:14px;background:var(--card);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:10px">
+          <div style="font-weight:600">Trust summary</div>
+          <sc-for list="{{ trust }}" as="t" hint-placeholder-count="5">
+            <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line)">
+              <span style="color:var(--fg2)">{{ t.label }}</span>
+              <span style="color:{{ t.color }};white-space:nowrap;font-weight:500">{{ t.value }}</span>
+            </div>
+          </sc-for>
+          <div style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute)"><span>Fingerprint (SHA-256)</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fg2);overflow-wrap:anywhere">b4a3c5c2302cf8740fcbd9e2c5c77912…</span></div>
+          <div style="font-size:12px;color:var(--mute);text-wrap:pretty">Workflow tier <strong style="color:var(--fg2)">Evidence-backed</strong> — product classification, not a statutory signature level. <a href="#">Trust Center</a></div>
+        </section>
+        <section style="border-radius:14px;background:var(--card);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:600">Details</div><a href="#" style="font-size:12px">Edit</a></div>
+          <sc-for list="{{ details }}" as="d" hint-placeholder-count="4">
+            <div style="display:flex;justify-content:space-between;gap:12px;font-size:13px"><span style="color:var(--mute)">{{ d.k }}</span><span style="text-align:right;color:var(--fg2)">{{ d.v }}</span></div>
+          </sc-for>
+        </section>
+      </aside>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isEvidence }}" hint-placeholder-val="{{ false }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:start">
+      <div style="display:flex;flex-direction:column;gap:20px;min-width:0;grid-column:span 2">
+        <section style="border-radius:14px;background:var(--card);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px"><div style="font-weight:600">Artifacts</div><button style="height:32px;padding:0 12px;white-space:nowrap;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--fg2);font:inherit;font-size:13px;cursor:pointer">Download all (.zip)</button></div>
+          <sc-for list="{{ artifacts }}" as="a" hint-placeholder-count="5">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;background:var(--inset);border:1px solid var(--line)">
+              <div style="display:flex;gap:12px;align-items:center;min-width:0">
+                <span style="flex:none;padding:3px 8px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:10px;background:var(--chip);color:var(--gold)">{{ a.ext }}</span>
+                <div style="display:flex;flex-direction:column;gap:2px;min-width:0"><div style="font-weight:600;font-size:14px">{{ a.name }}</div><div style="font-size:12px;color:var(--mute);text-wrap:pretty">{{ a.desc }}</div></div>
+              </div>
+              <a href="#" style="font-size:13px;white-space:nowrap">Download</a>
+            </div>
+          </sc-for>
+        </section>
+        <section style="border-radius:14px;background:var(--card);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:12px">
+          <div style="font-weight:600">Timestamp evidence</div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:10px;background:var(--inset);border:1px dashed var(--line2)">
+            <div style="display:flex;flex-direction:column;gap:2px;font-size:13px;flex:1 1 320px"><span style="color:{{ tsColor }};font-weight:600">{{ tsTitle }}</span><span style="color:var(--mute);text-wrap:pretty">{{ tsBody }}</span></div>
+            <sc-if value="{{ needsAttention }}" hint-placeholder-val="{{ true }}"><button onClick="{{ rerun }}" style="height:32px;padding:0 12px;white-space:nowrap;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--fg2);font:inherit;font-size:13px;cursor:pointer">Request timestamp</button></sc-if>
+          </div>
+          <div style="font-size:12px;color:var(--dim)">Not eIDAS-qualified unless an approved qualified provider is configured.</div>
+        </section>
+      </div>
+      <aside style="display:flex;flex-direction:column;gap:20px;min-width:0">
+        <section style="border-radius:14px;background:var(--card);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:12px">
+          <div style="font-weight:600">Latest validation</div>
+          <div style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:10px;background:{{ valBg }};border:1px solid {{ valColor }};font-size:13px"><span style="color:{{ valColor }};font-weight:700">{{ valIcon }}</span><div style="display:flex;flex-direction:column;gap:2px"><strong style="color:{{ valColor }}">{{ valTitle }}</strong><span style="color:var(--fg2);text-wrap:pretty">{{ valBody }}</span></div></div>
+          <button onClick="{{ rerun }}" style="height:36px;border-radius:10px;border:0;background:linear-gradient(180deg,#D4B270,#B8923F);color:#0B1220;font:inherit;font-size:13px;font-weight:600;cursor:pointer">{{ rerunLabel }}</button>
+          <details style="font-size:12px;color:var(--mute)"><summary style="cursor:pointer;color:var(--fg2)">Technical references</summary><div style="display:flex;flex-direction:column;gap:6px;padding-top:8px;font-family:'JetBrains Mono',monospace;font-size:11px;overflow-wrap:anywhere"><span>Pack 2026-04-29:DOC-c2202314-6292-465d-a264-2cb052db4d20</span><span>API schema 2026-04-29</span><span>Org ceiling evidence_backed</span></div></details>
+        </section>
+        <section style="border-radius:14px;background:var(--card);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:10px">
+          <div style="font-weight:600">Email delivery report</div>
+          <p style="margin:0;font-size:12px;color:var(--mute);text-wrap:pretty">Delivery confirms acceptance by the recipient's mail server; opens are pixel-fetch signals, not proof a person read it.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button style="height:32px;padding:0 12px;white-space:nowrap;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--fg2);font:inherit;font-size:13px;cursor:pointer">Printable receipt</button><a href="#" style="font-size:13px">Raw JSON ↗</a></div>
+        </section>
+        <p style="margin:0;font-size:11px;color:var(--dim);text-wrap:pretty">This evidence records electronic-signature events and technical validation. It does not by itself confirm AES status under South African law or QES under EU law, and is not legal advice.</p>
+      </aside>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:start">
+      <section style="border-radius:14px;background:var(--card);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:12px">
+        <div style="font-weight:600">Jurisdiction</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;background:var(--inset);border:1px solid var(--line)"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;font-size:14px">South Africa (ZA)</span><span style="font-size:12px;color:var(--mute)">Basic (SES) · auto-detected</span></div><a href="#" style="font-size:13px">Change</a></div>
+      </section>
+      <section style="border-radius:14px;background:var(--card);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;flex-direction:column;gap:2px"><div style="font-weight:600">Unlocks after</div><div style="font-size:12px;color:var(--mute);text-wrap:pretty">Recipients can't open this document until they've completed the documents listed here. Each recipient is checked separately.</div></div>
+        <div style="padding:12px 14px;border-radius:10px;border:1px dashed var(--line2);font-size:13px;color:var(--mute)">No prerequisites — anyone it's sent to can open it immediately.</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <select style="flex:1 1 240px;height:36px;border-radius:10px;border:1px solid var(--line2);background:var(--inset);color:var(--fg);font:inherit;font-size:13px;padding:0 10px"><option>Choose a document…</option></select>
+          <select style="height:36px;border-radius:10px;border:1px solid var(--line2);background:var(--inset);color:var(--fg);font:inherit;font-size:13px;padding:0 10px"><option>must sign</option><option>must view</option></select>
+          <button style="height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--fg2);font:inherit;font-size:13px;cursor:pointer">Add</button>
+        </div>
+      </section>
+    </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark'|'light'&quot;,&quot;section&quot;:&quot;Appearance&quot;}}">
+class Component extends DCLogic{
+state={tab:'overview',page:1,copied:false,sealed:false,running:false,theme:null};
+renderVals(){const s=this.state,theme=s.theme||this.props.theme||'dark',sealed=s.sealed;
+const btn=on=>`white-space:nowrap;height:40px;padding:0 14px;border:0;border-bottom:2px solid ${on?'var(--gold)':'transparent'};background:transparent;font:inherit;font-size:14px;font-weight:${on?600:500};cursor:pointer;color:${on?'var(--gold)':'var(--mute)'}`;
+const pill=(c,bg)=>`display:inline-flex;align-items:center;white-space:nowrap;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;color:${c};background:${bg}`;
+const rerun=()=>{if(s.running)return;this.setState({running:true});setTimeout(()=>this.setState({running:false,sealed:true}),1400)};
+return{themeClass:'t-'+theme,themeLabel:theme==='dark'?'☀ Light':'☾ Dark',toggleTheme:()=>this.setState({theme:theme==='dark'?'light':'dark'}),
+tabs:[['overview','Overview'],['evidence','Evidence & verification'],['settings','Settings']].map(([k,l])=>({label:l,style:btn(s.tab===k),go:()=>this.setState({tab:k})})),
+isOverview:s.tab==='overview',isEvidence:s.tab==='evidence',isSettings:s.tab==='settings',
+needsAttention:!sealed,sealed,rerun,rerunLabel:s.running?'Re-running…':'Re-run validation',
+page:s.page,prevPage:()=>this.setState({page:Math.max(1,s.page-1)}),nextPage:()=>this.setState({page:Math.min(6,s.page+1)}),
+copyRef:()=>{navigator.clipboard&&navigator.clipboard.writeText('DOC-c2202314-6292-465d-a264-2cb052db4d20');this.setState({copied:true});setTimeout(()=>this.setState({copied:false}),1500)},copyLabel:s.copied?'Copied':'Copy',
+recipients:[{initials:'MM',name:'Martin Moralo',role:'Signer · step 1',email:'martin@moralo.co.za',status:'Signed',when:'8 Oct, 23:32',pillStyle:pill('var(--ok)','var(--okbg)')},{initials:'TP',name:'Thato Pico',role:'Copy recipient',email:'thatop@xiquelgroup.com',status:'Awaiting acknowledgement',when:'Copy sent 8 Oct, 23:33',pillStyle:pill('var(--warn)','var(--warnbg)')},{initials:'JM',name:'Judith Moralo',role:'Copy recipient',email:'judy@moralo.co.za',status:'Awaiting acknowledgement',when:'Copy sent 8 Oct, 23:33',pillStyle:pill('var(--warn)','var(--warnbg)')}],
+milestones:[['Uploaded','Stored in your workspace vault','8 Oct 21:02'],['Reviewed','Internal checks before invitations','8 Oct 21:05'],['Sent','Invitations delivered','8 Oct 21:06'],['Viewed','Secure link opened','8 Oct 23:20'],['Signed','Required signatures captured','8 Oct 23:32'],['Completed','All obligations satisfied','8 Oct 23:32'],['Evidence generated','Audit bundle, hashes, certificate','8 Oct 23:33']].map(m=>({label:m[0],sub:m[1],at:m[2]})),
+trust:[{label:'Document fingerprint',value:'Recorded',color:'var(--ok)'},{label:'RFC 3161 timestamp',value:sealed?'Obtained':'Pending',color:sealed?'var(--ok)':'var(--warn)'},{label:'Timestamp verification',value:sealed?'Passed':'Pending',color:sealed?'var(--ok)':'var(--warn)'},{label:'DSS validation',value:sealed?'Passed':'Pending',color:sealed?'var(--ok)':'var(--warn)'},{label:'Latest validation',value:sealed?'Valid':'Invalid',color:sealed?'var(--ok)':'var(--bad)'}],
+details:[{k:'Status',v:'Completed'},{k:'Signing due',v:'22 Oct 2026'},{k:'Last updated',v:'8 Oct 2026, 23:32'},{k:'Jurisdiction',v:'South Africa · Basic (SES)'}],
+artifacts:[{ext:'PDF',name:'Completion certificate (full)',desc:'Every event, signer identity and hash for the envelope'},{ext:'PDF',name:'Signing completion summary',desc:'One-page summary for sharing with the counterparty'},{ext:'PDF',name:'Signature validation report',desc:'Structure and integrity checks on the signed file'},{ext:'JSON',name:'Evidence record',desc:'Machine-readable evidence for your records system'},{ext:'PDF',name:'Audit trail extract',desc:'Chronological log of all actions on this document'}],
+tsColor:sealed?'var(--ok)':'var(--warn)',tsTitle:sealed?'Timestamped':'Not yet timestamped',tsBody:sealed?'RFC 3161 token issued by the configured Time Stamp Authority for the signed document hash.':'An RFC 3161 token appears here once the Time Stamp Authority issues one for the signed hash. Only the hash is sent, never the document.',
+valBg:sealed?'var(--okbg)':'var(--badbg)',valColor:sealed?'var(--ok)':'var(--bad)',valIcon:sealed?'✓':'✕',valTitle:sealed?'Valid':'Invalid',valBody:sealed?'Document integrity and signature structure checks passed.':'Document integrity or signature structure failed checks — usually because trust artifacts are still pending.'}}}
+</script>
+</body>
+</html>

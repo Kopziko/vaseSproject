@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: #0B1220; }
+    a { color: #C8A45C; text-decoration: none; }
+    a:hover { color: #D4B270; }
+  </style>
+</helmet>
+<div style="min-height: 100vh; background: #0B1220; color: #E7EAF3; font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;">
+
+  <div style="position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 12px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); background: rgba(11,18,32,0.85); backdrop-filter: blur(18px);">
+    <span style="font-family: Fraunces, Georgia, serif; font-size: 17px; color: #F4F1E9;">VaseSign</span>
+    <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #8B93AD;">Feature catalogue</span>
+    <div style="flex: 1;"></div>
+    <div style="display: flex; gap: 4px; padding: 3px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; background: rgba(255,255,255,0.02);">
+      <button onClick="{{ showCustomer }}" style="all: unset; cursor: pointer; padding: 6px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: {{ custColor }}; background: {{ custBg }};">What you buy</button>
+      <button onClick="{{ showTechnical }}" style="all: unset; cursor: pointer; padding: 6px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: {{ techColor }}; background: {{ techBg }};">How it works</button>
+    </div>
+  </div>
+
+  <sc-if value="{{ isCustomer }}" hint-placeholder-val="{{ true }}">
+    <div style="max-width: 1120px; margin: 0 auto; padding: 48px 24px 72px; box-sizing: border-box;">
+
+      <div style="max-width: 720px; margin-bottom: 40px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #C8A45C; margin-bottom: 14px;">Part 1 · Product modules</div>
+        <h1 style="margin: 0 0 14px; font-family: Fraunces, Georgia, serif; font-weight: 300; font-size: 46px; line-height: 1.08; letter-spacing: -0.025em; color: #F4F1E9;">Everything you can switch on.</h1>
+        <p style="margin: 0; font-size: 15px; line-height: 1.65; color: #A8AFC4; text-wrap: pretty;">Twenty-six modules across signing, industry workflows and administration. Each one can be enabled for your organisation independently — visibility is per-organisation and plan-gated, so a module listed here is available, not automatically switched on.</p>
+      </div>
+
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px;">
+        <div style="flex: 1; min-width: 150px; padding: 16px 18px; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; background: #111A2E;">
+          <div style="font-family: Fraunces, Georgia, serif; font-size: 30px; color: #F4F1E9;">26</div>
+          <div style="font-size: 12px; color: #8B93AD; margin-top: 2px;">Modules available</div>
+        </div>
+        <div style="flex: 1; min-width: 150px; padding: 16px 18px; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; background: #111A2E;">
+          <div style="font-family: Fraunces, Georgia, serif; font-size: 30px; color: #F4F1E9;">5</div>
+          <div style="font-size: 12px; color: #8B93AD; margin-top: 2px;">Categories</div>
+        </div>
+        <div style="flex: 1; min-width: 150px; padding: 16px 18px; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; background: #111A2E;">
+          <div style="font-family: Fraunces, Georgia, serif; font-size: 30px; color: #F4F1E9;">11</div>
+          <div style="font-size: 12px; color: #8B93AD; margin-top: 2px;">Industry workflows</div>
+        </div>
+        <div style="flex: 1; min-width: 150px; padding: 16px 18px; border: 1px solid rgba(200,164,92,0.25); border-radius: 14px; background: rgba(200,164,92,0.07);">
+          <div style="font-family: Fraunces, Georgia, serif; font-size: 30px; color: #C8A45C;">Free</div>
+          <div style="font-size: 12px; color: #C8A45C; margin-top: 2px;">Electronic signing, forever</div>
+        </div>
+      </div>
+
+      <sc-for list="{{ moduleGroups }}" as="group" hint-placeholder-count="5">
+        <div style="margin-bottom: 44px;">
+          <div style="display: flex; align-items: baseline; gap: 12px; padding-bottom: 12px; margin-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.06);">
+            <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 24px; letter-spacing: -0.015em; color: #F4F1E9;">{{ group.title }}</h2>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6E768F;">{{ group.count }}</span>
+            <div style="flex: 1;"></div>
+            <span style="font-size: 12.5px; color: #8B93AD;">{{ group.blurb }}</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px;">
+            <sc-for list="{{ group.items }}" as="m" hint-placeholder-count="4">
+              <div style="padding: 18px 20px; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; background: #111A2E; box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 8px 24px rgba(0,0,0,0.24); display: flex; flex-direction: column; gap: 8px;" style-hover="border-color: rgba(200,164,92,0.3);">
+                <div style="display: flex; align-items: baseline; gap: 10px;">
+                  <h3 style="margin: 0; font-size: 15px; font-weight: 600; color: #F4F1E9;">{{ m.name }}</h3>
+                  <div style="flex: 1;"></div>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #6E768F; border: 1px solid rgba(255,255,255,0.08); border-radius: 999px; padding: 2px 7px; white-space: nowrap;">{{ m.key }}</span>
+                </div>
+                <p style="margin: 0; font-size: 13px; line-height: 1.55; color: #A8AFC4; text-wrap: pretty;">{{ m.desc }}</p>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+
+      <div style="padding: 22px 24px; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; background: rgba(255,255,255,0.02);">
+        <h3 style="margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #F4F1E9;">What we don't claim</h3>
+        <p style="margin: 0; font-size: 13px; line-height: 1.65; color: #A8AFC4; max-width: 760px; text-wrap: pretty;">Advanced (SA AES) and qualified (EU QES) signature tiers depend on an accredited provider or QTSP that is not yet connected — VaseSign does not issue them natively, and tells signers so before they sign. Legal effect depends on applicable law, configuration and facts.</p>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isTechnical }}" hint-placeholder-val="{{ true }}">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 40px 24px 72px; box-sizing: border-box; display: flex; gap: 40px; align-items: flex-start;">
+
+      <div style="position: sticky; top: 74px; width: 190px; flex-shrink: 0; display: flex; flex-direction: column; gap: 2px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #6E768F; margin-bottom: 10px;">Contents</div>
+        <sc-for list="{{ capGroups }}" as="g" hint-placeholder-count="8">
+          <a href="#{{ g.id }}" style="font-size: 12.5px; color: #A8AFC4; padding: 5px 8px; border-radius: 8px; border-left: 2px solid rgba(255,255,255,0.08);" style-hover="color: #F4F1E9; background: rgba(255,255,255,0.03);">{{ g.title }}</a>
+        </sc-for>
+      </div>
+
+      <div style="flex: 1; min-width: 0;">
+        <div style="margin-bottom: 32px;">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #C8A45C; margin-bottom: 12px;">Part 2 · Technical capabilities</div>
+          <h1 style="margin: 0 0 12px; font-family: Fraunces, Georgia, serif; font-weight: 300; font-size: 40px; line-height: 1.1; letter-spacing: -0.025em; color: #F4F1E9;">What makes the modules work.</h1>
+          <p style="margin: 0 0 16px; font-size: 14.5px; line-height: 1.65; color: #A8AFC4; max-width: 760px; text-wrap: pretty;">Sixty-two capabilities that are not separately purchasable and mostly not separately visible. Every entry names the source path implementing it; the generator refuses to run when a named path does not exist, so a capability cannot survive here after its code is deleted.</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #A8AFC4; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; padding: 4px 11px;">npx tsx scripts/generate-feature-catalogue.ts</span>
+            <span style="font-size: 12px; color: #6E768F;">Generated — do not edit by hand</span>
+            <div style="flex: 1;"></div>
+            <button onClick="{{ toggleLimits }}" style="all: unset; cursor: pointer; font-size: 12px; padding: 5px 12px; border-radius: 999px; color: {{ limitsColor }}; background: {{ limitsBg }}; border: 1px solid {{ limitsBorder }};">Limits only</button>
+          </div>
+        </div>
+
+        <sc-for list="{{ capGroups }}" as="g" hint-placeholder-count="8">
+          <div id="{{ g.id }}" style="margin-bottom: 38px; scroll-margin-top: 80px;">
+            <div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px;">
+              <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 21px; letter-spacing: -0.015em; color: #F4F1E9;">{{ g.title }}</h2>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6E768F;">{{ g.count }}</span>
+            </div>
+            <p style="margin: 0 0 14px; font-size: 13px; color: #8B93AD; max-width: 700px;">{{ g.blurb }}</p>
+            <div style="border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; background: #111A2E; overflow: hidden;">
+              <sc-for list="{{ g.items }}" as="c" hint-placeholder-count="6">
+                <div style="display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: 20px; padding: 15px 20px; border-bottom: 1px solid rgba(255,255,255,0.04);" style-hover="background: rgba(255,255,255,0.02);">
+                  <div style="min-width: 0;">
+                    <div style="font-size: 13.5px; font-weight: 600; color: #F4F1E9; text-wrap: pretty;">{{ c.name }}</div>
+                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6E768F; margin-top: 5px; word-break: break-all;">{{ c.source }}</div>
+                  </div>
+                  <div style="min-width: 0;">
+                    <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #A8AFC4; text-wrap: pretty;">{{ c.desc }}</p>
+                    <sc-if value="{{ c.limit }}" hint-placeholder-val="{{ true }}">
+                      <div style="margin-top: 9px; display: flex; gap: 9px; padding: 9px 12px; border-radius: 10px; background: rgba(224,164,88,0.08); border: 1px solid rgba(224,164,88,0.2);">
+                        <span style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #E0A458; flex-shrink: 0; padding-top: 2px;">Limit</span>
+                        <p style="margin: 0; font-size: 12.5px; line-height: 1.55; color: #D8C3A0; text-wrap: pretty;">{{ c.limit }}</p>
+                      </div>
+                    </sc-if>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+
+        <div style="padding: 22px 24px; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; background: rgba(255,255,255,0.02);">
+          <h3 style="margin: 0 0 10px; font-size: 14px; font-weight: 600; color: #F4F1E9;">What this catalogue does not cover</h3>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <sc-for list="{{ exclusions }}" as="e" hint-placeholder-count="3">
+              <div style="display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 16px;">
+                <span style="font-size: 12.5px; font-weight: 600; color: #C6CBDA;">{{ e.title }}</span>
+                <span style="font-size: 12.5px; line-height: 1.6; color: #8B93AD; text-wrap: pretty;">{{ e.desc }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06);">
+            <a href="#">Compliance register</a>
+            <a href="#">ISO assessment</a>
+            <a href="#">ECT Act assessment</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const MODULE_GROUPS = [
+  ["Core", "The signing platform itself.", [
+    ["Dashboard", "dashboard", "Main dashboard and overview."],
+    ["Documents", "documents", "Document management and signing."],
+    ["Contract Studio", "contracts", "Contract creation and management."],
+  ]],
+  ["General", "Cross-cutting capability any organisation can use.", [
+    ["AI Features", "ai", "Document review, classification and risk analysis."],
+    ["Bid Submission", "bid_submission", "Immediate or scheduled submissions with signed attachments and certificates."],
+    ["Integrations", "integrations", "Cloud storage connections and workflow integrations."],
+    ["Invoices", "invoices", "Billing and invoicing."],
+    ["Secure Document Exchange", "secure_exchange", "Certified delivery and read/open proof with audit trails."],
+  ]],
+  ["Industry modules", "Purpose-built workflows for a sector or department.", [
+    ["Affidavits", "affidavits", "Affidavit creation and commissioning."],
+    ["Legal Desk", "legal_desk", "Legal services management."],
+    ["Real Estate", "real_estate", "Property transactions and conveyancing."],
+    ["Rentals", "rentals", "Rental agreements and management."],
+    ["Onboarding", "onboarding", "Employee onboarding with contract templates, KYC and workflow orchestration."],
+    ["Timesheets", "timesheets", "Time tracking and billing."],
+    ["Bulk Signing", "bulk", "Mass document signing."],
+    ["Job Cards", "job_cards", "Field service job cards and work orders."],
+    ["Board Governance", "board_governance", "Board resolutions, minutes and governance."],
+    ["Estate Intelligence", "estate_intelligence", "Estate planning and administration workflows."],
+  ]],
+  ["Tools", "Standalone utilities alongside the signing flow.", [
+    ["Registered Mail", "registered_mail", "Electronic registered mail service."],
+    ["Certificates", "certificates", "Certificate validation."],
+    ["Signature Setup", "signature", "Digital signature configuration."],
+    ["Automations", "automations", "Workflow automation."],
+    ["Administration", "admin", "System administration."],
+  ]],
+  ["Account and billing", "Money, identity and preferences.", [
+    ["Wallet", "wallet", "Financial transactions and balance."],
+    ["Billing", "billing", "Invoices and payment management."],
+    ["Settings", "settings", "User and organisation settings."],
+  ]],
+];
+
+const CAP_GROUPS = [
+  ["identity", "Identity and access", "Who someone is, what they may do, and how strongly that was established.", [
+    ["Role-based access control", "10 roles × 41 permissions, with per-organisation overrides. Grants and revocations are audited with before/after state and a granted/revoked direction per key.", "lib/auth/access-control.ts", null],
+    ["Attribute-based policies", "Policies evaluated by priority with deny-beats-allow, layered over RBAC.", "lib/auth/access-control.ts", null],
+    ["Multi-factor authentication", "TOTP and SMS with recovery codes. A TOTP step cannot be replayed.", "lib/mfa/index.ts", null],
+    ["Step-up authentication", "Re-authentication demanded for sensitive actions rather than trusting the original session indefinitely.", "lib/auth/step-up.ts", null],
+    ["Trusted devices", "Device registration and recognition, optionally required before a signature can be changed.", "lib/device-trust", null],
+    ["Time-bounded privileged access", "Super-admin privilege can carry an expiry, and its use is recorded in a stream separate from ordinary admin action.", "lib/compliance/privileged-access.ts", "The compiled-in bootstrap address is exempt from expiry by design — it is the recovery path — and its use is counted separately for that reason."],
+    ["Tenant isolation", "Organisation scoping enforced at the query layer. Records the caller may not read answer 404 rather than 403, so the API is not an enumeration oracle.", "lib/tenant", null],
+  ]],
+  ["signing", "Signing and trust", "How a signature is produced, and what can be proved about it afterwards.", [
+    ["Signature assurance tiers", "Five tiers from simple electronic signature through evidence-backed and certificate-backed to South African AES and EU QES via external providers.", "lib/trust/signature-assurance-tier.ts", "The two highest tiers require an accredited provider or QTSP that is not yet connected. VaseSign does not issue them natively and says so."],
+    ["PAdES / DSS signing", "PAdES-B and PAdES-T document signing through a dedicated signing backend on a separate host.", "dss-backend", null],
+    ["RFC 3161 timestamping", "Trusted timestamps bound into the signature.", "lib/timestamping", null],
+    ["Signing evidence records", "Per-event capture of IP, user agent, device and geolocation metadata, and auth metadata, in sequence.", "lib/signing-evidence", null],
+    ["Evidence packs", "Per-member SHA-256 manifests; batch evidence is chained.", "lib/evidence-delivery", null],
+    ["Officer certification", "A named officer, in a stated capacity, certifies an evidence pack against a specific content hash — the ECT Act s15(4) route to admissibility on mere production.", "lib/compliance/officer-certification.ts", null],
+    ["Legal-effect disclosure", "Where a document needs an advanced electronic signature that cannot be provided, or falls outside the ECT Act entirely, the signer is told before signing and must acknowledge it.", "lib/trust/aes-document-policy.ts", null],
+    ["Jurisdiction signing rules", "Per-country, per-document-category rules for minimum tier, witnessing, notarisation and timestamping, with the statute cited.", "lib/jurisdiction/signing-rules.ts", null],
+  ]],
+  ["security", "Security", "Protecting content and the platform itself.", [
+    ["Envelope encryption", "AES-256-GCM over signature and document bytes.", "lib/security/encryption.ts", null],
+    ["Key rotation", "The envelope carries a key id derived from the key material, so a retiring key stays readable while new writes move to the new one.", "lib/security/encryption.ts", null],
+    ["Malware scanning", "ClamAV on every upload path, mandatory by default. Active-markup sniffing rejects HTML, SVG and XML on content rather than declared type.", "lib/security/av.ts", null],
+    ["Web application firewall", "Request filtering ahead of the application.", "lib/waf", null],
+    ["Security event monitoring", "19 event kinds recorded, queryable through the monitoring API.", "lib/security-monitoring", null],
+    ["Signed storage URLs", "Expiring signed URLs for stored objects rather than public paths.", "lib/storage.ts", null],
+    ["Clock synchronisation assurance", "Drift measured against the database clock and an external reference, latency-corrected; failure raises an integrity alert.", "lib/compliance/clock.ts", null],
+  ]],
+  ["compliance", "Compliance and privacy", "Evidence production, not only correct behaviour.", [
+    ["Tamper-evident audit chain", "Hash-linked append-only event stream, written transactionally under a row lock so concurrent writers cannot fork it. Daily Merkle roots seal each day, including empty ones, so a missing root means a stopped job.", "lib/compliance/audit-chain.ts", null],
+    ["Personal data inventory (RoPA)", "Every personal-data column declared with category, lawful basis, purpose, subject and controller role, retention and processors. CI fails on drift in either direction.", "lib/compliance/pii-inventory.ts", null],
+    ["Subject access export", "Derives its scope from the inventory and states its own coverage, naming every table it could not include and why.", "lib/compliance/subject-access.ts", null],
+    ["Consent register", "Append-only consent and withdrawal events; the database refuses to rewrite history. Processing that rests on contract or legal obligation cannot be recorded as consented.", "lib/compliance/consent.ts", null],
+    ["Retention and disposal", "Org-scoped policy with preview and audited sweep, refusing to run unconfigured, and holding signed documents to a five-year floor.", "lib/compliance/retention.ts", null],
+    ["Consumer cooling-off", "Seven-day cancellation right with a 30-day refund deadline, and a query for refunds that have passed it.", "lib/compliance/cooling-off.ts", null],
+    ["Generated control register", "The compliance document is generated from the implementing code and diffed in CI, so it cannot describe controls that do not exist.", "scripts/generate-compliance-register.ts", null],
+  ]],
+  ["workflow", "Document and workflow engine", "What happens between upload and a completed, sealed document.", [
+    ["Document lifecycle", "Draft, review, send, partial signature, completion, sealing, expiry and voiding, with status-driven filtering.", "lib/documents", null],
+    ["Field placement and templates", "Signature, initial, date and data fields positioned per page, reusable as templates.", "lib/documents", null],
+    ["Bulk and batch signing", "Spreadsheet-driven merge into many envelopes, with per-row validation, a readiness matrix that blocks an unready send, and chained batch evidence.", "lib/bulk", null],
+    ["Signing order", "Sequential or parallel signing; a signer can only act when their turn comes.", "lib/signing", null],
+    ["Signer authentication", "Email OTP, SMS OTP, or an authenticated session where the logged-in user is the signer.", "lib/signing", null],
+    ["Workflow automation", "n8n integration for document-triggered automation, with per-workflow health and run history.", "lib/n8n", null],
+    ["Skills framework", "Packaged, approvable automations that act on platform data.", "lib/skills", null],
+    ["Queues", "RabbitMQ-backed asynchronous work with retry.", "lib/queues", null],
+  ]],
+  ["finance", "Identity verification and finance", "Knowing the counterparty, and moving money.", [
+    ["KYC verification", "Identity verification through an external provider, with session tracking and revalidation.", "lib/kyc", null],
+    ["Wallet and credits", "Multi-currency balance, top-ups, ledger and idempotent transaction handling.", "lib/wallet", null],
+    ["Billing and subscriptions", "Plans, invoices, usage and entitlement.", "lib/billing", null],
+    ["Payments", "Payment orchestration with transactional integrity.", "lib/payments", null],
+  ]],
+  ["integrations", "Integrations and distribution", "How VaseSign reaches other systems, and how others reach it.", [
+    ["Cloud storage connectors", "Google Workspace, Microsoft 365, Dropbox and Box, with OAuth connection management and automatic export of completed documents.", "lib/integrations", null],
+    ["Email delivery", "Transactional and branded templated email with per-recipient delivery events and suppression handling.", "lib/email", null],
+    ["SMS", "OTP and notification delivery.", "lib/sms.ts", null],
+    ["Partner API", "Programmatic access for partners, with API keys and usage metering.", "lib/partner-api", null],
+    ["Connect marketplace", "Third-party listings, installation and governance.", "lib/connect-marketplace", null],
+    ["Browser extension", "Pairing and token issue for signing from the browser.", "lib/extension", null],
+    ["Office add-in", "Signing from within Microsoft Office.", "app/office", null],
+    ["Embedding", "Embeddable signing surfaces for host applications.", "app/embed", null],
+    ["White-label and OEM", "Rebrandable deployment and OEM distribution surfaces.", "app/white-label", null],
+    ["Registered mail", "Electronic registered mail with dispatch and receipt evidence.", "lib/registered-mail", null],
+  ]],
+  ["ai", "AI", "Reading documents without giving them away.", [
+    ["Document review", "Classification, clause extraction, risk analysis and missing-clause detection.", "lib/ai", null],
+    ["Self-hosted inference", "Ollama on a dedicated inference host, so document text need not leave the estate for review.", "lib/ollama.ts", null],
+    ["AI consent gate", "Sending document text to an AI service is a declared consent purpose and can be withdrawn.", "lib/compliance/consent.ts", null],
+  ]],
+  ["platform", "Platform and operations", "The parts nobody buys and everything depends on.", [
+    ["Migration ledger", "Applied migrations recorded with checksums, so an already-applied migration cannot be silently edited.", "scripts/migrate.ts", null],
+    ["Observability", "Prometheus metrics, OpenTelemetry tracing, health endpoints, synthetics and dependency monitoring.", "lib/observability", null],
+    ["Alerting", "Rule evaluation over collected signals.", "lib/alerts", null],
+    ["Resilience", "Circuit breakers and retry around external dependencies.", "lib/resilience", null],
+    ["Module gating", "Per-organisation module visibility and plan gating, from the same registry this catalogue reads.", "lib/modules/registry.ts", null],
+    ["Configuration surface", "One administrative surface for platform, typed and organisation configuration, with a per-key audit trail and secret masking.", "lib/config", null],
+    ["Search", "Cross-entity search.", "lib/search", null],
+    ["Jurisdiction awareness", "Country profiles covering data residency, retention, KYC/AML and disclosure expectations.", "lib/jurisdiction", null],
+  ]],
+];
+
+const EXCLUSIONS = [
+  ["Assessed gaps", "Controls assessed as Partial or Gap live in the ISO and ECT Act assessments. This catalogue says what exists; those say how well."],
+  ["Accreditation", "The AES and QES tiers depend on providers that are not yet connected. The platform discloses that to signers rather than implying otherwise."],
+  ["Infrastructure", "Hosts, networking and backup posture are operational concerns; see the RTO/RPO objectives."],
+];
+
+class Component extends DCLogic {
+  state = { view: "customer", limitsOnly: false };
+
+  renderVals() {
+    const cust = this.state.view === "customer";
+    const lim = this.state.limitsOnly;
+    return {
+      isCustomer: cust,
+      isTechnical: !cust,
+      showCustomer: () => this.setState({ view: "customer" }),
+      showTechnical: () => this.setState({ view: "technical" }),
+      custBg: cust ? "linear-gradient(180deg, #D4B270, #C8A45C)" : "transparent",
+      custColor: cust ? "#1A1204" : "#A8AFC4",
+      techBg: cust ? "transparent" : "linear-gradient(180deg, #D4B270, #C8A45C)",
+      techColor: cust ? "#A8AFC4" : "#1A1204",
+      toggleLimits: () => this.setState({ limitsOnly: !lim }),
+      limitsBg: lim ? "rgba(224,164,88,0.14)" : "transparent",
+      limitsColor: lim ? "#E0A458" : "#8B93AD",
+      limitsBorder: lim ? "rgba(224,164,88,0.4)" : "rgba(255,255,255,0.1)",
+      exclusions: EXCLUSIONS.map(([title, desc]) => ({ title, desc })),
+      moduleGroups: MODULE_GROUPS.map(([title, blurb, items]) => ({
+        title, blurb, count: items.length,
+        items: items.map(([name, key, desc]) => ({ name, key, desc })),
+      })),
+      capGroups: CAP_GROUPS.map(([id, title, blurb, items]) => {
+        const list = lim ? items.filter(i => i[3]) : items;
+        return {
+          id, title, blurb, count: list.length,
+          items: list.map(([name, desc, source, limit]) => ({ name, desc, source, limit })),
+        };
+      }).filter(g => g.items.length > 0),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: var(--bg-canvas); color: var(--text-primary); font-family: var(--font-body, 'Plus Jakarta Sans', Inter, sans-serif); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); }
+    input, select, textarea, button { font-family: inherit; }
+    @keyframes acfade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    @keyframes acbar { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  </style>
+</helmet>
+<div data-screen-label="Access Control" style="min-height: 100vh; background: var(--bg-canvas); padding-bottom: 150px;">
+  <header style="padding: 20px 28px 0;">
+    <div style="font-size: 11px; color: var(--text-tertiary); font-family: var(--font-mono, monospace); letter-spacing: 0.04em;">Home › Admin › Access control</div>
+    <h1 style="font-family: var(--font-display, Fraunces, serif); font-size: 26px; font-weight: 550; letter-spacing: -0.01em; margin: 4px 0 0;">Access control</h1>
+    <p style="font-size: 13px; color: var(--text-secondary); margin: 4px 0 14px;">Role permissions, authorisation policies and the policy simulator — every change states its consequence before it is saved.</p>
+    <div role="tablist" aria-label="Access control sections" style="display: flex; gap: 4px; border-bottom: 1px solid var(--border-hairline);">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+        <button role="tab" aria-selected="{{ t.selected }}" onClick="{{ t.select }}" style="padding: 11px 16px; font-size: 13.5px; font-weight: 600; background: none; border: none; border-bottom: 2px solid {{ t.border }}; color: {{ t.color }}; cursor: pointer; margin-bottom: -1px;">{{ t.label }}</button>
+      </sc-for>
+    </div>
+  </header>
+  <main style="padding: 22px 28px; max-width: 1080px;">
+    <sc-if value="{{ isMatrix }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 6px;">
+        <label for="ac-role" style="font-size: 12.5px; font-weight: 700; color: var(--text-secondary);">Role</label>
+        <select id="ac-role" value="{{ role }}" onChange="{{ onRole }}" style="background: var(--bg-surface); border: 1px solid var(--border-strong); color: var(--text-primary); border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 600;">
+          <option>Clerk</option><option>Paralegal</option><option>Attorney</option><option>Admin</option><option>Owner</option>
+        </select>
+        <input aria-label="Search permissions" value="{{ query }}" onChange="{{ onQuery }}" placeholder="Search permissions…" style="flex: 1; min-width: 200px; background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: 10px; color: var(--text-primary); font-size: 13px; padding: 9px 12px;">
+        <span style="font-size: 12.5px; font-weight: 700; color: var(--text-secondary); font-family: var(--font-mono, monospace);">{{ allowedCount }} of 41 allowed</span>
+      </div>
+      <p style="font-size: 12.5px; color: var(--text-secondary); margin: 0 0 16px;">{{ roleDesc }}</p>
+      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+        <fieldset style="border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--bg-surface); box-shadow: var(--shadow-card); margin: 0 0 16px; padding: 6px 18px 14px;">
+          <legend style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-tertiary); font-family: var(--font-mono, monospace); padding: 0 8px;">{{ g.label }}</legend>
+          <sc-for list="{{ g.perms }}" as="p" hint-placeholder-count="4">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 11px 8px 11px 12px; border-top: 1px solid var(--border-hairline); border-left: 3px solid {{ p.accentBar }}; margin-left: -12px; padding-left: 12px;">
+              <div style="flex: 1; min-width: 220px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span aria-hidden="true" style="font-size: 12px; font-weight: 700; color: {{ p.effColor }}; width: 12px;">{{ p.effIcon }}</span>
+                  <span style="font-size: 13.5px; font-weight: 600; color: var(--text-primary);">{{ p.name }}</span>
+                  <sc-if value="{{ p.overridden }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); letter-spacing: 0.04em;">OVERRIDDEN</span></sc-if>
+                </div>
+                <div style="font-size: 11.5px; color: var(--text-tertiary); margin-top: 2px; font-family: var(--font-mono, monospace);">{{ p.key }} · default {{ p.def }}</div>
+              </div>
+              <div role="radiogroup" aria-label="Access for {{ p.name }}" style="display: inline-flex; border: 1px solid var(--border-strong); border-radius: 9px; overflow: hidden; flex-shrink: 0;">
+                <sc-for list="{{ p.segs }}" as="sg" hint-placeholder-count="3">
+                  <button role="radio" aria-checked="{{ sg.checked }}" onClick="{{ sg.onClick }}" style="padding: 6px 14px; font-size: 12px; font-weight: 700; border: none; cursor: pointer; background: {{ sg.bg }}; color: {{ sg.color }}; border-right: 1px solid var(--border-hairline);">{{ sg.label }}</button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </fieldset>
+      </sc-for>
+      <div style="font-size: 12px; color: var(--text-tertiary);">Showing {{ shownCount }} of 41 permissions — narrow with search above.</div>
+    </sc-if>
+    <sc-if value="{{ isPolicies }}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; align-items: start;">
+        <section aria-label="Create policy" style="background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 14px; padding: 20px; box-shadow: var(--shadow-card);">
+          <h2 style="font-size: 15px; font-weight: 700; margin: 0 0 14px;">New ABAC policy</h2>
+          <sc-if value="{{ policyCreated }}" hint-placeholder-val="{{ false }}">
+            <div role="status" style="border: 1px solid rgba(63,182,139,0.35); background: var(--success-soft, rgba(63,182,139,0.08)); border-radius: 12px; padding: 14px; margin-bottom: 14px;">
+              <div style="font-size: 13px; font-weight: 700; color: var(--success, #3FB68B);">✓ Policy created</div>
+              <div style="font-size: 12.5px; color: var(--text-secondary); margin-top: 4px;">Values kept below for reference.</div>
+              <button onClick="{{ newPolicy }}" style="margin-top: 10px; font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: none; color: var(--text-primary); cursor: pointer;">New policy</button>
+            </div>
+          </sc-if>
+          <label for="ac-pname" style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px;">Policy name</label>
+          <input id="ac-pname" value="{{ pName }}" onChange="{{ onPName }}" placeholder="e.g. Contractor read-only" style="width: 100%; box-sizing: border-box; background: var(--bg-surface-sunken); border: 1px solid var(--border-strong); border-radius: 10px; color: var(--text-primary); font-size: 13px; padding: 9px 12px; margin-bottom: 12px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+            <div>
+              <label for="ac-peffect" style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px;">Effect</label>
+              <select id="ac-peffect" value="{{ pEffect }}" onChange="{{ onPEffect }}" style="width: 100%; background: var(--bg-surface-sunken); border: 1px solid var(--border-strong); color: var(--text-primary); border-radius: 10px; padding: 8px 10px; font-size: 13px;"><option>Allow</option><option>Deny</option></select>
+            </div>
+            <div>
+              <label for="ac-pprio" style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px;">Priority</label>
+              <input id="ac-pprio" type="number" value="{{ pPriority }}" onChange="{{ onPPriority }}" style="width: 100%; box-sizing: border-box; background: var(--bg-surface-sunken); border: 1px solid var(--border-strong); border-radius: 10px; color: var(--text-primary); font-size: 13px; padding: 8px 10px;">
+            </div>
+          </div>
+          <label for="ac-pperm" style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px;">Permission</label>
+          <select id="ac-pperm" value="{{ pPerm }}" onChange="{{ onPPerm }}" style="width: 100%; background: var(--bg-surface-sunken); border: 1px solid var(--border-strong); color: var(--text-primary); border-radius: 10px; padding: 8px 10px; font-size: 13px; margin-bottom: 4px;">
+            <option>documents.read</option><option>documents.write</option><option>documents.sign</option><option>contracts.read</option><option>security.unlimited_wallet</option>
+          </select>
+          <div style="font-size: 11.5px; color: var(--text-tertiary); margin-bottom: 14px;">Higher priority wins. Deny beats Allow at equal priority.</div>
+          <fieldset style="border: 1px solid var(--border-strong); border-radius: 12px; padding: 12px 14px; margin: 0 0 14px;">
+            <legend style="font-size: 12px; font-weight: 700; color: var(--text-primary); padding: 0 6px;">Who does this apply to? <span style="color: var(--danger, #D9534F);">*</span></legend>
+            <sc-for list="{{ scopes }}" as="sc" hint-placeholder-count="3">
+              <label style="display: flex; align-items: flex-start; gap: 9px; padding: 7px 2px; cursor: pointer;">
+                <input type="radio" name="ac-scope" checked="{{ sc.checked }}" onChange="{{ sc.pick }}" style="margin-top: 2px; accent-color: var(--accent);">
+                <span>
+                  <span style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ sc.label }}</span>
+                  <span style="display: block; font-size: 11.5px; color: {{ sc.noteColor }}; margin-top: 1px;">{{ sc.note }}</span>
+                </span>
+              </label>
+            </sc-for>
+            <sc-if value="{{ scopeIsRoles }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 2px 2px 25px;">
+                <span style="font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);">External Signer ✕</span>
+                <button style="font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px dashed var(--border-strong); background: none; color: var(--text-secondary); cursor: pointer;">+ Add role</button>
+              </div>
+            </sc-if>
+          </fieldset>
+          <sc-if value="{{ scopeIsAll }}" hint-placeholder-val="{{ false }}">
+            <div role="alert" style="display: flex; gap: 8px; font-size: 12.5px; color: var(--warning, #E0A458); font-weight: 600; margin-bottom: 12px;">⚠ This policy will apply to every user in the organisation.</div>
+          </sc-if>
+          <button onClick="{{ askCreate }}" disabled="{{ createDisabled }}" style="width: 100%; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 700; border: none; cursor: {{ createCursor }}; opacity: {{ createOpacity }}; background: {{ createBg }}; color: {{ createColor }};">{{ createLabel }}</button>
+        </section>
+        <section aria-label="Active policies" style="background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 14px; padding: 20px; box-shadow: var(--shadow-card);">
+          <h2 style="font-size: 15px; font-weight: 700; margin: 0 0 4px;">Policies</h2>
+          <p style="font-size: 12px; color: var(--text-tertiary); margin: 0 0 12px;">Evaluated top-down by priority. Deny beats Allow at equal priority.</p>
+          <sc-for list="{{ policies }}" as="pl" hint-placeholder-count="2">
+            <div style="border: 1px solid var(--border-hairline); border-radius: 12px; padding: 13px 14px; margin-bottom: 10px; background: var(--bg-surface-sunken);">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: {{ pl.effBg }}; color: {{ pl.effColor }}; letter-spacing: 0.05em;">{{ pl.effect }}</span>
+                <span style="font-size: 13px; font-weight: 700; flex: 1; min-width: 0;">{{ pl.name }}</span>
+                <span style="font-size: 11px; color: var(--text-tertiary); font-family: var(--font-mono, monospace);">priority {{ pl.priority }}</span>
+                <button onClick="{{ pl.askDelete }}" aria-label="Delete policy {{ pl.name }}" title="Delete policy {{ pl.name }}" style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border-hairline); background: none; color: var(--text-tertiary); cursor: pointer; font-size: 13px;" style-hover="color: var(--danger, #D9534F); border-color: rgba(217,83,79,0.4);">🗑</button>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--text-secondary);">
+                <span style="font-family: var(--font-mono, monospace);">{{ pl.perm }}</span>
+                <span aria-hidden="true">·</span>
+                <sc-if value="{{ pl.allRoles }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10.5px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: rgba(217,83,79,0.14); color: var(--danger, #D9534F); letter-spacing: 0.05em;">ALL ROLES</span></sc-if>
+                <sc-if value="{{ pl.hasRoles }}" hint-placeholder-val="{{ true }}"><span>Roles: {{ pl.roles }}</span></sc-if>
+              </div>
+            </div>
+          </sc-for>
+        </section>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isSim }}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; align-items: start;">
+        <section aria-label="Simulation inputs" style="background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 14px; padding: 20px; box-shadow: var(--shadow-card);">
+          <h2 style="font-size: 15px; font-weight: 700; margin: 0 0 14px;">Policy simulation</h2>
+          <label for="ac-sim-role" style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px;">Role</label>
+          <select id="ac-sim-role" value="{{ simRole }}" onChange="{{ onSimRole }}" style="width: 100%; background: var(--bg-surface-sunken); border: 1px solid var(--border-strong); color: var(--text-primary); border-radius: 10px; padding: 8px 10px; font-size: 13px; margin-bottom: 12px;"><option>Clerk</option><option>Paralegal</option><option>Attorney</option><option>Admin</option><option>Owner</option></select>
+          <label for="ac-sim-perm" style="display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px;">Permission</label>
+          <select id="ac-sim-perm" value="{{ simPerm }}" onChange="{{ onSimPerm }}" style="width: 100%; background: var(--bg-surface-sunken); border: 1px solid var(--border-strong); color: var(--text-primary); border-radius: 10px; padding: 8px 10px; font-size: 13px; margin-bottom: 16px;">
+            <option>documents.read</option><option>documents.sign</option><option>security.unlimited_wallet</option>
+          </select>
+          <div style="display: flex; gap: 8px;">
+            <button onClick="{{ runSim }}" style="flex: 1; padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 700; border: none; background: linear-gradient(180deg, var(--gold-300, #D4B270), var(--gold-500, #C8A45C)); color: var(--text-on-accent, #1A1206); cursor: pointer;">Run simulation</button>
+            <button onClick="{{ clearResult }}" style="padding: 10px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 600; border: 1px solid var(--border-strong); background: none; color: var(--text-secondary); cursor: pointer;">Clear result</button>
+            <button onClick="{{ resetForm }}" style="padding: 10px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 600; border: 1px solid var(--border-strong); background: none; color: var(--text-secondary); cursor: pointer;">Reset form</button>
+          </div>
+        </section>
+        <div style="min-width: 0;">
+          <sc-if value="{{ simConflict }}" hint-placeholder-val="{{ false }}">
+            <section role="alert" aria-label="Conflicting result" style="border: 1px solid rgba(217,83,79,0.45); background: rgba(217,83,79,0.07); border-radius: 14px; padding: 20px; animation: acfade 0.2s cubic-bezier(0.2,0.8,0.2,1);">
+              <h2 style="font-size: 15px; font-weight: 800; margin: 0; color: #F0A9A7;">⚠ Conflicting result</h2>
+              <div style="display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 14px 0; font-size: 13px;">
+                <span style="color: var(--text-secondary);">Evaluator says</span><span><strong style="color: var(--success, #3FB68B);">ALLOWED</strong> — "Allowed by RBAC role perms"</span>
+                <span style="color: var(--text-secondary);">Role configuration</span><span><strong style="color: var(--danger, #D9534F);">DENIED</strong> — not in {{ simRole }}'s effective set</span>
+              </div>
+              <p style="font-size: 13px; color: var(--text-primary); margin: 0 0 12px;">This is a system inconsistency. <strong>Do not rely on this result.</strong></p>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="font-size: 12px; color: var(--text-tertiary); font-family: var(--font-mono, monospace);">Reference: AC-7F21</span>
+                <button style="font-size: 12.5px; font-weight: 700; padding: 8px 14px; border-radius: 10px; border: none; background: var(--danger, #D9534F); color: #fff; cursor: pointer;">Report to support</button>
+              </div>
+            </section>
+          </sc-if>
+          <sc-if value="{{ simVerdict }}" hint-placeholder-val="{{ false }}">
+            <section aria-label="Simulation result" style="background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 14px; padding: 20px; box-shadow: var(--shadow-card); animation: acfade 0.2s cubic-bezier(0.2,0.8,0.2,1);">
+              <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+                <span style="font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: {{ verdictBg }}; color: {{ verdictColor }}; letter-spacing: 0.05em;">{{ verdictLabel }}</span>
+                <span style="font-size: 13px; color: var(--text-secondary); font-family: var(--font-mono, monospace);">{{ simRole }} · {{ simPerm }}</span>
+              </div>
+              <ol style="margin: 0; padding: 0 0 0 2px; list-style: none; display: grid; gap: 8px;">
+                <sc-for list="{{ chain }}" as="c" hint-placeholder-count="4">
+                  <li style="display: flex; gap: 10px; align-items: baseline; font-size: 13px; padding: 8px 12px; border-radius: 10px; background: {{ c.bg }}; border: 1px solid {{ c.border }};">
+                    <span style="font-size: 11px; font-weight: 800; color: var(--text-tertiary); font-family: var(--font-mono, monospace); width: 14px;">{{ c.n }}</span>
+                    <span style="flex: 1; color: var(--text-primary);">{{ c.label }}</span>
+                    <span style="font-size: 12px; color: {{ c.valColor }}; font-weight: 700;">{{ c.val }}</span>
+                  </li>
+                </sc-for>
+              </ol>
+              <p style="font-size: 13px; font-weight: 700; margin: 14px 0 0; color: var(--text-primary);">{{ verdictSummary }}</p>
+            </section>
+          </sc-if>
+          <sc-if value="{{ simEmpty }}" hint-placeholder-val="{{ true }}">
+            <div style="border: 1px dashed var(--border-strong); border-radius: 14px; padding: 40px 24px; text-align: center; color: var(--text-tertiary); font-size: 13px;">Run a simulation to see the decision chain — every verdict is cross-checked against the role's effective permission set.</div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isAudit }}" hint-placeholder-val="{{ false }}">
+      <section aria-label="Access changes" style="background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 14px; box-shadow: var(--shadow-card); overflow: hidden; max-width: 860px;">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--border-hairline);">
+          <h2 style="font-size: 15px; font-weight: 700; margin: 0; flex: 1;">Audit — access changes</h2>
+          <select aria-label="Filter audit events" style="background: var(--bg-surface-sunken); border: 1px solid var(--border-strong); color: var(--text-primary); border-radius: 8px; padding: 6px 8px; font-size: 12.5px;"><option>Access changes</option><option>All events</option></select>
+        </div>
+        <sc-for list="{{ audit }}" as="a" hint-placeholder-count="4">
+          <div style="display: flex; gap: 14px; padding: 13px 18px; border-bottom: 1px solid var(--border-hairline); align-items: baseline;">
+            <span style="font-size: 12px; color: var(--text-tertiary); font-family: var(--font-mono, monospace); width: 64px; flex-shrink: 0;">{{ a.time }}</span>
+            <div style="min-width: 0;">
+              <div style="font-size: 13px;"><strong>{{ a.actor }}</strong> <span style="color: var(--text-secondary);">{{ a.action }}</span> · {{ a.subject }}</div>
+              <div style="font-size: 12px; color: var(--text-secondary); margin-top: 3px; font-family: var(--font-mono, monospace);">{{ a.diff }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </section>
+    </sc-if>
+  </main>
+  <sc-if value="{{ hasChanges }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 14px 28px 18px; background: rgba(11,18,32,0.88); backdrop-filter: blur(18px); border-top: 1px solid var(--border-strong); animation: acbar 0.2s cubic-bezier(0.2,0.8,0.2,1);">
+      <div style="max-width: 1080px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;">
+        <div style="flex: 1; min-width: 260px;">
+          <div role="status" aria-live="polite" style="font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px;"><span style="width: 8px; height: 8px; border-radius: 999px; background: var(--gold-500, #C8A45C);"></span>{{ changeCount }} unsaved {{ changeWord }}</div>
+          <sc-for list="{{ changeLines }}" as="cl" hint-placeholder-count="2">
+            <div style="font-size: 12.5px; color: var(--text-secondary); margin-top: 5px; display: flex; gap: 8px; align-items: baseline;">
+              <span style="font-weight: 800; color: {{ cl.signColor }}; width: 10px;">{{ cl.sign }}</span>
+              <span style="font-family: var(--font-mono, monospace); color: var(--text-primary);">{{ cl.key }}</span>
+              <span>{{ cl.move }}</span>
+              <span style="color: {{ cl.noteColor }}; font-weight: 600;">({{ cl.note }})</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <button onClick="{{ discard }}" style="padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; border: 1px solid var(--border-strong); background: none; color: var(--text-secondary); cursor: pointer;">Discard</button>
+          <button onClick="{{ reviewSave }}" style="padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 700; border: none; background: linear-gradient(180deg, var(--gold-300, #D4B270), var(--gold-500, #C8A45C)); color: var(--text-on-accent, #1A1206); cursor: pointer;">Review and save</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ dialog }}" hint-placeholder-val="{{ false }}">
+    <div role="presentation" onClick="{{ closeDialog }}" style="position: fixed; inset: 0; background: rgba(7,12,24,0.72); backdrop-filter: blur(6px); z-index: 80; display: flex; align-items: center; justify-content: center; padding: 24px;">
+      <div role="alertdialog" aria-modal="true" aria-label="{{ dialogTitle }}" onClick="{{ stop }}" style="width: 480px; max-width: 100%; background: var(--bg-surface-raised, #17284A); border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: var(--shadow-raised); padding: 22px; animation: acfade 0.18s cubic-bezier(0.2,0.8,0.2,1);">
+        <h2 style="font-size: 16px; font-weight: 700; margin: 0 0 12px;">{{ dialogTitle }}</h2>
+        <sc-for list="{{ dialogRows }}" as="dr" hint-placeholder-count="4">
+          <div style="display: grid; grid-template-columns: 96px 1fr; gap: 10px; font-size: 13px; padding: 5px 0;">
+            <span style="color: var(--text-secondary);">{{ dr.k }}</span>
+            <span style="font-weight: 600; color: {{ dr.color }};">{{ dr.v }}</span>
+          </div>
+        </sc-for>
+        <p style="font-size: 12.5px; color: var(--text-secondary); margin: 12px 0 0;">{{ dialogNote }}</p>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px;">
+          <button onClick="{{ closeDialog }}" style="font-size: 12.5px; font-weight: 600; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border-strong); background: none; color: var(--text-secondary); cursor: pointer;">Cancel</button>
+          <button onClick="{{ confirmDialog }}" style="font-size: 12.5px; font-weight: 700; padding: 9px 16px; border-radius: 10px; border: none; background: {{ dialogBtnBg }}; color: {{ dialogBtnColor }}; cursor: pointer;">{{ dialogBtn }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <div role="status" aria-live="polite" style="position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 90; pointer-events: none;">
+    <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+      <div style="background: var(--bg-surface-raised, #17284A); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow-raised); padding: 11px 18px; font-size: 13px; font-weight: 600; color: var(--text-primary); animation: acfade 0.2s cubic-bezier(0.2,0.8,0.2,1); white-space: nowrap;">{{ toast }}</div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1220}}">
+class Component extends DCLogic {
+  state = {
+    tab: 'matrix', role: 'Clerk', query: '',
+    overrides: {},            // key -> 'Inherit' | 'Allow' | 'Deny'
+    pending: {},              // key -> {from, to}
+    pName: '', pEffect: 'Allow', pPerm: 'documents.read', pPriority: '100', pScope: null,
+    policyCreated: false,
+    policies: [
+      { name: 'Contractor read-only', effect: 'DENY', perm: 'documents.write', priority: 200, roles: 'External Signer' },
+      { name: 'QA Precedence Probe', effect: 'ALLOW', perm: 'documents.read', priority: 100, roles: null },
+    ],
+    simRole: 'Clerk', simPerm: 'documents.read', simState: null, // null | 'verdict' | 'conflict'
+    dialog: null,             // {kind:'save'|'policy'|'delpolicy', ...}
+    toast: null,
+  };
+  perms = [
+    ['Documents', [
+      ['Read documents', 'documents.read', 'Allow'],
+      ['Create and edit documents', 'documents.write', 'Deny'],
+      ['Sign documents', 'documents.sign', 'Allow'],
+      ['Delete documents', 'documents.delete', 'Deny'],
+    ]],
+    ['Contracts', [
+      ['Access Contract Studio', 'contracts.read', 'Deny'],
+      ['Draft and edit contracts', 'contracts.write', 'Deny'],
+    ]],
+    ['Security', [
+      ['Unlimited wallet credit', 'security.unlimited_wallet', 'Deny'],
+      ['Manage API tokens', 'security.tokens.manage', 'Deny'],
+    ]],
+    ['Admin', [
+      ['Manage access control', 'admin.access_control.manage', 'Deny'],
+      ['Manage users', 'admin.users.manage', 'Deny'],
+    ]],
+  ];
+  friendly = {
+    'documents.read': 'read access to documents', 'documents.write': 'document editing', 'documents.sign': 'signing',
+    'documents.delete': 'document deletion', 'contracts.read': 'access to Contract Studio', 'contracts.write': 'contract drafting',
+    'security.unlimited_wallet': 'unlimited wallet credit', 'security.tokens.manage': 'API token management',
+    'admin.access_control.manage': 'access-control administration', 'admin.users.manage': 'user administration',
+  };
+  showToast(msg) {
+    clearTimeout(this._tt);
+    this.setState({ toast: msg });
+    this._tt = setTimeout(() => this.setState({ toast: null }), 3600);
+  }
+  effective(key, def) {
+    const ov = this.state.overrides[key];
+    const pend = this.state.pending[key];
+    const v = pend ? pend.to : (ov || 'Inherit');
+    return v === 'Inherit' ? def : v;
+  }
+  renderVals() {
+    const s = this.state;
+    const tabsDef = [['matrix', 'Role permissions'], ['policies', 'ABAC policies'], ['sim', 'Simulation'], ['audit', 'Audit']];
+    const tabs = tabsDef.map(([id, label]) => ({
+      label, selected: s.tab === id,
+      border: s.tab === id ? 'var(--accent)' : 'transparent',
+      color: s.tab === id ? 'var(--text-primary)' : 'var(--text-secondary)',
+      select: () => this.setState({ tab: id }),
+    }));
+    const q = s.query.trim().toLowerCase();
+    let allowed = 0, shown = 0;
+    const groups = this.perms.map(([label, list]) => {
+      const perms = list
+        .filter(([name, key]) => !q || name.toLowerCase().includes(q) || key.includes(q))
+        .map(([name, key, def]) => {
+          const pend = s.pending[key];
+          const cur = pend ? pend.to : (s.overrides[key] || 'Inherit');
+          const eff = cur === 'Inherit' ? def : cur;
+          const overridden = cur !== 'Inherit';
+          const segs = ['Inherit', 'Allow', 'Deny'].map(v => ({
+            label: v, checked: cur === v,
+            bg: cur === v ? (v === 'Deny' ? 'rgba(217,83,79,0.2)' : v === 'Allow' ? 'var(--success-soft, rgba(63,182,139,0.16))' : 'var(--accent-soft)') : 'var(--bg-surface-sunken)',
+            color: cur === v ? (v === 'Deny' ? '#F0A9A7' : v === 'Allow' ? 'var(--success, #3FB68B)' : 'var(--accent)') : 'var(--text-secondary)',
+            onClick: () => {
+              const base = s.overrides[key] || 'Inherit';
+              const pending = { ...s.pending };
+              if (v === base) delete pending[key];
+              else pending[key] = { from: base, to: v };
+              this.setState({ pending });
+            },
+          }));
+          return {
+            name, key, def, overridden, segs,
+            accentBar: overridden ? 'var(--gold-500, #C8A45C)' : 'transparent',
+            effIcon: eff === 'Allow' ? '✓' : '✗',
+            effColor: eff === 'Allow' ? 'var(--success, #3FB68B)' : 'var(--text-tertiary)',
+          };
+        });
+      return { label, perms };
+    }).filter(g => g.perms.length);
+    this.perms.forEach(([, list]) => list.forEach(([, key, def]) => {
+      shown++;
+      if (this.effective(key, def) === 'Allow') allowed++;
+    }));
+    const pendKeys = Object.keys(s.pending);
+    const changeLines = pendKeys.map(key => {
+      const { from, to } = s.pending[key];
+      const def = this.perms.flatMap(([, l]) => l).find(p => p[1] === key)[2];
+      const effFrom = from === 'Inherit' ? def : from;
+      const effTo = to === 'Inherit' ? def : to;
+      const gains = effTo === 'Allow' && effFrom !== 'Allow';
+      const loses = effTo === 'Deny' && effFrom !== 'Deny';
+      return {
+        key, sign: gains ? '+' : loses ? '−' : '±',
+        signColor: gains ? 'var(--success, #3FB68B)' : loses ? 'var(--danger, #D9534F)' : 'var(--text-secondary)',
+        move: from + ' → ' + to,
+        note: gains ? (s.role + ' gains ' + (this.friendly[key] || key)) : loses ? (s.role + ' loses ' + (this.friendly[key] || key)) : 'no effective change',
+        noteColor: gains ? 'var(--success, #3FB68B)' : loses ? '#F0A9A7' : 'var(--text-tertiary)',
+        gains,
+      };
+    });
+    const anyGrant = changeLines.some(c => c.gains);
+    const d = s.dialog;
+    const roleDescs = {
+      Clerk: 'Clerk — day-to-day document handling; no contract, security or admin rights by default.',
+      Paralegal: 'Paralegal — document and contract support under attorney supervision.',
+      Attorney: 'Attorney — full document and contract rights; no platform administration.',
+      Admin: 'Admin — organisational administration excluding billing and access control.',
+      Owner: 'Owner — full organisational control including billing and access control.',
+    };
+    return {
+      tabs,
+      isMatrix: s.tab === 'matrix', isPolicies: s.tab === 'policies', isSim: s.tab === 'sim', isAudit: s.tab === 'audit',
+      role: s.role, onRole: (e) => this.setState({ role: e.target.value, pending: {}, overrides: {} }),
+      roleDesc: roleDescs[s.role],
+      query: s.query, onQuery: (e) => this.setState({ query: e.target.value }),
+      allowedCount: allowed + (s.role === 'Owner' || s.role === 'Admin' ? 24 : s.role === 'Attorney' ? 12 : s.role === 'Paralegal' ? 6 : 1),
+      shownCount: shown, groups,
+      hasChanges: s.tab === 'matrix' && pendKeys.length > 0,
+      changeCount: pendKeys.length, changeWord: pendKeys.length === 1 ? 'change' : 'changes',
+      changeLines,
+      discard: () => this.setState({ pending: {} }),
+      reviewSave: () => {
+        if (anyGrant) {
+          this.setState({ dialog: { kind: 'save' } });
+        } else {
+          this.commitSave();
+        }
+      },
+      pName: s.pName, onPName: (e) => this.setState({ pName: e.target.value, policyCreated: false }),
+      pEffect: s.pEffect, onPEffect: (e) => this.setState({ pEffect: e.target.value }),
+      pPerm: s.pPerm, onPPerm: (e) => this.setState({ pPerm: e.target.value }),
+      pPriority: s.pPriority, onPPriority: (e) => this.setState({ pPriority: e.target.value }),
+      scopes: [
+        { id: 'all', label: 'All roles', note: '⚠ every user in the organisation', noteColor: 'var(--warning, #E0A458)' },
+        { id: 'roles', label: 'Selected roles…', note: 'choose one or more roles', noteColor: 'var(--text-tertiary)' },
+        { id: 'users', label: 'Specific users…', note: 'search and pick individuals', noteColor: 'var(--text-tertiary)' },
+      ].map(sc => ({
+        ...sc, checked: s.pScope === sc.id,
+        pick: () => this.setState({ pScope: sc.id }),
+      })),
+      scopeIsAll: s.pScope === 'all', scopeIsRoles: s.pScope === 'roles',
+      createDisabled: !s.pScope || !s.pName.trim(),
+      createCursor: (!s.pScope || !s.pName.trim()) ? 'not-allowed' : 'pointer',
+      createOpacity: (!s.pScope || !s.pName.trim()) ? '0.45' : '1',
+      createBg: s.pScope === 'all' ? 'var(--danger, #D9534F)' : 'linear-gradient(180deg, var(--gold-300, #D4B270), var(--gold-500, #C8A45C))',
+      createColor: s.pScope === 'all' ? '#fff' : 'var(--text-on-accent, #1A1206)',
+      createLabel: !s.pScope ? 'Choose who this applies to first' : s.pScope === 'all' ? 'Create policy for ALL ROLES…' : 'Create policy…',
+      askCreate: () => {
+        if (!s.pScope || !s.pName.trim()) return;
+        this.setState({ dialog: { kind: 'policy' } });
+      },
+      newPolicy: () => this.setState({ pName: '', pScope: null, pPriority: '100', policyCreated: false }),
+      policyCreated: s.policyCreated,
+      policies: s.policies.map((pl, i) => ({
+        ...pl,
+        effBg: pl.effect === 'DENY' ? 'rgba(217,83,79,0.16)' : 'var(--success-soft, rgba(63,182,139,0.14))',
+        effColor: pl.effect === 'DENY' ? '#F0A9A7' : 'var(--success, #3FB68B)',
+        allRoles: !pl.roles, hasRoles: !!pl.roles,
+        askDelete: () => this.setState({ dialog: { kind: 'delpolicy', idx: i } }),
+      })),
+      simRole: s.simRole, onSimRole: (e) => this.setState({ simRole: e.target.value, simState: null }),
+      simPerm: s.simPerm, onSimPerm: (e) => this.setState({ simPerm: e.target.value, simState: null }),
+      runSim: () => this.setState({ simState: s.simPerm === 'security.unlimited_wallet' ? 'conflict' : 'verdict' }),
+      clearResult: () => this.setState({ simState: null }),
+      resetForm: () => this.setState({ simState: null, simRole: 'Clerk', simPerm: 'documents.read' }),
+      simConflict: s.simState === 'conflict',
+      simVerdict: s.simState === 'verdict',
+      simEmpty: s.simState === null,
+      verdictLabel: s.simPerm === 'documents.read' ? 'ALLOWED' : 'DENIED',
+      verdictBg: s.simPerm === 'documents.read' ? 'var(--success-soft, rgba(63,182,139,0.14))' : 'rgba(217,83,79,0.16)',
+      verdictColor: s.simPerm === 'documents.read' ? 'var(--success, #3FB68B)' : '#F0A9A7',
+      verdictSummary: s.simPerm === 'documents.read'
+        ? 'Allowed by RBAC role defaults — documents.read is in ' + s.simRole + "'s default set."
+        : 'Denied by ABAC policy "Contractor read-only" (deny, priority 200).',
+      chain: (s.simPerm === 'documents.read' ? [
+        ['Super admin?', 'no', false],
+        ['ABAC policies matched', '0', false],
+        ['RBAC role default', 'allow', true],
+        ['Role override', 'none', false],
+      ] : [
+        ['Super admin?', 'no', false],
+        ['ABAC policies matched', '1 — "Contractor read-only" (deny, 200)', true],
+        ['RBAC role default', 'allow', false],
+        ['Role override', 'none', false],
+      ]).map(([label, val, decisive], i) => ({
+        n: i + 1, label: label + (decisive ? '  ← decisive' : ''), val,
+        bg: decisive ? 'var(--accent-soft)' : 'var(--bg-surface-sunken)',
+        border: decisive ? 'var(--accent)' : 'var(--border-hairline)',
+        valColor: decisive ? 'var(--accent)' : 'var(--text-secondary)',
+      })),
+      audit: [
+        { time: '18:26:21', actor: 'Martin Moralo', action: 'Role permissions updated', subject: 'Clerk', diff: 'security.unlimited_wallet   deny → inherit' },
+        { time: '18:23:58', actor: 'Martin Moralo', action: 'ABAC policy created', subject: '"QA Precedence Probe"', diff: 'allow · documents.read · ALL ROLES · priority 100' },
+        { time: '17:58:10', actor: 'Martin Moralo', action: 'ABAC policy created', subject: '"Contractor read-only"', diff: 'deny · documents.write · External Signer · priority 200' },
+        { time: '17:41:02', actor: 'Naledi Khumalo', action: 'Role permissions updated', subject: 'Paralegal', diff: 'contracts.read   inherit → allow' },
+      ],
+      dialog: !!d,
+      dialogTitle: !d ? '' : d.kind === 'save' ? 'Confirm permission grant for ' + s.role
+        : d.kind === 'policy' ? 'Create policy "' + s.pName.trim() + '"?'
+        : 'Delete policy "' + s.policies[d.idx].name + '"?',
+      dialogRows: !d ? [] : d.kind === 'save' ? changeLines.filter(c => c.gains).map(c => ({ k: 'Grants', v: c.note, color: 'var(--success, #3FB68B)' }))
+        : d.kind === 'policy' ? [
+            { k: 'This will', v: s.pEffect.toUpperCase() + '  ' + s.pPerm, color: s.pEffect === 'Deny' ? '#F0A9A7' : 'var(--success, #3FB68B)' },
+            { k: 'For', v: s.pScope === 'all' ? 'ALL ROLES (every user in the organisation)' : s.pScope === 'roles' ? 'Selected roles — External Signer' : 'Specific users', color: s.pScope === 'all' ? 'var(--danger, #D9534F)' : 'var(--text-primary)' },
+            { k: 'Priority', v: s.pPriority, color: 'var(--text-primary)' },
+            { k: 'Reach', v: 'Effective immediately. 3 users are affected.', color: 'var(--text-primary)' },
+          ]
+        : [
+            { k: 'Effect', v: s.policies[d.idx].effect + ' · ' + s.policies[d.idx].perm, color: 'var(--text-primary)' },
+            { k: 'Scope', v: s.policies[d.idx].roles || 'ALL ROLES', color: s.policies[d.idx].roles ? 'var(--text-primary)' : 'var(--danger, #D9534F)' },
+            { k: 'Consequence', v: s.policies[d.idx].effect === 'DENY' ? 'Removing this Deny policy will ALLOW ' + s.policies[d.idx].perm + ' for ' + (s.policies[d.idx].roles || 'all roles') + '.' : 'Access granted by this policy will be revoked.', color: 'var(--warning, #E0A458)' },
+          ],
+      dialogNote: !d ? '' : d.kind === 'save' ? 'Revocations in this batch save without confirmation — granting is the risk.'
+        : d.kind === 'policy' ? 'The policy is recorded in the audit log with its full definition.'
+        : 'Prefer Archive where possible — an archived rule can be restored and stays in history.',
+      dialogBtn: !d ? '' : d.kind === 'save' ? 'Save changes' : d.kind === 'policy' ? 'Create policy' : 'Delete policy',
+      dialogBtnBg: !d ? '' : d.kind === 'delpolicy' || (d.kind === 'policy' && s.pScope === 'all') ? 'var(--danger, #D9534F)' : 'linear-gradient(180deg, var(--gold-300, #D4B270), var(--gold-500, #C8A45C))',
+      dialogBtnColor: !d ? '' : d.kind === 'delpolicy' || (d.kind === 'policy' && s.pScope === 'all') ? '#fff' : 'var(--text-on-accent, #1A1206)',
+      closeDialog: () => this.setState({ dialog: null }),
+      confirmDialog: () => {
+        if (d.kind === 'save') this.commitSave();
+        else if (d.kind === 'policy') {
+          const roles = s.pScope === 'all' ? null : s.pScope === 'roles' ? 'External Signer' : 'Selected users';
+          this.setState({
+            policies: [{ name: s.pName.trim(), effect: s.pEffect.toUpperCase(), perm: s.pPerm, priority: Number(s.pPriority) || 100, roles }, ...s.policies],
+            dialog: null, policyCreated: true,
+          });
+          this.showToast('✓ Policy created — audit event recorded');
+        } else {
+          const name = s.policies[d.idx].name;
+          this.setState({ policies: s.policies.filter((_, j) => j !== d.idx), dialog: null });
+          this.showToast('✓ Policy "' + name + '" deleted — audit event recorded');
+        }
+      },
+      stop: (e) => e.stopPropagation(),
+      toast: s.toast,
+    };
+  }
+  commitSave() {
+    const s = this.state;
+    const overrides = { ...s.overrides };
+    Object.entries(s.pending).forEach(([k, v]) => {
+      if (v.to === 'Inherit') delete overrides[k]; else overrides[k] = v.to;
+    });
+    const n = Object.keys(s.pending).length;
+    this.setState({ overrides, pending: {}, dialog: null });
+    this.showToast('✓ ' + n + ' change' + (n === 1 ? '' : 's') + ' saved for ' + s.role + ' — audit event recorded');
+  }
+}
+</script>
+</body>
+</html>

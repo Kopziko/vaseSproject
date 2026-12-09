@@ -1,0 +1,38 @@
+/* VaseSign — Typography tokens
+   Fonts loaded via next/font/google in the source app: Fraunces (display serif),
+   Plus Jakarta Sans / Inter (body sans), plus a mono for codes/references.
+   No custom webfont binaries were found in the source — see fonts.css for the
+   Google Fonts @font-face substitution and the flag to the user about it. */
+
+:root {
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  /* Wordmark-only face, per official brand assets (uploads/vasesign-brand-assets) —
+     the lockup itself ships as outlined SVG paths (no font dependency), but use this
+     for any *new* "VaseSign" text lockup you set live rather than trace as a path. */
+  --font-wordmark: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Type scale — exact values from design/tokens/vasesign-tokens.json */
+  --text-display-lg: 44px;
+  --text-display-lg-lh: 52px;
+  --text-display: 32px;
+  --text-display-lh: 40px;
+  --text-h1: 24px;
+  --text-h1-lh: 32px;
+  --text-h2: 20px;
+  --text-h2-lh: 28px;
+  --text-h3: 16px;
+  --text-h3-lh: 24px;
+  --text-body: 14px;
+  --text-body-lh: 22px;
+  --text-small: 13px;
+  --text-small-lh: 20px;
+  --text-caption: 12px;
+  --text-caption-lh: 16px;
+  --text-overline: 11px;
+  --text-overline-lh: 14px;
+
+  /* Marketing hero (fluid, from starsign.css) */
+  --text-hero: clamp(2.5rem, 6vw, 4.5rem);
+}

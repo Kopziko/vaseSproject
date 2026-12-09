@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: var(--bg-canvas); }
+    a { color: var(--accent); text-decoration: none; } a:hover { color: var(--accent-hover); }
+    .ic { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+    .ic svg { width: 1em; height: 1em; display: block; }
+    .vs-scroll::-webkit-scrollbar { width: 8px; } .vs-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+    .bg-stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
+    .bg-two { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    .bg-form2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 860px) { .bg-stats { grid-template-columns: repeat(2, minmax(0,1fr)); } .bg-two { grid-template-columns: 1fr; } .bg-form2 { grid-template-columns: 1fr; } .bg-wrap { padding: 16px !important; } }
+  </style>
+</helmet>
+
+<div class="{{ themeClass }}" style="min-height: 100vh; background: var(--bg-canvas); font-family: var(--font-body);">
+  <header style="height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid var(--border-hairline); background: var(--bg-surface); position: sticky; top: 0; z-index: 20;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <x-import component-from-global-scope="vasesign-logo" from="./vasesign-logo.js" surface="dark" height="30" hint-size="96px,30px"></x-import>
+      <span style="font-size: 14px; color: var(--text-tertiary); border-left: 1px solid var(--border-hairline); padding-left: 12px; margin-left: 4px;">Board Governance</span>
+    </div>
+    <button onclick="{{ toggleTheme }}" style="width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 16px;">{{ themeEl }}</span></button>
+  </header>
+
+  <div class="bg-wrap" style="max-width: 1080px; margin: 0 auto; padding: 24px;">
+    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;">
+      <select style="height: 36px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); font-size: 13px; padding: 0 12px; outline: none;"><option>Stars in a Vase Holdings (Pty) Ltd</option><option>Stars in a Vase Digital Trust</option><option>VaseSign Operations (Pty) Ltd</option></select>
+      <div>
+        <h1 style="font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--text-primary); margin: 0;">Board Governance</h1>
+        <p style="font-size: 13px; color: var(--text-tertiary); margin: 2px 0 0;">Workspaces, resolutions, meetings, and evidence-backed recordkeeping.</p>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 4px; padding: 4px; background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 10px; margin-bottom: 20px; overflow-x: auto;">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><div onclick="{{ t.go }}" style="display: flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; color: {{ t.color }}; background: {{ t.bg }};"><span class="ic" style="font-size: 15px;">{{ t.iconEl }}</span>{{ t.label }}</div></sc-for>
+    </div>
+
+    <!-- OVERVIEW -->
+    <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}">
+      <div class="bg-stats" style="margin-bottom: 20px;">
+        <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4"><div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 16px;"><div style="display: flex; align-items: center; gap: 8px;"><span class="ic" style="font-size: 15px; color: {{ s.color }};">{{ s.iconEl }}</span><span style="font-size: 12px; color: var(--text-tertiary);">{{ s.label }}</span></div><div style="font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--text-primary); margin-top: 8px;">{{ s.value }}</div></div></sc-for>
+      </div>
+      <div class="bg-two">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+          <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 14px;">Board members</div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <sc-for list="{{ members }}" as="m" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 12px;"><div style="width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{ m.initials }}</div><div style="flex: 1; min-width: 0;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ m.name }}</div><div style="font-size: 11px; color: var(--text-tertiary);">{{ m.role }}</div></div><sc-if value="{{ m.signAuth }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);">Signatory</span></sc-if></div></sc-for>
+          </div>
+        </div>
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+          <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 14px;">Committees</div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <sc-for list="{{ committees }}" as="c" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 12px;"><div style="width: 34px; height: 34px; border-radius: 9px; background: var(--bg-surface-raised); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span class="ic" style="font-size: 15px;">{{ usersEl }}</span></div><div style="flex: 1; min-width: 0;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ c.name }}</div><div style="font-size: 11px; color: var(--text-tertiary);">{{ c.members }} members · quorum {{ c.quorum }}</div></div></div></sc-for>
+          </div>
+        </div>
+      </div>
+      <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px; margin-top: 14px;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;"><span class="ic" style="font-size: 16px; color: var(--accent);">{{ shieldEl }}</span><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Governance &amp; risk frameworks</div></div>
+        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 14px;">Every decision, resolution, and evidence pack is mapped to the frameworks your board reports against.</div>
+        <div class="bg-two">
+          <sc-for list="{{ frameworks }}" as="f" hint-placeholder-count="3">
+            <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-md); background: var(--bg-canvas); padding: 14px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;"><span style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ f.name }}</span><span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--success-soft); color: var(--success);">{{ f.status }}</span></div>
+              <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 4px; line-height: 1.5;">{{ f.desc }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- MEETINGS -->
+    <sc-if value="{{ isMeetings }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; gap: 4px; margin-bottom: 18px; flex-wrap: wrap;">
+        <sc-for list="{{ meetingSteps }}" as="st" hint-placeholder-count="6"><div onclick="{{ st.go }}" style="padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid {{ st.border }}; background: {{ st.bg }}; color: {{ st.color }};">{{ st.label }}</div></sc-for>
+      </div>
+
+      <sc-if value="{{ mCalendar }}" hint-placeholder-val="{{ true }}">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); overflow: hidden;">
+          <div style="padding: 14px 16px; border-bottom: 1px solid var(--border-hairline); font-size: 13px; font-weight: 600; color: var(--text-primary);">Meeting calendar</div>
+          <sc-for list="{{ meetings }}" as="m" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 14px; padding: 13px 16px; border-bottom: 1px solid var(--border-hairline);"><div style="width: 44px; height: 44px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0;"><span style="font-size: 9px; font-weight: 700; text-transform: uppercase;">{{ m.mon }}</span><span style="font-size: 15px; font-weight: 700; line-height: 1;">{{ m.day }}</span></div><div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ m.title }}</div><div style="font-size: 11px; color: var(--text-tertiary);">{{ m.type }} · agenda {{ m.agenda }} · pack {{ m.pack }}</div></div><span style="font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: {{ m.bg }}; color: {{ m.color }};">{{ m.status }}</span></div></sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ mCreate }}" hint-placeholder-val="{{ false }}">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 20px;">
+          <div style="font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 16px;">Create meeting</div>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Meeting title</div><input placeholder="e.g. Q3 Board Meeting" style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); outline: none;" /></div>
+            <div class="bg-form2">
+              <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Meeting type</div><select style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; outline: none;"><option>Board meeting</option><option>Committee meeting</option><option>Annual general meeting</option><option>Special / extraordinary</option></select></div>
+              <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Committee (if applicable)</div><select style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; outline: none;"><option>— Full board —</option><option>Audit Committee</option><option>Remuneration Committee</option><option>Social & Ethics Committee</option></select></div>
+            </div>
+            <div class="bg-form2">
+              <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Date &amp; time</div><input type="datetime-local" style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); outline: none;" /></div>
+              <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Location / video link</div><input placeholder="Boardroom or meeting URL" style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); outline: none;" /></div>
+            </div>
+            <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Notice &amp; purpose</div><textarea placeholder="Notice of meeting and key purpose…" style="min-height: 90px; width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); line-height: 1.7; resize: vertical; outline: none;"></textarea></div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ mAgenda }}" hint-placeholder-val="{{ false }}">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); overflow: hidden;">
+          <div style="padding: 14px 16px; border-bottom: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between;"><span style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Agenda builder</span><button style="height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer;">+ Add item</button></div>
+          <sc-for list="{{ agenda }}" as="a" hint-placeholder-count="5"><div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border-hairline);"><span style="width: 24px; height: 24px; border-radius: 6px; background: var(--bg-surface-raised); color: var(--text-secondary); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{ a.n }}</span><div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ a.title }}</div><div style="font-size: 11px; color: var(--text-tertiary);">{{ a.owner }} · {{ a.mins }}</div></div><span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: {{ a.bg }}; color: {{ a.color }};">{{ a.kind }}</span></div></sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ mPack }}" hint-placeholder-val="{{ false }}">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); overflow: hidden;">
+          <div style="padding: 14px 16px; border-bottom: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between;"><span style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Board pack builder</span><span style="font-size: 11px; color: var(--text-tertiary);">Watermarked · version-locked</span></div>
+          <sc-for list="{{ packDocs }}" as="d" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border-hairline);"><span class="ic" style="font-size: 16px; color: var(--accent); flex-shrink: 0;">{{ fileEl }}</span><div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ d.name }}</div><div style="font-size: 11px; color: var(--text-tertiary);">{{ d.meta }}</div></div><sc-if value="{{ d.late }}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--warning-soft); color: var(--warning);">Late paper</span></sc-if></div></sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ mDistribution }}" hint-placeholder-val="{{ false }}">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); overflow: hidden;">
+          <div style="padding: 14px 16px; border-bottom: 1px solid var(--border-hairline); font-size: 13px; font-weight: 600; color: var(--text-primary);">Pack distribution &amp; reading acknowledgements</div>
+          <sc-for list="{{ distribution }}" as="d" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border-hairline);"><div style="width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{ d.initials }}</div><div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ d.name }}</div><div style="font-size: 11px; color: var(--text-tertiary);">{{ d.detail }}</div></div><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: {{ d.color }};"><span class="ic" style="font-size: 13px;">{{ d.iconEl }}</span>{{ d.status }}</span></div></sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ mAttendance }}" hint-placeholder-val="{{ false }}">
+        <div style="border: 1px solid var(--accent); border-radius: var(--r-lg); background: var(--accent-soft); padding: 16px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+          <div><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Quorum status</div><div style="font-size: 12px; color: var(--text-secondary);">5 of 7 members present · quorum of 4 required</div></div>
+          <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--success);"><span class="ic" style="font-size: 16px;">{{ checkEl }}</span>Quorum met</span>
+        </div>
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); overflow: hidden;">
+          <sc-for list="{{ attendance }}" as="a" hint-placeholder-count="5"><div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border-hairline);"><div style="width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{ a.initials }}</div><div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ a.name }}</div><div style="font-size: 11px; color: var(--text-tertiary);">{{ a.role }}</div></div><span style="font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: {{ a.bg }}; color: {{ a.color }};">{{ a.status }}</span></div></sc-for>
+        </div>
+      </sc-if>
+    </sc-if>
+
+    <!-- RESOLUTIONS -->
+    <sc-if value="{{ isResolutions }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; gap: 4px; margin-bottom: 18px; flex-wrap: wrap;">
+        <sc-for list="{{ resSteps }}" as="st" hint-placeholder-count="7"><div onclick="{{ st.go }}" style="padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid {{ st.border }}; background: {{ st.bg }}; color: {{ st.color }};">{{ st.label }}</div></sc-for>
+      </div>
+
+      <sc-if value="{{ rRegister }}" hint-placeholder-val="{{ true }}">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); overflow: hidden;">
+          <div style="padding: 14px 16px; border-bottom: 1px solid var(--border-hairline); font-size: 13px; font-weight: 600; color: var(--text-primary);">Resolution register</div>
+          <sc-for list="{{ resolutions }}" as="r" hint-placeholder-count="5"><div style="display: flex; align-items: center; gap: 14px; padding: 13px 16px; border-bottom: 1px solid var(--border-hairline);"><div style="width: 34px; height: 34px; flex-shrink: 0; border-radius: 9px; background: var(--bg-surface-raised); color: var(--accent); display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 16px;">{{ voteEl }}</span></div><div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ r.title }}</div><div style="font-size: 11px; color: var(--text-tertiary);">{{ r.number }} · v{{ r.version }} · {{ r.meta }}</div></div><span style="font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: {{ r.bg }}; color: {{ r.color }};">{{ r.status }}</span></div></sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ rCreate }}" hint-placeholder-val="{{ false }}">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 20px;">
+          <div style="font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 16px;">Create resolution</div>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="bg-form2">
+              <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Resolution title</div><input placeholder="e.g. Dividend declaration" style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); outline: none;" /></div>
+              <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Resolution type</div><select style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; outline: none;"><option>Ordinary resolution</option><option>Special resolution</option><option>Round-robin (written) resolution</option></select></div>
+            </div>
+            <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Resolution text</div><textarea placeholder="RESOLVED THAT…" style="min-height: 140px; width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); line-height: 1.7; resize: vertical; outline: none;"></textarea></div>
+            <div class="bg-form2">
+              <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Proposed by</div><select style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; outline: none;"><option>T. Naidoo (Chairperson)</option><option>S. Molefe (Director)</option><option>A. Meyer (Director)</option></select></div>
+              <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Effective date</div><input type="date" style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); outline: none;" /></div>
+            </div>
+            <div style="font-size: 11px; color: var(--text-tertiary); display: flex; align-items: center; gap: 6px;"><span class="ic" style="font-size: 13px; color: var(--accent);">{{ shieldEl }}</span>A version hash is created on save for tamper-evident tracking.</div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ rReview }}" hint-placeholder-val="{{ false }}">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+          <div style="font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 14px;">Review workflow</div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <sc-for list="{{ reviewStages }}" as="rs" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--border-hairline); border-radius: 9px;"><span class="ic" style="font-size: 16px; color: {{ rs.color }}; flex-shrink: 0;">{{ rs.iconEl }}</span><div style="flex: 1; min-width: 0;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ rs.name }}</div><div style="font-size: 11px; color: var(--text-tertiary);">{{ rs.detail }}</div></div><span style="font-size: 11px; font-weight: 600; color: {{ rs.color }};">{{ rs.status }}</span></div></sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ rVoting }}" hint-placeholder-val="{{ false }}">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;"><div style="font-size: 15px; font-weight: 600; color: var(--text-primary);">Resolution voting</div><span style="font-size: 12px; font-weight: 700; color: var(--success);">Carried · 6 for / 1 against</span></div>
+          <div style="display: flex; gap: 10px; margin-bottom: 16px;">
+            <sc-for list="{{ voteTally }}" as="v" hint-placeholder-count="3"><div style="flex: 1; border: 1px solid var(--border-hairline); border-radius: 10px; background: var(--bg-canvas); padding: 14px; text-align: center;"><div style="font-family: var(--font-display); font-size: 24px; font-weight: 700; color: {{ v.color }};">{{ v.count }}</div><div style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">{{ v.label }}</div></div></sc-for>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <sc-for list="{{ votes }}" as="vt" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; border: 1px solid var(--border-hairline); border-radius: 9px;"><span style="flex: 1; font-size: 13px; color: var(--text-primary);">{{ vt.name }}</span><span style="font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: {{ vt.bg }}; color: {{ vt.color }};">{{ vt.vote }}</span></div></sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ rSigning }}" hint-placeholder-val="{{ false }}">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+          <div style="font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">Signing preparation</div>
+          <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 16px;">Prepare the signing envelope and register signed resolutions.</div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <sc-for list="{{ signers }}" as="sg" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--border-hairline); border-radius: 9px;"><span style="width: 12px; height: 12px; border-radius: 4px; background: {{ sg.color }};"></span><div style="flex: 1; min-width: 0;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ sg.name }}</div><div style="font-size: 11px; color: var(--text-tertiary);">{{ sg.role }}</div></div><span style="font-size: 11px; font-weight: 600; color: {{ sg.statusColor }};">{{ sg.status }}</span></div></sc-for>
+          </div>
+          <button style="width: 100%; height: 44px; margin-top: 16px; border: none; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); display: flex; align-items: center; justify-content: center; gap: 8px;"><span class="ic" style="font-size: 16px;">{{ penEl }}</span>Send signing envelope</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ rEvidence }}" hint-placeholder-val="{{ false }}">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+          <div style="font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 14px;">Evidence pack</div>
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+            <sc-for list="{{ evidence }}" as="e" hint-placeholder-count="5"><div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--border-hairline); border-radius: 9px;"><span class="ic" style="font-size: 15px; color: var(--success); flex-shrink: 0;">{{ checkEl }}</span><div style="flex: 1; min-width: 0;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ e.label }}</div><div style="font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary);">{{ e.value }}</div></div></div></sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ rExport }}" hint-placeholder-val="{{ false }}">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+          <div style="font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 14px;">Export for recordkeeping</div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <sc-for list="{{ exports }}" as="x" hint-placeholder-count="3"><a href="#" style="display: flex; align-items: center; gap: 10px; border: 1px solid var(--border-strong); border-radius: 9px; padding: 12px 14px; font-size: 13px; color: var(--accent); background: var(--bg-canvas);"><span class="ic" style="font-size: 15px;">{{ x.iconEl }}</span>{{ x.label }}</a></sc-for>
+          </div>
+        </div>
+      </sc-if>
+    </sc-if>
+
+    <!-- RISK & COMPLIANCE (GRC) -->
+    <sc-if value="{{ isGrc }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; gap: 4px; margin-bottom: 18px; flex-wrap: wrap;">
+        <sc-for list="{{ grcSteps }}" as="st" hint-placeholder-count="5"><div onclick="{{ st.go }}" style="padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid {{ st.border }}; background: {{ st.bg }}; color: {{ st.color }};">{{ st.label }}</div></sc-for>
+      </div>
+
+      <div class="bg-stats" style="margin-bottom: 18px;">
+        <sc-for list="{{ grcStats }}" as="s" hint-placeholder-count="4"><div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 16px;"><div style="display: flex; align-items: center; gap: 8px;"><span class="ic" style="font-size: 15px; color: {{ s.color }};">{{ s.iconEl }}</span><span style="font-size: 12px; color: var(--text-tertiary);">{{ s.label }}</span></div><div style="font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--text-primary); margin-top: 8px;">{{ s.value }}</div></div></sc-for>
+      </div>
+
+      <!-- Risk register -->
+      <sc-if value="{{ grcRisks }}" hint-placeholder-val="{{ true }}">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px; margin-bottom: 16px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;"><span style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Risk heatmap</span><span style="font-size: 11px; color: var(--text-tertiary);">Likelihood × Impact · residual position · {{ heatTotal }} risks plotted</span></div>
+          <div style="display: flex; gap: 10px;">
+            <div style="display: flex; align-items: center;"><span style="font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-tertiary); transform: rotate(180deg); writing-mode: vertical-rl;">Impact →</span></div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px;">
+                <sc-for list="{{ heatCells }}" as="c" hint-placeholder-count="25">
+                  <div style="aspect-ratio: 1.4; border-radius: 7px; background: {{ c.bg }}; border: 1px solid {{ c.border }}; position: relative; display: flex; align-items: center; justify-content: center; padding: 4px;">
+                    <sc-if value="{{ c.hasRisks }}" hint-placeholder-val="{{ false }}"><span style="min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--bg-surface); border: 1.5px solid {{ c.dotBorder }}; color: var(--text-primary); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;">{{ c.count }}</span></sc-if>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 5px;">
+                <sc-for list="{{ heatCols }}" as="l" hint-placeholder-count="5"><div style="text-align: center; font-size: 9px; color: var(--text-tertiary);">{{ l }}</div></sc-for>
+              </div>
+              <div style="text-align: center; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-tertiary); margin-top: 6px;">Likelihood →</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 14px; margin-top: 14px; flex-wrap: wrap;">
+            <sc-for list="{{ heatLegend }}" as="lg" hint-placeholder-count="4"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-secondary);"><span style="width: 12px; height: 12px; border-radius: 3px; background: {{ lg.bg }};"></span>{{ lg.label }}</span></sc-for>
+          </div>
+        </div>
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); overflow: hidden;">
+          <div style="padding: 14px 16px; border-bottom: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between;"><span style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Risk register</span><span style="font-size: 11px; color: var(--text-tertiary);">Unique IDs · owner · inherent → residual (ISO 31000)</span></div>
+          <sc-for list="{{ risks }}" as="r" hint-placeholder-count="5">
+            <div style="display: flex; align-items: center; gap: 14px; padding: 13px 16px; border-bottom: 1px solid var(--border-hairline);">
+              <span class="cert-mono" style="font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); width: 74px; flex-shrink: 0;">{{ r.id }}</span>
+              <div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ r.title }}</div><div style="font-size: 11px; color: var(--text-tertiary);">{{ r.category }} · Owner: {{ r.owner }}</div></div>
+              <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;"><span style="font-size: 10px; color: var(--text-tertiary);">Inherent</span><span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--bg-surface-raised); color: var(--text-secondary);">{{ r.inherent }}</span><span class="ic" style="font-size: 12px; color: var(--text-tertiary);">{{ arrowEl }}</span><span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: {{ r.resBg }}; color: {{ r.resColor }};">{{ r.residual }}</span></div>
+              <span style="font-size: 11px; font-weight: 600; color: {{ r.trendColor }}; width: 54px; text-align: right; flex-shrink: 0;">{{ r.trend }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- Compliance universe -->
+      <sc-if value="{{ grcCompliance }}" hint-placeholder-val="{{ false }}">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); overflow: hidden;">
+          <div style="padding: 14px 16px; border-bottom: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between;"><span style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Compliance universe</span><span style="font-size: 11px; color: var(--text-tertiary);">Obligations · GACP-aligned · legislative tracking</span></div>
+          <sc-for list="{{ obligations }}" as="o" hint-placeholder-count="5">
+            <div style="display: flex; align-items: center; gap: 14px; padding: 13px 16px; border-bottom: 1px solid var(--border-hairline);">
+              <div style="width: 34px; height: 34px; flex-shrink: 0; border-radius: 9px; background: var(--bg-surface-raised); color: var(--accent); display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 16px;">{{ scaleEl }}</span></div>
+              <div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ o.name }}</div><div style="font-size: 11px; color: var(--text-tertiary);">{{ o.area }} · last reviewed {{ o.reviewed }}</div></div>
+              <div style="width: 120px; flex-shrink: 0;"><div style="display: flex; justify-content: space-between; font-size: 10px; margin-bottom: 3px;"><span style="color: var(--text-tertiary);">Compliance</span><span style="color: var(--text-primary); font-weight: 600;">{{ o.pct }}%</span></div><div style="height: 5px; border-radius: 999px; background: var(--bg-surface-raised); overflow: hidden;"><div style="height: 100%; width: {{ o.pct }}%; background: {{ o.barColor }}; border-radius: 999px;"></div></div></div>
+              <span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: {{ o.flagBg }}; color: {{ o.flagColor }}; flex-shrink: 0;">{{ o.flag }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- Incidents -->
+      <sc-if value="{{ grcIncidents }}" hint-placeholder-val="{{ false }}">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); overflow: hidden;">
+          <div style="padding: 14px 16px; border-bottom: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between;"><span style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Incident &amp; action management</span><span style="font-size: 11px; color: var(--text-tertiary);">Linked to risks · auto-escalation</span></div>
+          <sc-for list="{{ incidents }}" as="i" hint-placeholder-count="4">
+            <div style="display: flex; align-items: center; gap: 14px; padding: 13px 16px; border-bottom: 1px solid var(--border-hairline);">
+              <span class="cert-mono" style="font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); width: 74px; flex-shrink: 0;">{{ i.id }}</span>
+              <div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ i.title }}</div><div style="font-size: 11px; color: var(--text-tertiary);">Linked: {{ i.link }} · Action owner: {{ i.owner }} · due {{ i.due }}</div></div>
+              <span style="font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: {{ i.statusBg }}; color: {{ i.statusColor }}; flex-shrink: 0;">{{ i.status }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- Combined assurance dashboard -->
+      <sc-if value="{{ grcAssurance }}" hint-placeholder-val="{{ false }}">
+        <div class="bg-two">
+          <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 14px;">Combined assurance</div>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <sc-for list="{{ assuranceLines }}" as="a" hint-placeholder-count="3"><div><div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;"><span style="color: var(--text-secondary);">{{ a.label }}</span><span style="color: var(--text-primary); font-weight: 600;">{{ a.value }}</span></div><div style="height: 6px; border-radius: 999px; background: var(--bg-surface-raised); overflow: hidden;"><div style="height: 100%; width: {{ a.pct }}%; background: {{ a.color }}; border-radius: 999px;"></div></div></div></sc-for>
+            </div>
+          </div>
+          <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 14px;">Reporting &amp; export</div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <sc-for list="{{ grcReports }}" as="r" hint-placeholder-count="4"><a href="#" style="display: flex; align-items: center; gap: 10px; border: 1px solid var(--border-strong); border-radius: 9px; padding: 11px 13px; font-size: 13px; color: var(--accent); background: var(--bg-canvas);"><span class="ic" style="font-size: 15px;">{{ r.iconEl }}</span>{{ r.label }}</a></sc-for>
+            </div>
+            <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 12px; line-height: 1.5;">Strategic, operational &amp; project levels · trend reporting (MoM / QoQ / YoY) · King IV, COSO &amp; ISO 31000 aligned.</div>
+          </div>
+        </div>
+      </sc-if>
+    </sc-if>
+
+    <!-- MINUTES -->
+    <sc-if value="{{ isMinutes }}" hint-placeholder-val="{{ false }}">
+      <div class="bg-two" style="align-items: start;">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 20px;">
+          <div style="font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">Minutes editor — Q3 Board Meeting</div>
+          <div style="font-size: 12px; color: var(--text-tertiary); margin-bottom: 16px;">Draft · not yet adopted</div>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Present &amp; apologies</div><textarea placeholder="Directors present, apologies, in attendance…" style="min-height: 70px; width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); line-height: 1.7; resize: vertical; outline: none;"></textarea></div>
+            <div><div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Discussion &amp; decisions</div><textarea placeholder="Minute each agenda item, decisions taken, and resolutions passed…" style="min-height: 160px; width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); line-height: 1.7; resize: vertical; outline: none;"></textarea></div>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 12px;">Action items</div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <sc-for list="{{ actions }}" as="a" hint-placeholder-count="3"><div style="display: flex; gap: 10px;"><div style="width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--border-strong); flex-shrink: 0; margin-top: 1px;"></div><div style="min-width: 0;"><div style="font-size: 13px; color: var(--text-primary);">{{ a.task }}</div><div style="font-size: 11px; color: var(--text-tertiary);">{{ a.owner }} · due {{ a.due }}</div></div></div></sc-for>
+            </div>
+          </div>
+          <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); overflow: hidden;">
+            <div style="padding: 14px 16px; border-bottom: 1px solid var(--border-hairline); font-size: 13px; font-weight: 600; color: var(--text-primary);">Minutes register</div>
+            <sc-for list="{{ minutesList }}" as="m" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border-hairline);"><div style="min-width: 0; flex: 1;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ m.title }}</div><div style="font-size: 11px; color: var(--text-tertiary);">{{ m.date }}</div></div><span style="font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: {{ m.bg }}; color: {{ m.color }};">{{ m.status }}</span></div></sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1080, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  state = { theme: 'dark', tab: 'overview', meetingStep: 'calendar', resStep: 'register' };
+
+  componentDidMount() { try { const s = localStorage.getItem('vs-theme'); if (s && s !== this.state.theme) this.setState({ theme: s }); } catch (e) {} }
+  toggleTheme() { this.setState(s => { const theme = s.theme === 'dark' ? 'ivory' : 'dark'; try { localStorage.setItem('vs-theme', theme); } catch (e) {} return { theme }; }); }
+
+  icon(name) {
+    const P = {
+      star: '<polygon points="12 2 15 9 22 9.3 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9.3 9 9"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',
+      moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+      book: '<path d="M12 7v14"/><path d="M3 5h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6v13h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3H3z"/>',
+      cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/>',
+      vote: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 12l3 3 5-6"/>',
+      minutes: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+      users: '<circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M17 4a4 4 0 0 1 0 8"/>',
+      file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+      check: '<path d="M20 6L9 17l-5-5"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      pen: '<path d="M4 20h4L18 10l-4-4L4 16z"/><path d="M14 6l4 4"/>',
+      shield: '<path d="M12 2l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V5z"/><path d="M9 12l2 2 4-4"/>',
+      sparkles: '<path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5 10.1 7.6z"/>',
+      gavel: '<path d="M13 4l7 7M11 6l7 7M14 10l-8 8M4 20h8"/>',
+      download: '<path d="M12 3v12M7 11l5 5 5-5M5 21h14"/>',
+      arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+      x: '<path d="M18 6L6 18M6 6l12 12"/>',
+      briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+    };
+    return React.createElement('svg', { width: '1em', height: '1em', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', dangerouslySetInnerHTML: { __html: P[name] || P.file } });
+  }
+
+  heatVals() {
+    // counts keyed "likelihood,impact" (1..5 each), residual positions
+    const counts = { '4,5': 1, '5,4': 1, '3,4': 1, '2,2': 1, '3,3': 1, '4,3': 1, '2,4': 1 };
+    const score = (l, i) => l * i;
+    const band = (sc) => sc >= 15 ? 'crit' : sc >= 8 ? 'high' : sc >= 4 ? 'med' : 'low';
+    const bandStyle = { low: { bg: 'rgba(63,182,139,0.18)', border: 'rgba(63,182,139,0.35)', dot: 'var(--success)' }, med: { bg: 'rgba(224,164,88,0.16)', border: 'rgba(224,164,88,0.32)', dot: 'var(--warning)' }, high: { bg: 'rgba(224,120,60,0.20)', border: 'rgba(224,120,60,0.4)', dot: 'var(--warning)' }, crit: { bg: 'rgba(217,83,79,0.22)', border: 'rgba(217,83,79,0.45)', dot: 'var(--danger)' } };
+    const cells = [];
+    // rows top=impact 5 down to 1; cols likelihood 1..5
+    for (let imp = 5; imp >= 1; imp--) for (let lik = 1; lik <= 5; lik++) {
+      const b = bandStyle[band(score(lik, imp))];
+      const n = counts[lik + ',' + imp] || 0;
+      cells.push({ bg: b.bg, border: b.border, dotBorder: b.dot, hasRisks: n > 0, count: n });
+    }
+    const total = Object.values(counts).reduce((a, b) => a + b, 0);
+    return {
+      heatCells: cells, heatTotal: total,
+      heatCols: ['Rare', 'Unlikely', 'Possible', 'Likely', 'Almost certain'],
+      heatLegend: [ { label: 'Low', bg: bandStyle.low.bg }, { label: 'Medium', bg: bandStyle.med.bg }, { label: 'High', bg: bandStyle.high.bg }, { label: 'Critical', bg: bandStyle.crit.bg } ],
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const stat = (icon, color, label, value) => ({ iconEl: this.icon(icon), color, label, value });
+    const pillActive = (on) => ({ border: on ? 'var(--accent)' : 'var(--border-hairline)', bg: on ? 'var(--accent-soft)' : 'transparent', color: on ? 'var(--accent)' : 'var(--text-secondary)' });
+    const stcfg = { ok: { bg: 'var(--success-soft)', color: 'var(--success)' }, warn: { bg: 'var(--warning-soft)', color: 'var(--warning)' }, info: { bg: 'var(--info-soft)', color: 'var(--info)' }, idle: { bg: 'var(--bg-surface-raised)', color: 'var(--text-tertiary)' } };
+
+    const tabs = [['overview', 'Overview', 'briefcase'], ['meetings', 'Meetings', 'cal'], ['resolutions', 'Resolutions', 'vote'], ['grc', 'Risk & Compliance', 'shield'], ['minutes', 'Minutes', 'minutes']].map(([k, label, ic]) => ({ label, iconEl: this.icon(ic), go: () => this.setState({ tab: k }), color: s.tab === k ? 'var(--accent)' : 'var(--text-secondary)', bg: s.tab === k ? 'var(--accent-soft)' : 'transparent' }));
+
+    const meetingSteps = [['calendar', 'Calendar'], ['create', 'Create'], ['agenda', 'Agenda'], ['pack', 'Pack'], ['distribution', 'Distribution'], ['attendance', 'Attendance']].map(([k, label]) => ({ label, go: () => this.setState({ meetingStep: k }), ...pillActive(s.meetingStep === k) }));
+    const resSteps = [['register', 'Register'], ['create', 'Create'], ['review', 'Review'], ['voting', 'Voting'], ['signing', 'Signing'], ['evidence', 'Evidence'], ['export', 'Export']].map(([k, label]) => ({ label, go: () => this.setState({ resStep: k }), ...pillActive(s.resStep === k) }));
+
+    return {
+      themeClass: s.theme === 'ivory' ? 'theme-ivory' : '',
+      themeEl: this.icon(s.theme === 'ivory' ? 'moon' : 'sun'), toggleTheme: () => this.toggleTheme(),
+      starEl: this.icon('star'), usersEl: this.icon('users'), fileEl: this.icon('file'), checkEl: this.icon('check'), voteEl: this.icon('vote'), penEl: this.icon('pen'), shieldEl: this.icon('shield'),
+      tabs, isOverview: s.tab === 'overview', isMeetings: s.tab === 'meetings', isResolutions: s.tab === 'resolutions', isMinutes: s.tab === 'minutes', isGrc: s.tab === 'grc',
+      grcSteps: [['register', 'Risk register'], ['compliance', 'Compliance universe'], ['incidents', 'Incidents & actions'], ['assurance', 'Combined assurance']].map(([k, label]) => ({ label, go: () => this.setState({ grcStep: k }), ...pillActive((s.grcStep || 'register') === k) })),
+      grcRisks: (s.grcStep || 'register') === 'register', grcCompliance: s.grcStep === 'compliance', grcIncidents: s.grcStep === 'incidents', grcAssurance: s.grcStep === 'assurance',
+      arrowEl: this.icon('arrow'), scaleEl: this.icon('gavel'),
+      ...this.heatVals(),
+      grcStats: [stat('shield', 'var(--danger)', 'Risks above appetite', '4'), stat('vote', 'var(--accent)', 'Open risks', '38'), stat('check', 'var(--success)', 'Compliance rate', '91%'), stat('cal', 'var(--warning)', 'Overdue actions', '6')],
+      risks: [
+        { id: 'RSK-0142', title: 'Cyber / data breach exposure', category: 'Information security', owner: 'CISO', inherent: 'High', residual: 'Medium', resBg: 'var(--warning-soft)', resColor: 'var(--warning)', trend: '▼ Down', trendColor: 'var(--success)' },
+        { id: 'RSK-0138', title: 'Regulatory non-compliance', category: 'Compliance', owner: 'Compliance lead', inherent: 'High', residual: 'High', resBg: 'var(--danger-soft)', resColor: 'var(--danger)', trend: '▲ Up', trendColor: 'var(--danger)' },
+        { id: 'RSK-0131', title: 'Key supplier failure', category: 'Operational', owner: 'COO', inherent: 'Medium', residual: 'Low', resBg: 'var(--success-soft)', resColor: 'var(--success)', trend: '▼ Down', trendColor: 'var(--success)' },
+        { id: 'RSK-0127', title: 'Liquidity / cash flow', category: 'Financial', owner: 'CFO', inherent: 'High', residual: 'Medium', resBg: 'var(--warning-soft)', resColor: 'var(--warning)', trend: '— Stable', trendColor: 'var(--text-tertiary)' },
+        { id: 'RSK-0119', title: 'Talent retention', category: 'Strategic / people', owner: 'CHRO', inherent: 'Medium', residual: 'Medium', resBg: 'var(--warning-soft)', resColor: 'var(--warning)', trend: '▲ Up', trendColor: 'var(--danger)' },
+      ],
+      obligations: [
+        { name: 'Data protection & privacy', area: 'Legal', reviewed: '2w ago', pct: 96, barColor: 'var(--success)', flag: 'Compliant', flagBg: 'var(--success-soft)', flagColor: 'var(--success)' },
+        { name: 'Anti-bribery & corruption', area: 'Ethics', reviewed: '1mo ago', pct: 88, barColor: 'var(--accent)', flag: 'Compliant', flagBg: 'var(--success-soft)', flagColor: 'var(--success)' },
+        { name: 'Health & safety', area: 'Operations', reviewed: '3w ago', pct: 74, barColor: 'var(--warning)', flag: 'Attention', flagBg: 'var(--warning-soft)', flagColor: 'var(--warning)' },
+        { name: 'Financial reporting', area: 'Finance', reviewed: '1w ago', pct: 92, barColor: 'var(--success)', flag: 'Compliant', flagBg: 'var(--success-soft)', flagColor: 'var(--success)' },
+        { name: 'Sector licensing', area: 'Regulatory', reviewed: '2mo ago', pct: 61, barColor: 'var(--danger)', flag: 'Action req.', flagBg: 'var(--danger-soft)', flagColor: 'var(--danger)' },
+      ],
+      incidents: [
+        { id: 'INC-2041', title: 'Phishing attempt reported', link: 'RSK-0142', owner: 'Security team', due: '22 Jul', status: 'In progress', statusBg: 'var(--info-soft)', statusColor: 'var(--info)' },
+        { id: 'INC-2038', title: 'Late statutory submission', link: 'RSK-0138', owner: 'Compliance lead', due: 'Overdue', status: 'Escalated', statusBg: 'var(--danger-soft)', statusColor: 'var(--danger)' },
+        { id: 'INC-2034', title: 'Supplier SLA breach', link: 'RSK-0131', owner: 'Procurement', due: '28 Jul', status: 'Open', statusBg: 'var(--warning-soft)', statusColor: 'var(--warning)' },
+        { id: 'INC-2029', title: 'Workplace injury', link: 'RSK-0119', owner: 'H&S officer', due: 'Closed', status: 'Resolved', statusBg: 'var(--success-soft)', statusColor: 'var(--success)' },
+      ],
+      assuranceLines: [
+        { label: '1st line — Management controls', value: '88%', pct: 88, color: 'var(--accent)' },
+        { label: '2nd line — Risk & compliance', value: '91%', pct: 91, color: 'var(--info)' },
+        { label: '3rd line — Internal audit', value: '76%', pct: 76, color: 'var(--warning)' },
+        { label: 'External assurance', value: '94%', pct: 94, color: 'var(--success)' },
+      ],
+      grcReports: [
+        { label: 'Risk register (all levels)', iconEl: this.icon('download') },
+        { label: 'Compliance dashboard', iconEl: this.icon('download') },
+        { label: 'Combined assurance report', iconEl: this.icon('download') },
+        { label: 'Trend report (MoM / QoQ / YoY)', iconEl: this.icon('download') },
+      ],
+      stats: [stat('users', 'var(--accent)', 'Board members', '7'), stat('vote', 'var(--info)', 'Open resolutions', '5'), stat('cal', 'var(--warning)', 'Meetings (30d)', '4'), stat('check', 'var(--success)', 'Registered', '61')],
+      members: [
+        { initials: 'TN', name: 'Thabo Naidoo', role: 'Chairperson', signAuth: true },
+        { initials: 'SM', name: 'Sarah Molefe', role: 'Non-executive director', signAuth: true },
+        { initials: 'AM', name: 'A. Meyer', role: 'Independent director', signAuth: false },
+        { initials: 'PB', name: 'P. Botha', role: 'Financial director', signAuth: true },
+      ],
+      committees: [ { name: 'Audit Committee', members: 3, quorum: 2 }, { name: 'Remuneration Committee', members: 3, quorum: 2 }, { name: 'Social & Ethics Committee', members: 4, quorum: 3 } ],
+      // meetings
+      meetingSteps, mCalendar: s.meetingStep === 'calendar', mCreate: s.meetingStep === 'create', mAgenda: s.meetingStep === 'agenda', mPack: s.meetingStep === 'pack', mDistribution: s.meetingStep === 'distribution', mAttendance: s.meetingStep === 'attendance',
+      meetings: [
+        { mon: 'Sep', day: '14', title: 'Q3 Board Meeting', type: 'Board meeting', agenda: 'set', pack: 'building', status: 'Pack building', ...stcfg.warn },
+        { mon: 'Sep', day: '21', title: 'Audit Committee', type: 'Committee', agenda: 'set', pack: 'ready', status: 'Ready', ...stcfg.ok },
+        { mon: 'Oct', day: '02', title: 'Remuneration Committee', type: 'Committee', agenda: 'draft', pack: 'pending', status: 'Scheduled', ...stcfg.info },
+        { mon: 'Nov', day: '18', title: 'Annual General Meeting', type: 'AGM', agenda: 'draft', pack: 'pending', status: 'Scheduled', ...stcfg.info },
+      ],
+      agenda: [
+        { n: 1, title: 'Welcome, apologies & quorum', owner: 'Chairperson', mins: '5 min', kind: 'Procedural', ...stcfg.idle },
+        { n: 2, title: 'Approval of previous minutes', owner: 'Chairperson', mins: '5 min', kind: 'Decision', ...stcfg.info },
+        { n: 3, title: 'Q3 financial report', owner: 'Financial director', mins: '20 min', kind: 'Report', ...stcfg.idle },
+        { n: 4, title: 'Dividend declaration resolution', owner: 'Chairperson', mins: '15 min', kind: 'Resolution', ...stcfg.warn },
+        { n: 5, title: 'Confidential — remuneration', owner: 'RemCo chair', mins: '15 min', kind: 'Confidential', ...stcfg.warn },
+      ],
+      packDocs: [
+        { name: 'Q3 Financial statements.pdf', meta: 'Finance · v2 · locked', late: false },
+        { name: 'CEO report.pdf', meta: 'Executive · v1 · locked', late: false },
+        { name: 'Dividend resolution draft.pdf', meta: 'Governance · v1', late: false },
+        { name: 'Legal update memo.pdf', meta: 'Added after distribution', late: true },
+      ],
+      distribution: [
+        { initials: 'TN', name: 'Thabo Naidoo', detail: 'Sent 8 Sep · opened 9 Sep', status: 'Read', color: 'var(--success)', iconEl: this.icon('check') },
+        { initials: 'SM', name: 'Sarah Molefe', detail: 'Sent 8 Sep · opened 8 Sep', status: 'Read', color: 'var(--success)', iconEl: this.icon('check') },
+        { initials: 'AM', name: 'A. Meyer', detail: 'Sent 8 Sep', status: 'Unread', color: 'var(--warning)', iconEl: this.icon('clock') },
+        { initials: 'PB', name: 'P. Botha', detail: 'Sent 8 Sep · opened 10 Sep', status: 'Read', color: 'var(--success)', iconEl: this.icon('check') },
+      ],
+      attendance: [
+        { initials: 'TN', name: 'Thabo Naidoo', role: 'Chairperson', status: 'Present', ...stcfg.ok },
+        { initials: 'SM', name: 'Sarah Molefe', role: 'Non-executive director', status: 'Present', ...stcfg.ok },
+        { initials: 'AM', name: 'A. Meyer', role: 'Independent director', status: 'Apology', ...stcfg.warn },
+        { initials: 'PB', name: 'P. Botha', role: 'Financial director', status: 'Present', ...stcfg.ok },
+        { initials: 'LK', name: 'L. Khumalo', role: 'Director', status: 'Present', ...stcfg.ok },
+      ],
+      // resolutions
+      resSteps, rRegister: s.resStep === 'register', rCreate: s.resStep === 'create', rReview: s.resStep === 'review', rVoting: s.resStep === 'voting', rSigning: s.resStep === 'signing', rEvidence: s.resStep === 'evidence', rExport: s.resStep === 'export',
+      resolutions: [
+        { title: 'Dividend declaration', number: 'RES-2026-014', version: 3, meta: 'Voted · awaiting signatures', status: 'Signing', ...stcfg.warn },
+        { title: 'Auditor reappointment', number: 'RES-2026-013', version: 2, meta: 'Registered · evidence ready', status: 'Registered', ...stcfg.ok },
+        { title: 'Banking mandate update', number: 'RES-2026-012', version: 1, meta: 'In review · legal + governance', status: 'In review', ...stcfg.info },
+        { title: 'Policy adoption — POPIA', number: 'RES-2026-011', version: 1, meta: 'Draft', status: 'Draft', ...stcfg.idle },
+      ],
+      frameworks: [
+        { name: 'King V', status: 'Aligned', desc: 'Ethical, effective & accountable leadership — outcomes-based governance.' },
+        { name: 'COSO', status: 'Aligned', desc: 'Internal control & enterprise risk management across the control environment.' },
+        { name: 'ISO 31000', status: 'Aligned', desc: 'Risk management principles applied to every board decision and resolution.' },
+        { name: 'Companies Act', status: 'Aligned', desc: 'Statutory recordkeeping, resolutions, and fiduciary duties.' },
+      ],
+      reviewStages: [
+        { name: 'AI clause review', detail: 'No high-risk clauses found', status: 'Passed', color: 'var(--success)', iconEl: this.icon('sparkles') },
+        { name: 'Risk assessment (ISO 31000)', detail: 'Risks identified, rated & treated', status: 'Passed', color: 'var(--success)', iconEl: this.icon('shield') },
+        { name: 'Internal control (COSO)', detail: 'Control environment & monitoring checked', status: 'Passed', color: 'var(--success)', iconEl: this.icon('check') },
+        { name: 'Governance review', detail: 'Company secretary', status: 'Approved', color: 'var(--success)', iconEl: this.icon('check') },
+        { name: 'Legal review', detail: 'External counsel', status: 'Approved', color: 'var(--success)', iconEl: this.icon('gavel') },
+        { name: 'Chairperson review', detail: 'Final sign-off', status: 'Pending', color: 'var(--warning)', iconEl: this.icon('clock') },
+      ],
+      voteTally: [ { count: '6', label: 'For', color: 'var(--success)' }, { count: '1', label: 'Against', color: 'var(--danger)' }, { count: '0', label: 'Abstain', color: 'var(--text-tertiary)' } ],
+      votes: [
+        { name: 'Thabo Naidoo', vote: 'For', bg: 'var(--success-soft)', color: 'var(--success)' },
+        { name: 'Sarah Molefe', vote: 'For', bg: 'var(--success-soft)', color: 'var(--success)' },
+        { name: 'A. Meyer', vote: 'Against', bg: 'var(--danger-soft)', color: 'var(--danger)' },
+        { name: 'P. Botha', vote: 'For', bg: 'var(--success-soft)', color: 'var(--success)' },
+      ],
+      signers: [
+        { name: 'Thabo Naidoo', role: 'Chairperson', color: '#C8A45C', status: 'Signed', statusColor: 'var(--success)' },
+        { name: 'P. Botha', role: 'Financial director', color: '#6B8AFB', status: 'Awaiting', statusColor: 'var(--warning)' },
+        { name: 'S. Molefe', role: 'Company secretary (witness)', color: '#3FB68B', status: 'Awaiting', statusColor: 'var(--warning)' },
+      ],
+      evidence: [
+        { label: 'Resolution version hash', value: 'sha256:9f3a…2c91' },
+        { label: 'Vote record', value: '6 for / 1 against · quorum met' },
+        { label: 'Conflicts & recusals', value: 'None declared for this item' },
+        { label: 'Signatures', value: '2 of 3 applied · DSS validated' },
+        { label: 'Timestamp', value: '2026-09-14 15:42 SAST' },
+      ],
+      exports: [
+        { label: 'Signed resolution (PDF)', iconEl: this.icon('download') },
+        { label: 'Evidence pack (ZIP)', iconEl: this.icon('download') },
+        { label: 'Minute book entry (PDF)', iconEl: this.icon('download') },
+      ],
+      // minutes
+      actions: [
+        { task: 'Circulate signed dividend resolution', owner: 'Company secretary', due: '18 Sep' },
+        { task: 'File CIPC annual return', owner: 'P. Botha', due: '30 Sep' },
+        { task: 'Schedule RemCo deep-dive', owner: 'Chairperson', due: '2 Oct' },
+      ],
+      minutesList: [
+        { title: 'Q2 Board Meeting minutes', date: '14 Jun 2026', status: 'Adopted', ...stcfg.ok },
+        { title: 'Audit Committee minutes', date: '21 Jun 2026', status: 'Adopted', ...stcfg.ok },
+        { title: 'Q3 Board Meeting minutes', date: '14 Sep 2026', status: 'Draft', ...stcfg.idle },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "color": {
+    "dark": {
+      "bg": {"value":"#0B1220"}, "bg-sunken": {"value":"#070C18"}, "surface": {"value":"#111A2E"}, "surface-2": {"value":"#172238"}, "chip": {"value":"#1F2C45"},
+      "text": {"value":"#F5F6FA"}, "text-2": {"value":"#C7CCD6"}, "text-muted": {"value":"#9AA3B2"}, "text-dim": {"value":"#5B6472"},
+      "border": {"value":"rgba(255,255,255,0.06)"}, "border-strong": {"value":"rgba(255,255,255,0.12)"}
+    },
+    "light": {
+      "bg": {"value":"#F6F5F0"}, "ivory": {"value":"#FAFAF7"}, "surface": {"value":"#FFFFFF"}, "inset": {"value":"#F8F7F2"}, "chip": {"value":"#EFE8D6"},
+      "text": {"value":"#101A3F"}, "text-2": {"value":"#2A2F3A"}, "text-muted": {"value":"#5B6472"}, "border": {"value":"#E6E3DA"}, "border-strong": {"value":"#D5D1C5"}
+    },
+    "brand": {"ink-navy": {"value":"#0A1230"}, "ink-navy-light": {"value":"#16224F"}, "gold": {"value":"#C9A24B"}, "gold-highlight": {"value":"#EED9A0"}, "wordmark-navy": {"value":"#101A3F"}, "slate": {"value":"#8B93AD"}},
+    "accent": {"gold": {"value":"#C8A45C"}, "gold-hover": {"value":"#D4B270"}, "gold-dark": {"value":"#B8923F"}},
+    "status": {
+      "success": {"value":"#3FB68B"}, "success-bg": {"value":"#0F2A22"}, "warning": {"value":"#E0A458"}, "warning-bg": {"value":"#2A1F10"},
+      "danger": {"value":"#D9534F"}, "danger-bg": {"value":"#2A1212"}, "info": {"value":"#6B8AFB"}, "info-bg": {"value":"#10182E"}
+    }
+  },
+  "font": {"display":{"value":"Fraunces"},"ui":{"value":"Plus Jakarta Sans"},"mono":{"value":"JetBrains Mono"},"wordmark":{"value":"Outfit"}},
+  "radius": {"xs":{"value":"4"},"sm":{"value":"6"},"md":{"value":"10"},"lg":{"value":"14"},"xl":{"value":"20"},"2xl":{"value":"28"},"pill":{"value":"999"}},
+  "spacing": {"1":{"value":"4"},"2":{"value":"8"},"3":{"value":"12"},"4":{"value":"16"},"5":{"value":"20"},"6":{"value":"24"},"8":{"value":"32"},"10":{"value":"40"},"12":{"value":"48"},"16":{"value":"64"}}
+}

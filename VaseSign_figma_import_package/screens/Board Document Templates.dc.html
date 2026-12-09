@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: var(--bg-canvas); }
+    a { color: var(--accent); text-decoration: none; } a:hover { color: var(--accent-hover); }
+    .ic { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+    .ic svg { width: 1em; height: 1em; display: block; }
+    .vs-scroll::-webkit-scrollbar { width: 8px; } .vs-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+    .bdt-layout { display: grid; grid-template-columns: 300px minmax(0,1fr); gap: 24px; align-items: start; }
+    .doc-th { text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: #6b7280; font-weight: 700; padding: 8px 10px; border-bottom: 2px solid var(--bdt-brand, #0A1230); }
+    .doc-td { font-size: 12px; color: #1c1f24; padding: 9px 10px; border-bottom: 1px solid #e5e5e5; vertical-align: top; }
+    @media (max-width: 900px) { .bdt-layout { grid-template-columns: 1fr; } .bdt-wrap { padding: 16px !important; } }
+    @media print { .bdt-side, .bdt-header { display: none !important; } .bdt-wrap { padding: 0 !important; } .bdt-page { box-shadow: none !important; margin: 0 !important; } }
+  </style>
+</helmet>
+
+<div class="{{ themeClass }}" style="min-height: 100vh; background: var(--bg-canvas); font-family: var(--font-body);">
+  <header class="bdt-header" style="height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid var(--border-hairline); background: var(--bg-surface); position: sticky; top: 0; z-index: 20;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <x-import component-from-global-scope="vasesign-logo" from="./vasesign-logo.js" surface="dark" height="30" hint-size="96px,30px"></x-import>
+      <span style="font-size: 14px; color: var(--text-tertiary); border-left: 1px solid var(--border-hairline); padding-left: 12px; margin-left: 4px;">Board document templates</span>
+    </div>
+    <button onclick="{{ toggleTheme }}" style="width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 16px;">{{ themeEl }}</span></button>
+  </header>
+
+  <div class="bdt-wrap" style="max-width: 1200px; margin: 0 auto; padding: 24px;">
+    <div class="bdt-layout">
+
+      <!-- Branding panel -->
+      <aside class="bdt-side vs-scroll" style="display: flex; flex-direction: column; gap: 16px; position: sticky; top: 84px;">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 16px;">
+          <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-tertiary); margin-bottom: 10px;">Template</div>
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <sc-for list="{{ templates }}" as="t" hint-placeholder-count="5">
+              <div onclick="{{ t.go }}" style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 9px; cursor: pointer; font-size: 13px; font-weight: {{ t.weight }}; color: {{ t.color }}; background: {{ t.bg }};"><span class="ic" style="font-size: 16px; color: {{ t.iconColor }};">{{ t.iconEl }}</span>{{ t.label }}</div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 16px;">
+          <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-tertiary); margin-bottom: 12px;">Brand</div>
+          <div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Company logo</div>
+          <div style="height: 84px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-strong); margin-bottom: 14px;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="bdt-logo" shape="rect" fit="contain" placeholder="Drop your logo" hint-size="100%,84px"></x-import>
+          </div>
+          <div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Company name</div>
+          <input value="{{ company }}" oninput="{{ onCompany }}" style="height: 38px; width: 100%; box-sizing: border-box; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); outline: none; margin-bottom: 10px;" />
+          <div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">Registration number</div>
+          <input value="{{ regno }}" oninput="{{ onRegno }}" style="height: 38px; width: 100%; box-sizing: border-box; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-mono); outline: none; margin-bottom: 14px;" />
+          <div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">Brand colour</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <sc-for list="{{ swatches }}" as="sw" hint-placeholder-count="5">
+              <div onclick="{{ sw.go }}" title="{{ sw.name }}" style="width: 30px; height: 30px; border-radius: 8px; background: {{ sw.hex }}; cursor: pointer; border: 2px solid {{ sw.ring }};"></div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 16px;">
+          <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-tertiary); margin-bottom: 10px;">Save documents to</div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <sc-for list="{{ storageOpts }}" as="st" hint-placeholder-count="4">
+              <div onclick="{{ st.go }}" style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 9px; cursor: pointer; border: 1px solid {{ st.border }}; background: {{ st.bg }};"><span class="ic" style="font-size: 15px; color: var(--accent);">{{ st.iconEl }}</span><div style="flex: 1; min-width: 0;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ st.label }}</div><div style="font-size: 11px; color: var(--text-tertiary);">{{ st.sub }}</div></div><span style="width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid {{ st.dotBorder }}; background: {{ st.dotBg }};"></span></div>
+            </sc-for>
+          </div>
+          <button onclick="{{ saveDoc }}" style="width: 100%; height: 38px; margin-top: 12px; border: 1px solid var(--accent); border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;"><span class="ic" style="font-size: 15px;">{{ saveEl }}</span>{{ saveLabel }}</button>
+        </div>
+        <button onclick="{{ sendToSign }}" style="height: 44px; border: none; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); display: flex; align-items: center; justify-content: center; gap: 8px;"><span class="ic" style="font-size: 16px;">{{ penEl }}</span>Send to signing ceremony</button>
+        <button onclick="{{ print }}" style="height: 40px; border: 1px solid var(--border-strong); border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600; background: transparent; color: var(--text-secondary); display: flex; align-items: center; justify-content: center; gap: 8px;"><span class="ic" style="font-size: 15px;">{{ printEl }}</span>Print / export PDF</button>
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-tertiary); line-height: 1.5;"><span class="ic" style="font-size: 14px; color: var(--success); flex-shrink: 0;">{{ checkEl }}</span>Every template is aligned to the King V principles of ethical, effective &amp; accountable governance.</div>
+      </aside>
+
+      <!-- Document -->
+      <div>
+        <div class="bdt-page" style="background: #fff; border-radius: 4px; box-shadow: var(--shadow-raised); margin: 0 auto; max-width: 820px; padding: 48px 56px; color: #1c1f24;">
+          <!-- Letterhead -->
+          <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; border-bottom: 3px solid {{ brand }}; padding-bottom: 18px;">
+            <div style="min-width: 0;">
+              <div style="width: 150px; height: 52px; border-radius: 4px; overflow: hidden;">
+                <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="bdt-logo-doc" shape="rect" fit="contain" placeholder="Logo" hint-size="150px,52px"></x-import>
+              </div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-family: var(--font-display); font-size: 18px; font-weight: 700; color: {{ brand }};">{{ company }}</div>
+              <div style="font-size: 11px; color: #6b7280; margin-top: 2px;">Registration: {{ regno }}</div>
+              <div style="font-size: 10px; color: #9ca3af; margin-top: 6px; text-transform: uppercase; letter-spacing: 0.08em;">{{ docKicker }}</div>
+            </div>
+          </div>
+
+          <!-- Title -->
+          <div style="text-align: center; margin: 26px 0 22px;">
+            <div style="font-family: var(--font-display); font-size: 24px; font-weight: 700; color: #111827;">{{ docTitle }}</div>
+            <div style="font-size: 12px; color: #6b7280; margin-top: 6px;">{{ docSub }}</div>
+          </div>
+
+          <!-- Meta bar -->
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; background: {{ brandSoft }}; border-radius: 8px; padding: 14px 16px; margin-bottom: 24px;">
+            <sc-for list="{{ meta }}" as="m" hint-placeholder-count="3">
+              <div><div style="font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; color: #6b7280; font-weight: 700;">{{ m.k }}</div><div style="font-size: 12px; color: #1c1f24; font-weight: 600; margin-top: 3px;">{{ m.v }}</div></div>
+            </sc-for>
+          </div>
+
+          <!-- AGENDA -->
+          <sc-if value="{{ isAgenda }}" hint-placeholder-val="{{ true }}">
+            <table style="width: 100%; border-collapse: collapse;">
+              <thead><tr><th class="doc-th" style="width: 36px;">#</th><th class="doc-th">Agenda item</th><th class="doc-th" style="width: 130px;">Lead</th><th class="doc-th" style="width: 60px;">Time</th><th class="doc-th" style="width: 90px;">Type</th></tr></thead>
+              <tbody>
+                <sc-for list="{{ agenda }}" as="a" hint-placeholder-count="6"><tr><td class="doc-td" style="font-weight: 700; color: {{ brand }};">{{ a.n }}</td><td class="doc-td"><div style="font-weight: 600;">{{ a.title }}</div><div style="color: #6b7280; font-size: 11px;">{{ a.note }}</div></td><td class="doc-td">{{ a.lead }}</td><td class="doc-td">{{ a.time }}</td><td class="doc-td">{{ a.type }}</td></tr></sc-for>
+              </tbody>
+            </table>
+          </sc-if>
+
+          <!-- MINUTES -->
+          <sc-if value="{{ isMinutes }}" hint-placeholder-val="{{ false }}">
+            <sc-for list="{{ minuteSections }}" as="sec" hint-placeholder-count="4">
+              <div style="margin-bottom: 20px;">
+                <div style="font-family: var(--font-display); font-size: 14px; font-weight: 700; color: {{ brand }}; border-bottom: 1px solid #e5e5e5; padding-bottom: 6px; margin-bottom: 8px;">{{ sec.n }}. {{ sec.title }}</div>
+                <div style="font-size: 12px; color: #374151; line-height: 1.8;">{{ sec.body }}</div>
+              </div>
+            </sc-for>
+          </sc-if>
+
+          <!-- ATTENDANCE -->
+          <sc-if value="{{ isAttendance }}" hint-placeholder-val="{{ false }}">
+            <table style="width: 100%; border-collapse: collapse;">
+              <thead><tr><th class="doc-th">Member</th><th class="doc-th" style="width: 150px;">Role</th><th class="doc-th" style="width: 90px;">Status</th><th class="doc-th" style="width: 120px;">Signature</th></tr></thead>
+              <tbody>
+                <sc-for list="{{ attendance }}" as="a" hint-placeholder-count="6"><tr><td class="doc-td" style="font-weight: 600;">{{ a.name }}</td><td class="doc-td">{{ a.role }}</td><td class="doc-td">{{ a.status }}</td><td class="doc-td" style="border-bottom: 1px solid #e5e5e5;"><div style="border-bottom: 1px solid #bbb; height: 18px;"></div></td></tr></sc-for>
+              </tbody>
+            </table>
+            <div style="display: flex; justify-content: space-between; margin-top: 26px; font-size: 12px;">
+              <div><div style="border-bottom: 1px solid #999; width: 200px; height: 30px;"></div><div style="color: #6b7280; margin-top: 4px;">Chairperson signature &amp; date</div></div>
+              <div style="text-align: right;"><div style="font-weight: 700; color: {{ brand }};">Quorum: 4 of 7</div><div style="color: #16a34a; margin-top: 2px;">✓ Quorum confirmed</div></div>
+            </div>
+          </sc-if>
+
+          <!-- RESOLUTION -->
+          <sc-if value="{{ isResolution }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size: 12px; color: #374151; line-height: 1.9;">
+              <p style="margin: 0 0 14px;">At a duly constituted meeting of the board of directors of <strong>{{ company }}</strong> (Registration No. {{ regno }}) held on the date stated above, at which a quorum was present throughout, the following resolution was proposed, and carried:</p>
+              <div style="border-left: 3px solid {{ brand }}; background: {{ brandSoft }}; padding: 14px 18px; margin: 16px 0; border-radius: 0 8px 8px 0;">
+                <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: {{ brand }}; font-weight: 700; margin-bottom: 6px;">Resolution</div>
+                <p style="margin: 0; font-weight: 600; color: #111827;">RESOLVED THAT the interim dividend of R1.20 per ordinary share be and is hereby declared, payable to shareholders registered as at the record date, and that the Financial Director be authorised to give effect to this resolution.</p>
+              </div>
+              <p style="margin: 14px 0;">It was noted that the resolution was proposed by the Chairperson and that no director present declared a personal financial interest in the matter in terms of the company's conflicts-of-interest policy.</p>
+            </div>
+            <div style="display: flex; gap: 40px; margin-top: 32px;">
+              <div style="flex: 1;"><div style="border-bottom: 1px solid #999; height: 30px;"></div><div style="color: #6b7280; font-size: 11px; margin-top: 4px;">Chairperson · T. Naidoo</div></div>
+              <div style="flex: 1;"><div style="border-bottom: 1px solid #999; height: 30px;"></div><div style="color: #6b7280; font-size: 11px; margin-top: 4px;">Company Secretary (witness)</div></div>
+            </div>
+          </sc-if>
+
+          <!-- VOTING -->
+          <sc-if value="{{ isVoting }}" hint-placeholder-val="{{ false }}">
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+              <thead><tr><th class="doc-th">Director</th><th class="doc-th" style="width: 80px;">For</th><th class="doc-th" style="width: 80px;">Against</th><th class="doc-th" style="width: 80px;">Abstain</th><th class="doc-th" style="width: 120px;">Interest declared</th></tr></thead>
+              <tbody>
+                <sc-for list="{{ voting }}" as="v" hint-placeholder-count="5"><tr><td class="doc-td" style="font-weight: 600;">{{ v.name }}</td><td class="doc-td" style="text-align: center;">{{ v.for }}</td><td class="doc-td" style="text-align: center;">{{ v.against }}</td><td class="doc-td" style="text-align: center;">{{ v.abstain }}</td><td class="doc-td">{{ v.interest }}</td></tr></sc-for>
+              </tbody>
+            </table>
+            <div style="display: flex; justify-content: space-between; align-items: center; background: {{ brandSoft }}; border-radius: 8px; padding: 14px 18px;">
+              <div style="font-size: 12px; color: #374151;">Outcome (King V — accountable decision record)</div>
+              <div style="font-family: var(--font-display); font-size: 16px; font-weight: 700; color: {{ brand }};">CARRIED · 6 for / 1 against / 0 abstain</div>
+            </div>
+          </sc-if>
+
+          <!-- Compliance footer -->
+          <div style="margin-top: 34px; border-top: 1px solid #e5e5e5; padding-top: 14px; display: flex; align-items: flex-start; gap: 10px;">
+            <div style="width: 26px; height: 26px; border-radius: 6px; background: {{ brandSoft }}; color: {{ brand }}; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span class="ic" style="font-size: 14px;">{{ shieldEl }}</span></div>
+            <div style="font-size: 10px; color: #6b7280; line-height: 1.6;">{{ complianceNote }} Prepared and retained on VaseSign with a tamper-evident evidence pack (document fingerprint, audit trail, and timestamp) for governance recordkeeping.</div>
+          </div>
+          <div style="margin-top: 16px; text-align: center; font-size: 10px; color: #9ca3af; font-family: var(--font-mono); letter-spacing: 0.04em;">Page 1 of {{ pageCount }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Send to signing modal -->
+  <sc-if value="{{ signOpen }}" hint-placeholder-val="{{ false }}">
+    <div onclick="{{ closeSign }}" style="position: fixed; inset: 0; background: rgba(6,10,20,0.7); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; z-index: 60; padding: 20px;">
+      <div onclick="{{ stop }}" style="width: 460px; max-width: 100%; max-height: 88vh; overflow-y: auto; background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--r-lg); box-shadow: var(--shadow-raised);">
+        <div style="padding: 18px 20px; border-bottom: 1px solid var(--border-hairline);">
+          <div style="font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--text-primary);">Send to signing ceremony</div>
+          <div style="font-size: 12px; color: var(--text-secondary); margin-top: 3px;">{{ docTitle }} · {{ company }}</div>
+        </div>
+        <div style="padding: 18px 20px;">
+          <div style="display: flex; align-items: center; gap: 8px; border: 1px solid var(--border-hairline); background: var(--accent-soft); border-radius: 9px; padding: 10px 12px; margin-bottom: 16px;"><span class="ic" style="font-size: 15px; color: var(--accent);">{{ usersEl }}</span><span style="font-size: 12px; color: var(--text-secondary);">Board members marked <strong>present</strong> in the attendance register are added as signers automatically.</span></div>
+          <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); margin-bottom: 10px;">Signers ({{ signerCount }})</div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <sc-for list="{{ signers }}" as="sg" hint-placeholder-count="4">
+              <div style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 1px solid var(--border-hairline); border-radius: 9px; background: var(--bg-canvas);">
+                <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{ sg.initials }}</div>
+                <div style="flex: 1; min-width: 0;"><div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ sg.name }}</div><div style="font-size: 11px; color: var(--text-tertiary);">{{ sg.role }}</div></div>
+                <span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);">{{ sg.tag }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 12px; line-height: 1.5;">Signing order: {{ orderNote }}. Members who sent apologies are excluded but recorded in the evidence pack.</div>
+        </div>
+        <div style="padding: 16px 20px; border-top: 1px solid var(--border-hairline); display: flex; gap: 10px;">
+          <button onclick="{{ closeSign }}" style="flex: 1; height: 42px; border: 1px solid var(--border-strong); border-radius: 9px; background: transparent; color: var(--text-secondary); font-size: 13px; font-weight: 600; cursor: pointer;">Cancel</button>
+          <button onclick="{{ confirmSign }}" style="flex: 2; height: 42px; border: none; border-radius: 9px; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;"><span class="ic" style="font-size: 15px;">{{ penEl }}</span>{{ confirmLabel }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1200, &quot;height&quot;: 920}}">
+class Component extends DCLogic {
+  state = { theme: 'dark', tpl: 'agenda', brand: '#0A1230', company: 'Stars in a Vase Holdings (Pty) Ltd', regno: '2019/123456/07', signOpen: false, sent: false, storage: 'local', saved: false };
+
+  componentDidMount() { try { const s = localStorage.getItem('vs-theme'); if (s && s !== this.state.theme) this.setState({ theme: s }); } catch (e) {} }
+  toggleTheme() { this.setState(s => { const theme = s.theme === 'dark' ? 'ivory' : 'dark'; try { localStorage.setItem('vs-theme', theme); } catch (e) {} return { theme }; }); }
+
+  icon(name) {
+    const P = {
+      star: '<polygon points="12 2 15 9 22 9.3 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9.3 9 9"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',
+      moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+      list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+      minutes: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+      users: '<circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M17 4a4 4 0 0 1 0 8"/>',
+      gavel: '<path d="M13 4l7 7M11 6l7 7M14 10l-8 8M4 20h8"/>',
+      vote: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 12l3 3 5-6"/>',
+      check: '<path d="M20 6L9 17l-5-5"/>', shield: '<path d="M12 2l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V5z"/><path d="M9 12l2 2 4-4"/>',
+      print: '<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/>',
+      save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+      cloud: '<path d="M6 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 18 18z"/>',
+    };
+    return React.createElement('svg', { width: '1em', height: '1em', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', dangerouslySetInnerHTML: { __html: P[name] || P.list } });
+  }
+
+  presentSigners() {
+    const present = [
+      { initials: 'TN', name: 'Thabo Naidoo', role: 'Chairperson', status: 'Present', witness: false },
+      { initials: 'SM', name: 'Sarah Molefe', role: 'Non-executive director', status: 'Present', witness: false },
+      { initials: 'AM', name: 'A. Meyer', role: 'Independent director', status: 'Apology', witness: false },
+      { initials: 'PB', name: 'P. Botha', role: 'Financial director', status: 'Present', witness: false },
+      { initials: 'LK', name: 'L. Khumalo', role: 'Director', status: 'Present', witness: false },
+      { initials: 'RD', name: 'R. Dlamini', role: 'Company secretary', status: 'In attendance', witness: true },
+    ];
+    return present.filter(m => m.status === 'Present' || m.witness).map(m => ({ initials: m.initials, name: m.name, role: m.role, tag: m.witness ? 'Witness' : 'Present' }));
+  }
+
+  hexToSoft(hex) {
+    const h = hex.replace('#', ''); const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+    return `rgba(${r},${g},${b},0.07)`;
+  }
+
+  renderVals() {
+    const s = this.state;
+    const tplDefs = [['agenda', 'Agenda', 'list'], ['minutes', 'Meeting minutes', 'minutes'], ['attendance', 'Attendance register', 'users'], ['resolution', 'Resolution', 'gavel'], ['voting', 'Voting record', 'vote']];
+    const templates = tplDefs.map(([k, label, ic]) => ({ label, iconEl: this.icon(ic), go: () => this.setState({ tpl: k }), weight: s.tpl === k ? 600 : 500, color: s.tpl === k ? 'var(--accent)' : 'var(--text-secondary)', iconColor: s.tpl === k ? 'var(--accent)' : 'var(--text-tertiary)', bg: s.tpl === k ? 'var(--accent-soft)' : 'transparent' }));
+
+    const swDefs = [['Ink navy', '#0A1230'], ['Signature gold', '#B8923F'], ['Deep teal', '#0F5257'], ['Burgundy', '#6E1423'], ['Slate', '#334155']];
+    const swatches = swDefs.map(([name, hex]) => ({ name, hex, go: () => this.setState({ brand: hex }), ring: s.brand === hex ? 'var(--accent)' : 'transparent' }));
+
+    const titleMap = {
+      agenda: { kicker: 'Board meeting', title: 'Notice & Agenda', sub: 'Meeting of the Board of Directors' },
+      minutes: { kicker: 'Board meeting', title: 'Minutes of Meeting', sub: 'Draft — subject to adoption at the next meeting' },
+      attendance: { kicker: 'Board meeting', title: 'Attendance Register', sub: 'Record of attendance and quorum' },
+      resolution: { kicker: 'Directors\u2019 resolution', title: 'Board Resolution', sub: 'Resolution of the Board of Directors' },
+      voting: { kicker: 'Board meeting', title: 'Voting Record', sub: 'Record of votes and declared interests' },
+    };
+    const tm = titleMap[s.tpl];
+    const meta = [ { k: 'Meeting', v: 'Q3 Board Meeting' }, { k: 'Date & time', v: '14 September 2026, 14:00' }, { k: 'Venue', v: 'Registered office / hybrid' } ];
+
+    const compMap = {
+      agenda: 'Structured to support informed, ethical and effective decision-making, with confidential items and conflicts noted in line with King V.',
+      minutes: 'Records decisions, dissent and delegated authority to evidence accountable governance under King V.',
+      attendance: 'Confirms quorum and eligibility to act, a prerequisite for valid board decisions under King V.',
+      resolution: 'Captures the decision, quorum and conflict declarations required for an accountable resolution under King V.',
+      voting: 'Documents each vote and declared interest, evidencing transparent and accountable decision-making under King V.',
+    };
+
+    return {
+      themeClass: s.theme === 'ivory' ? 'theme-ivory' : '',
+      themeEl: this.icon(s.theme === 'ivory' ? 'moon' : 'sun'), toggleTheme: () => this.toggleTheme(),
+      starEl: this.icon('star'), checkEl: this.icon('check'), shieldEl: this.icon('shield'), printEl: this.icon('print'),
+      templates, swatches,
+      brand: s.brand, brandSoft: this.hexToSoft(s.brand),
+      company: s.company, onCompany: (e) => this.setState({ company: e.target.value }),
+      regno: s.regno, onRegno: (e) => this.setState({ regno: e.target.value }),
+      print: () => { try { window.print(); } catch (e) {} },
+      penEl: this.icon('gavel'), usersEl: this.icon('users'),
+      sendToSign: () => this.setState({ signOpen: true, sent: false }),
+      closeSign: () => this.setState({ signOpen: false }),
+      stop: (e) => { e.stopPropagation(); },
+      confirmSign: () => this.setState({ sent: true, signOpen: false }),
+      signOpen: s.signOpen,
+      confirmLabel: s.sent ? 'Sent' : 'Send to ' + this.presentSigners().length + ' signers',
+      signerCount: this.presentSigners().length,
+      signers: this.presentSigners(),
+      orderNote: 'Chairperson first, then directors in parallel, Company Secretary as witness last',
+      pageCount: { agenda: 1, minutes: 2, attendance: 1, resolution: 1, voting: 1 }[s.tpl] || 1,
+      saveEl: this.icon('save'),
+      storageOpts: [
+        ['local', 'save', 'This device', 'Local storage / download'],
+        ['vault', 'shield', 'VaseSign Vault', 'Encrypted governance vault'],
+        ['gdrive', 'cloud', 'Google Drive', '/Board/Governance'],
+        ['onedrive', 'cloud', 'OneDrive', 'Corporate SharePoint'],
+      ].map(([k, ic, label, sub]) => ({ label, sub, iconEl: this.icon(ic), go: () => this.setState({ storage: k, saved: false }), border: s.storage === k ? 'var(--accent)' : 'var(--border-hairline)', bg: s.storage === k ? 'var(--accent-soft)' : 'transparent', dotBorder: s.storage === k ? 'var(--accent)' : 'var(--border-strong)', dotBg: s.storage === k ? 'var(--accent)' : 'transparent' })),
+      saveDoc: () => this.setState({ saved: true }),
+      saveLabel: s.saved ? 'Saved ✓' : 'Save document',
+      docKicker: tm.kicker, docTitle: tm.title, docSub: tm.sub, meta,
+      complianceNote: compMap[s.tpl],
+      isAgenda: s.tpl === 'agenda', isMinutes: s.tpl === 'minutes', isAttendance: s.tpl === 'attendance', isResolution: s.tpl === 'resolution', isVoting: s.tpl === 'voting',
+      agenda: [
+        { n: '1', title: 'Welcome, apologies & quorum', note: 'Confirm quorum in terms of the MOI', lead: 'Chairperson', time: '5', type: 'Procedural' },
+        { n: '2', title: 'Declarations of interest', note: 'Conflicts & recusals (King V)', lead: 'Chairperson', time: '5', type: 'Procedural' },
+        { n: '3', title: 'Approval of previous minutes', note: '', lead: 'Chairperson', time: '5', type: 'Decision' },
+        { n: '4', title: 'Q3 financial report', note: 'Financial performance & outlook', lead: 'Financial Director', time: '20', type: 'Report' },
+        { n: '5', title: 'Dividend declaration', note: 'Resolution for decision', lead: 'Chairperson', time: '15', type: 'Resolution' },
+        { n: '6', title: 'Confidential — remuneration', note: 'In-committee item', lead: 'RemCo Chair', time: '15', type: 'Confidential' },
+      ],
+      minuteSections: [
+        { n: 1, title: 'Opening, quorum & apologies', body: 'The Chairperson opened the meeting at 14:00 and confirmed that a quorum was present throughout. Apologies were received and accepted from Mr A. Meyer.' },
+        { n: 2, title: 'Declarations of interest', body: 'Directors were invited to declare any personal financial interests. No conflicts were declared in respect of the matters on the agenda, consistent with the company\u2019s conflicts-of-interest policy.' },
+        { n: 3, title: 'Approval of previous minutes', body: 'The minutes of the meeting held on 14 June 2026 were confirmed as a true and accurate record, and adopted without amendment.' },
+        { n: 4, title: 'Dividend declaration', body: 'Following consideration of the Financial Director\u2019s report and a solvency and liquidity assessment, the board resolved to declare an interim dividend. The resolution was carried (6 for, 1 against).' },
+      ],
+      attendance: [
+        { name: 'Thabo Naidoo', role: 'Chairperson', status: 'Present' },
+        { name: 'Sarah Molefe', role: 'Non-executive director', status: 'Present' },
+        { name: 'A. Meyer', role: 'Independent director', status: 'Apology' },
+        { name: 'P. Botha', role: 'Financial director', status: 'Present' },
+        { name: 'L. Khumalo', role: 'Director', status: 'Present' },
+        { name: 'R. Dlamini', role: 'Company secretary', status: 'In attendance' },
+      ],
+      voting: [
+        { name: 'Thabo Naidoo (Chair)', for: '✓', against: '', abstain: '', interest: 'None' },
+        { name: 'Sarah Molefe', for: '✓', against: '', abstain: '', interest: 'None' },
+        { name: 'A. Meyer', for: '', against: '✓', abstain: '', interest: 'None' },
+        { name: 'P. Botha', for: '✓', against: '', abstain: '', interest: 'None' },
+        { name: 'L. Khumalo', for: '✓', against: '', abstain: '', interest: 'None' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

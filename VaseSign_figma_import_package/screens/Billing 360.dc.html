@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: #0B1220; }
+    a { color: #C8A45C; text-decoration: none; }
+    a:hover { color: #D4B270; }
+  </style>
+</helmet>
+<div data-screen-label="Billing 360" style="min-height: 100vh; background: #0B1220; color: #F5F6FA; font-family: 'Plus Jakarta Sans', Inter, sans-serif; padding: 32px; box-sizing: border-box;">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;">
+
+    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <h1 style="margin: 0; font-family: Fraunces, serif; font-weight: 500; font-size: 32px; letter-spacing: -0.02em; color: #F5F6FA;">Billing</h1>
+        <p style="margin: 0; font-size: 14px; color: #9AA3B2;">A full view of your account — balance, subscriptions, usage and invoices for Mokoena &amp; Associates.</p>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <a href="Statement of Accounts.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); color: #F5F6FA; font-size: 14px; font-weight: 600;" style-hover="background: rgba(200,164,92,0.10); color: #F5F6FA;">Download statement</a>
+        <x-import component-from-global-scope="VaseSignDesignSystem_f44fb7.Button" variant="primary" size="md" onClick="{{ goFeatureShop }}" hint-size="auto,40px">Feature Shop</x-import>
+      </div>
+    </div>
+
+    <sc-if value="{{ isOverdue }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 14px; background: #2A1F10; border: 1px solid rgba(224,164,88,0.35);">
+        <span style="width: 8px; height: 8px; border-radius: 999px; background: #E0A458; flex: none;"></span>
+        <div style="font-size: 14px; color: #F5F6FA;"><strong>Invoice INV-2026-0820 is overdue.</strong> <span style="color: #9AA3B2;">R 684.25 was due on 19 Sep 2026. Settle by EFT using reference VS-4821-MOK to avoid service interruption.</span></div>
+        <a href="Invoice Template.dc.html" style="margin-left: auto; font-size: 13px; font-weight: 600; white-space: nowrap;">View invoice</a>
+      </div>
+    </sc-if>
+
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+      <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 8px 24px rgba(0,0,0,0.25);">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6472;">Account status</div>
+        <div><x-import component-from-global-scope="VaseSignDesignSystem_f44fb7.StatusBadge" status="{{ standingStatus }}" hint-size="auto,24px">{{ standingLabel }}</x-import></div>
+        <div style="font-size: 13px; color: #9AA3B2;">{{ standingNote }}</div>
+      </div>
+      <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 8px 24px rgba(0,0,0,0.25);">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6472;">Balance due</div>
+        <div style="font-family: Fraunces, serif; font-size: 28px; font-weight: 500; color: #F5F6FA;">R 684.25</div>
+        <div style="font-size: 13px; color: {{ dueColor }};">{{ dueNote }}</div>
+      </div>
+      <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 8px 24px rgba(0,0,0,0.25);">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6472;">Next invoice</div>
+        <div style="font-family: Fraunces, serif; font-size: 28px; font-weight: 500; color: #F5F6FA;">13 Sep</div>
+        <div style="font-size: 13px; color: #9AA3B2;">Est. R 617.55 incl. VAT — monthly renewal</div>
+      </div>
+      <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 8px 24px rgba(0,0,0,0.25);">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6472;">Payment method</div>
+        <div style="font-size: 15px; font-weight: 600; color: #F5F6FA;">EFT — ref <span style="font-family: 'JetBrains Mono', monospace; color: #C8A45C;">VS-4821-MOK</span></div>
+        <div style="font-size: 13px; color: #9AA3B2;">Payments reconcile within 1 business day. <a href="#" style="font-weight: 600;">Change</a></div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: flex; gap: 4px; padding: 4px; background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; width: fit-content;">
+          <button onClick="{{ tabMonthly }}" style="border: none; cursor: pointer; padding: 8px 16px; border-radius: 9px; font-family: inherit; font-size: 14px; font-weight: 600; background: {{ bgMonthly }}; color: {{ fgMonthly }};">Monthly</button>
+          <button onClick="{{ tabOnceoff }}" style="border: none; cursor: pointer; padding: 8px 16px; border-radius: 9px; font-family: inherit; font-size: 14px; font-weight: 600; background: {{ bgOnceoff }}; color: {{ fgOnceoff }};">Once-off</button>
+          <button onClick="{{ tabUsage }}" style="border: none; cursor: pointer; padding: 8px 16px; border-radius: 9px; font-family: inherit; font-size: 14px; font-weight: 600; background: {{ bgUsage }}; color: {{ fgUsage }};">Usage</button>
+          <button onClick="{{ tabInvoices }}" style="border: none; cursor: pointer; padding: 8px 16px; border-radius: 9px; font-family: inherit; font-size: 14px; font-weight: 600; background: {{ bgInvoices }}; color: {{ fgInvoices }};">Invoices</button>
+        </div>
+
+        <sc-if value="{{ isMonthly }}" hint-placeholder-val="{{ true }}">
+          <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden;">
+            <div style="display: grid; grid-template-columns: 1fr 80px 110px; gap: 12px; padding: 12px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6472;">
+              <span>Subscription</span><span style="text-align: right;">Qty</span><span style="text-align: right;">Amount</span>
+            </div>
+            <sc-for list="{{ monthlyItems }}" as="row" hint-placeholder-count="3">
+              <div style="display: grid; grid-template-columns: 1fr 80px 110px; gap: 12px; padding: 16px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); align-items: center;">
+                <div style="display: flex; flex-direction: column; gap: 3px;">
+                  <span style="font-size: 15px; font-weight: 600; color: #F5F6FA;">{{ row.name }}</span>
+                  <span style="font-size: 13px; color: #9AA3B2;">{{ row.desc }}</span>
+                  <span style="font-size: 12px; color: #5B6472;">Renews 13 Sep 2026</span>
+                </div>
+                <span style="text-align: right; font-size: 14px; color: #9AA3B2;">1</span>
+                <div style="text-align: right;"><div style="font-size: 15px; font-weight: 700; color: #F5F6FA;">{{ row.amount }}</div><div style="font-size: 12px; color: #5B6472;">monthly</div></div>
+              </div>
+            </sc-for>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: #0B1220;">
+              <span style="font-size: 13px; color: #9AA3B2;">3 active subscriptions · <sc-if value="{{ autoRenew }}" hint-placeholder-val="{{ true }}">auto-renews on the 13th</sc-if><sc-if value="{{ notAutoRenew }}" hint-placeholder-val="{{ false }}">auto-renew is off — expires 12 Oct 2026</sc-if></span>
+              <span style="font-size: 14px; color: #F5F6FA;">R 537.00 / month <span style="color: #5B6472;">excl. VAT</span></span>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isOnceoff }}" hint-placeholder-val="{{ false }}">
+          <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden;">
+            <div style="display: grid; grid-template-columns: 1fr 80px 110px; gap: 12px; padding: 12px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6472;">
+              <span>Purchase</span><span style="text-align: right;">Qty</span><span style="text-align: right;">Amount</span>
+            </div>
+            <sc-for list="{{ onceoffItems }}" as="row" hint-placeholder-count="2">
+              <div style="display: grid; grid-template-columns: 1fr 80px 110px; gap: 12px; padding: 16px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); align-items: center;">
+                <div style="display: flex; flex-direction: column; gap: 3px;">
+                  <span style="font-size: 15px; font-weight: 600; color: #F5F6FA;">{{ row.name }}</span>
+                  <span style="font-size: 13px; color: #9AA3B2;">{{ row.desc }}</span>
+                  <span style="font-size: 12px; color: #5B6472;">Purchased {{ row.date }}</span>
+                </div>
+                <span style="text-align: right; font-size: 14px; color: #9AA3B2;">1</span>
+                <div style="text-align: right;"><div style="font-size: 15px; font-weight: 700; color: #F5F6FA;">{{ row.amount }}</div><div style="font-size: 12px; color: #5B6472;">once-off</div></div>
+              </div>
+            </sc-for>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: #0B1220;">
+              <span style="font-size: 13px; color: #9AA3B2;">2 selections this billing cycle</span>
+              <span style="font-size: 14px; color: #F5F6FA;">R 58.00 <span style="color: #5B6472;">excl. VAT</span></span>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isUsage }}" hint-placeholder-val="{{ false }}">
+          <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+            <sc-for list="{{ usageItems }}" as="u" hint-placeholder-count="3">
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px;">
+                  <span style="font-size: 14px; font-weight: 600; color: #F5F6FA;">{{ u.name }}</span>
+                  <span style="font-size: 13px; font-family: 'JetBrains Mono', monospace; color: #9AA3B2;">{{ u.value }}</span>
+                </div>
+                <div style="height: 6px; border-radius: 999px; background: #0B1220; overflow: hidden;">
+                  <div style="height: 100%; border-radius: 999px; background: linear-gradient(90deg, #D4B270, #C8A45C); width: {{ u.pct }};"></div>
+                </div>
+                <span style="font-size: 12px; color: #5B6472;">{{ u.note }}</span>
+              </div>
+            </sc-for>
+            <div style="font-size: 12px; color: #5B6472; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 14px;">Usage resets on the 13th of each month. Overages are billed on the next invoice at the rates shown.</div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isInvoices }}" hint-placeholder-val="{{ false }}">
+          <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden;">
+            <div style="display: grid; grid-template-columns: 1.2fr 1fr 100px 90px 90px; gap: 12px; padding: 12px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6472;">
+              <span>Invoice</span><span>Issued</span><span style="text-align: right;">Total</span><span style="text-align: center;">Status</span><span></span>
+            </div>
+            <sc-for list="{{ invoices }}" as="inv" hint-placeholder-count="4">
+              <div style="display: grid; grid-template-columns: 1.2fr 1fr 100px 90px 90px; gap: 12px; padding: 15px 24px; border-bottom: 1px solid rgba(255,255,255,0.06); align-items: center;">
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #F5F6FA;">{{ inv.no }}</span>
+                <span style="font-size: 13px; color: #9AA3B2;">{{ inv.date }}</span>
+                <span style="text-align: right; font-size: 14px; font-weight: 600; color: #F5F6FA;">{{ inv.total }}</span>
+                <div style="text-align: center;"><x-import component-from-global-scope="VaseSignDesignSystem_f44fb7.StatusBadge" status="{{ inv.status }}" hint-size="auto,24px">{{ inv.statusLabel }}</x-import></div>
+                <a href="Invoice Template.dc.html" style="text-align: right; font-size: 13px; font-weight: 600;">View</a>
+              </div>
+            </sc-for>
+            <div style="padding: 14px 24px; background: #0B1220; font-size: 13px; color: #9AA3B2;">Need history beyond 6 months? <a href="Statement of Accounts.dc.html" style="font-weight: 600;">Request a statement of accounts</a>.</div>
+          </div>
+        </sc-if>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 0px;">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6472; padding-bottom: 14px;">Billing activity</div>
+          <sc-for list="{{ activity }}" as="a" hint-placeholder-count="4">
+            <div style="display: grid; grid-template-columns: 16px 1fr; gap: 12px;">
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <span style="width: 8px; height: 8px; border-radius: 999px; background: {{ a.dot }}; margin-top: 5px; flex: none;"></span>
+                <span style="width: 1px; flex: 1; background: rgba(255,255,255,0.08);"></span>
+              </div>
+              <div style="padding-bottom: 18px; display: flex; flex-direction: column; gap: 2px;">
+                <span style="font-size: 13px; font-weight: 600; color: #F5F6FA;">{{ a.title }}</span>
+                <span style="font-size: 12px; color: #9AA3B2;">{{ a.meta }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6472;">Billing details</div>
+          <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+            <div style="display: flex; justify-content: space-between; gap: 12px;"><span style="color: #9AA3B2;">Legal name</span><span style="color: #F5F6FA; text-align: right;">Mokoena &amp; Associates Inc.</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px;"><span style="color: #9AA3B2;">VAT number</span><span style="color: #F5F6FA; font-family: 'JetBrains Mono', monospace;">4550283917</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px;"><span style="color: #9AA3B2;">Billing email</span><span style="color: #F5F6FA;">accounts@mokoena.co.za</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px;"><span style="color: #9AA3B2;">Statement cycle</span><span style="color: #F5F6FA;">Monthly, on the 13th</span></div>
+          </div>
+          <a href="#" style="font-size: 13px; font-weight: 600;">Edit billing details</a>
+        </div>
+        <div style="background: #111A2E; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px;">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6472;">Credits</div>
+          <div style="font-family: Fraunces, serif; font-size: 24px; font-weight: 500; color: #F5F6FA;">R 120.00</div>
+          <div style="font-size: 13px; color: #9AA3B2;">Referral credit — applied automatically to your next invoice.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size: 12px; color: #5B6472; padding-top: 4px;">All amounts in South African Rand. VAT charged at 15%. Invoices are issued by Vase Digital Trust (PTY) Ltd — tax invoices comply with s20 of the VAT Act.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;standing&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;good&quot;,&quot;options&quot;:[&quot;good&quot;,&quot;overdue&quot;],&quot;tsType&quot;:&quot;'good' | 'overdue'&quot;,&quot;section&quot;:&quot;Scenario&quot;},&quot;autoRenew&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Scenario&quot;}}">
+class Component extends DCLogic {
+  state = { tab: 'monthly' };
+  renderVals() {
+    const tab = this.state.tab;
+    const standing = this.props.standing ?? 'good';
+    const overdue = standing === 'overdue';
+    const autoRenew = this.props.autoRenew ?? true;
+    const on = '#C8A45C', onFg = '#0B1220', off = 'transparent', offFg = '#9AA3B2';
+    const setTab = (t) => () => this.setState({ tab: t });
+    return {
+      isOverdue: overdue,
+      standingStatus: overdue ? 'pending' : 'signed',
+      standingLabel: overdue ? 'Payment overdue' : 'Good standing',
+      standingNote: overdue ? '1 invoice outstanding past its due date.' : 'No overdue amounts on this account.',
+      dueColor: overdue ? '#E0A458' : '#9AA3B2',
+      dueNote: overdue ? 'Overdue — was due 19 Sep 2026' : 'Due 19 Sep 2026 · INV-2026-0820',
+      autoRenew, notAutoRenew: !autoRenew,
+      isMonthly: tab === 'monthly', isOnceoff: tab === 'onceoff', isUsage: tab === 'usage', isInvoices: tab === 'invoices',
+      tabMonthly: setTab('monthly'), tabOnceoff: setTab('onceoff'), tabUsage: setTab('usage'), tabInvoices: setTab('invoices'),
+      bgMonthly: tab === 'monthly' ? on : off, fgMonthly: tab === 'monthly' ? onFg : offFg,
+      bgOnceoff: tab === 'onceoff' ? on : off, fgOnceoff: tab === 'onceoff' ? onFg : offFg,
+      bgUsage: tab === 'usage' ? on : off, fgUsage: tab === 'usage' ? onFg : offFg,
+      bgInvoices: tab === 'invoices' ? on : off, fgInvoices: tab === 'invoices' ? onFg : offFg,
+      goFeatureShop: () => {},
+      monthlyItems: [
+        { name: 'VaseSign Pro plan', desc: 'Unlimited signing, ECTA-aware workflows, evidence vault.', amount: 'R 299' },
+        { name: 'Bid Submission Module', desc: 'Structured submissions with deadlines.', amount: 'R 89' },
+        { name: 'Rafiki AI', desc: 'Context-aware copilots.', amount: 'R 149' },
+      ],
+      onceoffItems: [
+        { name: 'Advanced OTP pack', desc: '500 additional SMS one-time PINs.', amount: 'R 29', date: '18 Aug 2026' },
+        { name: 'Bulk send credits', desc: '100 extra envelope sends for this cycle.', amount: 'R 29', date: '20 Aug 2026' },
+      ],
+      usageItems: [
+        { name: 'Envelopes sent', value: '142 / 200 included', pct: '71%', note: 'R 4.50 per envelope beyond the included 200.' },
+        { name: 'SMS one-time PINs', value: '389 / 600 included', pct: '65%', note: 'Includes the 500-PIN once-off pack. R 0.45 per PIN thereafter.' },
+        { name: 'API verification calls', value: '1,204 / 5,000 included', pct: '24%', note: 'Certificate and KYC verification lookups.' },
+      ],
+      invoices: [
+        { no: 'INV-2026-0820', date: '20 Aug 2026', total: 'R 684.25', status: overdue ? 'pending' : 'info', statusLabel: overdue ? 'Overdue' : 'Due', },
+        { no: 'INV-2026-0713', date: '13 Jul 2026', total: 'R 617.55', status: 'signed', statusLabel: 'Paid' },
+        { no: 'INV-2026-0613', date: '13 Jun 2026', total: 'R 617.55', status: 'signed', statusLabel: 'Paid' },
+        { no: 'INV-2026-0513', date: '13 May 2026', total: 'R 617.55', status: 'signed', statusLabel: 'Paid' },
+      ],
+      activity: [
+        { dot: '#C8A45C', title: 'Invoice INV-2026-0820 issued', meta: '20 Aug 2026 · R 684.25 incl. VAT' },
+        { dot: '#3FB68B', title: 'Payment received — EFT', meta: '28 Jul 2026 · R 617.55 · ref VS-4821-MOK' },
+        { dot: '#C8A45C', title: 'Once-off purchases added', meta: '18–20 Aug 2026 · OTP pack + bulk send credits' },
+        { dot: '#9AA3B2', title: 'Rafiki AI subscription started', meta: '15 Jul 2026 · R 149 / month' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

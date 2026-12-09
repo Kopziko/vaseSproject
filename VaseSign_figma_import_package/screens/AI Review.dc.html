@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <link rel="stylesheet" href="brand-teal.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: var(--bg-canvas); }
+    a { color: var(--accent); text-decoration: none; } a:hover { color: var(--accent-hover); }
+    .ic { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+    .ic svg { width: 1em; height: 1em; display: block; }
+    .vs-scroll::-webkit-scrollbar { width: 8px; } .vs-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+    .ar-grid { display: grid; grid-template-columns: minmax(0,1fr) 320px; gap: 18px; align-items: start; }
+    @media (max-width: 900px) { .ar-grid { grid-template-columns: 1fr; } .ar-wrap { padding: 16px 14px !important; } }
+  </style>
+</helmet>
+
+<div class="{{ themeClass }}" style="min-height: 100vh; background: var(--bg-canvas); font-family: var(--font-body);">
+  <!-- stepper header -->
+  <header style="border-bottom: 1px solid var(--border-hairline); background: var(--bg-surface); position: sticky; top: 0; z-index: 20;">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 24px; height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+      <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+        <span style="font-size: 14px; font-weight: 700; color: var(--text-primary); white-space: nowrap;">New document</span>
+        <span style="font-size: 12px; color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Project Charter — Sita × WebMethods</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 6px;">
+        <sc-for list="{{ wizSteps }}" as="w" hint-placeholder-count="4">
+          <div style="display: flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; border: 1px solid {{ w.border }}; background: {{ w.bg }}; white-space: nowrap;"><span style="width: 16px; height: 16px; border-radius: 50%; background: {{ w.numBg }}; color: {{ w.numColor }}; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{ w.num }}</span><span style="font-size: 11px; font-weight: 600; color: {{ w.color }};">{{ w.label }}</span></div>
+        </sc-for>
+        <button onclick="{{ toggleTheme }}" style="width: 34px; height: 34px; margin-left: 8px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 15px;">{{ themeEl }}</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="ar-wrap" style="max-width: 1160px; margin: 0 auto; padding: 22px 24px 80px;">
+    <!-- verdict banner -->
+    <div style="border: 1px solid var(--border-hairline); border-left: 3px solid var(--warning); border-radius: var(--r-lg); background: var(--bg-surface); padding: 16px 18px; margin-bottom: 18px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+      <!-- score ring -->
+      <div style="position: relative; width: 74px; height: 74px; flex-shrink: 0;">{{ ringEl }}<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;"><span style="font-family: var(--font-display); font-size: 21px; font-weight: 700; color: var(--text-primary); line-height: 1;">{{ score }}</span><span style="font-size: 8px; font-weight: 700; letter-spacing: 0.08em; color: var(--text-tertiary);">/ 100</span></div></div>
+      <div style="flex: 1; min-width: 220px;">
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <span style="font-size: 15px; font-weight: 700; color: var(--text-primary);">Signature readiness: Caution</span>
+          <span style="font-size: 10px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--warning-soft); color: var(--warning);">MEDIUM RISK</span>
+        </div>
+        <div style="font-size: 12px; color: var(--text-secondary); margin-top: 3px; line-height: 1.55;">{{ verdictLine }} You can still proceed — AI review is assistive and never blocks signing.</div>
+        <div style="display: flex; gap: 14px; margin-top: 8px; font-size: 11px; color: var(--text-tertiary); flex-wrap: wrap;">
+          <span>−36 · 11 warnings</span><span>−24 · 9 missing clauses</span><span>−6 · medium risk</span>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap;">
+        <button style="height: 38px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 12px; font-weight: 600; cursor: pointer;">Re-analyze</button>
+        <button style="height: 38px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer;">Send to Legal Desk</button>
+      </div>
+    </div>
+
+    <div class="ar-grid">
+      <!-- ===== findings triage ===== -->
+      <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); overflow: hidden;">
+        <div style="padding: 14px 16px; border-bottom: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+          <div style="font-size: 14px; font-weight: 600; color: var(--text-primary);">Findings <span style="color: var(--text-tertiary); font-weight: 500;">· {{ triageNote }}</span></div>
+          <div style="display: flex; gap: 4px; padding: 3px; background: var(--bg-canvas); border: 1px solid var(--border-hairline); border-radius: 8px;">
+            <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><div onclick="{{ f.go }}" style="padding: 5px 11px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; color: {{ f.color }}; background: {{ f.bg }}; white-space: nowrap;">{{ f.label }} <span style="opacity: 0.7;">{{ f.count }}</span></div></sc-for>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+          <sc-for list="{{ findings }}" as="fd" hint-placeholder-count="6">
+            <div style="border-bottom: 1px solid var(--border-hairline); padding: 14px 16px; opacity: {{ fd.opacity }}; background: {{ fd.rowBg }};">
+              <div style="display: flex; align-items: flex-start; gap: 12px;">
+                <span class="ic" style="font-size: 16px; color: {{ fd.iconColor }}; margin-top: 2px; flex-shrink: 0;">{{ fd.iconEl }}</span>
+                <div style="flex: 1; min-width: 0;">
+                  <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <span style="font-size: 13px; font-weight: 600; color: var(--text-primary); text-decoration: {{ fd.strike }};">{{ fd.title }}</span>
+                    <span style="font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: {{ fd.tagBg }}; color: {{ fd.tagColor }};">{{ fd.tag }}</span>
+                    <sc-if value="{{ fd.decided }}" hint-placeholder-val="{{ false }}"><span style="font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: {{ fd.decisionBg }}; color: {{ fd.decisionColor }};">{{ fd.decision }}</span></sc-if>
+                  </div>
+                  <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.55; margin-top: 3px;">{{ fd.detail }}</div>
+                  <sc-if value="{{ fd.hasComment }}" hint-placeholder-val="{{ false }}"><div style="font-size: 11px; color: var(--text-tertiary); margin-top: 5px; font-style: italic;">“{{ fd.comment }}”</div></sc-if>
+                  <sc-if value="{{ fd.open }}" hint-placeholder-val="{{ false }}">
+                    <input value="{{ fd.draft }}" oninput="{{ fd.onDraft }}" placeholder="Optional comment — stored with your decision" style="width: 100%; box-sizing: border-box; height: 34px; margin-top: 9px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 12px; font-family: var(--font-body); outline: none;" />
+                  </sc-if>
+                </div>
+                <sc-if value="{{ fd.undecided }}" hint-placeholder-val="{{ true }}">
+                  <div style="display: flex; gap: 6px; flex-shrink: 0;">
+                    <button onclick="{{ fd.accept }}" style="height: 30px; padding: 0 12px; border-radius: 7px; border: none; background: var(--accent); color: var(--text-on-accent); font-size: 11px; font-weight: 600; cursor: pointer;">Accept</button>
+                    <button onclick="{{ fd.dismiss }}" style="height: 30px; padding: 0 12px; border-radius: 7px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 11px; font-weight: 600; cursor: pointer;">Dismiss</button>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ fd.decided }}" hint-placeholder-val="{{ false }}">
+                  <button onclick="{{ fd.undo }}" style="height: 30px; padding: 0 12px; border-radius: 7px; border: none; background: transparent; color: var(--text-tertiary); font-size: 11px; font-weight: 600; cursor: pointer; flex-shrink: 0;">Undo</button>
+                </sc-if>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ noFindings }}" hint-placeholder-val="{{ false }}"><div style="padding: 26px; text-align: center; font-size: 13px; color: var(--text-tertiary);">Nothing matches this filter.</div></sc-if>
+      </div>
+
+      <!-- ===== sidebar ===== -->
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 16px;">
+          <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">Document summary</div>
+          <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 12px;">Project charter outlining scope, objectives, and responsibilities for a Sita services project with WebMethods Professional Services.</div>
+          <div style="display: flex; flex-direction: column; gap: 7px;">
+            <sc-for list="{{ facts }}" as="f" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 10px; font-size: 12px;"><span style="color: var(--text-tertiary);">{{ f.k }}</span><span style="color: {{ f.color }}; font-weight: 600; text-align: right;">{{ f.v }}</span></div></sc-for>
+          </div>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 16px;">
+          <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 10px;">Key clauses found</div>
+          <div style="display: flex; flex-direction: column; gap: 7px;">
+            <sc-for list="{{ clauses }}" as="c" hint-placeholder-count="2"><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 11px; border: 1px solid var(--border-hairline); border-radius: 9px;"><span style="font-size: 12px; font-weight: 600; color: var(--text-primary);">{{ c.name }}</span><span style="font-size: 9px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: {{ c.bg }}; color: {{ c.color }};">{{ c.risk }}</span></div></sc-for>
+          </div>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 16px;">
+          <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">Questions to ask</div>
+          <div style="font-size: 11px; color: var(--text-tertiary); margin-bottom: 10px;">Raise these with the counterparty or Legal Desk.</div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <sc-for list="{{ questions }}" as="q" hint-placeholder-count="3"><div style="display: flex; gap: 9px; font-size: 12px; color: var(--text-secondary); line-height: 1.5;"><span class="ic" style="font-size: 13px; color: var(--accent); margin-top: 1px; flex-shrink: 0;">{{ qEl }}</span>{{ q }}</div></sc-for>
+          </div>
+        </div>
+
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-canvas); padding: 12px 14px; font-size: 10px; color: var(--text-tertiary); line-height: 1.6;">AI review is assistive — it may identify issues, inconsistencies and missing information, but is not a substitute for professional legal advice.<br/><span style="font-family: var(--font-mono);">moonshot-v1-auto · prompt 2026.02 · schema 1.0.0 · 6.9s</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- sticky footer -->
+  <div style="position: sticky; bottom: 0; border-top: 1px solid var(--border-hairline); background: var(--bg-surface); z-index: 20;">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button style="height: 42px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 13px; font-weight: 600; cursor: pointer;">← Back</button>
+        <button style="height: 42px; padding: 0 16px; border-radius: 10px; border: none; background: transparent; color: var(--text-tertiary); font-size: 13px; font-weight: 600; cursor: pointer;">Save draft &amp; exit</button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span style="font-size: 11px; color: var(--text-tertiary);">{{ footerNote }}</span>
+        <button style="height: 42px; padding: 0 22px; border-radius: 10px; border: none; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); font-size: 14px; font-weight: 600; cursor: pointer;">Continue to Build fields →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1160, &quot;height&quot;: 860}}">
+class Component extends DCLogic {
+  state = { theme: 'dark', filter: 'all', drafts: {}, decisions: {} };
+
+  componentDidMount() { try { const s = localStorage.getItem('vs-theme'); if (s && s !== this.state.theme) this.setState({ theme: s }); } catch (e) {} }
+  toggleTheme() { this.setState(s => { const theme = s.theme === 'dark' ? 'ivory' : 'dark'; try { localStorage.setItem('vs-theme', theme); } catch (e) {} return { theme }; }); }
+
+  icon(name) {
+    const P = {
+      alert: '<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
+      missing: '<circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M12 8v4M12 16h.01"/>',
+      bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10.5c-.8.7-1 1.5-1 2.5h-6c0-1-.2-1.8-1-2.5A6 6 0 0 1 12 3z"/>',
+      q: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .3c0 1.7-2.5 2-2.5 3.7M12 17h.01"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',
+      moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+    };
+    return React.createElement('svg', { width: '1em', height: '1em', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', dangerouslySetInnerHTML: { __html: P[name] } });
+  }
+
+  ring(score) {
+    const r = 31, c = 2 * Math.PI * r, pct = score / 100;
+    return React.createElement('svg', { width: 74, height: 74, viewBox: '0 0 74 74' },
+      React.createElement('circle', { cx: 37, cy: 37, r, fill: 'none', stroke: 'var(--bg-surface-raised)', strokeWidth: 6 }),
+      React.createElement('circle', { cx: 37, cy: 37, r, fill: 'none', stroke: 'var(--warning)', strokeWidth: 6, strokeLinecap: 'round', strokeDasharray: c, strokeDashoffset: c * (1 - pct), transform: 'rotate(-90 37 37)' }));
+  }
+
+  data() {
+    const found = [
+      ['f1', 'Governing law', 'Not specified — could lead to disputes over jurisdiction.'],
+      ['f2', 'Termination clause', 'No clear termination clause; ending the agreement under unsatisfactory conditions may be difficult.'],
+    ];
+    const missing = ['Governing Law', 'Termination for Convenience', 'Dispute Resolution', 'Liability Cap', 'IP Ownership', 'POPIA Compliance', 'Assignment', 'Change of Control', 'Transition/Exit Provisions'];
+    const improve = [
+      ['i1', 'Scope of Work', 'Ensure clarity and detail to avoid scope creep.'],
+      ['i2', 'Project Timeline', 'Verify feasibility and include penalties for delays.'],
+    ];
+    return [
+      ...found.map(([id, title, detail]) => ({ id, kind: 'warning', title, detail })),
+      ...missing.map((m, i) => ({ id: 'm' + i, kind: 'missing', title: 'Missing: ' + m, detail: 'This standard or expected clause was not detected in the available text.' })),
+      ...improve.map(([id, title, detail]) => ({ id, kind: 'improve', title, detail })),
+    ];
+  }
+
+  renderVals() {
+    const s = this.state;
+    const all = this.data();
+    const kindCfg = {
+      warning: { tag: 'WARNING', icon: 'alert', color: 'var(--warning)', bg: 'var(--warning-soft)' },
+      missing: { tag: 'MISSING CLAUSE', icon: 'missing', color: 'var(--danger)', bg: 'var(--danger-soft)' },
+      improve: { tag: 'SUGGESTION', icon: 'bulb', color: 'var(--info)', bg: 'var(--info-soft)' },
+    };
+    const counts = { all: all.length, warning: 2, missing: 9, improve: 2 };
+    const filtered = s.filter === 'all' ? all : all.filter(f => f.kind === s.filter);
+    const decidedCount = Object.keys(s.decisions).length;
+
+    const findings = filtered.map(f => {
+      const cfg = kindCfg[f.kind];
+      const dec = s.decisions[f.id];
+      return {
+        title: f.title, detail: f.detail, tag: cfg.tag, tagBg: cfg.bg, tagColor: cfg.color,
+        iconEl: this.icon(cfg.icon), iconColor: cfg.color,
+        decided: !!dec, undecided: !dec, open: !dec,
+        decision: dec ? dec.type.toUpperCase() : '', decisionBg: dec && dec.type === 'accepted' ? 'var(--success-soft)' : 'var(--bg-surface-raised)', decisionColor: dec && dec.type === 'accepted' ? 'var(--success)' : 'var(--text-tertiary)',
+        opacity: dec && dec.type === 'dismissed' ? 0.55 : 1, rowBg: dec ? 'var(--bg-canvas)' : 'transparent',
+        strike: dec && dec.type === 'dismissed' ? 'line-through' : 'none',
+        hasComment: !!(dec && dec.comment), comment: dec ? dec.comment : '',
+        draft: s.drafts[f.id] || '',
+        onDraft: (e) => this.setState(st => ({ drafts: { ...st.drafts, [f.id]: e.target.value } })),
+        accept: () => this.decide(f.id, 'accepted'), dismiss: () => this.decide(f.id, 'dismissed'),
+        undo: () => this.setState(st => { const d = { ...st.decisions }; delete d[f.id]; return { decisions: d }; }),
+      };
+    });
+
+    return {
+      themeClass: s.theme === 'ivory' ? 'theme-ivory' : '',
+      themeEl: this.icon(s.theme === 'ivory' ? 'moon' : 'sun'), toggleTheme: () => this.toggleTheme(),
+      qEl: this.icon('q'),
+      wizSteps: [['Upload', true], ['Legal review', true], ['Build fields', false], ['Add signers & send', false]].map(([label, active], i) => ({
+        label, num: i + 1,
+        border: i === 1 ? 'var(--accent)' : 'var(--border-hairline)', bg: i === 1 ? 'var(--accent-soft)' : 'transparent',
+        color: i === 1 ? 'var(--accent)' : active ? 'var(--text-secondary)' : 'var(--text-tertiary)',
+        numBg: active ? 'var(--accent)' : 'var(--bg-surface-raised)', numColor: active ? 'var(--text-on-accent)' : 'var(--text-tertiary)' })),
+      score: 35, ringEl: this.ring(35),
+      verdictLine: '13 findings need your attention — 2 clause warnings, 9 missing clauses, 2 drafting suggestions.',
+      filters: [['all', 'All'], ['warning', 'Warnings'], ['missing', 'Missing'], ['improve', 'Suggestions']].map(([k, label]) => ({
+        label, count: counts[k], go: () => this.setState({ filter: k }),
+        color: s.filter === k ? 'var(--accent)' : 'var(--text-tertiary)', bg: s.filter === k ? 'var(--accent-soft)' : 'transparent' })),
+      findings, noFindings: findings.length === 0,
+      triageNote: decidedCount + ' of ' + all.length + ' triaged',
+      facts: [
+        { k: 'Parties', v: 'Sita · WebMethods PS', color: 'var(--text-primary)' },
+        { k: 'Jurisdiction', v: 'Not specified', color: 'var(--danger)' },
+        { k: 'Risk level', v: 'Medium', color: 'var(--warning)' },
+        { k: 'Clauses found', v: '2', color: 'var(--text-primary)' },
+        { k: 'Analysis time', v: '6.9s', color: 'var(--text-primary)' },
+      ],
+      clauses: [
+        { name: 'Scope of Work', risk: 'MEDIUM', bg: 'var(--warning-soft)', color: 'var(--warning)' },
+        { name: 'Project Timeline', risk: 'LOW', bg: 'var(--success-soft)', color: 'var(--success)' },
+      ],
+      questions: [
+        'What is the governing law for this project charter?',
+        'How can the project be terminated under unsatisfactory conditions?',
+        'Is there a liability cap for damages?',
+      ],
+      footerNote: decidedCount < all.length ? (all.length - decidedCount) + ' findings not yet triaged — you can still continue' : 'All findings triaged',
+    };
+  }
+
+  decide(id, type) {
+    this.setState(st => ({
+      decisions: { ...st.decisions, [id]: { type, comment: (st.drafts[id] || '').trim() } },
+      drafts: { ...st.drafts, [id]: '' },
+    }));
+  }
+}
+</script>
+</body>
+</html>

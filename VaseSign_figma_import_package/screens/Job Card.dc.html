@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; background: var(--bg-canvas); }
+    a { color: var(--accent); text-decoration: none; } a:hover { color: var(--accent-hover); }
+    .ic { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+    .ic svg { width: 1em; height: 1em; display: block; }
+    .vs-scroll::-webkit-scrollbar { width: 8px; } .vs-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+    .jc-stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+    .jc-two { display: grid; grid-template-columns: 240px minmax(0,1fr); gap: 20px; align-items: start; }
+    .jc-cal { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 6px; }
+    @media (max-width: 860px) { .jc-stats { grid-template-columns: repeat(2, minmax(0,1fr)); } .jc-two { grid-template-columns: 1fr; } .jc-wrap { padding: 16px !important; } }
+  </style>
+</helmet>
+
+<div class="{{ themeClass }}" style="min-height: 100vh; background: var(--bg-canvas); font-family: var(--font-body);">
+  <header style="height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid var(--border-hairline); background: var(--bg-surface); position: sticky; top: 0; z-index: 20;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <x-import component-from-global-scope="vasesign-logo" from="./vasesign-logo.js" surface="dark" height="30" hint-size="96px,30px"></x-import>
+      <span style="font-size: 14px; color: var(--text-tertiary); border-left: 1px solid var(--border-hairline); padding-left: 12px; margin-left: 4px;">Job Cards</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <select value="{{ industry }}" onchange="{{ onIndustry }}" style="height: 36px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; padding: 0 12px; outline: none;">
+        <sc-for list="{{ industries }}" as="i" hint-placeholder-count="5"><option value="{{ i.id }}">{{ i.label }}</option></sc-for>
+      </select>
+      <button onclick="{{ toggleTheme }}" style="width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 16px;">{{ themeEl }}</span></button>
+    </div>
+  </header>
+
+  <div class="jc-wrap" style="max-width: 1160px; margin: 0 auto; padding: 24px;">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px;">
+      <div><h1 style="font-family: var(--font-display); font-size: 24px; font-weight: 600; color: var(--text-primary); margin: 0;">{{ jobNoun }} cards</h1><p style="font-size: 14px; color: var(--text-secondary); margin: 4px 0 0;">{{ industryDesc }}</p></div>
+    </div>
+
+    <!-- View switcher -->
+    <div style="display: flex; gap: 4px; padding: 4px; background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 10px; margin-bottom: 20px; width: fit-content; max-width: 100%; overflow-x: auto;">
+      <sc-for list="{{ viewTabs }}" as="t" hint-placeholder-count="4"><div onclick="{{ t.go }}" style="display: flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; color: {{ t.color }}; background: {{ t.bg }};"><span class="ic" style="font-size: 15px;">{{ t.iconEl }}</span>{{ t.label }}</div></sc-for>
+    </div>
+
+    <!-- ============ BOARD (operations) ============ -->
+    <sc-if value="{{ isBoard }}" hint-placeholder-val="{{ true }}">
+      <div class="jc-stats" style="margin-bottom: 20px;">
+        <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4"><div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 16px;"><div style="display: flex; align-items: center; gap: 8px;"><span class="ic" style="font-size: 15px; color: {{ s.color }};">{{ s.iconEl }}</span><span style="font-size: 12px; color: var(--text-tertiary);">{{ s.label }}</span></div><div style="font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--text-primary); margin-top: 8px;">{{ s.value }}</div></div></sc-for>
+      </div>
+      <div style="display: flex; justify-content: flex-end; margin-bottom: 12px;"><button onclick="{{ openDetail }}" style="height: 38px; padding: 0 16px; border-radius: 9px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; cursor: pointer;">Open sample card lifecycle →</button></div>
+      <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); overflow: hidden;">
+        <div style="padding: 14px 16px; border-bottom: 1px solid var(--border-hairline); font-size: 13px; font-weight: 600; color: var(--text-primary);">Active {{ jobNounLower }}s</div>
+        <sc-for list="{{ jobs }}" as="j" hint-placeholder-count="5">
+          <div onclick="{{ openDetail }}" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-bottom: 1px solid var(--border-hairline); cursor: pointer;">
+            <div style="width: 38px; height: 38px; flex-shrink: 0; border-radius: 9px; background: var(--bg-surface-raised); color: var(--accent); display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 17px;">{{ clipboardEl }}</span></div>
+            <div style="min-width: 0; flex: 1;"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;"><span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary);">{{ j.ref }}</span><span style="font-size: 14px; font-weight: 600; color: var(--text-primary);">{{ j.title }}</span></div><div style="font-size: 11px; color: var(--text-tertiary); margin-top: 2px;">{{ j.customer }} · {{ j.assignee }}</div></div>
+            <div style="min-width: 140px; flex-shrink: 0;">
+              <div style="display: flex; align-items: center; justify-content: space-between; font-size: 10px; margin-bottom: 4px;"><span style="color: {{ j.stageColor }}; font-weight: 600;">{{ j.stageLabel }}</span><span style="color: var(--text-tertiary);">{{ j.stagePct }}%</span></div>
+              <div style="height: 5px; border-radius: 999px; background: var(--bg-surface-raised); overflow: hidden;"><div style="height: 100%; width: {{ j.stagePct }}%; background: {{ j.stageColor }}; border-radius: 999px;"></div></div>
+            </div>
+            <span style="font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: {{ j.prBg }}; color: {{ j.prColor }}; flex-shrink: 0;">{{ j.priority }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- ============ DETAIL (lifecycle) ============ -->
+    <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
+        <button onclick="{{ closeDetail }}" style="width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer;"><span class="ic" style="font-size: 16px;">{{ backEl }}</span></button>
+        <div><div style="display: flex; align-items: center; gap: 8px;"><span style="font-family: var(--font-mono); font-size: 12px; color: var(--text-tertiary);">JC-2041</span><span style="font-size: 10px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--warning-soft); color: var(--warning);">High</span></div><h2 style="font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--text-primary); margin: 4px 0 0;">{{ sampleTitle }}</h2></div>
+      </div>
+      <div class="jc-two">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 16px; position: sticky; top: 84px;">
+          <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-tertiary); margin-bottom: 12px;">Lifecycle</div>
+          <sc-for list="{{ steps }}" as="st" hint-placeholder-count="8">
+            <div onclick="{{ st.go }}" style="display: flex; gap: 10px; cursor: pointer;">
+              <div style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0;">
+                <div style="width: 26px; height: 26px; border-radius: 50%; background: {{ st.dotBg }}; border: 2px solid {{ st.dotBorder }}; color: {{ st.dotColor }}; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 13px;">{{ st.iconEl }}</span></div>
+                <sc-if value="{{ st.showLine }}" hint-placeholder-val="{{ true }}"><div style="width: 2px; flex: 1; min-height: 18px; background: {{ st.lineColor }};"></div></sc-if>
+              </div>
+              <div style="padding-bottom: 14px;"><div style="font-size: 13px; font-weight: {{ st.weight }}; color: {{ st.labelColor }};">{{ st.label }}</div><div style="font-size: 10px; color: var(--text-tertiary);">{{ st.statusLabel }}</div></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 20px;">
+          <div style="font-family: var(--font-display); font-size: 17px; font-weight: 600; color: var(--text-primary);">{{ panel.title }}</div>
+          <div style="font-size: 13px; color: var(--text-secondary); margin: 4px 0 18px; line-height: 1.6;">{{ panel.desc }}</div>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <sc-for list="{{ panel.fields }}" as="f" hint-placeholder-count="3">
+              <div>
+                <div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">{{ f.label }}</div>
+                <sc-if value="{{ f.isText }}" hint-placeholder-val="{{ true }}"><input placeholder="{{ f.ph }}" style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); outline: none;" /></sc-if>
+                <sc-if value="{{ f.isArea }}" hint-placeholder-val="{{ false }}"><textarea placeholder="{{ f.ph }}" style="min-height: 84px; width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; font-family: var(--font-body); line-height: 1.7; resize: vertical; outline: none;"></textarea></sc-if>
+                <sc-if value="{{ f.isSelect }}" hint-placeholder-val="{{ false }}"><select style="height: 40px; width: 100%; box-sizing: border-box; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-size: 13px; outline: none;"><sc-for list="{{ f.opts }}" as="o" hint-placeholder-count="3"><option>{{ o }}</option></sc-for></select></sc-if>
+                <sc-if value="{{ f.isCheck }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px;"><sc-for list="{{ f.items }}" as="ci" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--border-hairline); border-radius: 8px;"><span class="ic" style="font-size: 15px; color: var(--success);">{{ checkEl }}</span><span style="font-size: 13px; color: var(--text-primary);">{{ ci }}</span></div></sc-for></div></sc-if>
+              </div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ panel.isSignoff }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top: 14px; border: 1px solid var(--accent); border-radius: 10px; background: var(--accent-soft); padding: 16px;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;"><span class="ic" style="font-size: 16px; color: var(--accent);">{{ penEl }}</span><span style="font-size: 14px; font-weight: 600; color: var(--text-primary);">Digital sign-off on VaseSign</span></div>
+              <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 12px;">Customer and technician sign the completed {{ jobNounLower }} in a secure ceremony. A completion certificate and evidence pack are attached.</div>
+              <button style="height: 40px; padding: 0 16px; border: none; border-radius: 9px; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px;"><span class="ic" style="font-size: 15px;">{{ penEl }}</span>Send to signing ceremony</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ panel.isInvoice }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top: 14px; border: 1px solid var(--border-hairline); border-radius: 10px; background: var(--bg-canvas); overflow: hidden;">
+              <sc-for list="{{ invoiceLines }}" as="il" hint-placeholder-count="3"><div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--border-hairline);"><span style="font-size: 13px; color: var(--text-primary);">{{ il.label }}</span><span style="font-size: 13px; font-weight: 600; color: var(--text-primary);">{{ il.amount }}</span></div></sc-for>
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: var(--bg-surface-raised);"><span style="font-size: 13px; font-weight: 700; color: var(--text-primary);">Total (incl. VAT)</span><span style="font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--accent);">{{ invoiceTotal }}</span></div>
+            </div>
+          </sc-if>
+          <div style="display: flex; justify-content: space-between; margin-top: 20px; gap: 10px;">
+            <button onclick="{{ prevStep }}" style="height: 42px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); font-size: 13px; font-weight: 600; cursor: pointer;">← Back</button>
+            <button onclick="{{ nextStep }}" style="height: 42px; padding: 0 20px; border-radius: 10px; border: none; cursor: pointer; font-size: 13px; font-weight: 600; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); display: flex; align-items: center; gap: 8px;">{{ nextLabel }} <span class="ic" style="font-size: 15px;">{{ arrowEl }}</span></button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ OWNER (insights + calendar) ============ -->
+    <sc-if value="{{ isOwner }}" hint-placeholder-val="{{ false }}">
+      <div class="jc-stats" style="margin-bottom: 20px;">
+        <sc-for list="{{ ownerStats }}" as="s" hint-placeholder-count="4"><div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 16px;"><div style="display: flex; align-items: center; gap: 8px;"><span class="ic" style="font-size: 15px; color: {{ s.color }};">{{ s.iconEl }}</span><span style="font-size: 12px; color: var(--text-tertiary);">{{ s.label }}</span></div><div style="font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--text-primary); margin-top: 8px;">{{ s.value }}</div><div style="font-size: 11px; color: {{ s.deltaColor }}; margin-top: 2px;">{{ s.delta }}</div></div></sc-for>
+      </div>
+      <div style="display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 16px; align-items: start;" class="jc-owner-grid">
+        <!-- Calendar -->
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;"><div style="font-size: 14px; font-weight: 600; color: var(--text-primary);">Next 30 days</div><div style="display: flex; gap: 10px; font-size: 11px;"><span style="display: inline-flex; align-items: center; gap: 5px; color: var(--text-tertiary);"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent);"></span>Scheduled</span><span style="display: inline-flex; align-items: center; gap: 5px; color: var(--text-tertiary);"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--success);"></span>Done</span><span style="display: inline-flex; align-items: center; gap: 5px; color: var(--text-tertiary);"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--danger);"></span>Overdue</span></div></div>
+          <div class="jc-cal" style="margin-bottom: 6px;"><sc-for list="{{ dow }}" as="d" hint-placeholder-count="7"><div style="text-align: center; font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--text-tertiary); padding: 4px 0;">{{ d }}</div></sc-for></div>
+          <div class="jc-cal">
+            <sc-for list="{{ calDays }}" as="c" hint-placeholder-count="30">
+              <div style="min-height: 58px; border: 1px solid var(--border-hairline); border-radius: 8px; background: {{ c.bg }}; padding: 5px 6px;">
+                <div style="font-size: 11px; font-weight: 600; color: {{ c.dateColor }};">{{ c.date }}</div>
+                <sc-if value="{{ c.hasJobs }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 2px; margin-top: 3px;"><sc-for list="{{ c.chips }}" as="ch" hint-placeholder-count="1"><div style="font-size: 9px; font-weight: 600; padding: 1px 4px; border-radius: 4px; background: {{ ch.bg }}; color: {{ ch.color }}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ ch.label }}</div></sc-for><sc-if value="{{ c.more }}" hint-placeholder-val="{{ false }}"><div style="font-size: 9px; color: var(--text-tertiary);">+{{ c.moreCount }} more</div></sc-if></div></sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <!-- Insights sidebar -->
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 12px;">Status breakdown</div>
+            <div style="display: flex; flex-direction: column; gap: 10px;"><sc-for list="{{ statusBreak }}" as="b" hint-placeholder-count="5"><div><div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;"><span style="color: var(--text-secondary);">{{ b.label }}</span><span style="color: var(--text-primary); font-weight: 600;">{{ b.count }}</span></div><div style="height: 5px; border-radius: 999px; background: var(--bg-surface-raised); overflow: hidden;"><div style="height: 100%; width: {{ b.pct }}%; background: {{ b.color }}; border-radius: 999px;"></div></div></div></sc-for></div>
+          </div>
+          <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 18px;">
+            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 12px;">Technician utilisation</div>
+            <div style="display: flex; flex-direction: column; gap: 12px;"><sc-for list="{{ techUtil }}" as="t" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 10px;"><div style="width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{ t.initials }}</div><div style="flex: 1; min-width: 0;"><div style="display: flex; justify-content: space-between; font-size: 12px;"><span style="color: var(--text-primary); font-weight: 600;">{{ t.name }}</span><span style="color: var(--text-tertiary);">{{ t.pct }}%</span></div><div style="height: 5px; border-radius: 999px; background: var(--bg-surface-raised); overflow: hidden; margin-top: 4px;"><div style="height: 100%; width: {{ t.pct }}%; background: {{ t.color }}; border-radius: 999px;"></div></div></div></div></sc-for></div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ CUSTOMER (single issued card) ============ -->
+    <sc-if value="{{ isCustomer }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width: 680px; margin: 0 auto;">
+        <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); overflow: hidden;">
+          <div style="padding: 20px; border-bottom: 1px solid var(--border-hairline); display: flex; align-items: center; gap: 14px;">
+            <div style="width: 46px; height: 46px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><span class="ic" style="font-size: 22px;">{{ clipboardEl }}</span></div>
+            <div style="min-width: 0; flex: 1;"><div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary);">JC-2041 · issued to you</div><div style="font-size: 17px; font-weight: 600; color: var(--text-primary);">{{ sampleTitle }}</div></div>
+            <span style="font-size: 11px; font-weight: 700; padding: 3px 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); flex-shrink: 0;">{{ custStageLabel }}</span>
+          </div>
+          <div style="padding: 20px;">
+            <!-- progress tracker -->
+            <div style="display: flex; align-items: center; margin-bottom: 20px;">
+              <sc-for list="{{ custSteps }}" as="c" hint-placeholder-count="5">
+                <div style="display: flex; align-items: center; {{ c.flex }}">
+                  <div style="display: flex; flex-direction: column; align-items: center; gap: 5px;"><div style="width: 30px; height: 30px; border-radius: 50%; background: {{ c.dotBg }}; border: 2px solid {{ c.dotBorder }}; color: {{ c.dotColor }}; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 14px;">{{ c.iconEl }}</span></div><span style="font-size: 9px; font-weight: 600; color: {{ c.labelColor }}; text-align: center; max-width: 60px;">{{ c.label }}</span></div>
+                  <sc-if value="{{ c.showLine }}" hint-placeholder-val="{{ true }}"><div style="flex: 1; height: 2px; background: {{ c.lineColor }}; margin: 0 4px; margin-bottom: 14px;"></div></sc-if>
+                </div>
+              </sc-for>
+            </div>
+            <div style="border: 1px solid var(--border-hairline); border-radius: 10px; background: var(--bg-canvas); padding: 14px; margin-bottom: 14px;">
+              <div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 10px;">Details</div>
+              <div style="display: flex; flex-direction: column; gap: 8px;"><sc-for list="{{ custDetails }}" as="d" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 12px;"><span style="color: var(--text-tertiary);">{{ d.k }}</span><span style="color: var(--text-primary); font-weight: 600; text-align: right;">{{ d.v }}</span></div></sc-for></div>
+            </div>
+            <div style="border: 1px solid var(--border-hairline); border-radius: 10px; background: var(--bg-canvas); padding: 14px; margin-bottom: 16px;">
+              <div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 10px;">Updates</div>
+              <div style="display: flex; flex-direction: column; gap: 12px;"><sc-for list="{{ custUpdates }}" as="u" hint-placeholder-count="3"><div style="display: flex; gap: 10px;"><div style="width: 8px; height: 8px; border-radius: 50%; background: {{ u.color }}; margin-top: 4px; flex-shrink: 0;"></div><div style="min-width: 0;"><div style="font-size: 12px; color: var(--text-primary);">{{ u.text }}</div><div style="font-size: 10px; color: var(--text-tertiary);">{{ u.time }}</div></div></div></sc-for></div>
+            </div>
+            <div style="border: 1px solid var(--accent); border-radius: 10px; background: var(--accent-soft); padding: 16px; text-align: center;">
+              <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">Your sign-off is requested</div>
+              <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 12px;">Review the completed work and sign to confirm you're satisfied.</div>
+              <button style="height: 42px; padding: 0 20px; border: none; border-radius: 10px; background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); color: var(--text-on-accent); font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><span class="ic" style="font-size: 16px;">{{ penEl }}</span>Review &amp; sign</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1160, &quot;height&quot;: 920}}">
+class Component extends DCLogic {
+  state = { theme: 'dark', view: 'board', industry: 'field', step: 3 };
+
+  componentDidMount() { try { const s = localStorage.getItem('vs-theme'); if (s && s !== this.state.theme) this.setState({ theme: s }); } catch (e) {} }
+  toggleTheme() { this.setState(s => { const theme = s.theme === 'dark' ? 'ivory' : 'dark'; try { localStorage.setItem('vs-theme', theme); } catch (e) {} return { theme }; }); }
+
+  icon(name) {
+    const P = {
+      star: '<polygon points="12 2 15 9 22 9.3 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9.3 9 9"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',
+      moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+      plus: '<path d="M12 5v14M5 12h14"/>', check: '<path d="M20 6L9 17l-5-5"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      circle: '<circle cx="12" cy="12" r="9"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+      clipboard: '<rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>',
+      pen: '<path d="M4 20h4L18 10l-4-4L4 16z"/><path d="M14 6l4 4"/>',
+      inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5 5h14l3 7v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-6z"/>',
+      users: '<circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M17 4a4 4 0 0 1 0 8"/>',
+      cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/>',
+      chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+      grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+      user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 12 0v1"/>',
+      dollar: '<path d="M12 2v20M17 6a4 4 0 0 0-4-3H10a3 3 0 0 0 0 7h4a3 3 0 0 1 0 7h-3a4 4 0 0 1-4-3"/>',
+      alert: '<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
+      wrench: '<path d="M14 7a4 4 0 0 1-5 5L4 17l3 3 5-5a4 4 0 0 1 5-5l-3-3z"/>',
+      calltome: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+    };
+    return React.createElement('svg', { width: '1em', height: '1em', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', dangerouslySetInnerHTML: { __html: P[name] || P.clipboard } });
+  }
+
+  industryCfg() {
+    return {
+      field: { label: 'Field service (generic)', noun: 'Job', desc: 'Configurable job-card workflow for field service, trades, and on-site work.', sampleTitle: 'HVAC service — Unit 4B, Sandton', qc: ['Work area cleaned & cleared', 'Customer walkthrough completed', 'Photos of completed work attached'], invoice: [['Labour · 3.5 hrs', 'R1,225'], ['Parts · compressor capacitor', 'R680'], ['Call-out fee', 'R350']] },
+      hvac: { label: 'HVAC & refrigeration', noun: 'Service', desc: 'Refrigeration and climate-control service cards with gas-handling compliance checks.', sampleTitle: 'Chiller recommission — Riverside Mall', qc: ['Refrigerant charge verified', 'Leak test passed', 'SANS 10147 compliance recorded'], invoice: [['Labour · 5 hrs', 'R1,750'], ['Refrigerant R410a · 2kg', 'R1,240'], ['Compliance certificate', 'R450']] },
+      auto: { label: 'Automotive & fleet', noun: 'Repair', desc: 'Vehicle repair order cards with parts, labour, and roadworthy sign-off.', sampleTitle: 'Major service — CA 123-456 (fleet)', qc: ['Road test completed', 'Torque specs verified', 'Fault codes cleared'], invoice: [['Labour · 4 hrs', 'R1,600'], ['Parts · oil, filters, plugs', 'R1,890'], ['Diagnostics', 'R400']] },
+      it: { label: 'IT & managed services', noun: 'Ticket', desc: 'On-site IT support and installation cards with asset and SLA tracking.', sampleTitle: 'Network switch replacement — Head Office', qc: ['Connectivity verified', 'Configuration backed up', 'User sign-off obtained'], invoice: [['Labour · 2.5 hrs', 'R1,500'], ['Hardware · 24-port switch', 'R4,200'], ['After-hours surcharge', 'R600']] },
+      facilities: { label: 'Facilities & maintenance', noun: 'Work order', desc: 'Building maintenance work orders with SLA, asset, and safety compliance.', sampleTitle: 'Generator service — Block C', qc: ['Load test completed', 'Safety checklist signed', 'Site left secure'], invoice: [['Labour · 3 hrs', 'R1,050'], ['Consumables · oil & filters', 'R720'], ['Standby call-out', 'R500']] },
+    };
+  }
+
+  stageDefs() {
+    return [
+      { key: 'request', label: 'Request', icon: 'inbox', title: 'Request intake', desc: 'Capture the request, customer, and problem description.', fields: [ ['Customer / site', 'text', 'Customer or site name'], ['Contact details', 'text', 'Phone / email'], ['Reported problem', 'area', 'Describe the issue or work requested'], ['Priority', 'select', '', ['Low', 'Normal', 'High', 'Urgent']] ] },
+      { key: 'allocation', label: 'Allocation', icon: 'users', title: 'Allocation', desc: 'Assign the job to a technician or team with the right skills.', fields: [ ['Assign to', 'select', '', ['Auto-assign (nearest available)', 'S. Dlamini', 'P. Botha', 'T. Nkosi'] ], ['Team / crew', 'select', '', ['Solo', '2-person crew', 'Specialist team'] ], ['Required skills', 'text', 'e.g. Gas-safe, electrical'] ] },
+      { key: 'scheduling', label: 'Scheduling', icon: 'cal', title: 'Scheduling', desc: 'Book the appointment window and notify the customer.', fields: [ ['Scheduled date & time', 'text', 'Select a slot'], ['Estimated duration', 'select', '', ['1 hour', '2 hours', 'Half day', 'Full day'] ], ['Notify customer', 'select', '', ['SMS + email', 'Email only', 'No notification'] ] ] },
+      { key: 'execution', label: 'Execution', icon: 'wrench', title: 'Execution', desc: 'Record work performed, parts used, and time on site.', fields: [ ['Work performed', 'area', 'Describe the work carried out'], ['Parts / materials used', 'area', 'List parts and quantities'], ['Time on site', 'text', 'Hours'], ['Photos / attachments', 'text', 'Attach site photos'] ] },
+      { key: 'qc', label: 'Quality checks', icon: 'check', title: 'Quality checks', desc: 'Complete the industry-specific quality and safety checklist.', fields: [ ['Checklist', 'check', '', []] ] },
+      { key: 'signoff', label: 'Sign-off', icon: 'pen', title: 'Sign-off on VaseSign', desc: 'Customer and technician digitally sign the completed job card.', fields: [], signoff: true },
+      { key: 'invoice', label: 'Invoicing & billing', icon: 'dollar', title: 'Invoicing & billing', desc: 'Generate the invoice from captured labour, parts, and fees.', fields: [], invoice: true },
+      { key: 'closure', label: 'Closure', icon: 'circle', title: 'Closure', desc: 'Confirm payment, archive evidence, and close the job card.', fields: [ ['Payment status', 'select', '', ['Paid', 'Invoiced — awaiting payment', 'On account'] ], ['Warranty / follow-up', 'select', '', ['None', '30-day workmanship', '12-month warranty'] ], ['Closing notes', 'area', 'Any closing remarks'] ] },
+    ];
+  }
+
+  renderVals() {
+    const s = this.state;
+    const ind = this.industryCfg()[s.industry];
+    const noun = ind.noun, nounL = noun.toLowerCase();
+    const stat = (icon, color, label, value) => ({ iconEl: this.icon(icon), color, label, value });
+
+    const industries = Object.keys(this.industryCfg()).map(id => ({ id, label: this.industryCfg()[id].label }));
+
+    const viewTabs = [['board', 'Operations', 'grid'], ['owner', 'Owner insights', 'chart'], ['customer', 'Customer view', 'user']].map(([k, label, ic]) => ({ label, iconEl: this.icon(ic), go: () => this.setState({ view: k }), color: s.view === k ? 'var(--accent)' : 'var(--text-secondary)', bg: s.view === k ? 'var(--accent-soft)' : 'transparent' }));
+
+    // lifecycle steps
+    const defs = this.stageDefs();
+    const stageColors = ['var(--info)', 'var(--info)', 'var(--accent)', 'var(--accent)', 'var(--warning)', 'var(--warning)', 'var(--success)', 'var(--success)'];
+    const steps = defs.map((d, i) => {
+      const done = i < s.step, current = i === s.step;
+      return { label: d.label, statusLabel: done ? 'Complete' : current ? 'Active' : 'Pending',
+        go: () => this.setState({ step: i }),
+        iconEl: this.icon(done ? 'check' : d.icon),
+        dotBg: done ? 'var(--success)' : current ? 'var(--accent-soft)' : 'var(--bg-surface-raised)', dotBorder: done ? 'var(--success)' : current ? 'var(--accent)' : 'var(--border-strong)', dotColor: done ? '#06281d' : current ? 'var(--accent)' : 'var(--text-tertiary)',
+        weight: current ? 600 : 500, labelColor: current ? 'var(--text-primary)' : done ? 'var(--text-secondary)' : 'var(--text-tertiary)',
+        showLine: i < defs.length - 1, lineColor: done ? 'var(--success)' : 'var(--border-hairline)' };
+    });
+    const cur = defs[s.step];
+    const panelFields = cur.fields.map(f => ({ label: f[0], ph: f[2] || '', opts: f[3] || [], items: f[0] === 'Checklist' ? ind.qc : [], isText: f[1] === 'text', isArea: f[1] === 'area', isSelect: f[1] === 'select', isCheck: f[1] === 'check' }));
+    const panel = { title: cur.title, desc: cur.desc, fields: panelFields, isSignoff: !!cur.signoff, isInvoice: !!cur.invoice };
+    const invoiceLines = ind.invoice.map(([label, amount]) => ({ label, amount }));
+    const invTotalNum = ind.invoice.reduce((a, [, amt]) => a + parseInt(amt.replace(/[^0-9]/g, ''), 10), 0);
+    const invoiceTotal = 'R' + Math.round(invTotalNum * 1.15).toLocaleString('en-ZA');
+
+    // board jobs
+    const prCfg = { Urgent: ['var(--danger-soft)', 'var(--danger)'], High: ['var(--warning-soft)', 'var(--warning)'], Normal: ['var(--info-soft)', 'var(--info)'], Low: ['var(--bg-surface-raised)', 'var(--text-tertiary)'] };
+    const jobDefs = [
+      ['JC-2041', ind.sampleTitle, 'Riverside Props', 'S. Dlamini', 3, 'High'],
+      ['JC-2040', noun + ' — reactive callout', 'Acme Retail', 'P. Botha', 5, 'Urgent'],
+      ['JC-2039', noun + ' — scheduled maintenance', 'BlueChip Offices', 'T. Nkosi', 6, 'Normal'],
+      ['JC-2038', noun + ' — installation', 'Kgosi Logistics', 'S. Dlamini', 7, 'Normal'],
+      ['JC-2037', noun + ' — inspection', 'Harbour View HOA', 'P. Botha', 1, 'Low'],
+    ];
+    const jobs = jobDefs.map(([ref, title, customer, assignee, st, priority]) => ({ ref, title, customer, assignee, priority, prBg: prCfg[priority][0], prColor: prCfg[priority][1], stageLabel: defs[st].label, stageColor: stageColors[st], stagePct: Math.round((st + 1) / defs.length * 100) }));
+
+    // owner calendar (30 days from today, starting Mon-aligned)
+    const today = new Date(2026, 6, 20);
+    const startDow = (today.getDay() + 6) % 7; // Mon=0
+    const jobsByDay = { 0: [['Chiller service', 'sch']], 1: [['Callout — Acme', 'over']], 3: [['Install', 'sch'], ['Inspection', 'sch']], 5: [['Service done', 'done']], 8: [['Maintenance', 'sch']], 9: [['Repair', 'sch'], ['QC visit', 'sch'], ['Callout', 'sch']], 12: [['Install', 'done']], 15: [['Service', 'sch']], 18: [['Inspection', 'over']], 21: [['Maintenance', 'sch']], 24: [['Service', 'sch'], ['Repair', 'sch']] };
+    const chipStyle = { sch: ['var(--accent-soft)', 'var(--accent)'], done: ['var(--success-soft)', 'var(--success)'], over: ['var(--danger-soft)', 'var(--danger)'] };
+    const calDays = [];
+    for (let i = 0; i < startDow; i++) calDays.push({ date: '', bg: 'transparent', dateColor: 'transparent', hasJobs: false, chips: [], more: false });
+    for (let d = 0; d < 30; d++) {
+      const dt = new Date(2026, 6, 20 + d);
+      const list = jobsByDay[d] || [];
+      const shown = list.slice(0, 2);
+      calDays.push({ date: dt.getDate(), bg: d === 0 ? 'var(--accent-soft)' : 'var(--bg-canvas)', dateColor: d === 0 ? 'var(--accent)' : 'var(--text-secondary)', hasJobs: list.length > 0, chips: shown.map(([label, kind]) => ({ label, bg: chipStyle[kind][0], color: chipStyle[kind][1] })), more: list.length > 2, moreCount: list.length - 2 });
+    }
+
+    // customer view
+    const custDefs = [defs[3], defs[4], defs[5], defs[6], defs[7]]; // execution..closure
+    const custStepIdx = 2; // signoff active in customer's eyes
+    const custSteps = custDefs.map((d, i) => {
+      const done = i < custStepIdx, current = i === custStepIdx;
+      return { label: d.label, iconEl: this.icon(done ? 'check' : d.icon), flex: i < custDefs.length - 1 ? 'flex: 1;' : '',
+        dotBg: done ? 'var(--success)' : current ? 'var(--accent-soft)' : 'var(--bg-surface-raised)', dotBorder: done ? 'var(--success)' : current ? 'var(--accent)' : 'var(--border-strong)', dotColor: done ? '#06281d' : current ? 'var(--accent)' : 'var(--text-tertiary)',
+        labelColor: current ? 'var(--accent)' : done ? 'var(--text-secondary)' : 'var(--text-tertiary)', showLine: i < custDefs.length - 1, lineColor: done ? 'var(--success)' : 'var(--border-hairline)' };
+    });
+
+    return {
+      themeClass: s.theme === 'ivory' ? 'theme-ivory' : '',
+      themeEl: this.icon(s.theme === 'ivory' ? 'moon' : 'sun'), toggleTheme: () => this.toggleTheme(),
+      starEl: this.icon('star'), plusEl: this.icon('plus'), clipboardEl: this.icon('clipboard'), backEl: this.icon('back'), checkEl: this.icon('check'), penEl: this.icon('pen'), arrowEl: this.icon('arrow'),
+      industries, industry: s.industry, onIndustry: (e) => this.setState({ industry: e.target.value }),
+      jobNoun: noun, jobNounLower: nounL, industryDesc: ind.desc, sampleTitle: ind.sampleTitle,
+      viewTabs, isBoard: s.view === 'board' && !this._detail, isDetail: s.view === 'board' && this._detail, isOwner: s.view === 'owner', isCustomer: s.view === 'customer',
+      openDetail: () => { this._detail = true; this.forceUpdate(); }, closeDetail: () => { this._detail = false; this.forceUpdate(); },
+      stats: [stat('inbox', 'var(--accent)', 'Open ' + nounL + 's', '18'), stat('cal', 'var(--info)', 'Scheduled today', '6'), stat('check', 'var(--success)', 'Awaiting sign-off', '3'), stat('dollar', 'var(--warning)', 'To invoice', '4')],
+      jobs, steps, panel, invoiceLines, invoiceTotal,
+      nextLabel: s.step >= defs.length - 1 ? 'Close job' : 'Advance to ' + (defs[s.step + 1] ? defs[s.step + 1].label : ''),
+      nextStep: () => this.setState({ step: Math.min(defs.length - 1, s.step + 1) }), prevStep: () => this.setState({ step: Math.max(0, s.step - 1) }),
+      // owner
+      ownerStats: [ { ...stat('inbox', 'var(--accent)', 'Active ' + nounL + 's', '18'), delta: '+3 this week', deltaColor: 'var(--success)' }, { ...stat('check', 'var(--success)', 'Completion rate', '94%'), delta: '+2% vs last mo', deltaColor: 'var(--success)' }, { ...stat('clock', 'var(--warning)', 'Avg turnaround', '2.4 days'), delta: '−0.3 days', deltaColor: 'var(--success)' }, { ...stat('dollar', 'var(--info)', 'Revenue (MTD)', 'R284k'), delta: '+11%', deltaColor: 'var(--success)' } ],
+      dow: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], calDays,
+      statusBreak: [ { label: 'Scheduled', count: 6, pct: 33, color: 'var(--accent)' }, { label: 'In progress', count: 5, pct: 28, color: 'var(--info)' }, { label: 'Awaiting sign-off', count: 3, pct: 17, color: 'var(--warning)' }, { label: 'To invoice', count: 4, pct: 22, color: 'var(--warning)' }, { label: 'Overdue', count: 2, pct: 11, color: 'var(--danger)' } ],
+      techUtil: [ { initials: 'SD', name: 'S. Dlamini', pct: 88, color: 'var(--warning)' }, { initials: 'PB', name: 'P. Botha', pct: 64, color: 'var(--success)' }, { initials: 'TN', name: 'T. Nkosi', pct: 72, color: 'var(--accent)' } ],
+      // customer
+      custStageLabel: 'Awaiting your sign-off', custSteps,
+      custDetails: [ { k: 'Reference', v: 'JC-2041' }, { k: 'Service', v: ind.sampleTitle }, { k: 'Technician', v: 'S. Dlamini' }, { k: 'Completed', v: '20 Jul 2026, 14:30' }, { k: 'Estimated total', v: invoiceTotal } ],
+      custUpdates: [ { text: 'Technician completed the work and passed quality checks', color: 'var(--success)', time: '14:30 today' }, { text: 'Technician arrived on site', color: 'var(--accent)', time: '11:05 today' }, { text: 'Appointment scheduled', color: 'var(--text-tertiary)', time: '18 Jul' } ],
+    };
+  }
+}
+</script>
+</body>
+</html>
