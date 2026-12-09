@@ -1,0 +1,270 @@
+{
+ "App screens": [
+  {
+   "name": "AI Review",
+   "url": "AI%20Review.dc.html",
+   "size": "1160\u00d7860"
+  },
+  {
+   "name": "Access Control v2",
+   "url": "Access%20Control%20v2.dc.html",
+   "size": "1220 wide"
+  },
+  {
+   "name": "Add Signers and Send",
+   "url": "Add%20Signers%20and%20Send.dc.html",
+   "size": "1160\u00d7900"
+  },
+  {
+   "name": "Affidavits",
+   "url": "Affidavits.dc.html",
+   "size": "900\u00d7880"
+  },
+  {
+   "name": "App Workspace",
+   "url": "App%20Workspace.dc.html",
+   "size": "1200\u00d7880"
+  },
+  {
+   "name": "Billing 360",
+   "url": "Billing%20360.dc.html",
+   "size": ""
+  },
+  {
+   "name": "Billing Admin",
+   "url": "Billing%20Admin.dc.html",
+   "size": ""
+  },
+  {
+   "name": "Board Document Templates",
+   "url": "Board%20Document%20Templates.dc.html",
+   "size": "1200\u00d7920"
+  },
+  {
+   "name": "Board Governance",
+   "url": "Board%20Governance.dc.html",
+   "size": "1080\u00d7900"
+  },
+  {
+   "name": "Branding Admin",
+   "url": "Branding%20Admin.dc.html",
+   "size": "1220\u00d7920"
+  },
+  {
+   "name": "Build Fields",
+   "url": "Build%20Fields.dc.html",
+   "size": "1280\u00d7800"
+  },
+  {
+   "name": "Bulk Signing v2",
+   "url": "Bulk%20Signing%20v2.dc.html",
+   "size": ""
+  },
+  {
+   "name": "Configuration v2",
+   "url": "Configuration%20v2.dc.html",
+   "size": "1240 wide"
+  },
+  {
+   "name": "Connect",
+   "url": "Connect.dc.html",
+   "size": "1160\u00d7900"
+  },
+  {
+   "name": "Dashboard",
+   "url": "Dashboard.dc.html",
+   "size": "1200\u00d7860"
+  },
+  {
+   "name": "Developer Page",
+   "url": "Developer%20Page.dc.html",
+   "size": "1280\u00d7900"
+  },
+  {
+   "name": "Developer Platform",
+   "url": "Developer%20Platform.dc.html",
+   "size": "1120\u00d7920"
+  },
+  {
+   "name": "Document Detail v2",
+   "url": "Document%20Detail%20v2.dc.html",
+   "size": ""
+  },
+  {
+   "name": "Documents v2",
+   "url": "Documents%20v2.dc.html",
+   "size": ""
+  },
+  {
+   "name": "Legal Desk",
+   "url": "Legal%20Desk.dc.html",
+   "size": "1160\u00d7900"
+  },
+  {
+   "name": "Rafiki AI",
+   "url": "Rafiki%20AI.dc.html",
+   "size": "1200\u00d7860"
+  },
+  {
+   "name": "Real Estate",
+   "url": "Real%20Estate.dc.html",
+   "size": "1080\u00d7900"
+  },
+  {
+   "name": "Secure Delivery",
+   "url": "Secure%20Delivery.dc.html",
+   "size": "1120\u00d7900"
+  },
+  {
+   "name": "Secure Submissions",
+   "url": "Secure%20Submissions.dc.html",
+   "size": "1120\u00d7900"
+  },
+  {
+   "name": "Signature Setup v2",
+   "url": "Signature%20Setup%20v2.dc.html",
+   "size": ""
+  },
+  {
+   "name": "Signing Ceremony",
+   "url": "Signing%20Ceremony.dc.html",
+   "size": ""
+  },
+  {
+   "name": "Signing Progress",
+   "url": "Signing%20Progress.dc.html",
+   "size": ""
+  },
+  {
+   "name": "Support Desk v3",
+   "url": "Support%20Desk%20v3.dc.html",
+   "size": ""
+  },
+  {
+   "name": "Timesheets",
+   "url": "Timesheets.dc.html",
+   "size": ""
+  },
+  {
+   "name": "Tools",
+   "url": "Tools.dc.html",
+   "size": "1160\u00d7900"
+  },
+  {
+   "name": "Workflows v2",
+   "url": "Workflows%20v2.dc.html",
+   "size": "1280 wide"
+  }
+ ],
+ "Print & documents": [
+  {
+   "name": "Compliance Certificate Template",
+   "url": "Compliance%20Certificate%20Template.dc.html",
+   "size": ""
+  },
+  {
+   "name": "Digital Trust Evidence Certificate",
+   "url": "Digital%20Trust%20Evidence%20Certificate.dc.html",
+   "size": "900\u00d71240"
+  },
+  {
+   "name": "Evidence Document Templates",
+   "url": "Evidence%20Document%20Templates.dc.html",
+   "size": ""
+  },
+  {
+   "name": "Invoice Template",
+   "url": "Invoice%20Template.dc.html",
+   "size": ""
+  },
+  {
+   "name": "Job Card",
+   "url": "Job%20Card.dc.html",
+   "size": "1160\u00d7920"
+  },
+  {
+   "name": "Statement of Accounts",
+   "url": "Statement%20of%20Accounts.dc.html",
+   "size": ""
+  },
+  {
+   "name": "VaseSign Consumer Feature Catalogue",
+   "url": "VaseSign%20Consumer%20Feature%20Catalogue.dc.html",
+   "size": ""
+  }
+ ],
+ "Marketing & onboarding": [
+  {
+   "name": "Feature Catalogue",
+   "url": "Feature%20Catalogue.dc.html",
+   "size": ""
+  },
+  {
+   "name": "Feature Shop",
+   "url": "Feature%20Shop.dc.html",
+   "size": "1360\u00d7900"
+  },
+  {
+   "name": "Marketing",
+   "url": "Marketing.dc.html",
+   "size": "1280\u00d7900"
+  },
+  {
+   "name": "Mobile App Screens",
+   "url": "Mobile%20App%20Screens.dc.html",
+   "size": ""
+  },
+  {
+   "name": "Onboarding",
+   "url": "Onboarding.dc.html",
+   "size": "720\u00d7880"
+  },
+  {
+   "name": "Pricing Page",
+   "url": "Pricing%20Page.dc.html",
+   "size": "1280\u00d7900"
+  },
+  {
+   "name": "Product Page",
+   "url": "Product%20Page.dc.html",
+   "size": "1280\u00d7900"
+  },
+  {
+   "name": "Signature Security",
+   "url": "Signature%20Security.dc.html",
+   "size": "900\u00d7780"
+  },
+  {
+   "name": "Trust Center Page",
+   "url": "Trust%20Center%20Page.dc.html",
+   "size": "1280\u00d7900"
+  },
+  {
+   "name": "Verify Device",
+   "url": "Verify%20Device.dc.html",
+   "size": "560\u00d7720"
+  }
+ ],
+ "Emails \u00b7 600px": [
+  {
+   "name": "Email - Billing Reminder",
+   "url": "../emails/Email%20-%20Billing%20Reminder.html",
+   "size": "600 wide"
+  },
+  {
+   "name": "Email - Document Signed",
+   "url": "../emails/Email%20-%20Document%20Signed.html",
+   "size": "600 wide"
+  },
+  {
+   "name": "Email - Weekly Digest",
+   "url": "../emails/Email%20-%20Weekly%20Digest.html",
+   "size": "600 wide"
+  },
+  {
+   "name": "VaseSign Trial Invitation",
+   "url": "../emails/VaseSign%20Trial%20Invitation.html",
+   "size": "600 wide"
+  }
+ ]
+}
