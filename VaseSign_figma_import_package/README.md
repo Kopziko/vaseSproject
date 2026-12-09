@@ -6,13 +6,76 @@ Contents
 - `tokens/vasesign-tokens.json` — colours (dark, light, brand, status), type, radii, spacing in Tokens Studio format.
 
 ## Import into Figma
+
 1. **Tokens:** Figma plugin *Tokens Studio* → Settings → Load JSON → `tokens/vasesign-tokens.json`; then "Create variables" to make Figma Variables.
-2. **Screens:** unzip, serve the folder (`npx serve figma_import_package`, or open from a local server). Screens are live components, so they must render in a browser first.
-3. In the browser at 1440px wide, use the **html.to.design** plugin (or Figma's "Import from URL") on each screen URL; for dark/light screens run once per theme. Pick the viewport 1440 (desktop) or 390 (Mobile App Screens).
+2. **Screens:** serve the **package root** (not just `screens/`) so `emails/assets/` resolves too:
+   ```
+   npx serve figma_import_package
+   ```
+   Screens are live components, so they must render in a browser first.
+3. In the browser at 1440px wide, use the **html.to.design** plugin (or Figma's "Import from URL") on each screen URL; for dark/light screens run once per theme. Pick the viewport 1440 (desktop), 390 (Mobile App Screens) or the size in the table below (each screen declares its own `$preview` size).
 4. Emails: open `emails/*.html` the same way at 600px.
-5. Fonts: install Fraunces, Plus Jakarta Sans, JetBrains Mono, Outfit (Google Fonts) before importing, or text will fall back.
+5. Fonts: **no install needed any more** — Fraunces, Plus Jakarta Sans, JetBrains Mono and Outfit ship as WOFF2 in `screens/_ds/…/assets/fonts/` and are wired up in `tokens/fonts.css`. Installing them locally still gives the crispest Figma text layers.
+
+## What changed in this build (offline/import fixes)
+
+The original package did not render: 6 referenced files were missing and the runtime
+could only boot with network access. Every screen and email now renders with **zero
+errors** in a headless Chromium pass.
+
+| Was | Now |
+| --- | --- |
+| `vasesign-logo.js` missing (62 mounts) | Rebuilt component: vase-and-flourish mark + `VaseSign` wordmark, dark/light/`mark` variants, colours from `--brand-*` tokens |
+| `doc-page.js` missing (5 print templates) | Rebuilt `<doc-page>` custom element — A4/Letter sheets, `slot="header"`/`slot="footer"` repetition, explicit `section.page` breaks, print CSS |
+| `image-slot.js` missing | Rebuilt drop-in image/logo placeholder with the VaseSign mark as its empty state |
+| `ios-frame.jsx` missing (15 mobile frames) | Rebuilt `IOSDevice` frame (status bar, dynamic island, home indicator) |
+| `brand-teal.css` missing (18 screens) | Added: deep-teal scale (`--teal-*`), `--seal-gold*`, `--bdt-brand`, opt-in `.theme-teal` |
+| `assets/logo-*.png` missing (emails, invoice, statement) | Generated at 3× from the SVG lockups, plus `vasesign-icon/-logo-dark/-logo-light.svg` in `assets/`, `screens/assets/`, `emails/assets/` and the DS `assets/` folder |
+| `uploads/pasted-*.png` missing (Consumer Feature Catalogue) | Seven stand-ins generated from the matching screens (dashboard, document detail, build fields, add signers, feature shop, bulk signing, secure submissions) |
+| Runtime fetched React/Babel from unpkg | `support.js` is now offline-first: vendored UMD builds in `screens/vendor/` (`react`, `react-dom`, `babel`), CDN used only if the local copy is absent |
+| Web fonts came from Google Fonts only | Self-hosted WOFF2 subsets (17 files, ~316 KB) with the CDN `@import` kept as fallback |
+| Dashboard's design-system bundle was never linked | Script tag added — its `StatCard`, `Button`, `Card`, `DocRow`, `StatusBadge` mounts were empty boxes |
+| `StatCard` trend used `▲`/`▼` (missing from brand fonts → tofu) | Inline SVG chevrons, coloured by trend |
+| `✓ ✕ → ← ⋯ ⏱` etc. relied on OS symbol fonts | `icons/` + `icon-glyphs.css` + `glyph-shim.js` swap them for Lucide glyphs at runtime, keeping the character in `data-glyph` |
+| Signature Setup bound `src="{{ a.img }}"` | Neutral placeholder; no request for a `{{…}}` URL at parse time |
+| `Canvas × Email` logo lockup clipped | SVG width is now computed from real glyph advances |
+
+Build your own copies over the generated ones if you have the originals — the file
+names and paths match the references in the screens exactly.
+
+## Screen inventory and import sizes
+
+Every screen carries its intended viewport in `data-props → $preview`; import at that size.
+
+| Screen | Import at | Notes |
+| --- | --- | --- |
+| Dashboard | 1200×860 | dark; toggle theme for light |
+| Documents v2 | 1280×900 | |
+| Document Detail v2 | 1440×900 | own `.t-dark`/`.t-light` theme system |
+| Signing Ceremony | 1280×900 | |
+| Signing Progress | 1280×900 | |
+| Add Signers and Send | 1160×900 | |
+| AI Review | 1160×860 | |
+| Rafiki AI | 1200×860 | |
+| Billing 360 | 1280×900 | scenario props: standing, autoRenew |
+| Billing Admin | 1280×900 | |
+| Board Governance | 1080×900 | |
+| Board Document Templates | 1200×920 | image-slot logo |
+| Legal Desk / Affidavits / Real Estate | 1160×900 / 900×880 / 1080×900 | |
+| Trust Center Page | 1280×900 | |
+| Marketing / Pricing / Product | 1280×900 | `MarketingNavbar` etc. from the DS bundle |
+| Onboarding | 720×880 | |
+| Mobile App Screens | 1280×900 | 15 iOS frames, 410×860 each |
+| Feature Shop / Feature Catalogue | 1360×900 / 1280×900 | |
+| Invoice Template / Statement of Accounts | A4 (794×1123 px) | print template, `doc-page` |
+| Compliance Certificate Template | A4 | |
+| Evidence Document Templates | A4, 3 pages | |
+| VaseSign Consumer Feature Catalogue | Letter, 13 pages | includes the reconstructed screenshot stand-ins |
+| Support Desk v3 / Workflows v2 / Configuration v2 / Access Control v2 | 1280×900 / 1280×900(920) | |
 
 ## Notes
 - Imports arrive as auto-layout frames with real text, but not as linked components — rebuild buttons, badges and cards as Figma components from the first imported instance.
 - Interactive states (tabs, modals, approval steps) are separate states in the prototype; capture them by clicking through before importing each.
-- Logos: use `_ds/…/assets/` (SVG) for the Vessel &amp; Verdict mark.
+- Logos: use `_ds/…/assets/` (SVG) for the Vessel & Verdict mark.
+- Screens with a sun/moon control render dark by default; import once per theme (`themeClass` toggles `.theme-ivory`).
+- `doc-page` templates paginate on `@media print`; for a clean 1:1 Figma page import use the screen rendering (each physical page is its own sheet with a drop shadow).

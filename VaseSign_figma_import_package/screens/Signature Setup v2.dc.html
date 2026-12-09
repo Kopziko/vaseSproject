@@ -16,6 +16,8 @@
   <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
   <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
   <link rel="stylesheet" href="brand-teal.css">
+  <link rel="stylesheet" href="icon-glyphs.css">
+  <script src="glyph-shim.js"></script>
   <script src="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/_ds_bundle.js"></script>
   <style>
     body { margin: 0; background: var(--bg-canvas); }
@@ -63,7 +65,7 @@
               <span style="font-size: 10px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--bg-surface-raised); color: var(--text-tertiary);">{{ a.bgLabel }}</span>
             </div>
             <div class="{{ a.previewClass }}" style="height: 84px; border-radius: 9px; border: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: center; background-color: {{ a.previewBg }}; overflow: hidden;">
-              <sc-if value="{{ a.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ a.img }}" alt="{{ a.alt }}" style="max-height: 66px; max-width: 88%;"></sc-if>
+              <sc-if value="{{ a.hasImg }}"><img style="max-height: 66px; max-width: 88%;" alt="Stored signature" src="data:,"></sc-if>
               <sc-if value="{{ a.hasText }}" hint-placeholder-val="{{ true }}"><span style="font-family: {{ a.font }}; font-style: {{ a.fontStyle }}; font-size: {{ a.fontSize }}; font-weight: {{ a.fontWeight }}; color: #0f172a; letter-spacing: {{ a.ls }};">{{ a.text }}</span></sc-if>
               <sc-if value="{{ a.isEmpty }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: var(--text-tertiary);">No stamp on file</span></sc-if>
             </div>
