@@ -1,5 +1,15 @@
 [
  {
+  "name": "Homepage (live site)",
+  "kind": "screen",
+  "file1x": "png/screens/homepage.png",
+  "file2x": "png@2x/screens/homepage.png",
+  "importWidth": 1440,
+  "importHeight": 1000,
+  "pixels2x": "2880×17072",
+  "renderedCssHeight": 8536
+ },
+ {
   "name": "AI Review",
   "kind": "screen",
   "file1x": "png/screens/ai-review.png",

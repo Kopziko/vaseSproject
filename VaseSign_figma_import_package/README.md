@@ -43,6 +43,31 @@ errors** in a headless Chromium pass.
 Build your own copies over the generated ones if you have the originals — the file
 names and paths match the references in the screens exactly.
 
+## Homepage (`screens/Homepage.dc.html`)
+
+A rebuild of **www.vasesign.com**'s home page, 1:1 in structure and copy, as an
+offline dc template you can screenshot or import into Figma.
+
+**Provenance — read this before treating it as pixel-identical.** This sandbox
+cannot reach vasesign.com (DNS resolves, TLS is refused), so the live site's
+HTML, CSS and images could not be pulled. What *is* faithful:
+
+- **Copy** — every heading, paragraph, capability card, plan, price and the
+  cookie banner are transcribed from the live page.
+- **Section order** — announcement bar → nav → hero + audit-trail card →
+  pipeline → proof chips → access/sign-in → marketplace → 16 platform pillars →
+  AI review → evidence-backed signing → industry appliances → security → pricing
+  → closing CTA → footer → cookie banner.
+- **Behaviour** — theme toggle (dark/ivory), ZAR/USD/EUR price switch with a
+  fixed rate so the layout is stable, full responsive breakpoints.
+
+What is **not** the real site: type scale, spacing, imagery, icons and exact
+colours follow the VaseSign design system in this package rather than the live
+CSS. Treat it as a high-fidelity design reference, not a forensic clone.
+
+To refresh it against the real site, point `scripts/capture.mjs` at the live URL
+(needs network access) or paste the live markup and re-run the importer.
+
 ## Screen inventory and import sizes
 
 Every screen carries its intended viewport in `data-props → $preview`; import at that size.
@@ -63,6 +88,7 @@ Every screen carries its intended viewport in `data-props → $preview`; import 
 | Board Document Templates | 1200×920 | image-slot logo |
 | Legal Desk / Affidavits / Real Estate | 1160×900 / 900×880 / 1080×900 | |
 | Trust Center Page | 1280×900 | |
+| **Homepage (live site)** | 1440×900 viewport, 8536 px tall | rebuild of www.vasesign.com; see provenance note above |
 | Marketing / Pricing / Product | 1280×900 | `MarketingNavbar` etc. from the DS bundle |
 | Onboarding | 720×880 | |
 | Mobile App Screens | 1280×900 | 15 iOS frames, 410×860 each |
@@ -80,9 +106,9 @@ URLs when a plugin is unavailable or a screen is too dynamic to capture.
 
 | Folder | What | Use |
 | --- | --- | --- |
-| `renders/png@2x/` | 48 screens + 4 emails at device pixel ratio 2 (e.g. Dashboard 2400×1720) | **Drag into Figma.** Figma reads the 2x metadata and places them at the right frame size |
+| `renders/png@2x/` | 49 screens + 4 emails at device pixel ratio 2 (e.g. Dashboard 2400×1720) | **Drag into Figma.** Figma reads the 2x metadata and places them at the right frame size |
 | `renders/png/` | Same images at 1× (Dashboard 1200×860) | Previews, docs, quick reference — ~4 MB total |
-| `renders/contact-sheet.png` | All 52 tiles labelled in one sheet | Visual index |
+| `renders/contact-sheet.png` | All 53 tiles labelled in one sheet | Visual index |
 | `renders/manifest.json` | Per-file name, 1×/2× path, import width/height, pixel size | Build a script or check a screen's intended size |
 
 Every screen is captured **full-page** at its own `$preview` width, so tall

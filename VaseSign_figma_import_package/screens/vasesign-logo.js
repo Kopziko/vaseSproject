@@ -31,8 +31,9 @@
     var theme = _ref.theme || 'dark';
     uid += 1;
     var id = 'vsmark' + uid;
-    var tile = theme === 'light' ? C.navy : C.inkDeep;
-    var tileTop = theme === 'light' ? '#1B2A5C' : C.inkLight;
+    // On ivory surfaces the navy tile still reads well; keep the brand tile.
+    var tile = C.inkDeep;
+    var tileTop = C.inkLight;
     var stroke = C.gold;
     var strokeHi = C.goldHi;
 
@@ -104,9 +105,11 @@
 
   function Wordmark(_ref) {
     var height = _ref.height || 30;
-    var theme = _ref.theme || 'dark';
-    var color = theme === 'light' ? C.navy : C.ivory;
-    var sub = theme === 'light' ? C.slate : C.slate;
+    // Prefer the page palette so runtime theme toggles recolour the lockup;
+    // fall back to the explicit theme prop.
+    var theme = _ref.theme || _ref.surface || 'dark';
+    var color = 'var(--text-primary)';
+    var sub = 'var(--text-tertiary)';
     var fs = height * 0.62;
 
     return h(

@@ -195,6 +195,11 @@
  ],
  "Marketing & onboarding": [
   {
+   "name": "Homepage (live site)",
+   "url": "Homepage.dc.html",
+   "size": "1440 wide"
+  },
+  {
    "name": "Feature Catalogue",
    "url": "Feature%20Catalogue.dc.html",
    "size": ""
