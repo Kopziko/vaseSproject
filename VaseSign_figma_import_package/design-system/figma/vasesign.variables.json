@@ -1,0 +1,1413 @@
+{
+  "$description": "VaseSign Design System — Figma Variables. Import with Tokens Studio, or paste into a Variables plugin. Semantic collection has Ink/Ivory modes.",
+  "$version": "1.0.0",
+  "collections": [
+    {
+      "name": "VaseSign / Primitives",
+      "modes": [
+        "Default"
+      ],
+      "variables": [
+        {
+          "name": "ink/300",
+          "type": "color",
+          "value": {
+            "r": 0.23137254901960785,
+            "g": 0.2901960784313726,
+            "b": 0.4196078431372549,
+            "a": 1
+          },
+          "description": ""
+        },
+        {
+          "name": "ink/400",
+          "type": "color",
+          "value": {
+            "r": 0.16470588235294117,
+            "g": 0.2196078431372549,
+            "b": 0.3333333333333333,
+            "a": 1
+          },
+          "description": ""
+        },
+        {
+          "name": "ink/500",
+          "type": "color",
+          "value": {
+            "r": 0.12156862745098039,
+            "g": 0.17254901960784313,
+            "b": 0.27058823529411763,
+            "a": 1
+          },
+          "description": "Chips, inset wells"
+        },
+        {
+          "name": "ink/600",
+          "type": "color",
+          "value": {
+            "r": 0.09019607843137255,
+            "g": 0.13333333333333333,
+            "b": 0.2196078431372549,
+            "a": 1
+          },
+          "description": "Raised surface, popovers"
+        },
+        {
+          "name": "ink/700",
+          "type": "color",
+          "value": {
+            "r": 0.06666666666666667,
+            "g": 0.10196078431372549,
+            "b": 0.1803921568627451,
+            "a": 1
+          },
+          "description": "Card surface on dark"
+        },
+        {
+          "name": "ink/800",
+          "type": "color",
+          "value": {
+            "r": 0.043137254901960784,
+            "g": 0.07058823529411765,
+            "b": 0.12549019607843137,
+            "a": 1
+          },
+          "description": "Default dark canvas"
+        },
+        {
+          "name": "ink/900",
+          "type": "color",
+          "value": {
+            "r": 0.027450980392156862,
+            "g": 0.047058823529411764,
+            "b": 0.09411764705882353,
+            "a": 1
+          },
+          "description": "Deepest canvas — app shell behind everything"
+        },
+        {
+          "name": "ivory/50",
+          "type": "color",
+          "value": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "description": ""
+        },
+        {
+          "name": "ivory/100",
+          "type": "color",
+          "value": {
+            "r": 0.9803921568627451,
+            "g": 0.9803921568627451,
+            "b": 0.9686274509803922,
+            "a": 1
+          },
+          "description": "Default light canvas"
+        },
+        {
+          "name": "ivory/200",
+          "type": "color",
+          "value": {
+            "r": 0.9568627450980393,
+            "g": 0.9568627450980393,
+            "b": 0.9333333333333333,
+            "a": 1
+          },
+          "description": ""
+        },
+        {
+          "name": "ivory/300",
+          "type": "color",
+          "value": {
+            "r": 0.9137254901960784,
+            "g": 0.8980392156862745,
+            "b": 0.8549019607843137,
+            "a": 1
+          },
+          "description": ""
+        },
+        {
+          "name": "ivory/400",
+          "type": "color",
+          "value": {
+            "r": 0.8470588235294118,
+            "g": 0.8274509803921568,
+            "b": 0.7686274509803922,
+            "a": 1
+          },
+          "description": ""
+        },
+        {
+          "name": "ivory/500",
+          "type": "color",
+          "value": {
+            "r": 0.7215686274509804,
+            "g": 0.6980392156862745,
+            "b": 0.6313725490196078,
+            "a": 1
+          },
+          "description": ""
+        },
+        {
+          "name": "slate/100",
+          "type": "color",
+          "value": {
+            "r": 0.9607843137254902,
+            "g": 0.9647058823529412,
+            "b": 0.9803921568627451,
+            "a": 1
+          },
+          "description": "Primary text on dark"
+        },
+        {
+          "name": "slate/300",
+          "type": "color",
+          "value": {
+            "r": 0.7803921568627451,
+            "g": 0.8,
+            "b": 0.8392156862745098,
+            "a": 1
+          },
+          "description": ""
+        },
+        {
+          "name": "slate/500",
+          "type": "color",
+          "value": {
+            "r": 0.6039215686274509,
+            "g": 0.6392156862745098,
+            "b": 0.6980392156862745,
+            "a": 1
+          },
+          "description": "Secondary text on dark"
+        },
+        {
+          "name": "slate/700",
+          "type": "color",
+          "value": {
+            "r": 0.3568627450980392,
+            "g": 0.39215686274509803,
+            "b": 0.4470588235294118,
+            "a": 1
+          },
+          "description": ""
+        },
+        {
+          "name": "slate/900",
+          "type": "color",
+          "value": {
+            "r": 0.16470588235294117,
+            "g": 0.1843137254901961,
+            "b": 0.22745098039215686,
+            "a": 1
+          },
+          "description": ""
+        },
+        {
+          "name": "gold/50",
+          "type": "color",
+          "value": {
+            "r": 0.9725490196078431,
+            "g": 0.9450980392156862,
+            "b": 0.8745098039215686,
+            "a": 1
+          },
+          "description": ""
+        },
+        {
+          "name": "gold/100",
+          "type": "color",
+          "value": {
+            "r": 0.9372549019607843,
+            "g": 0.8784313725490196,
+            "b": 0.7215686274509804,
+            "a": 1
+          },
+          "description": ""
+        },
+        {
+          "name": "gold/300",
+          "type": "color",
+          "value": {
+            "r": 0.8313725490196079,
+            "g": 0.6980392156862745,
+            "b": 0.4392156862745098,
+            "a": 1
+          },
+          "description": "Gradient top / hover"
+        },
+        {
+          "name": "gold/500",
+          "type": "color",
+          "value": {
+            "r": 0.7843137254901961,
+            "g": 0.6431372549019608,
+            "b": 0.3607843137254902,
+            "a": 1
+          },
+          "description": "Primary accent on dark"
+        },
+        {
+          "name": "gold/600",
+          "type": "color",
+          "value": {
+            "r": 0.7215686274509804,
+            "g": 0.5725490196078431,
+            "b": 0.24705882352941178,
+            "a": 1
+          },
+          "description": "Primary accent on light"
+        },
+        {
+          "name": "gold/700",
+          "type": "color",
+          "value": {
+            "r": 0.5568627450980392,
+            "g": 0.43529411764705883,
+            "b": 0.17254901960784313,
+            "a": 1
+          },
+          "description": "Pressed"
+        },
+        {
+          "name": "brand/ink-deep",
+          "type": "color",
+          "value": {
+            "r": 0.0392156862745098,
+            "g": 0.07058823529411765,
+            "b": 0.18823529411764706,
+            "a": 1
+          },
+          "description": "Logo tile background (from brand kit)"
+        },
+        {
+          "name": "brand/ink-light",
+          "type": "color",
+          "value": {
+            "r": 0.08627450980392157,
+            "g": 0.13333333333333333,
+            "b": 0.30980392156862746,
+            "a": 1
+          },
+          "description": "Logo tile gradient top"
+        },
+        {
+          "name": "brand/gold",
+          "type": "color",
+          "value": {
+            "r": 0.788235294117647,
+            "g": 0.6352941176470588,
+            "b": 0.29411764705882354,
+            "a": 1
+          },
+          "description": "Signature gold, logo stroke"
+        },
+        {
+          "name": "brand/gold-highlight",
+          "type": "color",
+          "value": {
+            "r": 0.9333333333333333,
+            "g": 0.8509803921568627,
+            "b": 0.6274509803921569,
+            "a": 1
+          },
+          "description": "Gold gradient top"
+        },
+        {
+          "name": "brand/wordmark-navy",
+          "type": "color",
+          "value": {
+            "r": 0.06274509803921569,
+            "g": 0.10196078431372549,
+            "b": 0.24705882352941178,
+            "a": 1
+          },
+          "description": "'Vase' on light surfaces"
+        },
+        {
+          "name": "brand/slate",
+          "type": "color",
+          "value": {
+            "r": 0.5450980392156862,
+            "g": 0.5764705882352941,
+            "b": 0.6784313725490196,
+            "a": 1
+          },
+          "description": "Tagline on the lockup"
+        },
+        {
+          "name": "status/success",
+          "type": "color",
+          "value": {
+            "r": 0.24705882352941178,
+            "g": 0.7137254901960784,
+            "b": 0.5450980392156862,
+            "a": 1
+          },
+          "description": ""
+        },
+        {
+          "name": "status/success-soft",
+          "type": "color",
+          "value": {
+            "r": 0.058823529411764705,
+            "g": 0.16470588235294117,
+            "b": 0.13333333333333333,
+            "a": 1
+          },
+          "description": ""
+        },
+        {
+          "name": "status/warning",
+          "type": "color",
+          "value": {
+            "r": 0.8784313725490196,
+            "g": 0.6431372549019608,
+            "b": 0.34509803921568627,
+            "a": 1
+          },
+          "description": ""
+        },
+        {
+          "name": "status/warning-soft",
+          "type": "color",
+          "value": {
+            "r": 0.16470588235294117,
+            "g": 0.12156862745098039,
+            "b": 0.06274509803921569,
+            "a": 1
+          },
+          "description": ""
+        },
+        {
+          "name": "status/danger",
+          "type": "color",
+          "value": {
+            "r": 0.8509803921568627,
+            "g": 0.3254901960784314,
+            "b": 0.30980392156862746,
+            "a": 1
+          },
+          "description": ""
+        },
+        {
+          "name": "status/danger-soft",
+          "type": "color",
+          "value": {
+            "r": 0.16470588235294117,
+            "g": 0.07058823529411765,
+            "b": 0.07058823529411765,
+            "a": 1
+          },
+          "description": ""
+        },
+        {
+          "name": "status/info",
+          "type": "color",
+          "value": {
+            "r": 0.4196078431372549,
+            "g": 0.5411764705882353,
+            "b": 0.984313725490196,
+            "a": 1
+          },
+          "description": ""
+        },
+        {
+          "name": "status/info-soft",
+          "type": "color",
+          "value": {
+            "r": 0.06274509803921569,
+            "g": 0.09411764705882353,
+            "b": 0.1803921568627451,
+            "a": 1
+          },
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "VaseSign",
+      "modes": [
+        "Ink",
+        "Ivory"
+      ],
+      "variables": [
+        {
+          "name": "semantic/bg-canvas",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 0.043137254901960784,
+              "g": 0.07058823529411765,
+              "b": 0.12549019607843137,
+              "a": 1
+            },
+            "Ivory": {
+              "r": 0.9647058823529412,
+              "g": 0.9607843137254902,
+              "b": 0.9411764705882353,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "semantic/bg-surface",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 0.06666666666666667,
+              "g": 0.10196078431372549,
+              "b": 0.1803921568627451,
+              "a": 1
+            },
+            "Ivory": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "semantic/bg-surface-raised",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 0.09019607843137255,
+              "g": 0.13333333333333333,
+              "b": 0.2196078431372549,
+              "a": 1
+            },
+            "Ivory": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "semantic/bg-surface-sunken",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 0.027450980392156862,
+              "g": 0.047058823529411764,
+              "b": 0.09411764705882353,
+              "a": 1
+            },
+            "Ivory": {
+              "r": 0.9568627450980393,
+              "g": 0.9568627450980393,
+              "b": 0.9333333333333333,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "semantic/border-hairline",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 0.06
+            },
+            "Ivory": {
+              "r": 0.9254901960784314,
+              "g": 0.9137254901960784,
+              "b": 0.8745098039215686,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "semantic/border-strong",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 0.12
+            },
+            "Ivory": {
+              "r": 0.8470588235294118,
+              "g": 0.8274509803921568,
+              "b": 0.7686274509803922,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "semantic/text-primary",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 0.9607843137254902,
+              "g": 0.9647058823529412,
+              "b": 0.9803921568627451,
+              "a": 1
+            },
+            "Ivory": {
+              "r": 0.043137254901960784,
+              "g": 0.07058823529411765,
+              "b": 0.12549019607843137,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "semantic/text-secondary",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 0.6039215686274509,
+              "g": 0.6392156862745098,
+              "b": 0.6980392156862745,
+              "a": 1
+            },
+            "Ivory": {
+              "r": 0.3568627450980392,
+              "g": 0.39215686274509803,
+              "b": 0.4470588235294118,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "semantic/text-tertiary",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 0.3568627450980392,
+              "g": 0.39215686274509803,
+              "b": 0.4470588235294118,
+              "a": 1
+            },
+            "Ivory": {
+              "r": 0.6039215686274509,
+              "g": 0.6392156862745098,
+              "b": 0.6980392156862745,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "semantic/text-on-accent",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 0.043137254901960784,
+              "g": 0.07058823529411765,
+              "b": 0.12549019607843137,
+              "a": 1
+            },
+            "Ivory": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "semantic/accent",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 0.7843137254901961,
+              "g": 0.6431372549019608,
+              "b": 0.3607843137254902,
+              "a": 1
+            },
+            "Ivory": {
+              "r": 0.7215686274509804,
+              "g": 0.5725490196078431,
+              "b": 0.24705882352941178,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "semantic/accent-hover",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 0.8313725490196079,
+              "g": 0.6980392156862745,
+              "b": 0.4392156862745098,
+              "a": 1
+            },
+            "Ivory": {
+              "r": 0.7843137254901961,
+              "g": 0.6431372549019608,
+              "b": 0.3607843137254902,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "semantic/accent-press",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 0.7215686274509804,
+              "g": 0.5725490196078431,
+              "b": 0.24705882352941178,
+              "a": 1
+            },
+            "Ivory": {
+              "r": 0.5568627450980392,
+              "g": 0.43529411764705883,
+              "b": 0.17254901960784313,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "semantic/accent-soft",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 0.7843137254901961,
+              "g": 0.6431372549019608,
+              "b": 0.3607843137254902,
+              "a": 0.1
+            },
+            "Ivory": {
+              "r": 0.7215686274509804,
+              "g": 0.5725490196078431,
+              "b": 0.24705882352941178,
+              "a": 0.08
+            }
+          }
+        },
+        {
+          "name": "semantic/focus-ring",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 0.7843137254901961,
+              "g": 0.6431372549019608,
+              "b": 0.3607843137254902,
+              "a": 0.45
+            },
+            "Ivory": {
+              "r": 0.7215686274509804,
+              "g": 0.5725490196078431,
+              "b": 0.24705882352941178,
+              "a": 0.35
+            }
+          }
+        },
+        {
+          "name": "semantic/success",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 0.24705882352941178,
+              "g": 0.7137254901960784,
+              "b": 0.5450980392156862,
+              "a": 1
+            },
+            "Ivory": {
+              "r": 0.1803921568627451,
+              "g": 0.6078431372549019,
+              "b": 0.4549019607843137,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "semantic/success-soft",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 0.058823529411764705,
+              "g": 0.16470588235294117,
+              "b": 0.13333333333333333,
+              "a": 1
+            },
+            "Ivory": {
+              "r": 0.9019607843137255,
+              "g": 0.9568627450980393,
+              "b": 0.9333333333333333,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "semantic/warning",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 0.8784313725490196,
+              "g": 0.6431372549019608,
+              "b": 0.34509803921568627,
+              "a": 1
+            },
+            "Ivory": {
+              "r": 0.7254901960784313,
+              "g": 0.47843137254901963,
+              "b": 0.13333333333333333,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "semantic/warning-soft",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 0.16470588235294117,
+              "g": 0.12156862745098039,
+              "b": 0.06274509803921569,
+              "a": 1
+            },
+            "Ivory": {
+              "r": 0.9921568627450981,
+              "g": 0.9490196078431372,
+              "b": 0.8862745098039215,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "semantic/danger",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 0.8509803921568627,
+              "g": 0.3254901960784314,
+              "b": 0.30980392156862746,
+              "a": 1
+            },
+            "Ivory": {
+              "r": 0.7529411764705882,
+              "g": 0.2235294117647059,
+              "b": 0.16862745098039217,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "semantic/danger-soft",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 0.16470588235294117,
+              "g": 0.07058823529411765,
+              "b": 0.07058823529411765,
+              "a": 1
+            },
+            "Ivory": {
+              "r": 0.984313725490196,
+              "g": 0.9176470588235294,
+              "b": 0.9098039215686274,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "semantic/info",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 0.4196078431372549,
+              "g": 0.5411764705882353,
+              "b": 0.984313725490196,
+              "a": 1
+            },
+            "Ivory": {
+              "r": 0.23921568627450981,
+              "g": 0.3568627450980392,
+              "b": 0.8509803921568627,
+              "a": 1
+            }
+          }
+        },
+        {
+          "name": "semantic/info-soft",
+          "type": "color",
+          "valuesByMode": {
+            "Ink": {
+              "r": 0.06274509803921569,
+              "g": 0.09411764705882353,
+              "b": 0.1803921568627451,
+              "a": 1
+            },
+            "Ivory": {
+              "r": 0.9176470588235294,
+              "g": 0.9333333333333333,
+              "b": 0.9882352941176471,
+              "a": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "VaseSign / Type",
+      "modes": [
+        "Default"
+      ],
+      "variables": [
+        {
+          "name": "font/family/display",
+          "type": "string",
+          "value": "'Fraunces', Georgia, 'Times New Roman', serif",
+          "description": "Editorial serif for headings and numerals"
+        },
+        {
+          "name": "font/family/body",
+          "type": "string",
+          "value": "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif",
+          "description": "All UI and body copy"
+        },
+        {
+          "name": "font/family/mono",
+          "type": "string",
+          "value": "'JetBrains Mono', 'Fira Code', monospace",
+          "description": "Hashes, IDs, overlines, audit stamps"
+        },
+        {
+          "name": "font/family/wordmark",
+          "type": "string",
+          "value": "'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif",
+          "description": "Lockup only — never body copy"
+        },
+        {
+          "name": "font/size/display-lg",
+          "type": "fontSize",
+          "value": 44,
+          "description": "line-height 52px · weight 500 · tracking -0.02em"
+        },
+        {
+          "name": "font/line/display-lg",
+          "type": "string",
+          "value": "52px",
+          "description": ""
+        },
+        {
+          "name": "font/track/display-lg",
+          "type": "string",
+          "value": "-0.02em",
+          "description": ""
+        },
+        {
+          "name": "font/weight/display-lg",
+          "type": "string",
+          "value": "500",
+          "description": ""
+        },
+        {
+          "name": "font/size/display",
+          "type": "fontSize",
+          "value": 32,
+          "description": "line-height 40px · weight 500 · tracking -0.01em"
+        },
+        {
+          "name": "font/line/display",
+          "type": "string",
+          "value": "40px",
+          "description": ""
+        },
+        {
+          "name": "font/track/display",
+          "type": "string",
+          "value": "-0.01em",
+          "description": ""
+        },
+        {
+          "name": "font/weight/display",
+          "type": "string",
+          "value": "500",
+          "description": ""
+        },
+        {
+          "name": "font/size/h1",
+          "type": "fontSize",
+          "value": 24,
+          "description": "line-height 32px · weight 600 · tracking -0.01em"
+        },
+        {
+          "name": "font/line/h1",
+          "type": "string",
+          "value": "32px",
+          "description": ""
+        },
+        {
+          "name": "font/track/h1",
+          "type": "string",
+          "value": "-0.01em",
+          "description": ""
+        },
+        {
+          "name": "font/weight/h1",
+          "type": "string",
+          "value": "600",
+          "description": ""
+        },
+        {
+          "name": "font/size/h2",
+          "type": "fontSize",
+          "value": 20,
+          "description": "line-height 28px · weight 600 · tracking 0"
+        },
+        {
+          "name": "font/line/h2",
+          "type": "string",
+          "value": "28px",
+          "description": ""
+        },
+        {
+          "name": "font/track/h2",
+          "type": "string",
+          "value": "0",
+          "description": ""
+        },
+        {
+          "name": "font/weight/h2",
+          "type": "string",
+          "value": "600",
+          "description": ""
+        },
+        {
+          "name": "font/size/h3",
+          "type": "fontSize",
+          "value": 16,
+          "description": "line-height 24px · weight 600 · tracking 0"
+        },
+        {
+          "name": "font/line/h3",
+          "type": "string",
+          "value": "24px",
+          "description": ""
+        },
+        {
+          "name": "font/track/h3",
+          "type": "string",
+          "value": "0",
+          "description": ""
+        },
+        {
+          "name": "font/weight/h3",
+          "type": "string",
+          "value": "600",
+          "description": ""
+        },
+        {
+          "name": "font/size/body",
+          "type": "fontSize",
+          "value": 14,
+          "description": "line-height 22px · weight 400 · tracking 0"
+        },
+        {
+          "name": "font/line/body",
+          "type": "string",
+          "value": "22px",
+          "description": ""
+        },
+        {
+          "name": "font/track/body",
+          "type": "string",
+          "value": "0",
+          "description": ""
+        },
+        {
+          "name": "font/weight/body",
+          "type": "string",
+          "value": "400",
+          "description": ""
+        },
+        {
+          "name": "font/size/small",
+          "type": "fontSize",
+          "value": 13,
+          "description": "line-height 20px · weight 400 · tracking 0"
+        },
+        {
+          "name": "font/line/small",
+          "type": "string",
+          "value": "20px",
+          "description": ""
+        },
+        {
+          "name": "font/track/small",
+          "type": "string",
+          "value": "0",
+          "description": ""
+        },
+        {
+          "name": "font/weight/small",
+          "type": "string",
+          "value": "400",
+          "description": ""
+        },
+        {
+          "name": "font/size/caption",
+          "type": "fontSize",
+          "value": 12,
+          "description": "line-height 16px · weight 500 · tracking 0.01em"
+        },
+        {
+          "name": "font/line/caption",
+          "type": "string",
+          "value": "16px",
+          "description": ""
+        },
+        {
+          "name": "font/track/caption",
+          "type": "string",
+          "value": "0.01em",
+          "description": ""
+        },
+        {
+          "name": "font/weight/caption",
+          "type": "string",
+          "value": "500",
+          "description": ""
+        },
+        {
+          "name": "font/size/overline",
+          "type": "fontSize",
+          "value": 11,
+          "description": "line-height 14px · weight 600 · tracking 0.14em"
+        },
+        {
+          "name": "font/line/overline",
+          "type": "string",
+          "value": "14px",
+          "description": ""
+        },
+        {
+          "name": "font/track/overline",
+          "type": "string",
+          "value": "0.14em",
+          "description": ""
+        },
+        {
+          "name": "font/weight/overline",
+          "type": "string",
+          "value": "600",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "VaseSign / Spacing",
+      "modes": [
+        "Default"
+      ],
+      "variables": [
+        {
+          "name": "spacing/0",
+          "type": "spacing",
+          "value": 0,
+          "description": ""
+        },
+        {
+          "name": "spacing/1",
+          "type": "spacing",
+          "value": 4,
+          "description": ""
+        },
+        {
+          "name": "spacing/2",
+          "type": "spacing",
+          "value": 8,
+          "description": ""
+        },
+        {
+          "name": "spacing/3",
+          "type": "spacing",
+          "value": 12,
+          "description": ""
+        },
+        {
+          "name": "spacing/4",
+          "type": "spacing",
+          "value": 16,
+          "description": ""
+        },
+        {
+          "name": "spacing/5",
+          "type": "spacing",
+          "value": 20,
+          "description": ""
+        },
+        {
+          "name": "spacing/6",
+          "type": "spacing",
+          "value": 24,
+          "description": ""
+        },
+        {
+          "name": "spacing/8",
+          "type": "spacing",
+          "value": 32,
+          "description": ""
+        },
+        {
+          "name": "spacing/10",
+          "type": "spacing",
+          "value": 40,
+          "description": ""
+        },
+        {
+          "name": "spacing/12",
+          "type": "spacing",
+          "value": 48,
+          "description": ""
+        },
+        {
+          "name": "spacing/16",
+          "type": "spacing",
+          "value": 64,
+          "description": ""
+        },
+        {
+          "name": "spacing/20",
+          "type": "spacing",
+          "value": 80,
+          "description": ""
+        },
+        {
+          "name": "spacing/24",
+          "type": "spacing",
+          "value": 96,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "VaseSign / Radius",
+      "modes": [
+        "Default"
+      ],
+      "variables": [
+        {
+          "name": "radius/xs",
+          "type": "radius",
+          "value": 4,
+          "description": ""
+        },
+        {
+          "name": "radius/sm",
+          "type": "radius",
+          "value": 6,
+          "description": ""
+        },
+        {
+          "name": "radius/md",
+          "type": "radius",
+          "value": 10,
+          "description": ""
+        },
+        {
+          "name": "radius/lg",
+          "type": "radius",
+          "value": 14,
+          "description": ""
+        },
+        {
+          "name": "radius/xl",
+          "type": "radius",
+          "value": 20,
+          "description": ""
+        },
+        {
+          "name": "radius/2xl",
+          "type": "radius",
+          "value": 28,
+          "description": ""
+        },
+        {
+          "name": "radius/full",
+          "type": "radius",
+          "value": 999,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "VaseSign / Layout",
+      "modes": [
+        "Default"
+      ],
+      "variables": [
+        {
+          "name": "layout/sidebar-width",
+          "type": "string",
+          "value": "248px",
+          "description": "Admin/back-office left rail"
+        },
+        {
+          "name": "layout/topbar-height",
+          "type": "string",
+          "value": "64px",
+          "description": "Admin top bar"
+        },
+        {
+          "name": "layout/content-max-width",
+          "type": "string",
+          "value": "960px",
+          "description": "Reading column cap"
+        },
+        {
+          "name": "layout/content-padding",
+          "type": "string",
+          "value": "32px",
+          "description": ""
+        },
+        {
+          "name": "layout/content-padding-sm",
+          "type": "string",
+          "value": "16px",
+          "description": ""
+        },
+        {
+          "name": "layout/card-padding",
+          "type": "string",
+          "value": "24px",
+          "description": ""
+        },
+        {
+          "name": "layout/card-padding-mobile",
+          "type": "string",
+          "value": "20px",
+          "description": ""
+        },
+        {
+          "name": "layout/doc-width",
+          "type": "string",
+          "value": "794px",
+          "description": "A4 at 96dpi — print/document templates"
+        },
+        {
+          "name": "layout/email-width",
+          "type": "string",
+          "value": "600px",
+          "description": "Email canvas"
+        },
+        {
+          "name": "layout/app-width",
+          "type": "string",
+          "value": "1440px",
+          "description": "Desktop app frame"
+        }
+      ]
+    },
+    {
+      "name": "VaseSign / Elevation",
+      "modes": [
+        "Default"
+      ],
+      "variables": [
+        {
+          "name": "elevation/hairline",
+          "type": "string",
+          "value": "inset 0 0 0 1px rgba(255,255,255,0.06)",
+          "description": ""
+        },
+        {
+          "name": "elevation/inset-hi",
+          "type": "string",
+          "value": "inset 0 1px 0 rgba(255,255,255,0.04)",
+          "description": ""
+        },
+        {
+          "name": "elevation/card",
+          "type": "string",
+          "value": "0 1px 2px rgba(0,0,0,0.2), 0 8px 24px rgba(0,0,0,0.25)",
+          "description": ""
+        },
+        {
+          "name": "elevation/raised",
+          "type": "string",
+          "value": "0 4px 8px rgba(0,0,0,0.25), 0 16px 48px rgba(0,0,0,0.35)",
+          "description": ""
+        },
+        {
+          "name": "elevation/glow-gold",
+          "type": "string",
+          "value": "0 0 0 4px rgba(200,164,92,0.18)",
+          "description": ""
+        },
+        {
+          "name": "elevation/card-light",
+          "type": "string",
+          "value": "0 1px 3px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.06)",
+          "description": ""
+        },
+        {
+          "name": "elevation/raised-light",
+          "type": "string",
+          "value": "0 4px 8px rgba(0,0,0,0.06), 0 16px 48px rgba(0,0,0,0.10)",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "VaseSign / Motion",
+      "modes": [
+        "Default"
+      ],
+      "variables": [
+        {
+          "name": "motion/ease-out",
+          "type": "string",
+          "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+          "description": ""
+        },
+        {
+          "name": "motion/ease-in-out",
+          "type": "string",
+          "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "description": ""
+        },
+        {
+          "name": "motion/ease-in",
+          "type": "string",
+          "value": "cubic-bezier(0.4, 0, 1, 1)",
+          "description": ""
+        },
+        {
+          "name": "motion/dur-instant",
+          "type": "duration",
+          "value": 80,
+          "description": ""
+        },
+        {
+          "name": "motion/dur-fast",
+          "type": "duration",
+          "value": 150,
+          "description": ""
+        },
+        {
+          "name": "motion/dur-base",
+          "type": "duration",
+          "value": 250,
+          "description": ""
+        },
+        {
+          "name": "motion/dur-slow",
+          "type": "duration",
+          "value": 400,
+          "description": ""
+        },
+        {
+          "name": "motion/dur-hero",
+          "type": "duration",
+          "value": 600,
+          "description": ""
+        }
+      ]
+    }
+  ]
+}

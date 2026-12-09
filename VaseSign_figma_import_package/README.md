@@ -43,6 +43,28 @@ errors** in a headless Chromium pass.
 Build your own copies over the generated ones if you have the originals — the file
 names and paths match the references in the screens exactly.
 
+## Design system (`design-system/`)
+
+A token-driven design system covering the front end **and** the operator/backend
+surfaces, packaged for Figma.
+
+- **146 variables · 8 collections · 2 themes** — `figma/vasesign.variables.json`
+  imports into Figma Variables with an `Ink` (dark) and `Ivory` (light) mode on
+  the semantic collection.
+- **Four documents** — `pages/index.dc.html` (start here), `Foundations`,
+  `Components`, `ApiContract`, plus an applied `BackOffice` admin screen.
+- **Eight 2x boards** — both themes of each document, in
+  `renders/png@2x/design-system/`, tagged `design-system-board` in the manifest.
+- **One source of truth** — `tokens/vasesign.dtcg.json`; run
+  `node design-system/scripts/build-tokens.mjs` to regenerate the CSS, both
+  Figma files and the token reference.
+
+The **API & data contract** page is a spec, not an as-built dump — no server
+source exists in this package, so the resource shapes and endpoints are derived
+from what the screens render and persist. Reconcile before integrating.
+
+See `design-system/README.md` for the import steps and the rules worth keeping.
+
 ## Homepage (`screens/Homepage.dc.html`)
 
 A rebuild of **www.vasesign.com**'s home page, 1:1 in structure and copy, as an

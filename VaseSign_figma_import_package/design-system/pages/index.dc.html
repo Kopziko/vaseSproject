@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../../screens/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/vasesign-tokens.css">
+  <link rel="stylesheet" href="../../screens/icon-glyphs.css">
+  <link rel="stylesheet" href="./ds.css">
+  <script src="../../screens/glyph-shim.js"></script>
+</helmet>
+<div class="ds-page {{ themeClass }}">
+
+  <div class="ds-head">
+    <div class="ds-head-l">
+      <div class="ds-overline">VaseSign Design System · v1.0</div>
+      <h1 class="ds-h1">Sign. Verify. Trust.</h1>
+      <p class="ds-body" style="max-width: 640px;">The design language behind all 49 screens in this package — and the operator surfaces and API contract the backend is built against. Start here, then move to Foundations, Components or the contract.</p>
+    </div>
+    <div class="ds-head-r">
+      <button class="ds-theme-toggle" onclick="{{ doToggle }}">{{ themeLabel }}</button>
+    </div>
+  </div>
+
+  <!-- =============================================================== pages -->
+  <section class="ds-section">
+    <div class="ds-section-head">
+      <h2 class="ds-h2">The four documents</h2>
+      <p class="ds-small">Each renders standalone and captures at 2x for Figma.</p>
+    </div>
+    <div class="ds-grid ds-grid-2" style="gap: 16px;">
+      <sc-for list="{{ docs }}" as="d">
+        <a href="{{ d.href }}" style="text-decoration: none; color: inherit;">
+          <div class="ds-card" style="height: 100%; display: flex; flex-direction: column; gap: 10px;">
+            <div class="ds-row" style="justify-content: space-between;">
+              <div class="ds-overline" style="color: var(--accent);">{{ d.num }}</div>
+              <span class="ds-badge ds-badge-draft">{{ d.kind }}</span>
+            </div>
+            <div class="ds-h3">{{ d.title }}</div>
+            <p class="ds-small" style="flex: 1;">{{ d.desc }}</p>
+            <div class="ds-mono" style="font-size: 11px; color: var(--text-tertiary);">{{ d.file }}</div>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ============================================================= counts -->
+  <section class="ds-section">
+    <div class="ds-section-head">
+      <h2 class="ds-h2">What ships</h2>
+      <p class="ds-small">Files you can hand to a designer, a developer and a backend engineer.</p>
+    </div>
+    <div class="ds-grid ds-grid-4" style="gap: 12px;">
+      <sc-for list="{{ counts }}" as="c">
+        <div class="ds-card" style="padding: 18px;">
+          <div style="font-family: var(--font-display); font-size: 30px; font-weight: 500; line-height: 1;">{{ c.value }}</div>
+          <div class="ds-caption" style="margin-top: 6px;">{{ c.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ============================================================= use it -->
+  <section class="ds-section">
+    <div class="ds-section-head">
+      <h2 class="ds-h2">Putting it into Figma</h2>
+    </div>
+    <div class="ds-grid ds-grid-2" style="gap: 16px; align-items: start;">
+      <div class="ds-card">
+        <div class="ds-overline" style="margin-bottom: 10px;">1 · Variables first</div>
+        <p class="ds-small" style="margin-bottom: 10px;">Import <span class="ds-mono">figma/vasesign.variables.json</span> with the Variables plugin (or Tokens Studio using the <span class="ds-mono">.tokens-studio.json</span> file). The <span class="ds-mono">VaseSign</span> collection arrives with <b>Ink</b> and <b>Ivory</b> modes.</p>
+        <p class="ds-small">Bind every fill, border and text colour to the <b>semantic</b> collection — not the primitives. That is what makes the mode switch work on a frame.</p>
+      </div>
+      <div class="ds-card">
+        <div class="ds-overline" style="margin-bottom: 10px;">2 · Boards second</div>
+        <p class="ds-small" style="margin-bottom: 10px;">Drag the 2x PNGs from <span class="ds-mono">renders/png@2x/design-system/</span> onto the canvas. Figma places them at 1440 CSS width with full fidelity for annotation and redlining.</p>
+        <p class="ds-small">For editable layers instead of pixels, run html.to.design against <span class="ds-mono">screens/</span> — the markup is structured and uses the same token names.</p>
+      </div>
+    </div>
+    <div class="ds-note" style="margin-top: 16px;">
+      <div><span class="ds-note-strong">Naming is the contract.</span> A token called <span class="ds-mono">accent</span> in Figma is <span class="ds-mono">--accent</span> in CSS and <span class="ds-mono">accent</span> in the API's theme payload. Rename one and you break all three, so treat the token names as permanent.</div>
+    </div>
+  </section>
+
+  <!-- ============================================================ anatomy -->
+  <section class="ds-section">
+    <div class="ds-section-head">
+      <h2 class="ds-h2">The three moves</h2>
+      <p class="ds-small">What keeps 49 screens looking like one product.</p>
+    </div>
+    <div class="ds-grid ds-grid-3" style="gap: 12px;">
+      <sc-for list="{{ principles }}" as="p">
+        <div class="ds-card">
+          <div style="font-family: var(--font-display); font-size: 26px; color: var(--accent); line-height: 1;">{{ p.num }}</div>
+          <div class="ds-h3" style="margin: 10px 0 8px; font-size: 15px;">{{ p.title }}</div>
+          <p class="ds-small">{{ p.body }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <hr class="ds-divider">
+  <div class="ds-row" style="justify-content: space-between;">
+    <p class="ds-caption">VaseSign Design System v1.0 · 146 variables · 8 collections · 2 themes</p>
+    <p class="ds-caption ds-mono">design-system/</p>
+  </div>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  state = { ivory: false };
+  toggleTheme() { this.setState(s => ({ ivory: !s.ivory })); }
+
+  renderVals() {
+    const themeClass = this.state.ivory ? 'theme-ivory' : '';
+    const themeLabel = this.state.ivory ? 'Ivory' : 'Ink';
+
+    const docs = [
+      { num: '01', kind: 'Reference', title: 'Foundations', desc: 'Colour ramps, the Ink/Ivory semantic pairs, type scale, spacing, radius, elevation and motion — every value with its token name.', file: 'Foundations.dc.html' },
+      { num: '02', kind: 'Reference', title: 'Components', desc: 'The six primitives from the bundle (Button, Input, StatusBadge, StatCard, DocRow, Card) plus the operator patterns composed from them.', file: 'Components.dc.html' },
+      { num: '03', kind: 'Spec', title: 'API & data contract', desc: 'Resources, the document state machine, endpoints, request/response shapes, auth scopes and the error catalogue the UI renders.', file: 'ApiContract.dc.html' },
+      { num: '04', kind: 'Applied', title: 'Back office', desc: 'A real operator screen — billing and seats — built only from the primitives, proving the system holds up under dense admin data.', file: 'BackOffice.dc.html' },
+    ];
+    const counts = [
+      { value: '146', label: 'Figma variables' },
+      { value: '8', label: 'Collections' },
+      { value: '2', label: 'Theme modes' },
+      { value: '8', label: '2x PNG boards' },
+    ];
+    const principles = [
+      { num: '01', title: 'Numbers get gravity', body: 'Document titles, amounts and reference numbers use the display serif or mono — never the UI sans. If a user might quote it to a lawyer or auditor, it gets typographic weight.' },
+      { num: '02', title: 'Gold is a commitment', body: 'One primary action per view. Gold marks the step that advances the document; everything else is secondary or ghost. Destructive sits behind a confirmation, always.' },
+      { num: '03', title: 'Evidence is visible', body: 'Hashes, timestamps and state badges are never hidden behind a disclosure. The audit trail is the product, so it reads at body size with mono values inline.' },
+    ];
+
+    return { docs, counts, principles, themeClass, themeLabel, doToggle: () => this.toggleTheme() };
+  }
+}
+</script>
+</body>
+</html>

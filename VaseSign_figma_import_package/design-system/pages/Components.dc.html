@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../../screens/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/vasesign-tokens.css">
+  <link rel="stylesheet" href="./ds.css">
+</helmet>
+<div class="ds-page {{ themeClass }}">
+
+  <div class="ds-head">
+    <div class="ds-head-l">
+      <div class="ds-overline">VaseSign Design System · 02</div>
+      <h1 class="ds-h1">Components</h1>
+      <p class="ds-body">The six primitives that ship in <span class="ds-mono" style="color: var(--text-primary); font-size: 13px;">_ds_bundle.js</span>, plus the operator patterns built from them. Props and defaults below are read from the bundle, not invented.</p>
+    </div>
+    <div class="ds-head-r">
+      <button class="ds-theme-toggle" onclick="{{ doToggle }}">{{ themeLabel }}</button>
+      <span class="ds-badge ds-badge-neutral">6 primitives</span>
+      <span class="ds-badge ds-badge-info">2 themes</span>
+    </div>
+  </div>
+
+  <!-- ============================================================= Button -->
+  <section class="ds-section">
+    <div class="ds-section-head">
+      <h2 class="ds-h2">Button</h2>
+      <p class="ds-small ds-mono">variant: primary | secondary | ghost | destructive · size: sm | md | lg</p>
+    </div>
+    <div class="ds-card">
+      <div class="ds-overline" style="margin-bottom: 16px;">Variants · md</div>
+      <div class="ds-row" style="flex-wrap: wrap; margin-bottom: 26px;">
+        <button class="ds-btn ds-btn-md ds-btn-primary">Start signing</button>
+        <button class="ds-btn ds-btn-md ds-btn-secondary">Explore Trust Center</button>
+        <button class="ds-btn ds-btn-md ds-btn-ghost">Cancel</button>
+        <button class="ds-btn ds-btn-md ds-btn-destructive">Revoke link</button>
+        <button class="ds-btn ds-btn-md ds-btn-primary" disabled>Start signing</button>
+      </div>
+
+      <div class="ds-overline" style="margin-bottom: 16px;">Sizes · primary</div>
+      <div class="ds-row" style="flex-wrap: wrap; align-items: center; margin-bottom: 26px;">
+        <button class="ds-btn ds-btn-sm ds-btn-primary">Small · 32</button>
+        <button class="ds-btn ds-btn-md ds-btn-primary">Medium · 44</button>
+        <button class="ds-btn ds-btn-lg ds-btn-primary">Large · 52</button>
+      </div>
+
+      <div class="ds-overline" style="margin-bottom: 12px;">States</div>
+      <div class="ds-row" style="flex-wrap: wrap; margin-bottom: 26px;">
+        <button class="ds-btn ds-btn-md ds-btn-primary">Rest</button>
+        <button class="ds-btn ds-btn-md ds-btn-primary" style="filter: brightness(1.08);">Hover</button>
+        <button class="ds-btn ds-btn-md ds-btn-primary" style="transform: translateY(1px); filter: brightness(0.96);">Pressed</button>
+        <button class="ds-btn ds-btn-md ds-btn-primary" style="box-shadow: 0 0 0 3px var(--focus-ring);">Focus</button>
+        <button class="ds-btn ds-btn-md ds-btn-primary" disabled>Disabled</button>
+      </div>
+
+      <div class="ds-note">
+        <div><span class="ds-note-strong">One primary per view.</span> Gold is a commitment signal — it means "this advances the document". Secondary is the escape hatch, ghost is for table rows and toolbar actions. Destructive only appears behind a confirmation.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ Inputs -->
+  <section class="ds-section">
+    <div class="ds-section-head">
+      <h2 class="ds-h2">Input</h2>
+      <p class="ds-small ds-mono">label · hint · error</p>
+    </div>
+    <div class="ds-grid ds-grid-2">
+      <div class="ds-card">
+        <div class="ds-col" style="gap: 18px;">
+          <div class="ds-field">
+            <label class="ds-label">Work email</label>
+            <input class="ds-input" placeholder="you@company.co.za">
+            <span class="ds-hint">We use the domain to route your signing notifications.</span>
+          </div>
+          <div class="ds-field">
+            <label class="ds-label">Reference</label>
+            <input class="ds-input ds-input-mono" value="VS-2026-1442" readonly>
+          </div>
+          <div class="ds-field">
+            <label class="ds-label">Signer email</label>
+            <input class="ds-input" value="thabo@example" aria-invalid="true">
+            <span class="ds-error">Enter a complete email address.</span>
+          </div>
+          <div class="ds-field">
+            <label class="ds-label">Reason for decline</label>
+            <input class="ds-input" placeholder="Not permitted" disabled style="opacity: 0.5;">
+            <span class="ds-hint">Disabled until a signature is declined.</span>
+          </div>
+        </div>
+      </div>
+      <div class="ds-card">
+        <div class="ds-overline" style="margin-bottom: 14px;">Rules</div>
+        <table class="ds-table" style="font-size: 13px;">
+          <tbody>
+            <tr><td style="width: 96px;">Height</td><td>44px · 40px compact in table toolbars</td></tr>
+            <tr><td>Radius</td><td><span class="ds-mono">radius-md</span> (10px)</td></tr>
+            <tr><td>Fill</td><td><span class="ds-mono">bg-surface-sunken</span> — reads as a well, not a button</td></tr>
+            <tr><td>Focus</td><td>Gold border + 3px <span class="ds-mono">focus-ring</span></td></tr>
+            <tr><td>Error</td><td>Danger border, message below, never a toast</td></tr>
+            <tr><td>Read-only</td><td>Mono face, indicates a system-issued value</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== Status badges -->
+  <section class="ds-section">
+    <div class="ds-section-head">
+      <h2 class="ds-h2">StatusBadge</h2>
+      <p class="ds-small ds-mono">status: signed | pending | rejected | draft | info</p>
+    </div>
+    <div class="ds-card">
+      <div class="ds-row" style="flex-wrap: wrap; gap: 10px; margin-bottom: 22px;">
+        <span class="ds-badge ds-badge-signed"><span class="ds-badge-dot"></span>Signed</span>
+        <span class="ds-badge ds-badge-pending"><span class="ds-badge-dot"></span>Pending</span>
+        <span class="ds-badge ds-badge-rejected"><span class="ds-badge-dot"></span>Rejected</span>
+        <span class="ds-badge ds-badge-draft"><span class="ds-badge-dot"></span>Draft</span>
+        <span class="ds-badge ds-badge-info"><span class="ds-badge-dot"></span>Info</span>
+      </div>
+      <div class="ds-overline" style="margin-bottom: 12px;">In document state terms</div>
+      <div class="ds-row" style="flex-wrap: wrap; gap: 10px;">
+        <span class="ds-badge ds-badge-draft"><span class="ds-badge-dot"></span>Draft</span>
+        <span class="ds-badge ds-badge-pending"><span class="ds-badge-dot"></span>Awaiting signatures</span>
+        <span class="ds-badge ds-badge-info"><span class="ds-badge-dot"></span>Partially signed</span>
+        <span class="ds-badge ds-badge-signed"><span class="ds-badge-dot"></span>Completed</span>
+        <span class="ds-badge ds-badge-rejected"><span class="ds-badge-dot"></span>Declined</span>
+        <span class="ds-badge ds-badge-rejected"><span class="ds-badge-dot"></span>Expired</span>
+        <span class="ds-badge ds-badge-draft"><span class="ds-badge-dot"></span>Voided</span>
+      </div>
+      <div class="ds-note" style="margin-top: 20px;">
+        <div><span class="ds-note-strong">Badges are always mono, uppercase, 11px.</span> The dot carries the colour; the pill stays low-contrast so a table of 40 documents doesn't look like an alarm panel. Expired and Voided reuse the danger and draft pills deliberately — they are terminal but not failures.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ StatCard -->
+  <section class="ds-section">
+    <div class="ds-section-head">
+      <h2 class="ds-h2">StatCard</h2>
+      <p class="ds-small ds-mono">label · value · change · trend: up | down</p>
+    </div>
+    <div class="ds-grid ds-grid-4">
+      <div class="ds-card">
+        <div class="ds-overline">Awaiting you</div>
+        <div style="font-family: var(--font-display); font-size: 32px; font-weight: 500; line-height: 1; margin-top: 8px;">2</div>
+        <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 600; margin-top: 8px; color: var(--text-tertiary);">— no change</div>
+      </div>
+      <div class="ds-card">
+        <div class="ds-overline">Completed</div>
+        <div style="font-family: var(--font-display); font-size: 32px; font-weight: 500; line-height: 1; margin-top: 8px;">12</div>
+        <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 600; margin-top: 8px; color: var(--success);">▲ 4 this week</div>
+      </div>
+      <div class="ds-card">
+        <div class="ds-overline">Out for signature</div>
+        <div style="font-family: var(--font-display); font-size: 32px; font-weight: 500; line-height: 1; margin-top: 8px;">14</div>
+        <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 600; margin-top: 8px; color: var(--success);">▲ 2 since Mon</div>
+      </div>
+      <div class="ds-card">
+        <div class="ds-overline">Declined</div>
+        <div style="font-family: var(--font-display); font-size: 32px; font-weight: 500; line-height: 1; margin-top: 8px;">1</div>
+        <div style="font-family: var(--font-mono); font-size: 11px; font-weight: 600; margin-top: 8px; color: var(--danger);">▼ 1 this week</div>
+      </div>
+    </div>
+    <p class="ds-small" style="margin-top: 12px;">Values use the display serif at 32px — these are the numbers a user reports upward, so they get typographic weight. Deltas are mono, never coloured gold.</p>
+  </section>
+
+  <!-- ============================================================== DocRow -->
+  <section class="ds-section">
+    <div class="ds-section-head">
+      <h2 class="ds-h2">DocRow</h2>
+      <p class="ds-small ds-mono">name · meta · status</p>
+    </div>
+    <div class="ds-card ds-card-flush">
+      <sc-for list="{{ docs }}" as="d">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--border-hairline);">
+          <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
+            <div style="width: 36px; height: 36px; border-radius: var(--radius-md); background: var(--accent-soft); display: flex; align-items: center; justify-content: center; color: var(--accent); flex: none;">
+              <span style="font-family: var(--font-mono); font-size: 12px; font-weight: 600;">{{ d.ext }}</span>
+            </div>
+            <div style="min-width: 0;">
+              <div style="font-size: 14px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ d.name }}</div>
+              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary); margin-top: 2px;">{{ d.meta }}</div>
+            </div>
+          </div>
+          <span class="ds-badge ds-badge-{{ d.tone }}"><span class="ds-badge-dot"></span>{{ d.status }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ============================================================== Card -->
+  <section class="ds-section">
+    <div class="ds-section-head">
+      <h2 class="ds-h2">Card</h2>
+      <p class="ds-small ds-mono">elevated: false | true</p>
+    </div>
+    <div class="ds-grid ds-grid-2">
+      <div class="ds-card">
+        <div class="ds-overline" style="margin-bottom: 8px;">Default</div>
+        <div class="ds-h3" style="margin-bottom: 6px;">Evidence pack</div>
+        <p class="ds-body" style="font-size: 13px;">1px hairline border, card shadow, 24px padding. The default container for everything on a canvas.</p>
+      </div>
+      <div class="ds-card" style="background: var(--bg-surface-raised); box-shadow: var(--elevation-raised);">
+        <div class="ds-overline" style="margin-bottom: 8px;">Elevated</div>
+        <div class="ds-h3" style="margin-bottom: 6px;">Confirm revocation</div>
+        <p class="ds-body" style="font-size: 13px;">Raised surface + raised shadow. Modals, popovers and anything that floats above the document plane.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================== operator patterns -->
+  <section class="ds-section">
+    <div class="ds-section-head">
+      <h2 class="ds-h2">Operator patterns</h2>
+      <p class="ds-small">Composed from the primitives above — used across the admin and back-office screens.</p>
+    </div>
+
+    <div class="ds-grid ds-grid-3" style="gap: 12px; margin-bottom: 16px;">
+      <div class="ds-card">
+        <div class="ds-overline" style="margin-bottom: 10px;">Nav item</div>
+        <button class="ds-nav-item">Documents</button>
+        <button class="ds-nav-item" aria-current="page">Billing &amp; seats</button>
+        <button class="ds-nav-item">Access control</button>
+      </div>
+      <div class="ds-card">
+        <div class="ds-overline" style="margin-bottom: 10px;">Audit stamp</div>
+        <div style="font-family: var(--font-mono); font-size: 11px; line-height: 1.9; color: var(--text-tertiary);">
+          <div><span style="color: var(--text-secondary);">created</span> 2026-12-09 09:14:22Z</div>
+          <div><span style="color: var(--text-secondary);">sealed</span>&nbsp; 2026-12-09 09:14:23Z</div>
+          <div><span style="color: var(--success);">signed</span>&nbsp; 2026-12-09 09:20:41Z</div>
+        </div>
+      </div>
+      <div class="ds-card">
+        <div class="ds-overline" style="margin-bottom: 10px;">Hash line</div>
+        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary); word-break: break-all; line-height: 1.7;">SHA-256<br><span style="color: var(--text-secondary);">a91f3c7d02be4419f8c1…7c02</span></div>
+      </div>
+    </div>
+
+    <div class="ds-card ds-card-flush">
+      <div style="padding: 14px 16px; border-bottom: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between;">
+        <div class="ds-overline">Table header pattern</div>
+        <span class="ds-badge ds-badge-neutral">7 rows</span>
+      </div>
+      <table class="ds-table">
+        <thead><tr><th>Document</th><th>Signer</th><th>Status</th><th class="ds-table-num">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Deed of sale — Erf 1442</td><td>M. Ndlovu</td><td><span class="ds-badge ds-badge-signed"><span class="ds-badge-dot"></span>Signed</span></td><td class="ds-table-num">R 2 450 000</td></tr>
+          <tr><td>Employment contract</td><td>T. Mokoena</td><td><span class="ds-badge ds-badge-pending"><span class="ds-badge-dot"></span>Pending</span></td><td class="ds-table-num">—</td></tr>
+          <tr><td>Board resolution 12/2026</td><td>4 signers</td><td><span class="ds-badge ds-badge-info"><span class="ds-badge-dot"></span>3 of 4</span></td><td class="ds-table-num">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="ds-divider">
+  <p class="ds-caption">Components · VaseSign Design System v1.0 · props verified against <span class="ds-mono">_ds_bundle.js</span></p>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  state = { ivory: false };
+  toggleTheme() { this.setState(s => ({ ivory: !s.ivory })); }
+  renderVals() {
+    const themeClass = this.state.ivory ? 'theme-ivory' : '';
+    const themeLabel = this.state.ivory ? 'Ivory' : 'Ink';
+
+    const docs = [
+      { ext: 'PDF', name: 'Deed of sale — Erf 1442', meta: 'VS-2026-1442 · 08 Sep · 2.4 MB', status: 'Signed', tone: 'signed' },
+      { ext: 'PDF', name: 'Employment contract — T. Mokoena', meta: 'VS-2026-1448 · 09 Sep · 1.1 MB', status: 'Pending', tone: 'pending' },
+      { ext: 'DOCX', name: 'Board resolution 12/2026', meta: 'VS-2026-1451 · 09 Sep · 640 KB', status: '3 of 4', tone: 'info' },
+      { ext: 'PDF', name: 'Lease — Unit 7, Menlyn', meta: 'VS-2026-1453 · Draft', status: 'Draft', tone: 'draft' },
+      { ext: 'PDF', name: 'Supplier NDA — Brightwell', meta: 'VS-2026-1455 · 07 Sep · 220 KB', status: 'Declined', tone: 'rejected' },
+    ];
+    return { docs, themeClass, themeLabel, doToggle: () => this.toggleTheme() };
+  }
+}
+</script>
+</body>
+</html>

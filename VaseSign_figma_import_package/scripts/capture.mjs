@@ -23,6 +23,11 @@ const TMP = path.join(OUT, '.tmp');
 // Screens whose canvas differs from their declared $preview.
 const OVERRIDE = {
   Homepage: { w: 1440, h: 1000 },
+  'DS · Index': { w: 1440, h: 1000 },
+  'DS · Foundations': { w: 1440, h: 1000 },
+  'DS · Components': { w: 1440, h: 1000 },
+  'DS · Back office': { w: 1440, h: 1000 },
+  'DS · API contract': { w: 1440, h: 1000 },
   'Bulk Signing v2': { w: 1280, h: 900 },
   'Compliance Certificate Template': { w: 900, h: 1200 },
   'Evidence Document Templates': { w: 900, h: 1200 },

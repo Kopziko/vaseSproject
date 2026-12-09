@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../../screens/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/vasesign-tokens.css">
+  <link rel="stylesheet" href="../../screens/icon-glyphs.css">
+  <link rel="stylesheet" href="./ds.css">
+  <script src="../../screens/glyph-shim.js"></script>
+</helmet>
+<div class="ds-page {{ themeClass }}">
+
+  <div class="ds-head">
+    <div class="ds-head-l">
+      <div class="ds-overline">VaseSign Design System · 03</div>
+      <h1 class="ds-h1">API &amp; data contract</h1>
+      <p class="ds-body">The backend surface the UI binds to: resource shapes, the document state machine, auth scopes and error codes. This is the contract both the front end and the signing service implement.</p>
+    </div>
+    <div class="ds-head-r">
+      <button class="ds-theme-toggle" onclick="{{ doToggle }}">{{ themeLabel }}</button>
+      <span class="ds-badge ds-badge-neutral">v1</span>
+      <span class="ds-badge ds-badge-info">REST + webhooks</span>
+    </div>
+  </div>
+
+  <div class="ds-note" style="margin-bottom: 36px;">
+    <div>
+      <span class="ds-note-strong">Read this as the spec, not an as-built dump.</span>
+      No server source is present in this package — the package is the front end (49 screens, 4 emails) plus this design system. The resource shapes below are derived from what the screens actually render and persist (every badge, field and money value has a source here). Treat it as the contract to build the backend against, and reconcile any deviation before the first integration test.
+    </div>
+  </div>
+
+  <!-- ============================================================ resources -->
+  <section class="ds-section">
+    <div class="ds-section-head">
+      <h2 class="ds-h2">Core resources</h2>
+      <p class="ds-small">Five nouns carry the product. Everything else is an attachment to one of them.</p>
+    </div>
+
+    <div class="ds-grid ds-grid-2" style="gap: 16px;">
+      <sc-for list="{{ resources }}" as="r">
+        <div class="ds-card">
+          <div class="ds-row" style="justify-content: space-between; margin-bottom: 10px;">
+            <div class="ds-h3 ds-mono" style="font-size: 14px; color: var(--accent);">{{ r.name }}</div>
+            <span class="ds-badge ds-badge-draft">{{ r.count }}</span>
+          </div>
+          <p class="ds-small" style="margin-bottom: 12px;">{{ r.purpose }}</p>
+          <table class="ds-table" style="font-size: 12px;">
+            <tbody>
+              <sc-for list="{{ r.fields }}" as="f">
+                <tr>
+                  <td style="width: 132px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 500;">{{ f.name }}</td>
+                  <td style="width: 96px; font-family: var(--font-mono); font-size: 10.5px; color: var(--accent);">{{ f.type }}</td>
+                  <td style="color: var(--text-secondary); font-size: 12px;">{{ f.note }}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ========================================================== state machine -->
+  <section class="ds-section">
+    <div class="ds-section-head">
+      <h2 class="ds-h2">Document state machine</h2>
+      <p class="ds-small">The statuses the UI already renders — and the only legal transitions.</p>
+    </div>
+
+    <div class="ds-card">
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 24px;">
+        <span class="ds-badge ds-badge-draft"><span class="ds-badge-dot"></span>draft</span>
+        <span style="color: var(--text-tertiary); font-family: var(--font-mono);">→</span>
+        <span class="ds-badge ds-badge-pending"><span class="ds-badge-dot"></span>awaiting_signature</span>
+        <span style="color: var(--text-tertiary); font-family: var(--font-mono);">→</span>
+        <span class="ds-badge ds-badge-info"><span class="ds-badge-dot"></span>partially_signed</span>
+        <span style="color: var(--text-tertiary); font-family: var(--font-mono);">→</span>
+        <span class="ds-badge ds-badge-signed"><span class="ds-badge-dot"></span>completed</span>
+      </div>
+
+      <table class="ds-table">
+        <thead><tr><th style="width: 168px;">State</th><th style="width: 150px;">Terminal</th><th>Allowed next states</th><th class="ds-table-num" style="width: 110px;">UI badge</th></tr></thead>
+        <tbody>
+          <tr><td class="ds-mono" style="font-size: 12px;">draft</td><td>no</td><td class="ds-mono" style="font-size: 11.5px;">awaiting_signature, voided</td><td class="ds-table-num"><span class="ds-badge ds-badge-draft">Draft</span></td></tr>
+          <tr><td class="ds-mono" style="font-size: 12px;">awaiting_signature</td><td>no</td><td class="ds-mono" style="font-size: 11.5px;">partially_signed, completed, declined, expired, voided</td><td class="ds-table-num"><span class="ds-badge ds-badge-pending">Pending</span></td></tr>
+          <tr><td class="ds-mono" style="font-size: 12px;">partially_signed</td><td>no</td><td class="ds-mono" style="font-size: 11.5px;">completed, declined, expired, voided</td><td class="ds-table-num"><span class="ds-badge ds-badge-info">3 of 4</span></td></tr>
+          <tr><td class="ds-mono" style="font-size: 12px;">completed</td><td>yes</td><td class="ds-mono" style="font-size: 11.5px;">— (immutable; sealing is final)</td><td class="ds-table-num"><span class="ds-badge ds-badge-signed">Signed</span></td></tr>
+          <tr><td class="ds-mono" style="font-size: 12px;">declined</td><td>yes</td><td class="ds-mono" style="font-size: 11.5px;">— (clone to a new draft instead)</td><td class="ds-table-num"><span class="ds-badge ds-badge-rejected">Rejected</span></td></tr>
+          <tr><td class="ds-mono" style="font-size: 12px;">expired</td><td>yes</td><td class="ds-mono" style="font-size: 11.5px;">— </td><td class="ds-table-num"><span class="ds-badge ds-badge-rejected">Expired</span></td></tr>
+          <tr><td class="ds-mono" style="font-size: 12px;">voided</td><td>yes</td><td class="ds-mono" style="font-size: 11.5px;">— </td><td class="ds-table-num"><span class="ds-badge ds-badge-draft">Voided</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="ds-note" style="margin-top: 18px;">
+        <div><span class="ds-note-strong">completed is immutable.</span> Once a document reaches <span class="ds-mono">completed</span> the sealed PDF and its audit trail are write-once. Corrections are a new document referencing the old one — that is what makes the evidence pack defensible.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================== endpoints -->
+  <section class="ds-section">
+    <div class="ds-section-head">
+      <h2 class="ds-h2">Endpoints</h2>
+      <p class="ds-small">The subset every screen in this package depends on.</p>
+    </div>
+    <div class="ds-card ds-card-flush">
+      <table class="ds-table ds-table-mono">
+        <thead><tr><th style="width: 74px;">Method</th><th style="width: 300px;">Path</th><th>Purpose</th><th style="width: 150px;">Screen that calls it</th></tr></thead>
+        <tbody>
+          <sc-for list="{{ endpoints }}" as="e">
+            <tr>
+              <td><span class="ds-badge" style="background: {{ e.bg }}; color: {{ e.fg }}; font-size: 9.5px; padding: 3px 7px;">{{ e.method }}</span></td>
+              <td style="color: var(--text-primary); font-size: 12px;">{{ e.path }}</td>
+              <td style="color: var(--text-secondary); font-family: var(--font-body); font-size: 12px;">{{ e.purpose }}</td>
+              <td style="color: var(--text-tertiary); font-family: var(--font-body); font-size: 11.5px;">{{ e.screen }}</td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================ request/response -->
+  <section class="ds-section">
+    <div class="ds-section-head">
+      <h2 class="ds-h2">Request &amp; response</h2>
+      <p class="ds-small">Signing is a two-step: create the envelope, then the ceremony mints the signature.</p>
+    </div>
+
+    <div class="ds-grid ds-grid-2" style="gap: 16px;">
+      <div>
+        <div class="ds-overline" style="margin-bottom: 8px;">POST /v1/documents</div>
+        <pre class="ds-code">{
+  <span class="k">"title"</span>: <span class="s">"Deed of sale — Erf 1442"</span>,
+  <span class="k">"template_id"</span>: <span class="s">"tpl_deed_sale"</span>,
+  <span class="k">"signers"</span>: [
+    { <span class="k">"name"</span>: <span class="s">"M. Ndlovu"</span>,
+      <span class="k">"email"</span>: <span class="s">"m.ndlovu@example.co.za"</span>,
+      <span class="k">"role"</span>: <span class="s">"seller"</span>,
+      <span class="k">"order"</span>: 1 }
+  ],
+  <span class="k">"signature_level"</span>: <span class="s">"aes"</span>,
+  <span class="k">"expires_in_days"</span>: 14,
+  <span class="k">"metadata"</span>: { <span class="k">"matter"</span>: <span class="s">"NG-2026-0144"</span> }
+}</pre>
+      </div>
+      <div>
+        <div class="ds-overline" style="margin-bottom: 8px;">201 Created</div>
+        <pre class="ds-code">{
+  <span class="k">"id"</span>: <span class="s">"doc_01HQ8Z…"</span>,
+  <span class="k">"status"</span>: <span class="s">"awaiting_signature"</span>,
+  <span class="k">"reference"</span>: <span class="s">"VS-2026-1442"</span>,
+  <span class="k">"sha256"</span>: <span class="s">"a91f3c7d02be4419…7c02"</span>,
+  <span class="k">"created_at"</span>: <span class="s">"2026-12-09T09:14:22Z"</span>,
+  <span class="k">"signers"</span>: [
+    { <span class="k">"id"</span>: <span class="s">"sig_01HQ9A…"</span>,
+      <span class="k">"status"</span>: <span class="s">"pending"</span>,
+      <span class="k">"signing_url"</span>: <span class="s">"https://sign.vasesign.com/s/…"</span> }
+  ]
+}</pre>
+      </div>
+    </div>
+
+    <div class="ds-grid ds-grid-2" style="gap: 16px; margin-top: 16px;">
+      <div>
+        <div class="ds-overline" style="margin-bottom: 8px;">Webhook — document.completed</div>
+        <pre class="ds-code">{
+  <span class="k">"event"</span>: <span class="s">"document.completed"</span>,
+  <span class="k">"id"</span>: <span class="s">"evt_01HQAC…"</span>,
+  <span class="k">"created_at"</span>: <span class="s">"2026-12-09T09:20:41Z"</span>,
+  <span class="k">"data"</span>: {
+    <span class="k">"document_id"</span>: <span class="s">"doc_01HQ8Z…"</span>,
+    <span class="k">"reference"</span>: <span class="s">"VS-2026-1442"</span>,
+    <span class="k">"sealed_sha256"</span>: <span class="s">"7d21…c04b"</span>,
+    <span class="k">"evidence_pack_url"</span>: <span class="s">"/v1/documents/doc_01HQ8Z…/evidence"</span>
+  }
+}
+<span class="c">// signed with HMAC-SHA256 in X-VaseSign-Signature</span>
+<span class="c">// delivery: at-least-once — dedupe on id</span></pre>
+      </div>
+      <div class="ds-card">
+        <div class="ds-overline" style="margin-bottom: 12px;">Rules the UI depends on</div>
+        <table class="ds-table" style="font-size: 12.5px;">
+          <tbody>
+            <tr><td style="width: 128px;">Idempotency</td><td>All POSTs accept <span class="ds-mono" style="font-size: 11px;">Idempotency-Key</span>; reuse for 24h.</td></tr>
+            <tr><td>Money</td><td>Integer minor units + ISO currency. Never floats.</td></tr>
+            <tr><td>Time</td><td>UTC ISO-8601 in the API; <span class="ds-mono" style="font-size: 11px;">SAST</span> only in the UI layer.</td></tr>
+            <tr><td>Pagination</td><td>Cursor-based: <span class="ds-mono" style="font-size: 11px;">?cursor=&amp;limit=</span>, max 100.</td></tr>
+            <tr><td>Audit</td><td>Every mutation writes an append-only event with actor, IP and hash.</td></tr>
+            <tr><td>Deletion</td><td>Documents are never hard-deleted; they are voided.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================== auth -->
+  <section class="ds-section">
+    <div class="ds-section-head">
+      <h2 class="ds-h2">Auth &amp; scopes</h2>
+      <p class="ds-small">Three principals: human session, workspace API key, and the signer's tokenised link.</p>
+    </div>
+    <div class="ds-grid ds-grid-3" style="gap: 12px;">
+      <sc-for list="{{ auth }}" as="a">
+        <div class="ds-card">
+          <div class="ds-h3" style="font-size: 14px;">{{ a.name }}</div>
+          <p class="ds-caption" style="margin: 6px 0 10px;">{{ a.who }}</p>
+          <div class="ds-col" style="gap: 5px;">
+            <sc-for list="{{ a.scopes }}" as="s">
+              <div class="ds-mono" style="font-size: 11px; color: var(--accent);">{{ s }}</div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ============================================================= errors -->
+  <section class="ds-section">
+    <div class="ds-section-head">
+      <h2 class="ds-h2">Error codes</h2>
+      <p class="ds-small">Every code maps to a message the UI can show without translation.</p>
+    </div>
+    <div class="ds-card ds-card-flush">
+      <table class="ds-table ds-table-mono">
+        <thead><tr><th style="width: 90px;">Code</th><th style="width: 190px;">Error</th><th>Message shown to the user</th></tr></thead>
+        <tbody>
+          <sc-for list="{{ errors }}" as="e">
+            <tr>
+              <td style="color: var(--accent);">{{ e.code }}</td>
+              <td style="color: var(--text-secondary); font-size: 11.5px;">{{ e.name }}</td>
+              <td style="color: var(--text-secondary); font-family: var(--font-body); font-size: 12px;">{{ e.msg }}</td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="ds-divider">
+  <p class="ds-caption">API &amp; data contract · VaseSign Design System v1.0 · derived from the shipped screens</p>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  state = { ivory: false };
+  toggleTheme() { this.setState(s => ({ ivory: !s.ivory })); }
+  renderVals() {
+    const themeClass = this.state.ivory ? 'theme-ivory' : '';
+    const themeLabel = this.state.ivory ? 'Ivory' : 'Ink';
+
+    const resources = [
+      { name: 'document', count: 'core', purpose: 'The thing being signed. Owns the file, its hash and its state.',
+        fields: [
+          { name: 'id', type: 'string', note: 'Prefixed ULID, doc_' },
+          { name: 'reference', type: 'string', note: 'Human ref shown in UI · VS-2026-1442' },
+          { name: 'status', type: 'enum', note: 'See state machine below' },
+          { name: 'sha256', type: 'string', note: 'Hash at upload and again at sealing' },
+          { name: 'sealed_pdf_url', type: 'string', note: 'Present only when completed' },
+        ] },
+      { name: 'signer', count: 'child of document', purpose: 'One party who must act, in order, with their own token.',
+        fields: [
+          { name: 'id', type: 'string', note: 'sig_ prefix' },
+          { name: 'order', type: 'int', note: 'Sequential or 0 for parallel' },
+          { name: 'status', type: 'enum', note: 'pending · viewed · signed · declined' },
+          { name: 'signed_at', type: 'timestamp', note: 'Null until signed' },
+          { name: 'ip_address', type: 'string', note: 'Captured for the audit trail' },
+        ] },
+      { name: 'workspace', count: 'tenant', purpose: 'Billing, seats, branding and policy boundary.',
+        fields: [
+          { name: 'id', type: 'string', note: 'ws_ prefix' },
+          { name: 'plan', type: 'enum', note: 'standard · professional · business · enterprise' },
+          { name: 'seats_used', type: 'int', note: 'Drives the seat warning in admin' },
+          { name: 'region', type: 'string', note: 'af-south-1 by default' },
+          { name: 'popia_agreement_at', type: 'timestamp', note: 'Evidence shown in compliance posture' },
+        ] },
+      { name: 'template', count: 'reusable', purpose: 'Fields, signer roles and ceremony defaults.',
+        fields: [
+          { name: 'id', type: 'string', note: 'tpl_ prefix' },
+          { name: 'fields', type: 'array', note: 'PDF coordinate anchors' },
+          { name: 'signature_level', type: 'enum', note: 'e-sign · aes · qes' },
+          { name: 'version', type: 'int', note: 'Templates are versioned, not overwritten' },
+          { name: 'archived', type: 'bool', note: 'Soft retire' },
+        ] },
+      { name: 'evidence_event', count: 'append-only', purpose: 'The audit trail. Nothing here is ever updated.',
+        fields: [
+          { name: 'id', type: 'string', note: 'evt_ prefix' },
+          { name: 'document_id', type: 'string', note: 'FK to document' },
+          { name: 'type', type: 'enum', note: 'created · sent · viewed · signed · sealed' },
+          { name: 'actor', type: 'string', note: 'User id, signer id, or system' },
+          { name: 'hash', type: 'string', note: 'Chains to the previous event' },
+        ] },
+    ];
+
+    const M = { GET: ['#10182E','#6B8AFB'], POST: ['#0F2A22','#3FB68B'], PATCH: ['#2A1F10','#E0A458'], DELETE: ['#2A1212','#D9534F'] };
+    const endpoints = [
+      ['POST','/v1/documents','Create a document from a template or upload','Add Signers and Send'],
+      ['GET','/v1/documents','List with filters (status, signer, date)','Documents v2'],
+      ['GET','/v1/documents/:id','Full envelope incl. signers and audit','Document Detail v2'],
+      ['PATCH','/v1/documents/:id','Update draft metadata or void','Document Detail v2'],
+      ['POST','/v1/documents/:id/send','Dispatch signing links','Add Signers and Send'],
+      ['POST','/v1/signers/:id/sign','Mint a signature in the ceremony','Signing Ceremony'],
+      ['POST','/v1/signers/:id/decline','Decline with a reason','Signing Ceremony'],
+      ['GET','/v1/documents/:id/evidence','Evidence pack (PDF + JSON)','Evidence'],
+      ['GET','/v1/verify/:sha256','Public verification, no auth','Verify Device'],
+      ['GET','/v1/workspaces/:id/billing','Plan, seats and invoice lines','Billing Admin'],
+      ['POST','/v1/workspaces/:id/seats','Add or deactivate a seat','Billing Admin'],
+      ['GET','/v1/audit','Append-only workspace event log','Access Control v2'],
+      ['POST','/v1/webhooks','Register an endpoint + secret','Developer Platform'],
+    ].map(([method, path, purpose, screen]) => ({ method, path, purpose, screen, bg: M[method][0], fg: M[method][1] }));
+
+    const auth = [
+      { name: 'Human session', who: 'Clerk / admin in the app', scopes: ['documents:read','documents:write','signers:manage'] },
+      { name: 'Workspace API key', who: 'Server-to-server integration', scopes: ['documents:*','templates:read','webhooks:manage'] },
+      { name: 'Signer link token', who: 'The person signing, no account', scopes: ['signers:self:sign','documents:self:read'] },
+    ];
+
+    const errors = [
+      ['400','validation_failed','Check the highlighted fields and try again.'],
+      ['401','unauthenticated','Your session expired. Sign in to continue.'],
+      ['403','scope_missing','Your role does not allow this action. Ask a workspace admin.'],
+      ['404','not_found','This document may have been voided or moved.'],
+      ['409','invalid_transition','This document has already been completed and cannot change.'],
+      ['409','seat_limit_reached','You have used all 50 seats. Add seats to invite more people.'],
+      ['422','signature_invalid','The signature could not be verified. Do not use this file.'],
+      ['429','rate_limited','Too many requests. Retry in 60 seconds.'],
+      ['503','dss_unavailable','The signing service is temporarily unavailable. Nothing was signed.'],
+    ].map(([code, name, msg]) => ({ code, name, msg }));
+
+    return { resources, endpoints, auth, errors, themeClass, themeLabel, doToggle: () => this.toggleTheme() };
+  }
+}
+</script>
+</body>
+</html>

@@ -271,5 +271,32 @@
    "url": "../emails/VaseSign%20Trial%20Invitation.html",
    "size": "600 wide"
   }
+ ],
+ "Design system": [
+  {
+   "name": "DS \u00b7 Index",
+   "url": "../design-system/pages/index.dc.html",
+   "size": "1440 wide"
+  },
+  {
+   "name": "DS \u00b7 Foundations",
+   "url": "../design-system/pages/Foundations.dc.html",
+   "size": "1440 wide"
+  },
+  {
+   "name": "DS \u00b7 Components",
+   "url": "../design-system/pages/Components.dc.html",
+   "size": "1440 wide"
+  },
+  {
+   "name": "DS \u00b7 Back office",
+   "url": "../design-system/pages/BackOffice.dc.html",
+   "size": "1440 wide"
+  },
+  {
+   "name": "DS \u00b7 API contract",
+   "url": "../design-system/pages/ApiContract.dc.html",
+   "size": "1440 wide"
+  }
  ]
 }
