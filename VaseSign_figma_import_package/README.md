@@ -73,6 +73,38 @@ Every screen carries its intended viewport in `data-props → $preview`; import 
 | VaseSign Consumer Feature Catalogue | Letter, 13 pages | includes the reconstructed screenshot stand-ins |
 | Support Desk v3 / Workflows v2 / Configuration v2 / Access Control v2 | 1280×900 / 1280×900(920) | |
 
+## Rendered PNGs (`renders/`)
+
+A headless-Chromium pass of the whole package, so you can import images instead of
+URLs when a plugin is unavailable or a screen is too dynamic to capture.
+
+| Folder | What | Use |
+| --- | --- | --- |
+| `renders/png@2x/` | 48 screens + 4 emails at device pixel ratio 2 (e.g. Dashboard 2400×1720) | **Drag into Figma.** Figma reads the 2x metadata and places them at the right frame size |
+| `renders/png/` | Same images at 1× (Dashboard 1200×860) | Previews, docs, quick reference — ~4 MB total |
+| `renders/contact-sheet.png` | All 52 tiles labelled in one sheet | Visual index |
+| `renders/manifest.json` | Per-file name, 1×/2× path, import width/height, pixel size | Build a script or check a screen's intended size |
+
+Every screen is captured **full-page** at its own `$preview` width, so tall
+screens arrive complete rather than cut at the viewport. Print templates
+(`doc-page`) render each physical page as its own sheet with a drop shadow —
+crop each sheet if you need true edge-to-edge A4 frames.
+
+To refresh after editing a screen:
+
+```bash
+npx serve .                     # package root, port 3000
+npm i puppeteer-core sharp
+CHROME=/path/to/chrome node scripts/capture.mjs
+```
+
+`scripts/capture.mjs` re-runs the exact capture used here: 2× device pixels,
+full-page, per-screen `$preview` width, output to `renders/`.
+
+Note: PNG imports are flat images — you get pixel-perfect fidelity but not
+editable text layers. Use html.to.design / Import from URL (above) when you need
+real Figma text and auto-layout.
+
 ## Notes
 - Imports arrive as auto-layout frames with real text, but not as linked components — rebuild buttons, badges and cards as Figma components from the first imported instance.
 - Interactive states (tabs, modals, approval steps) are separate states in the prototype; capture them by clicking through before importing each.

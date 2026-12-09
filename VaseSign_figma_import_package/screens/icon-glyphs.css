@@ -5,7 +5,7 @@
  * in headless renderers and Figma importers they collapse into tofu boxes.
  *
  * This sheet keeps the symbols in the text layer (importers still read real
- * characters) but supplies a matching Lucide glyph from ../icons/ for every
+ * characters) but supplies a matching Lucide glyph from ./icons/ for every
  * codepoint the brand families lack. Size and colour inherit from the element,
  * so no markup changes are required.
  */
@@ -45,78 +45,78 @@
 /* Fallback mapping used by the DOM shim (js) and directly usable in HTML:
  *   <span class="vs-glyph vs-glyph-check"></span>  */
 .vs-glyph-check {
-  -webkit-mask-image: url('../icons/glyph-u2713.svg');
-  mask-image: url('../icons/glyph-u2713.svg');
+  -webkit-mask-image: url('icons/glyph-u2713.svg');
+  mask-image: url('icons/glyph-u2713.svg');
 }
 .vs-glyph-x {
-  -webkit-mask-image: url('../icons/glyph-u2715.svg');
-  mask-image: url('../icons/glyph-u2715.svg');
+  -webkit-mask-image: url('icons/glyph-u2715.svg');
+  mask-image: url('icons/glyph-u2715.svg');
 }
 .vs-glyph-arrow-right {
-  -webkit-mask-image: url('../icons/glyph-u2192.svg');
-  mask-image: url('../icons/glyph-u2192.svg');
+  -webkit-mask-image: url('icons/glyph-u2192.svg');
+  mask-image: url('icons/glyph-u2192.svg');
 }
 .vs-glyph-arrow-left {
-  -webkit-mask-image: url('../icons/glyph-u2190.svg');
-  mask-image: url('../icons/glyph-u2190.svg');
+  -webkit-mask-image: url('icons/glyph-u2190.svg');
+  mask-image: url('icons/glyph-u2190.svg');
 }
 .vs-glyph-arrow-up-right {
-  -webkit-mask-image: url('../icons/glyph-u2197.svg');
-  mask-image: url('../icons/glyph-u2197.svg');
+  -webkit-mask-image: url('icons/glyph-u2197.svg');
+  mask-image: url('icons/glyph-u2197.svg');
 }
 .vs-glyph-circle {
-  -webkit-mask-image: url('../icons/glyph-u25cf.svg');
-  mask-image: url('../icons/glyph-u25cf.svg');
+  -webkit-mask-image: url('icons/glyph-u25cf.svg');
+  mask-image: url('icons/glyph-u25cf.svg');
 }
 .vs-glyph-sparkle {
-  -webkit-mask-image: url('../icons/glyph-u2726.svg');
-  mask-image: url('../icons/glyph-u2726.svg');
+  -webkit-mask-image: url('icons/glyph-u2726.svg');
+  mask-image: url('icons/glyph-u2726.svg');
 }
 .vs-glyph-warning {
-  -webkit-mask-image: url('../icons/glyph-u26a0.svg');
-  mask-image: url('../icons/glyph-u26a0.svg');
+  -webkit-mask-image: url('icons/glyph-u26a0.svg');
+  mask-image: url('icons/glyph-u26a0.svg');
 }
 .vs-glyph-search {
-  -webkit-mask-image: url('../icons/glyph-u2315.svg');
-  mask-image: url('../icons/glyph-u2315.svg');
+  -webkit-mask-image: url('icons/glyph-u2315.svg');
+  mask-image: url('icons/glyph-u2315.svg');
 }
 .vs-glyph-more {
-  -webkit-mask-image: url('../icons/glyph-u22ef.svg');
-  mask-image: url('../icons/glyph-u22ef.svg');
+  -webkit-mask-image: url('icons/glyph-u22ef.svg');
+  mask-image: url('icons/glyph-u22ef.svg');
 }
 .vs-glyph-time {
-  -webkit-mask-image: url('../icons/glyph-u23f1.svg');
-  mask-image: url('../icons/glyph-u23f1.svg');
+  -webkit-mask-image: url('icons/glyph-u23f1.svg');
+  mask-image: url('icons/glyph-u23f1.svg');
 }
 .vs-glyph-copy {
-  -webkit-mask-image: url('../icons/glyph-u2398.svg');
-  mask-image: url('../icons/glyph-u2398.svg');
+  -webkit-mask-image: url('icons/glyph-u2398.svg');
+  mask-image: url('icons/glyph-u2398.svg');
 }
 .vs-glyph-copy-alt {
-  -webkit-mask-image: url('../icons/glyph-u29c9.svg');
-  mask-image: url('../icons/glyph-u29c9.svg');
+  -webkit-mask-image: url('icons/glyph-u29c9.svg');
+  mask-image: url('icons/glyph-u29c9.svg');
 }
 .vs-glyph-up {
-  -webkit-mask-image: url('../icons/glyph-u25b2.svg');
-  mask-image: url('../icons/glyph-u25b2.svg');
+  -webkit-mask-image: url('icons/glyph-u25b2.svg');
+  mask-image: url('icons/glyph-u25b2.svg');
 }
 .vs-glyph-down {
-  -webkit-mask-image: url('../icons/glyph-u25bc.svg');
-  mask-image: url('../icons/glyph-u25bc.svg');
+  -webkit-mask-image: url('icons/glyph-u25bc.svg');
+  mask-image: url('icons/glyph-u25bc.svg');
 }
 .vs-glyph-prev {
-  -webkit-mask-image: url('../icons/glyph-u2039.svg');
-  mask-image: url('../icons/glyph-u2039.svg');
+  -webkit-mask-image: url('icons/glyph-u2039.svg');
+  mask-image: url('icons/glyph-u2039.svg');
 }
 .vs-glyph-next {
-  -webkit-mask-image: url('../icons/glyph-u203a.svg');
-  mask-image: url('../icons/glyph-u203a.svg');
+  -webkit-mask-image: url('icons/glyph-u203a.svg');
+  mask-image: url('icons/glyph-u203a.svg');
 }
 .vs-glyph-plus {
-  -webkit-mask-image: url('../icons/glyph-uff0b.svg');
-  mask-image: url('../icons/glyph-uff0b.svg');
+  -webkit-mask-image: url('icons/glyph-uff0b.svg');
+  mask-image: url('icons/glyph-uff0b.svg');
 }
 .vs-glyph-less-equal {
-  -webkit-mask-image: url('../icons/glyph-u2264.svg');
-  mask-image: url('../icons/glyph-u2264.svg');
+  -webkit-mask-image: url('icons/glyph-u2264.svg');
+  mask-image: url('icons/glyph-u2264.svg');
 }
