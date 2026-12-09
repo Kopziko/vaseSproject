@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="162" height="34" viewBox="0 0 162 34">
+  <g transform="scale(0.775)">
+    <defs>
+      <linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16224F"/><stop offset="1" stop-color="#0A1230"/></linearGradient>
+      <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EED9A0"/><stop offset="0.55" stop-color="#C9A24B"/><stop offset="1" stop-color="#B8923F"/></linearGradient>
+    </defs>
+    <rect width="40" height="40" rx="10" fill="url(#mt)"/>
+    <path d="M9 29.5c4.6 2.2 9.4 2.4 14.1.7 1.5-.5 2.9-1.2 4.2-2.1" fill="none" stroke="url(#mg)" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M15.4 11.6h9.2c0 4.6-1.1 8.4-3.3 11.3l-.6.8c-.5.7-1.4.7-1.9 0l-.6-.8c-2.2-2.9-3.3-6.7-3.3-11.3Z" fill="none" stroke="url(#mg)" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M13.9 11.6h12.2" fill="none" stroke="#EED9A0" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M20 11.6V8.2" fill="none" stroke="#C9A24B" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+  </g>
+  <text x="40" y="20" font-family="DejaVu Sans" font-weight="700" font-size="24" letter-spacing="-0.5" fill="#101A3F">Vase<tspan fill="#C9A24B">Sign</tspan></text>
+  <text x="40" y="31" font-family="DejaVu Sans Mono" font-size="5" letter-spacing="2.11" fill="#8B93AD">DIGITAL TRUST</text>
+</svg>

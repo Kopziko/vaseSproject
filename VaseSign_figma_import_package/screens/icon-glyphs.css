@@ -1,0 +1,122 @@
+/* VaseSign — glyph icon shim
+ * Screens use a handful of Unicode symbols as UI icons (✓ ✕ → ← ⋯ ⏱ ▲ …).
+ * The self-hosted brand fonts (Fraunces / Plus Jakarta Sans / JetBrains Mono /
+ * Outfit) do not ship those codepoints — only the OS emoji/symbol fonts do — so
+ * in headless renderers and Figma importers they collapse into tofu boxes.
+ *
+ * This sheet keeps the symbols in the text layer (importers still read real
+ * characters) but supplies a matching Lucide glyph from ./icons/ for every
+ * codepoint the brand families lack. Size and colour inherit from the element,
+ * so no markup changes are required.
+ */
+
+@font-face {
+  font-family: 'VaseSign Glyphs';
+  src: local('DejaVu Sans'), local('Segoe UI Symbol'), local('Apple Symbols'), local('Noto Sans Symbols 2');
+  size-adjust: 100%;
+  unicode-range: U+2190-2199, U+2315, U+2398, U+23F1, U+25B2, U+25BC, U+25CF, U+26A0, U+2713, U+2715,
+    U+2726, U+29C9, U+22EF, U+2039, U+203A, U+FF0B, U+2264;
+}
+
+/* Applied only as an extra family at the end of each brand stack so normal text
+ * is unaffected. */
+:root {
+  --font-glyph-fallback: 'VaseSign Glyphs';
+}
+
+/* Individual glyph replacements. Each rule is scoped to the exact codepoint via
+ * the ::after content trick — the character itself is replaced by a background
+ * image so text stays selectable in the layer underneath. */
+
+.vs-glyph {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  background: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* Fallback mapping used by the DOM shim (js) and directly usable in HTML:
+ *   <span class="vs-glyph vs-glyph-check"></span>  */
+.vs-glyph-check {
+  -webkit-mask-image: url('icons/glyph-u2713.svg');
+  mask-image: url('icons/glyph-u2713.svg');
+}
+.vs-glyph-x {
+  -webkit-mask-image: url('icons/glyph-u2715.svg');
+  mask-image: url('icons/glyph-u2715.svg');
+}
+.vs-glyph-arrow-right {
+  -webkit-mask-image: url('icons/glyph-u2192.svg');
+  mask-image: url('icons/glyph-u2192.svg');
+}
+.vs-glyph-arrow-left {
+  -webkit-mask-image: url('icons/glyph-u2190.svg');
+  mask-image: url('icons/glyph-u2190.svg');
+}
+.vs-glyph-arrow-up-right {
+  -webkit-mask-image: url('icons/glyph-u2197.svg');
+  mask-image: url('icons/glyph-u2197.svg');
+}
+.vs-glyph-circle {
+  -webkit-mask-image: url('icons/glyph-u25cf.svg');
+  mask-image: url('icons/glyph-u25cf.svg');
+}
+.vs-glyph-sparkle {
+  -webkit-mask-image: url('icons/glyph-u2726.svg');
+  mask-image: url('icons/glyph-u2726.svg');
+}
+.vs-glyph-warning {
+  -webkit-mask-image: url('icons/glyph-u26a0.svg');
+  mask-image: url('icons/glyph-u26a0.svg');
+}
+.vs-glyph-search {
+  -webkit-mask-image: url('icons/glyph-u2315.svg');
+  mask-image: url('icons/glyph-u2315.svg');
+}
+.vs-glyph-more {
+  -webkit-mask-image: url('icons/glyph-u22ef.svg');
+  mask-image: url('icons/glyph-u22ef.svg');
+}
+.vs-glyph-time {
+  -webkit-mask-image: url('icons/glyph-u23f1.svg');
+  mask-image: url('icons/glyph-u23f1.svg');
+}
+.vs-glyph-copy {
+  -webkit-mask-image: url('icons/glyph-u2398.svg');
+  mask-image: url('icons/glyph-u2398.svg');
+}
+.vs-glyph-copy-alt {
+  -webkit-mask-image: url('icons/glyph-u29c9.svg');
+  mask-image: url('icons/glyph-u29c9.svg');
+}
+.vs-glyph-up {
+  -webkit-mask-image: url('icons/glyph-u25b2.svg');
+  mask-image: url('icons/glyph-u25b2.svg');
+}
+.vs-glyph-down {
+  -webkit-mask-image: url('icons/glyph-u25bc.svg');
+  mask-image: url('icons/glyph-u25bc.svg');
+}
+.vs-glyph-prev {
+  -webkit-mask-image: url('icons/glyph-u2039.svg');
+  mask-image: url('icons/glyph-u2039.svg');
+}
+.vs-glyph-next {
+  -webkit-mask-image: url('icons/glyph-u203a.svg');
+  mask-image: url('icons/glyph-u203a.svg');
+}
+.vs-glyph-plus {
+  -webkit-mask-image: url('icons/glyph-uff0b.svg');
+  mask-image: url('icons/glyph-uff0b.svg');
+}
+.vs-glyph-less-equal {
+  -webkit-mask-image: url('icons/glyph-u2264.svg');
+  mask-image: url('icons/glyph-u2264.svg');
+}

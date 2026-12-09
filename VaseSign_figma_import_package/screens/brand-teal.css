@@ -1,0 +1,53 @@
+/* VaseSign — brand-teal accent sheet
+ * Referenced by 18 screens but missing from the import package (404 on load).
+ * Adds the "deep teal" secondary brand colour (listed in Board Document
+ * Templates' swatch set) as a scoped theme extension while leaving gold as the
+ * primary CTA accent, plus the seal/evidence golds and board-brand variables
+ * several screens used before they were defined.
+ *
+ * Drop-in: no HTML changes needed — screens already <link> this file.
+ */
+:root {
+  /* ---- Teal scale (deep teal #0F5257 = the brand secondary) ---- */
+  --teal-900: #0A2E33;
+  --teal-800: #0F5257;
+  --teal-700: #14656B;
+  --teal-600: #1A7C83;
+  --teal-500: #22959D;
+  --teal-400: #4FB3B8;
+  --teal-200: #B7E3E5;
+  --teal-100: #DDF2F3;
+
+  /* ---- Semantic aliases ---- */
+  --teal-accent: var(--teal-800);
+  --teal-accent-hover: var(--teal-700);
+  --teal-soft: rgba(15, 82, 87, 0.12);
+  --teal-line: rgba(79, 179, 184, 0.28);
+
+  /* ---- Seal gold: evidence + certification accents ----
+   * Used by Bulk Signing v2, Signature Setup v2, Signing Progress. */
+  --seal-gold: #D9A62E;
+  --seal-gold-soft: rgba(217, 166, 46, 0.12);
+
+  /* ---- Board document templates brand bar ---- */
+  --bdt-brand: #0A1230;
+}
+
+/* Opt-in secondary theme: <div class="theme-teal"> re-tints hairlines and
+ * exposes teal as the secondary accent. Gold stays the CTA colour so the
+ * identity does not fork. */
+.theme-teal {
+  --accent-secondary: var(--teal-accent);
+  --accent-secondary-soft: var(--teal-soft);
+  --border-hairline: rgba(79, 179, 184, 0.12);
+  --border-strong: rgba(79, 179, 184, 0.22);
+}
+
+/* Light surfaces: darken teal so it keeps AA contrast on ivory */
+.theme-ivory .theme-teal,
+.theme-ivory.theme-teal {
+  --accent-secondary: var(--teal-700);
+  --accent-secondary-soft: rgba(20, 101, 107, 0.08);
+  --border-hairline: rgba(20, 101, 107, 0.16);
+  --border-strong: rgba(20, 101, 107, 0.28);
+}

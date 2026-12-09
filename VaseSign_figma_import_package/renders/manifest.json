@@ -1,0 +1,528 @@
+[
+ {
+  "name": "Homepage (live site)",
+  "kind": "screen",
+  "file1x": "png/screens/homepage.png",
+  "file2x": "png@2x/screens/homepage.png",
+  "importWidth": 1440,
+  "importHeight": 1000,
+  "pixels2x": "2880×17072",
+  "renderedCssHeight": 8536
+ },
+ {
+  "name": "AI Review",
+  "kind": "screen",
+  "file1x": "png/screens/ai-review.png",
+  "file2x": "png@2x/screens/ai-review.png",
+  "importWidth": 1160,
+  "importHeight": 860,
+  "pixels2x": "2320×3694",
+  "renderedCssHeight": 1847
+ },
+ {
+  "name": "Access Control v2",
+  "kind": "screen",
+  "file1x": "png/screens/access-control-v2.png",
+  "file2x": "png@2x/screens/access-control-v2.png",
+  "importWidth": 1220,
+  "importHeight": 900,
+  "pixels2x": "2440×2404",
+  "renderedCssHeight": 1202
+ },
+ {
+  "name": "Add Signers and Send",
+  "kind": "screen",
+  "file1x": "png/screens/add-signers-and-send.png",
+  "file2x": "png@2x/screens/add-signers-and-send.png",
+  "importWidth": 1160,
+  "importHeight": 900,
+  "pixels2x": "2320×2664",
+  "renderedCssHeight": 1332
+ },
+ {
+  "name": "Affidavits",
+  "kind": "screen",
+  "file1x": "png/screens/affidavits.png",
+  "file2x": "png@2x/screens/affidavits.png",
+  "importWidth": 900,
+  "importHeight": 880,
+  "pixels2x": "1800×2170",
+  "renderedCssHeight": 1085
+ },
+ {
+  "name": "App Workspace",
+  "kind": "screen",
+  "file1x": "png/screens/app-workspace.png",
+  "file2x": "png@2x/screens/app-workspace.png",
+  "importWidth": 1200,
+  "importHeight": 880,
+  "pixels2x": "2400×1760",
+  "renderedCssHeight": 880
+ },
+ {
+  "name": "Billing 360",
+  "kind": "screen",
+  "file1x": "png/screens/billing-360.png",
+  "file2x": "png@2x/screens/billing-360.png",
+  "importWidth": 1280,
+  "importHeight": 900,
+  "pixels2x": "2560×1926",
+  "renderedCssHeight": 963
+ },
+ {
+  "name": "Billing Admin",
+  "kind": "screen",
+  "file1x": "png/screens/billing-admin.png",
+  "file2x": "png@2x/screens/billing-admin.png",
+  "importWidth": 1280,
+  "importHeight": 900,
+  "pixels2x": "2560×2332",
+  "renderedCssHeight": 1166
+ },
+ {
+  "name": "Board Document Templates",
+  "kind": "screen",
+  "file1x": "png/screens/board-document-templates.png",
+  "file2x": "png@2x/screens/board-document-templates.png",
+  "importWidth": 1200,
+  "importHeight": 920,
+  "pixels2x": "2400×2498",
+  "renderedCssHeight": 1249
+ },
+ {
+  "name": "Board Governance",
+  "kind": "screen",
+  "file1x": "png/screens/board-governance.png",
+  "file2x": "png@2x/screens/board-governance.png",
+  "importWidth": 1080,
+  "importHeight": 900,
+  "pixels2x": "2160×1800",
+  "renderedCssHeight": 900
+ },
+ {
+  "name": "Branding Admin",
+  "kind": "screen",
+  "file1x": "png/screens/branding-admin.png",
+  "file2x": "png@2x/screens/branding-admin.png",
+  "importWidth": 1220,
+  "importHeight": 920,
+  "pixels2x": "2440×2186",
+  "renderedCssHeight": 1093
+ },
+ {
+  "name": "Build Fields",
+  "kind": "screen",
+  "file1x": "png/screens/build-fields.png",
+  "file2x": "png@2x/screens/build-fields.png",
+  "importWidth": 1280,
+  "importHeight": 800,
+  "pixels2x": "2560×1600",
+  "renderedCssHeight": 800
+ },
+ {
+  "name": "Bulk Signing v2",
+  "kind": "screen",
+  "file1x": "png/screens/bulk-signing-v2.png",
+  "file2x": "png@2x/screens/bulk-signing-v2.png",
+  "importWidth": 1280,
+  "importHeight": 900,
+  "pixels2x": "2560×1800",
+  "renderedCssHeight": 900
+ },
+ {
+  "name": "Compliance Certificate Template",
+  "kind": "screen",
+  "file1x": "png/screens/compliance-certificate-template.png",
+  "file2x": "png@2x/screens/compliance-certificate-template.png",
+  "importWidth": 900,
+  "importHeight": null,
+  "pixels2x": "1800×4802",
+  "renderedCssHeight": 2401
+ },
+ {
+  "name": "Configuration v2",
+  "kind": "screen",
+  "file1x": "png/screens/configuration-v2.png",
+  "file2x": "png@2x/screens/configuration-v2.png",
+  "importWidth": 1240,
+  "importHeight": 900,
+  "pixels2x": "2480×1992",
+  "renderedCssHeight": 996
+ },
+ {
+  "name": "Connect",
+  "kind": "screen",
+  "file1x": "png/screens/connect.png",
+  "file2x": "png@2x/screens/connect.png",
+  "importWidth": 1160,
+  "importHeight": 900,
+  "pixels2x": "2320×3804",
+  "renderedCssHeight": 1902
+ },
+ {
+  "name": "Dashboard",
+  "kind": "screen",
+  "file1x": "png/screens/dashboard.png",
+  "file2x": "png@2x/screens/dashboard.png",
+  "importWidth": 1200,
+  "importHeight": 860,
+  "pixels2x": "2400×1720",
+  "renderedCssHeight": 860
+ },
+ {
+  "name": "Developer Page",
+  "kind": "screen",
+  "file1x": "png/screens/developer-page.png",
+  "file2x": "png@2x/screens/developer-page.png",
+  "importWidth": 1280,
+  "importHeight": 900,
+  "pixels2x": "2560×2330",
+  "renderedCssHeight": 1165
+ },
+ {
+  "name": "Developer Platform",
+  "kind": "screen",
+  "file1x": "png/screens/developer-platform.png",
+  "file2x": "png@2x/screens/developer-platform.png",
+  "importWidth": 1120,
+  "importHeight": 920,
+  "pixels2x": "2240×2928",
+  "renderedCssHeight": 1464
+ },
+ {
+  "name": "Digital Trust Evidence Certificate",
+  "kind": "screen",
+  "file1x": "png/screens/digital-trust-evidence-certificate.png",
+  "file2x": "png@2x/screens/digital-trust-evidence-certificate.png",
+  "importWidth": 900,
+  "importHeight": 1240,
+  "pixels2x": "1800×2656",
+  "renderedCssHeight": 1328
+ },
+ {
+  "name": "Document Detail v2",
+  "kind": "screen",
+  "file1x": "png/screens/document-detail-v2.png",
+  "file2x": "png@2x/screens/document-detail-v2.png",
+  "importWidth": 1440,
+  "importHeight": 900,
+  "pixels2x": "2880×3344",
+  "renderedCssHeight": 1672
+ },
+ {
+  "name": "Documents v2",
+  "kind": "screen",
+  "file1x": "png/screens/documents-v2.png",
+  "file2x": "png@2x/screens/documents-v2.png",
+  "importWidth": 1280,
+  "importHeight": 900,
+  "pixels2x": "2560×1800",
+  "renderedCssHeight": 900
+ },
+ {
+  "name": "Evidence Document Templates",
+  "kind": "screen",
+  "file1x": "png/screens/evidence-document-templates.png",
+  "file2x": "png@2x/screens/evidence-document-templates.png",
+  "importWidth": 900,
+  "importHeight": null,
+  "pixels2x": "1800×5164",
+  "renderedCssHeight": 2582
+ },
+ {
+  "name": "Feature Catalogue",
+  "kind": "screen",
+  "file1x": "png/screens/feature-catalogue.png",
+  "file2x": "png@2x/screens/feature-catalogue.png",
+  "importWidth": 1280,
+  "importHeight": 900,
+  "pixels2x": "2560×4376",
+  "renderedCssHeight": 2188
+ },
+ {
+  "name": "Feature Shop",
+  "kind": "screen",
+  "file1x": "png/screens/feature-shop.png",
+  "file2x": "png@2x/screens/feature-shop.png",
+  "importWidth": 1360,
+  "importHeight": 900,
+  "pixels2x": "2720×3574",
+  "renderedCssHeight": 1787
+ },
+ {
+  "name": "Invoice Template",
+  "kind": "screen",
+  "file1x": "png/screens/invoice-template.png",
+  "file2x": "png@2x/screens/invoice-template.png",
+  "importWidth": 900,
+  "importHeight": null,
+  "pixels2x": "1800×2400",
+  "renderedCssHeight": 1200
+ },
+ {
+  "name": "Job Card",
+  "kind": "screen",
+  "file1x": "png/screens/job-card.png",
+  "file2x": "png@2x/screens/job-card.png",
+  "importWidth": 1160,
+  "importHeight": 920,
+  "pixels2x": "2320×1840",
+  "renderedCssHeight": 920
+ },
+ {
+  "name": "Legal Desk",
+  "kind": "screen",
+  "file1x": "png/screens/legal-desk.png",
+  "file2x": "png@2x/screens/legal-desk.png",
+  "importWidth": 1160,
+  "importHeight": 900,
+  "pixels2x": "2320×2092",
+  "renderedCssHeight": 1046
+ },
+ {
+  "name": "Marketing",
+  "kind": "screen",
+  "file1x": "png/screens/marketing.png",
+  "file2x": "png@2x/screens/marketing.png",
+  "importWidth": 1280,
+  "importHeight": 900,
+  "pixels2x": "2560×4576",
+  "renderedCssHeight": 2288
+ },
+ {
+  "name": "Mobile App Screens",
+  "kind": "screen",
+  "file1x": "png/screens/mobile-app-screens.png",
+  "file2x": "png@2x/screens/mobile-app-screens.png",
+  "importWidth": 1280,
+  "importHeight": 900,
+  "pixels2x": "2560×15294",
+  "renderedCssHeight": 7647
+ },
+ {
+  "name": "Onboarding",
+  "kind": "screen",
+  "file1x": "png/screens/onboarding.png",
+  "file2x": "png@2x/screens/onboarding.png",
+  "importWidth": 720,
+  "importHeight": 880,
+  "pixels2x": "1440×1862",
+  "renderedCssHeight": 931
+ },
+ {
+  "name": "Pricing Page",
+  "kind": "screen",
+  "file1x": "png/screens/pricing-page.png",
+  "file2x": "png@2x/screens/pricing-page.png",
+  "importWidth": 1280,
+  "importHeight": 900,
+  "pixels2x": "2560×2864",
+  "renderedCssHeight": 1432
+ },
+ {
+  "name": "Product Page",
+  "kind": "screen",
+  "file1x": "png/screens/product-page.png",
+  "file2x": "png@2x/screens/product-page.png",
+  "importWidth": 1280,
+  "importHeight": 900,
+  "pixels2x": "2560×3172",
+  "renderedCssHeight": 1586
+ },
+ {
+  "name": "Rafiki AI",
+  "kind": "screen",
+  "file1x": "png/screens/rafiki-ai.png",
+  "file2x": "png@2x/screens/rafiki-ai.png",
+  "importWidth": 1200,
+  "importHeight": 860,
+  "pixels2x": "2400×1720",
+  "renderedCssHeight": 860
+ },
+ {
+  "name": "Real Estate",
+  "kind": "screen",
+  "file1x": "png/screens/real-estate.png",
+  "file2x": "png@2x/screens/real-estate.png",
+  "importWidth": 1080,
+  "importHeight": 900,
+  "pixels2x": "2160×1800",
+  "renderedCssHeight": 900
+ },
+ {
+  "name": "Secure Delivery",
+  "kind": "screen",
+  "file1x": "png/screens/secure-delivery.png",
+  "file2x": "png@2x/screens/secure-delivery.png",
+  "importWidth": 1120,
+  "importHeight": 900,
+  "pixels2x": "2240×2090",
+  "renderedCssHeight": 1045
+ },
+ {
+  "name": "Secure Submissions",
+  "kind": "screen",
+  "file1x": "png/screens/secure-submissions.png",
+  "file2x": "png@2x/screens/secure-submissions.png",
+  "importWidth": 1120,
+  "importHeight": 900,
+  "pixels2x": "2240×2422",
+  "renderedCssHeight": 1211
+ },
+ {
+  "name": "Signature Security",
+  "kind": "screen",
+  "file1x": "png/screens/signature-security.png",
+  "file2x": "png@2x/screens/signature-security.png",
+  "importWidth": 900,
+  "importHeight": 780,
+  "pixels2x": "1800×1560",
+  "renderedCssHeight": 780
+ },
+ {
+  "name": "Signature Setup v2",
+  "kind": "screen",
+  "file1x": "png/screens/signature-setup-v2.png",
+  "file2x": "png@2x/screens/signature-setup-v2.png",
+  "importWidth": 1280,
+  "importHeight": 900,
+  "pixels2x": "2560×1844",
+  "renderedCssHeight": 922
+ },
+ {
+  "name": "Signing Ceremony",
+  "kind": "screen",
+  "file1x": "png/screens/signing-ceremony.png",
+  "file2x": "png@2x/screens/signing-ceremony.png",
+  "importWidth": 1280,
+  "importHeight": 900,
+  "pixels2x": "2560×1800",
+  "renderedCssHeight": 900
+ },
+ {
+  "name": "Signing Progress",
+  "kind": "screen",
+  "file1x": "png/screens/signing-progress.png",
+  "file2x": "png@2x/screens/signing-progress.png",
+  "importWidth": 1280,
+  "importHeight": 900,
+  "pixels2x": "2560×1800",
+  "renderedCssHeight": 900
+ },
+ {
+  "name": "Statement of Accounts",
+  "kind": "screen",
+  "file1x": "png/screens/statement-of-accounts.png",
+  "file2x": "png@2x/screens/statement-of-accounts.png",
+  "importWidth": 900,
+  "importHeight": null,
+  "pixels2x": "1800×2594",
+  "renderedCssHeight": 1297
+ },
+ {
+  "name": "Support Desk v3",
+  "kind": "screen",
+  "file1x": "png/screens/support-desk-v3.png",
+  "file2x": "png@2x/screens/support-desk-v3.png",
+  "importWidth": 1280,
+  "importHeight": 900,
+  "pixels2x": "2560×1800",
+  "renderedCssHeight": 900
+ },
+ {
+  "name": "Timesheets",
+  "kind": "screen",
+  "file1x": "png/screens/timesheets.png",
+  "file2x": "png@2x/screens/timesheets.png",
+  "importWidth": 1280,
+  "importHeight": 900,
+  "pixels2x": "2560×2050",
+  "renderedCssHeight": 1025
+ },
+ {
+  "name": "Tools",
+  "kind": "screen",
+  "file1x": "png/screens/tools.png",
+  "file2x": "png@2x/screens/tools.png",
+  "importWidth": 1160,
+  "importHeight": 900,
+  "pixels2x": "2320×1882",
+  "renderedCssHeight": 941
+ },
+ {
+  "name": "Trust Center Page",
+  "kind": "screen",
+  "file1x": "png/screens/trust-center-page.png",
+  "file2x": "png@2x/screens/trust-center-page.png",
+  "importWidth": 1280,
+  "importHeight": 900,
+  "pixels2x": "2560×3156",
+  "renderedCssHeight": 1578
+ },
+ {
+  "name": "VaseSign Consumer Feature Catalogue",
+  "kind": "screen",
+  "file1x": "png/screens/vasesign-consumer-feature-catalogue.png",
+  "file2x": "png@2x/screens/vasesign-consumer-feature-catalogue.png",
+  "importWidth": 900,
+  "importHeight": null,
+  "pixels2x": "1800×18260",
+  "renderedCssHeight": 9130
+ },
+ {
+  "name": "Verify Device",
+  "kind": "screen",
+  "file1x": "png/screens/verify-device.png",
+  "file2x": "png@2x/screens/verify-device.png",
+  "importWidth": 560,
+  "importHeight": 720,
+  "pixels2x": "1120×1568",
+  "renderedCssHeight": 784
+ },
+ {
+  "name": "Workflows v2",
+  "kind": "screen",
+  "file1x": "png/screens/workflows-v2.png",
+  "file2x": "png@2x/screens/workflows-v2.png",
+  "importWidth": 1280,
+  "importHeight": 900,
+  "pixels2x": "2560×1992",
+  "renderedCssHeight": 996
+ },
+ {
+  "name": "Email - Billing Reminder",
+  "kind": "email",
+  "file1x": "png/emails/email-billing-reminder-html.png",
+  "file2x": "png@2x/emails/email-billing-reminder-html.png",
+  "importWidth": 600,
+  "pixels2x": "1200×1800",
+  "renderedCssHeight": 900
+ },
+ {
+  "name": "Email - Document Signed",
+  "kind": "email",
+  "file1x": "png/emails/email-document-signed-html.png",
+  "file2x": "png@2x/emails/email-document-signed-html.png",
+  "importWidth": 600,
+  "pixels2x": "1200×1800",
+  "renderedCssHeight": 900
+ },
+ {
+  "name": "Email - Weekly Digest",
+  "kind": "email",
+  "file1x": "png/emails/email-weekly-digest-html.png",
+  "file2x": "png@2x/emails/email-weekly-digest-html.png",
+  "importWidth": 600,
+  "pixels2x": "1200×2138",
+  "renderedCssHeight": 1069
+ },
+ {
+  "name": "VaseSign Trial Invitation",
+  "kind": "email",
+  "file1x": "png/emails/vasesign-trial-invitation-html.png",
+  "file2x": "png@2x/emails/vasesign-trial-invitation-html.png",
+  "importWidth": 600,
+  "pixels2x": "1264×2266",
+  "renderedCssHeight": 1133
+ }
+]

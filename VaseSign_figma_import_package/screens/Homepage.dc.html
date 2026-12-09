@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/tokens/base.css">
+  <link rel="stylesheet" href="_ds/vasesign-design-system-f44fb7d2-20f5-45ef-81e3-2d730cf0e8ee/styles.css">
+  <link rel="stylesheet" href="brand-teal.css">
+  <link rel="stylesheet" href="icon-glyphs.css">
+  <script src="glyph-shim.js"></script>
+  <style>
+    body { margin: 0; background: var(--bg-canvas); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); }
+    .ic { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+    .ic svg { width: 1em; height: 1em; display: block; }
+
+    .hp-wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+    .hp-grid { display: grid; gap: 16px; }
+    .hp-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    .hp-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .hp-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .hp-pillars { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    /* 7 industry cards: 4 across, then the last 3 stretch to fill the row */
+    .hp-appliances { grid-template-columns: repeat(12, minmax(0,1fr)); }
+    .hp-appliances > * { grid-column: span 3; }
+    .hp-appliances > *:nth-child(n+5) { grid-column: span 4; }
+    .hp-plans { grid-template-columns: repeat(4, minmax(0,1fr)); align-items: stretch; }
+    .hp-hero { grid-template-columns: minmax(0,1.05fr) minmax(0,0.95fr); align-items: center; gap: 56px; }
+
+    .hp-eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+    .hp-h1 { font-family: var(--font-display); font-size: 62px; line-height: 1.02; font-weight: 400; letter-spacing: -.03em; color: var(--text-primary); margin: 14px 0 18px; }
+    .hp-h2 { font-family: var(--font-display); font-size: 34px; line-height: 1.14; font-weight: 400; letter-spacing: -.02em; color: var(--text-primary); margin: 0; }
+    .hp-h3 { font-family: var(--font-display); font-size: 20px; line-height: 1.25; font-weight: 500; color: var(--text-primary); margin: 0; }
+    .hp-lede { font-size: 16px; line-height: 1.72; color: var(--text-secondary); text-wrap: pretty; max-width: 58ch; }
+    .hp-body { font-size: 13.5px; line-height: 1.68; color: var(--text-secondary); text-wrap: pretty; }
+    .hp-small { font-size: 12px; line-height: 1.6; color: var(--text-tertiary); }
+
+    .hp-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer; border: 1px solid transparent; }
+    .hp-btn-primary { background: var(--accent); color: var(--text-on-accent); }
+    .hp-btn-primary:hover { background: var(--accent-hover); color: var(--text-on-accent); }
+    .hp-btn-ghost { background: transparent; border-color: var(--border-strong); color: var(--text-primary); }
+    .hp-btn-ghost:hover { border-color: var(--accent); color: var(--text-primary); }
+    .hp-btn-sm { height: 36px; padding: 0 14px; font-size: 12.5px; border-radius: 8px; }
+
+    .hp-card { border: 1px solid var(--border-hairline); border-radius: var(--r-lg); background: var(--bg-surface); padding: 22px; }
+    .hp-chip { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--border-hairline); background: var(--bg-surface); border-radius: 999px; padding: 6px 12px; font-size: 11.5px; font-weight: 600; color: var(--text-secondary); }
+    .hp-kicker { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--text-tertiary); }
+    .hp-rule { height: 1px; background: var(--border-hairline); }
+    .hp-sec { padding: 88px 0; }
+    .hp-icon { width: 40px; height: 40px; border-radius: 11px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; flex: none; }
+    .hp-nav-link { font-size: 13px; font-weight: 600; color: var(--text-secondary); padding: 8px 10px; border-radius: 8px; }
+    .hp-nav-link:hover { color: var(--text-primary); background: var(--bg-surface); }
+    .hp-plan { display: flex; flex-direction: column; gap: 14px; }
+    .hp-plan ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+    .hp-plan li { display: flex; gap: 9px; font-size: 12.5px; line-height: 1.55; color: var(--text-secondary); }
+    .hp-plan li .ic { color: var(--success); font-size: 14px; margin-top: 1px; flex: none; }
+    .hp-steps { display: flex; align-items: center; gap: 0; }
+    .hp-step { flex: 1; text-align: center; position: relative; }
+    .hp-dot { width: 9px; height: 9px; border-radius: 999px; background: var(--success); margin: 0 auto 8px; }
+    .hp-banner { background: linear-gradient(120deg, rgba(200,164,92,.14), rgba(15,82,87,.12)); border: 1px solid var(--border-strong); border-radius: var(--r-xl); padding: 44px; }
+    body { padding-bottom: 0; }
+    .hp-cookie { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; backdrop-filter: blur(10px); background: var(--bg-surface-raised); border-top: 1px solid var(--border-strong); padding: 16px 32px; display: flex; gap: 20px; align-items: center; justify-content: space-between; }
+
+    @media (max-width: 1080px) {
+      .hp-hero, .hp-4, .hp-3, .hp-2, .hp-pillars, .hp-plans { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .hp-appliances { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .hp-appliances > * { grid-column: auto; }
+      .hp-h1 { font-size: 46px; }
+    }
+    @media (max-width: 720px) {
+      .hp-hero, .hp-4, .hp-3, .hp-2, .hp-pillars, .hp-plans, .hp-appliances { grid-template-columns: 1fr; }
+      .hp-h1 { font-size: 36px; }
+      .hp-h2 { font-size: 26px; }
+      .hp-sec { padding: 56px 0; }
+      .hp-wrap { padding: 0 20px; }
+      .hp-cookie { flex-direction: column; align-items: flex-start; }
+      .hp-nav { display: none; }
+    }
+  </style>
+</helmet>
+
+<div class="{{ themeClass }}" style="min-height: 100vh; background: var(--bg-canvas); font-family: var(--font-body);">
+
+  <!-- announcement -->
+  <div style="background: var(--bg-surface-sunken); border-bottom: 1px solid var(--border-hairline);">
+    <div class="hp-wrap" style="height: 38px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+      <span style="font-size: 12px; font-weight: 700; color: var(--accent);">Sign for free. Forever.</span>
+      <span style="width: 1px; height: 12px; background: var(--border-strong);"></span>
+      <span style="font-size: 12px; color: var(--text-tertiary);">AI review · Evidence records · Connect marketplace</span>
+    </div>
+  </div>
+
+  <!-- nav -->
+  <header style="position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg-canvas) 88%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-hairline);">
+    <div class="hp-wrap" style="height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <x-import component-from-global-scope="vasesign-logo" from="./vasesign-logo.js" surface="dark" height="30" hint-size="96px,30px"></x-import>
+      </div>
+      <nav class="hp-nav" style="display: flex; align-items: center; gap: 4px;">
+        <sc-for list="{{ navLinks }}" as="n" hint-placeholder-count="5"><a href="#" class="hp-nav-link">{{ n }}</a></sc-for>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button onclick="{{ toggleTheme }}" aria-label="Toggle theme" style="width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center;"><span class="ic" style="font-size: 15px;">{{ themeEl }}</span></button>
+        <a href="#" class="hp-btn hp-btn-ghost hp-btn-sm">Sign in</a>
+        <a href="#access" class="hp-btn hp-btn-primary hp-btn-sm">Start signing</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- hero -->
+  <section class="hp-sec hp-wrap" style="padding-top: 76px; padding-bottom: 64px;">
+    <div class="hp-grid hp-hero">
+      <div>
+        <div class="hp-eyebrow">Global signing &amp; trust platform</div>
+        <h1 class="hp-h1">Sign. Verify.<br>Trust.</h1>
+        <p class="hp-lede">VaseSign is the global platform for preparing, signing, verifying and evidencing documents — legally-aware electronic and advanced signatures, jurisdiction-configurable compliance, AI review, and trust services, built for serious business anywhere in the world.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px;">
+          <a href="#access" class="hp-btn hp-btn-primary">Start signing</a>
+          <a href="#" class="hp-btn hp-btn-ghost">Explore Trust Center</a>
+          <a href="#" class="hp-btn hp-btn-ghost">Explore Connect</a>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px;">
+          <span class="hp-chip"><span class="ic" style="color: var(--success);">✓</span>Free electronic signing</span>
+          <span class="hp-chip"><span class="ic" style="color: var(--accent);">◆</span>Completion certificates</span>
+          <span class="hp-chip"><span class="ic" style="color: var(--info);">◆</span>Audit trail</span>
+          <span class="hp-chip"><span class="ic" style="color: var(--accent);">◆</span>Feature Shop</span>
+          <span class="hp-chip"><span class="ic" style="color: var(--info);">◆</span>eIDAS · ESIGN/UETA · POPIA · ECTA</span>
+        </div>
+        <div style="display: flex; gap: 18px; margin-top: 24px;">
+          <a href="#" style="font-size: 12.5px; font-weight: 600;">View industry appliances →</a>
+          <a href="#" style="font-size: 12.5px; font-weight: 600; color: var(--text-secondary);">See evidence pack sample →</a>
+        </div>
+      </div>
+
+      <!-- audit trail card -->
+      <div class="hp-card" style="padding: 0; overflow: hidden; box-shadow: var(--shadow-card);">
+        <div style="padding: 16px 20px; border-bottom: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between; background: var(--bg-surface-raised);">
+          <div style="display: flex; align-items: center; gap: 9px;">
+            <span class="ic" style="color: var(--accent); font-size: 15px;">{{ sealEl }}</span>
+            <span class="hp-kicker" style="color: var(--text-secondary);">Registered Mail · Audit trail</span>
+          </div>
+          <span style="font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--success-soft); color: var(--success);">Sealed</span>
+        </div>
+        <div style="padding: 20px;">
+          <div class="hp-h3" style="font-size: 17px;">Deed of sale — Erf 1442</div>
+          <div class="hp-small" style="margin-top: 4px;">Sent 08 Sep, 23:08 SAST</div>
+
+          <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 0;">
+            <sc-for list="{{ trail }}" as="t" hint-placeholder-count="6">
+              <div style="display: flex; gap: 12px;">
+                <div style="display: flex; flex-direction: column; align-items: center; width: 14px; flex: none;">
+                  <div style="width: 9px; height: 9px; border-radius: 999px; background: {{ t.color }}; margin-top: 4px;"></div>
+                  <div style="width: 1px; flex: 1; background: var(--border-hairline); min-height: 18px;"></div>
+                </div>
+                <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-bottom: 14px; flex: 1;">
+                  <span style="font-size: 12.5px; font-weight: 600; color: var(--text-primary);">{{ t.label }}</span>
+                  <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary);">{{ t.time }}</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="margin-top: 6px; border: 1px solid rgba(63,182,139,.35); background: var(--success-soft); border-radius: 10px; padding: 12px 14px;">
+            <div style="font-size: 12px; font-weight: 700; color: var(--success);">Acknowledged 09 Sep, 19:50 SAST</div>
+            <div class="hp-small" style="margin-top: 2px; color: var(--text-secondary);">The audit trail is complete.</div>
+          </div>
+
+          <div style="display: flex; gap: 8px; margin-top: 14px;">
+            <span class="hp-chip" style="font-size: 10.5px; padding: 5px 10px;">Certificate (PDF)</span>
+            <span class="hp-chip" style="font-size: 10.5px; padding: 5px 10px;">Tracking page</span>
+            <span class="hp-chip" style="font-size: 10.5px; padding: 5px 10px;">Validate</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- pipeline -->
+  <section class="hp-wrap" style="padding-bottom: 64px;">
+    <div class="hp-kicker" style="margin-bottom: 14px;">Your document pipeline</div>
+    <div class="hp-grid hp-4">
+      <sc-for list="{{ pipeline }}" as="p" hint-placeholder-count="4">
+        <div class="hp-card" style="padding: 18px 20px;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span class="ic" style="font-size: 17px; color: {{ p.color }};">{{ p.iconEl }}</span>
+            <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-tertiary);">{{ p.stage }}</span>
+          </div>
+          <div style="font-family: var(--font-display); font-size: 32px; font-weight: 500; color: var(--text-primary); line-height: 1; margin-top: 14px;">{{ p.count }}</div>
+          <div class="hp-small" style="margin-top: 4px;">{{ p.desc }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div class="hp-grid hp-3" style="margin-top: 16px;">
+      <sc-for list="{{ quickActions }}" as="a" hint-placeholder-count="3">
+        <div class="hp-card" style="display: flex; align-items: center; gap: 14px; padding: 16px 18px;">
+          <div class="hp-icon" style="width: 36px; height: 36px; border-radius: 9px;"><span class="ic" style="font-size: 16px;">{{ a.iconEl }}</span></div>
+          <div>
+            <div style="font-size: 13px; font-weight: 700; color: var(--text-primary);">{{ a.title }}</div>
+            <div class="hp-small" style="margin-top: 2px;">{{ a.desc }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- proof chips -->
+  <section style="background: var(--bg-surface-sunken); border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline);">
+    <div class="hp-wrap hp-sec" style="padding: 52px 32px;">
+      <div style="text-align: center; margin-bottom: 30px;">
+        <h2 class="hp-h2" style="font-size: 24px;">Built for teams who need proof, not just pixels</h2>
+      </div>
+      <div class="hp-grid hp-4" style="gap: 12px;">
+        <sc-for list="{{ proofChips }}" as="c" hint-placeholder-count="8">
+          <div style="border: 1px solid var(--border-hairline); border-radius: var(--r-md); background: var(--bg-surface); padding: 16px;">
+            <div style="font-family: var(--font-display); font-size: 22px; font-weight: 500; color: var(--accent); line-height: 1;">{{ c.stat }}</div>
+            <div class="hp-small" style="margin-top: 7px;">{{ c.label }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- free signing + access -->
+  <section class="hp-wrap hp-sec" id="access">
+    <div class="hp-grid hp-2" style="gap: 40px; align-items: start;">
+      <div>
+        <div class="hp-eyebrow">No credit card required</div>
+        <h2 class="hp-h2" style="margin-top: 12px;">Start with free signing — build toward digital trust</h2>
+        <p class="hp-lede" style="margin-top: 16px;">Create an account without a credit card. Send and sign documents nationally, then layer in AI review, evidence exports, POPIA-aligned controls where configured, and appliances from the Feature Shop when your matters need more than a checkbox.</p>
+        <div class="hp-grid hp-2" style="margin-top: 24px; gap: 10px;">
+          <sc-for list="{{ accessPoints }}" as="ap" hint-placeholder-count="4">
+            <div style="display: flex; gap: 9px; align-items: flex-start;">
+              <span class="ic" style="color: var(--success); font-size: 14px; margin-top: 2px;">✓</span>
+              <span class="hp-small" style="color: var(--text-secondary);">{{ ap }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div class="hp-card" style="padding: 26px; box-shadow: var(--shadow-card);">
+        <div class="hp-h3">Sign in</div>
+        <div class="hp-small" style="margin-top: 4px;">Need an account? <a href="#" style="font-weight: 600;">Create one free</a></div>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
+          <div>
+            <div class="hp-kicker" style="margin-bottom: 6px;">Email</div>
+            <div style="height: 42px; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--bg-surface-raised); display: flex; align-items: center; padding: 0 12px; font-size: 13px; color: var(--text-tertiary);">you@company.co.za</div>
+          </div>
+          <div>
+            <div class="hp-kicker" style="margin-bottom: 6px;">Password</div>
+            <div style="height: 42px; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--bg-surface-raised); display: flex; align-items: center; padding: 0 12px; font-size: 13px; color: var(--text-tertiary);">••••••••••</div>
+          </div>
+          <a href="#" class="hp-btn hp-btn-primary" style="justify-content: center; margin-top: 6px;">Sign in</a>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; margin: 18px 0;">
+          <div class="hp-rule" style="flex: 1;"></div>
+          <span class="hp-kicker">or</span>
+          <div class="hp-rule" style="flex: 1;"></div>
+        </div>
+        <a href="#" class="hp-btn hp-btn-ghost" style="justify-content: center; width: 100%; box-sizing: border-box;">Continue with Connect</a>
+        <div class="hp-small" style="margin-top: 14px; text-align: center;">POPIA-aligned controls where configured</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- marketplace & developer platform -->
+  <section style="background: var(--bg-surface-sunken); border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline);" class="hp-sec">
+    <div class="hp-wrap">
+      <div style="max-width: 720px; margin-bottom: 34px;">
+        <div class="hp-eyebrow">Platform</div>
+        <h2 class="hp-h2" style="margin-top: 12px;">A marketplace and developer platform</h2>
+        <p class="hp-lede" style="margin-top: 14px;">VaseSign is built for organisations that need preparation, review, signing, verification, and evidence — with jurisdiction-configurable controls and legally-aware ceremonies when your process demands them.</p>
+      </div>
+      <div class="hp-grid hp-4">
+        <sc-for list="{{ platformCards }}" as="pc" hint-placeholder-count="4">
+          <div class="hp-card" style="display: flex; flex-direction: column; gap: 10px;">
+            <div class="hp-icon"><span class="ic" style="font-size: 18px;">{{ pc.iconEl }}</span></div>
+            <div style="font-size: 14px; font-weight: 700; color: var(--text-primary);">{{ pc.title }}</div>
+            <div class="hp-body" style="flex: 1;">{{ pc.desc }}</div>
+            <a href="#" style="font-size: 12.5px; font-weight: 600; margin-top: 4px;">{{ pc.cta }} →</a>
+          </div>
+        </sc-for>
+      </div>
+      <div class="hp-small" style="margin-top: 22px;">Need the workspace? <a href="#" style="font-weight: 600;">Start signing</a> on the app — free electronic signing is included, with optional higher-assurance paths through configured providers.</div>
+    </div>
+  </section>
+
+  <!-- platform pillars -->
+  <section class="hp-wrap hp-sec">
+    <div style="max-width: 780px; margin-bottom: 34px;">
+      <div class="hp-eyebrow">Platform pillars</div>
+      <h2 class="hp-h2" style="margin-top: 12px;">Everything you expect from global suites — grounded in your jurisdiction</h2>
+      <p class="hp-lede" style="margin-top: 14px;">Compete confidently with DocuSign, Adobe Acrobat Sign, Dropbox Sign, SigniFlow, Zoho Sign and others on capability — while keeping local trust, POPIA-aligned controls where configured, and proof-oriented exports your auditor can follow.</p>
+    </div>
+    <div class="hp-grid hp-pillars">
+      <sc-for list="{{ pillars }}" as="p" hint-placeholder-count="16">
+        <div class="hp-card" style="padding: 20px;">
+          <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+            <div class="hp-icon" style="width: 34px; height: 34px; border-radius: 9px;"><span class="ic" style="font-size: 15px;">{{ p.iconEl }}</span></div>
+            <sc-if value="{{ p.badge }}">
+              <span style="font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent-soft); background: var(--accent-soft); border-radius: 999px; padding: 3px 8px;">{{ p.badge }}</span>
+            </sc-if>
+          </div>
+          <div style="font-size: 13.5px; font-weight: 700; color: var(--text-primary); margin-top: 12px;">{{ p.title }}</div>
+          <div class="hp-small" style="margin-top: 6px; color: var(--text-secondary);">{{ p.desc }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- AI review -->
+  <section style="background: var(--bg-surface-sunken); border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline);" class="hp-sec" id="ai-review">
+    <div class="hp-wrap hp-grid hp-2" style="gap: 48px; align-items: center;">
+      <div>
+        <div class="hp-eyebrow">AI review</div>
+        <h2 class="hp-h2" style="margin-top: 12px;">Read the document before you sign it</h2>
+        <p class="hp-lede" style="margin-top: 14px;">VaseSign couples AI-assisted review with jurisdiction-aware signing workflows — so teams can prepare and refine documents before they are sent for signature. Outputs depend on model, prompt, and document type. AI review supports human judgement; it does not replace legal advice.</p>
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+          <sc-for list="{{ aiPoints }}" as="pt" hint-placeholder-count="3">
+            <div style="display: flex; gap: 10px; align-items: flex-start;">
+              <span class="ic" style="color: var(--accent); font-size: 14px; margin-top: 2px;">{{ sparkEl }}</span>
+              <span class="hp-body" style="font-size: 13px;">{{ pt }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 24px;">
+          <a href="#" class="hp-btn hp-btn-primary hp-btn-sm">Try AI review</a>
+          <a href="#pricing" class="hp-btn hp-btn-ghost hp-btn-sm">See pricing examples</a>
+        </div>
+      </div>
+      <div class="hp-card" style="padding: 0; overflow: hidden; box-shadow: var(--shadow-card);">
+        <div style="padding: 14px 18px; border-bottom: 1px solid var(--border-hairline); background: var(--bg-surface-raised); display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 9px;">
+            <span class="ic" style="color: var(--info); font-size: 14px;">{{ fileEl }}</span>
+            <span style="font-size: 12.5px; font-weight: 600; color: var(--text-primary);">Lease Agreement.pdf</span>
+          </div>
+          <span class="hp-kicker">Review summary</span>
+        </div>
+        <div style="padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+          <sc-for list="{{ reviewFlags }}" as="f" hint-placeholder-count="3">
+            <div style="display: flex; gap: 11px; align-items: flex-start; border: 1px solid var(--border-hairline); border-radius: 10px; padding: 12px 14px; background: var(--bg-surface-raised);">
+              <span style="font-size: 9.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: {{ f.color }}; background: {{ f.bg }}; border-radius: 6px; padding: 4px 7px; flex: none;">{{ f.tag }}</span>
+              <span class="hp-small" style="color: var(--text-secondary);">{{ f.text }}</span>
+            </div>
+          </sc-for>
+          <div class="hp-small" style="padding-top: 4px;">Generated in 12s · AI output is a guide, not legal advice.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- evidence-backed signing -->
+  <section class="hp-wrap hp-sec">
+    <div style="max-width: 720px; margin-bottom: 32px;">
+      <div class="hp-eyebrow">Evidence-backed signing</div>
+      <h2 class="hp-h2" style="margin-top: 12px;">From free e-signatures to defensible records</h2>
+      <p class="hp-lede" style="margin-top: 14px;">Electronic signing stays free on VaseSign — that's table stakes. When the record matters for procurement, regulators, or your own risk committee, layer in verification, structured exports, and ceremonies designed for ECTA-aware workflows, with POPIA-aligned controls where configured.</p>
+    </div>
+    <div class="hp-grid hp-4">
+      <sc-for list="{{ evidenceItems }}" as="e" hint-placeholder-count="4">
+        <div class="hp-card" style="display: flex; flex-direction: column; gap: 9px;">
+          <div class="hp-icon" style="width: 34px; height: 34px; border-radius: 9px;"><span class="ic" style="font-size: 15px;">{{ e.iconEl }}</span></div>
+          <div style="font-size: 13.5px; font-weight: 700; color: var(--text-primary);">{{ e.title }}</div>
+          <div class="hp-small" style="color: var(--text-secondary);">{{ e.desc }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display: flex; gap: 10px; margin-top: 22px;">
+      <a href="#" class="hp-btn hp-btn-ghost hp-btn-sm">See evidence pack sample</a>
+      <a href="#" class="hp-btn hp-btn-ghost hp-btn-sm">Explore verification journey</a>
+    </div>
+  </section>
+
+  <!-- industry solutions -->
+  <section style="background: var(--bg-surface-sunken); border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline);" class="hp-sec">
+    <div class="hp-wrap">
+      <div style="max-width: 760px; margin-bottom: 30px;">
+        <div class="hp-eyebrow">Industry solutions</div>
+        <h2 class="hp-h2" style="margin-top: 12px;">Sector appliances for how your industry actually works</h2>
+        <p class="hp-lede" style="margin-top: 14px;">Legal, property, HR, banking, insurance, government and SME teams get tailored workflows, templates, and controls — with room to extend through the Connect marketplace when you need integrations or automation beyond the baseline.</p>
+      </div>
+      <div class="hp-grid hp-appliances" style="gap: 12px;">
+        <sc-for list="{{ appliances }}" as="ap" hint-placeholder-count="7">
+          <div class="hp-card" style="padding: 16px; display: flex; flex-direction: column; gap: 8px;">
+            <span class="ic" style="font-size: 18px; color: var(--accent);">{{ ap.iconEl }}</span>
+            <div style="font-size: 12.5px; font-weight: 700; color: var(--text-primary);">{{ ap.title }}</div>
+            <div class="hp-small" style="font-size: 11.5px;">{{ ap.desc }}</div>
+            <a href="#" style="font-size: 11.5px; font-weight: 600; margin-top: auto;">Explore →</a>
+          </div>
+        </sc-for>
+      </div>
+      <div class="hp-small" style="margin-top: 20px;">Browse packaged workflows and extensions on the app — VaseSign orchestrates signing and evidence; your sector leads on policy fit.</div>
+    </div>
+  </section>
+
+  <!-- security -->
+  <section class="hp-wrap hp-sec">
+    <div style="max-width: 760px; margin-bottom: 32px;">
+      <div class="hp-eyebrow">Security &amp; trust foundations</div>
+      <h2 class="hp-h2" style="margin-top: 12px;">Controls you can explain to legal, IT, and procurement</h2>
+      <p class="hp-lede" style="margin-top: 14px;">Encryption, access control, audit logging, and tenant isolation — implemented according to your organisation's configuration. DSS-backed signatures and structured exports where enabled; evidence posture is always workflow-dependent.</p>
+    </div>
+    <div class="hp-grid hp-3">
+      <sc-for list="{{ securityItems }}" as="s" hint-placeholder-count="6">
+        <div class="hp-card" style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div class="hp-icon" style="width: 30px; height: 30px; border-radius: 8px;"><span class="ic" style="font-size: 14px;">{{ s.iconEl }}</span></div>
+            <div style="font-size: 13px; font-weight: 700; color: var(--text-primary);">{{ s.title }}</div>
+          </div>
+          <div class="hp-small" style="color: var(--text-secondary);">{{ s.desc }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display: flex; justify-content: center; margin-top: 24px;">
+      <a href="#" class="hp-btn hp-btn-ghost hp-btn-sm">Read the Trust Center</a>
+    </div>
+  </section>
+
+  <!-- pricing -->
+  <section style="background: var(--bg-surface-sunken); border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline);" class="hp-sec" id="pricing">
+    <div class="hp-wrap">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 30px; flex-wrap: wrap;">
+        <div style="max-width: 620px;">
+          <div class="hp-eyebrow">Pricing</div>
+          <h2 class="hp-h2" style="margin-top: 12px;">One simple subscription.</h2>
+          <p class="hp-lede" style="margin-top: 12px; font-size: 14px;">Standard covers signing end to end. Appliances, connectors and assurance tiers come from the Feature Shop as you need them.</p>
+        </div>
+        <div style="display: inline-flex; border: 1px solid var(--border-strong); border-radius: 9px; overflow: hidden;">
+          <sc-for list="{{ currencies }}" as="c" hint-placeholder-count="3">
+            <button onclick="{{ c.pick }}" style="border: 0; cursor: pointer; padding: 8px 14px; font-size: 11.5px; font-weight: 700; font-family: var(--font-mono); background: {{ c.bg }}; color: {{ c.color }};">{{ c.code }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div class="hp-grid hp-plans">
+        <sc-for list="{{ plans }}" as="pl" hint-placeholder-count="4">
+          <div class="hp-card hp-plan" style="padding: 22px; border-color: {{ pl.border }}; box-shadow: {{ pl.shadow }};">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+              <div style="font-size: 13px; font-weight: 800; letter-spacing: .02em; color: var(--text-primary);">{{ pl.name }}</div>
+              <sc-if value="{{ pl.badge }}">
+                <span style="font-family: var(--font-mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-on-accent); background: var(--accent); border-radius: 999px; padding: 3px 8px; white-space: nowrap;">{{ pl.badge }}</span>
+              </sc-if>
+            </div>
+            <div class="hp-small" style="font-size: 11.5px;">{{ pl.blurb }}</div>
+            <div>
+              <span style="font-family: var(--font-display); font-size: 30px; font-weight: 500; color: var(--text-primary); line-height: 1;">{{ pl.price }}</span>
+              <span class="hp-small" style="margin-left: 6px;">{{ pl.unit }}</span>
+            </div>
+            <div class="hp-kicker" style="font-size: 10px;">{{ pl.note }}</div>
+            <div class="hp-rule"></div>
+            <ul>
+              <sc-for list="{{ pl.features }}" as="f" hint-placeholder-count="5">
+                <li><span class="ic">✓</span><span>{{ f }}</span></li>
+              </sc-for>
+            </ul>
+            <a href="#" class="hp-btn {{ pl.ctaClass }}" style="justify-content: center; margin-top: auto;">{{ pl.cta }}</a>
+          </div>
+        </sc-for>
+      </div>
+
+      <div class="hp-small" style="margin-top: 20px;">Prices include applicable taxes. Appliances, connectors and premium assurance tiers are added from the <a href="#">Feature Shop</a>. <a href="#">View industry appliances →</a></div>
+    </div>
+  </section>
+
+  <!-- closing CTA -->
+  <section class="hp-wrap hp-sec">
+    <div class="hp-banner">
+      <div class="hp-grid hp-2" style="gap: 32px; align-items: center;">
+        <div>
+          <h2 class="hp-h2" style="font-size: 30px;">Pay for capability — not for shelf-ware</h2>
+          <p class="hp-lede" style="margin-top: 12px; font-size: 14px;">Electronic signing stays free. Add AI review, evidence exports, sector appliances, and provider-enabled assurance paths only when your matters justify them — with Feature Shop pricing you can read before you enable.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end;">
+          <a href="#access" class="hp-btn hp-btn-primary">Start signing</a>
+          <a href="#" class="hp-btn hp-btn-ghost">Explore Trust Center</a>
+          <a href="#" class="hp-btn hp-btn-ghost">Explore Connect</a>
+        </div>
+      </div>
+      <div class="hp-rule" style="margin: 26px 0 18px;"></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between;">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <span class="hp-chip">Encryption &amp; access controls</span>
+          <span class="hp-chip">Evidence-oriented exports</span>
+          <span class="hp-chip">Free electronic signing</span>
+        </div>
+        <a href="#" style="font-size: 12.5px; font-weight: 600;">Open Feature Shop · Create account on this page</a>
+      </div>
+      <div class="hp-small" style="margin-top: 14px;">No credit card required to begin. POPIA-aligned controls where configured; ECTA-aware ceremonies when your process needs them.</div>
+    </div>
+  </section>
+
+  <!-- footer -->
+  <footer style="background: var(--bg-surface-sunken); border-top: 1px solid var(--border-hairline); padding: 52px 0 28px;">
+    <div class="hp-wrap">
+      <div class="hp-grid" style="grid-template-columns: 1.4fr repeat(4, minmax(0,1fr)); gap: 28px;">
+        <div>
+          <x-import component-from-global-scope="vasesign-logo" from="./vasesign-logo.js" surface="dark" height="28" hint-size="90px,28px"></x-import>
+          <div class="hp-small" style="margin-top: 12px; max-width: 30ch;">Sign with certainty. Digital trust infrastructure for documents that matter.</div>
+          <div class="hp-small" style="margin-top: 14px; font-family: var(--font-mono); font-size: 10.5px;">© 2026 Vase Digital Trust (PTY) Ltd</div>
+        </div>
+        <sc-for list="{{ footCols }}" as="fc" hint-placeholder-count="4">
+          <div>
+            <div class="hp-kicker" style="margin-bottom: 12px;">{{ fc.title }}</div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <sc-for list="{{ fc.links }}" as="l" hint-placeholder-count="4"><a href="#" style="font-size: 12px; color: var(--text-secondary);">{{ l }}</a></sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div class="hp-rule" style="margin: 30px 0 18px;"></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;">
+        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+          <a href="#" class="hp-small">Privacy</a>
+          <a href="#" class="hp-small">Cookie Policy</a>
+          <a href="#" class="hp-small">Terms</a>
+          <a href="#" class="hp-small">Trust Center</a>
+          <a href="#" class="hp-small">Contact</a>
+        </div>
+        <div class="hp-small">POPIA-aligned controls where configured · ECTA-aware ceremonies</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- cookie banner -->
+  <div class="hp-cookie">
+    <div style="max-width: 76ch;">
+      <div style="font-size: 12.5px; font-weight: 700; color: var(--text-primary); margin-bottom: 3px;">Cookies on VaseSign</div>
+      <div class="hp-small">We need a few cookies to sign you in and keep your session secure. We would also like to count visits with Google Analytics, to see which parts of the product people use. That part is entirely your choice, and nothing analytics-related loads until you say yes. <a href="#" style="font-weight: 600;">Read the Cookie Policy</a></div>
+    </div>
+    <div style="display: flex; gap: 8px; flex: none;">
+      <button class="hp-btn hp-btn-ghost hp-btn-sm">Choose individually</button>
+      <button class="hp-btn hp-btn-ghost hp-btn-sm">Reject analytics</button>
+      <button class="hp-btn hp-btn-primary hp-btn-sm">Accept analytics</button>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  state = { theme: 'dark', currency: 'ZAR' };
+  componentDidMount() { try { const s = localStorage.getItem('vs-theme'); if (s && s !== this.state.theme) this.setState({ theme: s }); } catch (e) {} }
+  toggleTheme() { this.setState(s => { const theme = s.theme === 'dark' ? 'ivory' : 'dark'; try { localStorage.setItem('vs-theme', theme); } catch (e) {} return { theme }; }); }
+  setCurrency(code) { this.setState({ currency: code }); }
+
+  icon(name) {
+    const P = {
+      pen: '<path d="M4 20h4L18 10l-4-4L4 16z"/><path d="M14 6l4 4"/>',
+      shield: '<path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/>',
+      seal: '<circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/>',
+      file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+      filePen: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h5"/><path d="M14 2v6h6"/><path d="M14.5 19.5L19 15l2.5 2.5L17 22l-3 .5z"/>',
+      send: '<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+      sparkles: '<path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5 10.1 7.6z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',
+      moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+      check: '<circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',
+      plus: '<path d="M12 5v14M5 12h14"/>',
+      mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/>',
+      layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+      code: '<path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/>',
+      lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+      globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+      users: '<circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M17 4a4 4 0 0 1 0 8"/>',
+      database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/>',
+      scale: '<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0z"/><path d="M19 7l3 6a3 3 0 0 1-6 0z"/>',
+      building: '<rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 8h6v13h-6"/><path d="M7 7h2M7 11h2M7 15h2M17 12h1M17 16h1"/>',
+      home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+      briefcase: '<rect x="2" y="7" width="20" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>',
+      clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      cart: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.5 3H5l2.4 12h11l2-8H6"/>',
+      cloud: '<path d="M17 18a4 4 0 0 0 0-8 6 6 0 0 0-11.6 1.5A3.5 3.5 0 0 0 6 18z"/>',
+      cpu: '<rect x="7" y="7" width="10" height="10" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+      alert: '<path d="M12 3l9 16H3z"/><path d="M12 9v5M12 17h.01"/>',
+      zap: '<polygon points="13 2 4 14 11 14 10 22 20 10 13 10"/>',
+      bookOpen: '<path d="M12 7v14"/><path d="M3 5h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6v13h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3H3z"/>',
+      receipt: '<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+      userPlus: '<circle cx="9" cy="8" r="4"/><path d="M3 21v-2a5 5 0 0 1 5-5h2M17 11v6M14 14h6"/>',
+    };
+    return React.createElement('svg', { width: '1em', height: '1em', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', dangerouslySetInnerHTML: { __html: P[name] || P.file } });
+  }
+
+  pricePlans(currency) {
+    const rates = { ZAR: 1, USD: 1 / 18.4, EUR: 1 / 20.1 };
+    const sym = { ZAR: 'R', USD: '$', EUR: '€' };
+    const r = rates[currency] || 1;
+    const fmt = (n) => {
+      const v = n * r;
+      const s = v >= 100 ? Math.round(v) : Math.round(v * 10) / 10;
+      return (sym[currency] || 'R') + String(s).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    };
+    return { fmt };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const { fmt } = this.pricePlans(s.currency);
+    return {
+      themeClass: s.theme === 'ivory' ? 'theme-ivory' : '',
+      themeEl: this.icon(s.theme === 'ivory' ? 'moon' : 'sun'),
+      toggleTheme: () => this.toggleTheme(),
+      sealEl: this.icon('seal'),
+      fileEl: this.icon('file'),
+      sparkEl: this.icon('sparkles'),
+
+      navLinks: ['Trust Center', 'Connect', 'Feature Shop', 'Pricing', 'Industries'],
+
+      trail: [
+        { label: 'Created', time: '23:08:57', color: 'var(--success)' },
+        { label: 'Sealed', time: '23:08:57', color: 'var(--success)' },
+        { label: 'Sent', time: '23:08:58', color: 'var(--success)' },
+        { label: 'Delivered', time: '23:09:01', color: 'var(--success)' },
+        { label: 'Opened', time: '23:09:05', color: 'var(--success)' },
+        { label: 'Acknowledged', time: '19:50:15', color: 'var(--accent)' },
+      ],
+
+      pipeline: [
+        { stage: 'Prepare', count: '6', desc: 'Drafts in progress', color: 'var(--text-secondary)', iconEl: this.icon('filePen') },
+        { stage: 'Send', count: '14', desc: 'Out for signature', color: 'var(--accent)', iconEl: this.icon('send') },
+        { stage: 'Sign', count: '2', desc: 'Awaiting you', color: 'var(--warning)', iconEl: this.icon('pen') },
+        { stage: 'Verify', count: '12', desc: 'Completed', color: 'var(--success)', iconEl: this.icon('check') },
+      ],
+
+      quickActions: [
+        { title: 'New document', desc: 'Upload and send for signing', iconEl: this.icon('plus') },
+        { title: 'Request signatures', desc: 'Send to multiple signers', iconEl: this.icon('users') },
+        { title: 'Bulk &amp; mail merge', desc: 'One template, a spreadsheet of signers', iconEl: this.icon('layers') },
+      ],
+
+      proofChips: [
+        { stat: 'Free', label: 'Electronic signing, forever' },
+        { stat: 'SHA-256', label: 'Fingerprint on every document' },
+        { stat: 'RFC 3161', label: 'Independent trusted timestamps' },
+        { stat: 'ZAR', label: 'Billed locally, no forex surprises' },
+        { stat: 'Free', label: 'Electronic signatures, forever' },
+        { stat: 'AES + QES', label: 'Advanced & qualified signatures' },
+        { stat: '180+', label: 'Jurisdictions configurable' },
+        { stat: '24/7', label: 'Encrypted, evidence-backed' },
+      ],
+
+      accessPoints: [
+        'Free electronic signing',
+        'Completion certificates',
+        'Audit trail on every send',
+        'Feature Shop — monthly or once-off',
+        'POPIA-aligned controls where configured',
+        'ECTA-aware ceremonies when required',
+      ],
+
+      platformCards: [
+        { title: 'Trust Center', desc: 'Transparency for security posture, subprocessors, data handling, and legal alignment — written for teams who need defensible decisions, not buzzwords.', cta: 'Explore Trust Center', iconEl: this.icon('shield') },
+        { title: 'VaseSign Connect', desc: 'Integrations, connectors, and automation paths for teams that want VaseSign inside the tools they already use — marketplace listings scale with your stack.', cta: 'Explore Connect', iconEl: this.icon('layers') },
+        { title: 'Evidence you can show', desc: 'See how completion certificates, verification flows, and audit trails come together in a sample evidence journey — useful when procurement asks "prove it."', cta: 'See evidence pack sample', iconEl: this.icon('seal') },
+        { title: 'Feature Shop', desc: 'Add capabilities one at a time — subscribe monthly or buy once-off. Transparent listings so you only pay for the features your workflow actually uses.', cta: 'Browse the Feature Shop', iconEl: this.icon('cart') },
+      ],
+
+      pillars: [
+        { title: 'AI document review & drafting', desc: 'Classify documents, surface risky clauses, and produce draft language from your guardrails — AI accelerates prep; legal and operational judgement stays yours.', badge: 'FREE', iconEl: this.icon('sparkles') },
+        { title: 'Evidence-backed electronic signatures', desc: 'Electronic signing that stays free on every account — paired with completion artefacts and trails when your workflow calls for exportable proof.', badge: '', iconEl: this.icon('pen') },
+        { title: 'Registered mail with delivery evidence', desc: 'Every submission is fingerprinted on receipt, then Created, Sealed, Sent, Delivered, Opened and Acknowledged are timestamped as they happen.', badge: '', iconEl: this.icon('mail') },
+        { title: 'Long-term archival signatures', desc: 'Every signature is sealed at PAdES-LTA with an RFC 3161 timestamp, full certificate chain and revocation evidence embedded in the PDF.', badge: 'PAdES-LTA', iconEl: this.icon('lock') },
+        { title: 'Evidence packs in your own storage', desc: "Signed file, certificates and audit artefacts written straight into your S3, Cloudflare R2, MinIO or Azure Blob — with a SHA-256 manifest per member.", badge: 'ENTERPRISE', iconEl: this.icon('database') },
+        { title: 'Embed it in your product', desc: 'A signing experience inside your own application — REST API or a fully brandable iFrame with origin-pinned session tokens.', badge: '', iconEl: this.icon('code') },
+        { title: 'Legal Desk', desc: 'Route work to admitted professionals without exposing who asked. Anonymous requester-to-professional messaging, credit held in escrow until the matter settles.', badge: '', iconEl: this.icon('scale') },
+        { title: 'Board governance', desc: 'Meeting packs, agendas, resolutions and minutes with quorum and conflict-of-interest checks computed from the actual board roster and attendance.', badge: '', iconEl: this.icon('bookOpen') },
+        { title: 'Verification & audit trail', desc: 'Know who touched what — sends, opens, reminders, and completions captured with timestamps and configuration-aware logging.', badge: '', iconEl: this.icon('check') },
+        { title: 'AI document review, included', desc: 'Upload a contract and get a plain-English summary, the clauses that carry risk, and what is missing — included on every paid plan, not sold as an add-on.', badge: '', iconEl: this.icon('file') },
+        { title: 'Smart reminders & obligations', desc: 'Track deadlines and renewals across envelopes so teams respond before expiry — especially useful for property, lending, and regulated packs.', badge: '', iconEl: this.icon('clock') },
+        { title: 'Signing & alerts over WhatsApp', desc: 'Signature requests, one-time codes, reminders and completion notices go out over WhatsApp alongside email — so a document does not wait unread in an inbox.', badge: 'NEW', iconEl: this.icon('mail') },
+        { title: 'POPIA-aligned controls where configured', desc: 'Role-based access, MFA options, tenant boundaries, and retention patterns you can align to your policies — see Trust Center for subprocessors and posture.', badge: '', iconEl: this.icon('shield') },
+        { title: 'ECTA-aware ceremonies', desc: 'Structure signing steps for the assurance your matter needs — including provider-enabled AES and QES pathways when your trust service is in the loop.', badge: '', iconEl: this.icon('scale') },
+        { title: 'Connect marketplace', desc: 'Plug VaseSign into CRMs, drive folders, HR stacks, and industry templates — explore connectors from the marketplace without leaving your workflow.', badge: '', iconEl: this.icon('layers') },
+        { title: 'Bulk signing at operational scale', desc: 'Batches that survive the real world: work is leased so two workers never sign the same document twice, and a failed item retries with backoff instead of stalling the run.', badge: '', iconEl: this.icon('zap') },
+      ],
+
+      aiPoints: [
+        'Classify documents, surface risky clauses, and highlight where human review is prudent — AI assists; people decide.',
+        "Drafting helpers use your organisation's guardrails. Treat outputs as starting points, especially for regulated terms.",
+        'Works alongside signing and workflows so review happens before ink hits the page — fewer surprises after send.',
+      ],
+
+      reviewFlags: [
+        { tag: 'Flag', color: 'var(--danger)', bg: 'var(--danger-soft)', text: 'Clause 14.2 — early-termination penalty is unusually broad for this lease type.' },
+        { tag: 'Review', color: 'var(--warning)', bg: 'var(--warning-soft)', text: 'Deposit handling terms reference an outdated interest arrangement — worth a human check.' },
+        { tag: 'Clear', color: 'var(--success)', bg: 'var(--success-soft)', text: 'Signature blocks, party details, and annexure references are consistent throughout.' },
+      ],
+
+      evidenceItems: [
+        { title: 'Evidence-backed signature records', desc: 'Capture ceremony metadata, identity references, and integrity checks aligned to how your envelope was configured.', iconEl: this.icon('seal') },
+        { title: 'Completion certificates', desc: 'Package what recipients and auditors typically ask for after close — presented clearly, without overstating the assurance level.', iconEl: this.icon('file') },
+        { title: 'Verification & audit trail', desc: 'Trace views, sends, reminders, and completions with timestamps and tamper-evident artefacts where the workflow enables them.', iconEl: this.icon('check') },
+        { title: 'Provider-enabled higher assurance', desc: 'When your process requires it, route to provider-enabled AES or QES pathways — VaseSign orchestrates the ceremony.', iconEl: this.icon('shield') },
+      ],
+
+      appliances: [
+        { title: 'Digital Signatures', desc: 'Legally compliant eSignatures to close deals faster.', iconEl: this.icon('pen') },
+        { title: 'Bid Submission', desc: 'Prepare, manage, and submit bids with complete audit trails.', iconEl: this.icon('filePen') },
+        { title: 'Legal Practices', desc: 'Streamline case management and document workflows.', iconEl: this.icon('scale') },
+        { title: 'Real Estate', desc: 'Manage listings, contracts, and closings in one workflow.', iconEl: this.icon('home') },
+        { title: 'Rental Management', desc: 'Automate lease management, rent collection, and tenant comms.', iconEl: this.icon('building') },
+        { title: 'Employee Onboarding', desc: 'Onboard new hires faster with digital forms and eSignatures.', iconEl: this.icon('userPlus') },
+        { title: 'Timesheets & Invoices', desc: 'Track time, generate invoices, and get paid accurately.', iconEl: this.icon('receipt') },
+      ],
+
+      securityItems: [
+        { title: 'Encryption for transit & storage', desc: 'Industry-standard encryption protects data in transit; at-rest posture depends on your deployment and tier.', iconEl: this.icon('lock') },
+        { title: 'ECTA-aware signing steps', desc: 'Structure ceremonies for the assurance each matter needs — including provider-enabled paths where your trust services participate.', iconEl: this.icon('scale') },
+        { title: 'Verification & audit trail', desc: 'Views, edits, sends, reminders, and completions logged with timestamps and device signals where configured.', iconEl: this.icon('check') },
+        { title: 'POPIA-aligned controls where configured', desc: 'Role boundaries, MFA options, tenant isolation, and retention aligned to how you run VaseSign.', iconEl: this.icon('shield') },
+        { title: 'Role-based access', desc: 'Granular permissions with team roles, document-level access, and time-limited invitations for sensitive bundles.', iconEl: this.icon('users') },
+        { title: 'Operational resilience', desc: 'Infrastructure patterns aim for redundancy appropriate to your tier. Availability targets belong in your agreement.', iconEl: this.icon('cloud') },
+      ],
+
+      currencies: ['ZAR', 'USD', 'EUR'].map(code => ({
+        code,
+        bg: code === s.currency ? 'var(--accent)' : 'transparent',
+        color: code === s.currency ? 'var(--text-on-accent)' : 'var(--text-secondary)',
+        pick: () => this.setCurrency(code),
+      })),
+
+      plans: [
+        {
+          name: 'Standard', blurb: 'One simple subscription. Everything else is an add-on.', badge: '',
+          price: fmt(50), unit: '/ user / month', note: 'Billed monthly · add-ons from the Feature Shop',
+          features: ['Unlimited self-signing', 'Send for signature', 'Completion certificates', 'Basic audit trail', 'Vault (starter storage)'],
+          cta: 'Subscribe', ctaClass: 'hp-btn-ghost', border: 'var(--border-hairline)', shadow: 'none',
+        },
+        {
+          name: 'Professional', blurb: 'Standard, plus the ability to run public petitions.', badge: 'Most popular',
+          price: fmt(150), unit: '/ user / month', note: 'Billed monthly · add-ons from the Feature Shop',
+          features: ['Everything in Standard', 'Run public petitions with evidence certificates', 'Human-verified signatures', 'Petition analytics'],
+          cta: 'Subscribe', ctaClass: 'hp-btn-primary', border: 'var(--accent)', shadow: 'var(--shadow-glow-gold)',
+        },
+        {
+          name: 'Business', blurb: 'For teams that run on documents.', badge: '',
+          price: fmt(649), unit: '/ month', note: 'Additional team members ' + fmt(200) + ' / user / month',
+          features: ['Everything in Standard', 'Bulk signing & mail-merge', 'Team roles & admin controls', 'Feature Shop appliances', 'API access', 'White-label branding'],
+          cta: 'Start Business trial', ctaClass: 'hp-btn-ghost', border: 'var(--border-hairline)', shadow: 'none',
+        },
+        {
+          name: 'Enterprise', blurb: 'For regulated and high-volume environments.', badge: '',
+          price: 'Custom', unit: '', note: 'Annual agreement',
+          features: ['Everything in Business', 'Provider-backed assurance tiers', 'Data-residency options', 'SSO & advanced security', 'Dedicated support & SLAs'],
+          cta: 'Talk to us', ctaClass: 'hp-btn-ghost', border: 'var(--border-hairline)', shadow: 'none',
+        },
+      ],
+
+      footCols: [
+        { title: 'Product', links: ['Documents', 'Contract Studio', 'Bulk signing', 'Feature Shop', 'Connect'] },
+        { title: 'Trust', links: ['Trust Center', 'Verification', 'Security', 'POPIA', 'Evidence pack'] },
+        { title: 'Industries', links: ['Legal', 'Real estate', 'Rental', 'HR & onboarding', 'Bidding'] },
+        { title: 'Company', links: ['About', 'Pricing', 'Developers', 'Support', 'Contact'] },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

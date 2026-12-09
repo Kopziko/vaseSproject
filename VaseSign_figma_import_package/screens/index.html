@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VaseSign — screen index</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#0B1220; color:#F5F6FA; font-family:'Plus Jakarta Sans',system-ui,sans-serif; padding:40px; }
+  h1 { font-family:Fraunces,Georgia,serif; font-weight:400; font-size:34px; margin:0 0 6px; }
+  p.sub { color:#9AA3B2; font-size:14px; margin:0 0 28px; }
+  h2 { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#C8A45C; margin:28px 0 10px; font-family:'JetBrains Mono',monospace; }
+  ul { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:8px; }
+  a { display:block; padding:10px 14px; border:1px solid rgba(255,255,255,.08); border-radius:10px; color:#F5F6FA; text-decoration:none; font-size:13px; background:#111A2E; transition:.15s; }
+  a:hover { border-color:#C8A45C; background:#172238; }
+  .meta { color:#5B6472; font-family:'JetBrains Mono',monospace; font-size:10px; margin-left:6px; }
+  .note { margin-top:32px; font-size:12px; color:#9AA3B2; line-height:1.6; max-width:760px; }
+  code { font-family:'JetBrains Mono',monospace; color:#C8A45C; }
+</style>
+</head>
+<body>
+<h1>VaseSign import package</h1>
+<p class="sub">48 screens and 4 emails, rendered offline. Open at the size shown, then run html.to.design / Import from URL.</p>
+<ul id="list"></ul>
+<p class="note">Emails open at 600px. Print templates use <code>&lt;doc-page&gt;</code>; each physical page is a sheet with a shadow.
+Dark/light screens expose a sun–moon toggle in the top bar — import once per theme.</p>
+<script>
+fetch('_index.json').then(r => r.json()).then(groups => {
+  const list = document.getElementById('list');
+  for (const [group, items] of Object.entries(groups)) {
+    const h = document.createElement('h2'); h.textContent = group; list.after(h);
+    const ul = document.createElement('ul'); h.after(ul);
+    for (const it of items) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = it.url; a.textContent = it.name;
+      const m = document.createElement('span'); m.className='meta'; m.textContent = it.size;
+      a.appendChild(m); li.appendChild(a); ul.appendChild(li);
+    }
+  }
+}).catch(e => { document.getElementById('list').textContent = 'Run from the package root: ' + e.message; });
+</script>
+</body>
+</html>

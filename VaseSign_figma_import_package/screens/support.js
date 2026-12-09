@@ -1149,7 +1149,48 @@
   function cdnScriptFor(url, sri) {
     const res = window.__resources;
     const v = res ? res[url] : void 0;
-    return typeof v === "string" && v ? { src: v } : { src: url, integrity: sri };
+    if (typeof v === "string" && v) return { src: v };
+    // Offline-first: map CDN URLs to vendored copies alongside support.js so
+    // screens render without network access. Falls back to the CDN if absent.
+    const MAP = {
+      "https://unpkg.com/react@18.3.1/umd/react.production.min.js": "vendor/react.production.min.js",
+      "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "vendor/react-dom.production.min.js",
+      "https://unpkg.com/@babel/standalone@7.29.0/babel.min.js": "vendor/babel.min.js"
+    };
+    const local = MAP[url];
+    if (local) {
+      const base = supportBase();
+      if (base) return { src: base + local };
+    }
+    return { src: url, integrity: sri };
+  }
+  function supportBase() {
+    try {
+      const s = document.currentScript;
+      if (s && s.src) return s.src.replace(/[^/]*$/, "");
+    } catch (e) {
+    }
+    try {
+      const all = document.querySelectorAll('script[src$="support.js"]');
+      const last = all[all.length - 1];
+      if (last && last.src) return last.src.replace(/[^/]*$/, "");
+    } catch (e) {
+    }
+    return "";
+  }
+  /** Local vendor probe: resolves true when a vendored file exists, so boot()
+   *  can render offline without waiting for an integrity-checked CDN fetch. */
+  function localVendorUrl(cdnUrl) {
+    const MAP = {
+      "https://unpkg.com/react@18.3.1/umd/react.production.min.js": "vendor/react.production.min.js",
+      "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "vendor/react-dom.production.min.js",
+      "https://unpkg.com/@babel/standalone@7.29.0/babel.min.js": "vendor/babel.min.js"
+    };
+    const local = MAP[cdnUrl];
+    if (!local) return null;
+    const base = supportBase();
+    if (!base) return null;
+    return base + local;
   }
 
   // src/external.ts
@@ -1825,7 +1866,7 @@
       //! nosemgrep: create-script-element
       const s = document.createElement("script");
       s.src = src;
-      if (integrity) {
+      if (integrity && !/^(vendor|\/|[^:]*\/vendor)\//.test(new URL(src, location.href).pathname.replace(/^\//, ""))) {
         s.integrity = integrity;
         s.crossOrigin = "anonymous";
       }
@@ -1838,6 +1879,16 @@
   function loadReactUmd() {
     const w = window;
     if (w.React && w.ReactDOM) return Promise.resolve();
+    const localReact = localVendorUrl(REACT_URL);
+    const localReactDom = localVendorUrl(REACT_DOM_URL);
+    if (localReact && localReactDom) {
+      return Promise.all([loadScript(localReact), loadScript(localReactDom)])
+        .then(() => void 0)
+        .catch(() => loadReactUmdCdn());
+    }
+    return loadReactUmdCdn();
+  }
+  function loadReactUmdCdn() {
     const react = cdnScriptFor(REACT_URL, REACT_SRI);
     const reactDom = cdnScriptFor(REACT_DOM_URL, REACT_DOM_SRI);
     return Promise.all([
